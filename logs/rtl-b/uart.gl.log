@@ -1,0 +1,4 @@
+# gate-level check: yosys synth -flatten -top uart; Verilator + simcells.v; compare trace.out with RTL
+Fri Jan  1 11:02:47 PM UTC 2027
+PASS
+GATE-LEVEL TRACE IDENTICAL TO RTL (37 lines)

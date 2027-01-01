@@ -1,0 +1,8 @@
+# Gate-level check: yosys 0.33 'synth -flatten -top sched_core; write_verilog -noattr' netlist + simcells.v, Icarus on the workshop cluster (pod rtla2-icarus, tenant-silicon)
+Fri Jan  1 11:07:11 PM UTC 2027
+Icarus Verilog version 11.0 (stable) ()
+# iverilog -g2012 -o sim tb_sched_core.sv sched.gl.v simcells.v && vvp -n sim
+pods=1200 node_writes=2060 cycles_per_pod=17
+PASS
+# cmp sim/sched/trace.out (Verilator, RTL) with the gate-level trace.out (Icarus)
+TRACES IDENTICAL: 1200 lines

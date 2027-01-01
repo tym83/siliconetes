@@ -45,6 +45,19 @@ func OpenJournal(path string) (*Journal, error) {
 	return j, nil
 }
 
+// Close flushes the journal to stable storage.
+func (j *Journal) Close() error {
+	if j == nil {
+		return nil
+	}
+	j.mu.Lock()
+	defer j.mu.Unlock()
+	if err := j.w.Flush(); err != nil {
+		return err
+	}
+	return j.f.Sync()
+}
+
 // record: kind u8 | rev u64 | lease u64 | klen u32 | vlen u32 | key | value
 func (j *Journal) Append(kind uint8, rev int64, key string, value []byte, lease int64) {
 	if j == nil {

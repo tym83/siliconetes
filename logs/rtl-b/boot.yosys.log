@@ -1,0 +1,206 @@
+# yosys synth -top boot_ctrl
+Yosys 0.33 (git sha1 2584903a060)
+3.25. Printing statistics.
+
+=== boot_ctrl ===
+
+   Number of wires:               3492
+   Number of wire bits:           5187
+   Number of public wires:          63
+   Number of public wire bits:    1714
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               4161
+     $_ANDNOT_                     973
+     $_AND_                         61
+     $_DFF_P_                       12
+     $_MUX_                        370
+     $_NAND_                       102
+     $_NOR_                        108
+     $_NOT_                         91
+     $_ORNOT_                      128
+     $_OR_                        1172
+     $_SDFFE_PP0P_                 641
+     $_SDFFE_PP1P_                   5
+     $_SDFF_PP0_                    18
+     $_XNOR_                        53
+     $_XOR_                        426
+     sha256_core                     1
+
+=== sha256_core ===
+
+   Number of wires:               5917
+   Number of wire bits:           8138
+   Number of public wires:          33
+   Number of public wire bits:    2223
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               6981
+     $_ANDNOT_                    1142
+     $_AND_                        200
+     $_DFFE_PP_                    768
+     $_DFF_P_                       35
+     $_MUX_                       1140
+     $_NAND_                       241
+     $_NOR_                        591
+     $_NOT_                        208
+     $_ORNOT_                      107
+     $_OR_                         841
+     $_SDFFE_PP0P_                 127
+     $_SDFFE_PP1P_                 136
+     $_XNOR_                       669
+     $_XOR_                        776
+
+=== design hierarchy ===
+
+   boot_ctrl                         1
+     sha256_core                     1
+
+   Number of wires:               9409
+   Number of wire bits:          13325
+   Number of public wires:          96
+   Number of public wire bits:    3937
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              11141
+     $_ANDNOT_                    2115
+     $_AND_                        261
+     $_DFFE_PP_                    768
+     $_DFF_P_                       47
+     $_MUX_                       1510
+     $_NAND_                       343
+     $_NOR_                        699
+     $_NOT_                        299
+     $_ORNOT_                      235
+     $_OR_                        2013
+     $_SDFFE_PP0P_                 768
+     $_SDFFE_PP1P_                 141
+     $_SDFF_PP0_                    18
+     $_XNOR_                       722
+     $_XOR_                       1202
+
+3.26. Executing CHECK pass (checking for obvious problems).
+Checking module boot_ctrl...
+Checking module sha256_core...
+Found and reported 0 problems.
+
+4. Printing statistics.
+
+=== boot_ctrl ===
+
+   Number of wires:               3492
+   Number of wire bits:           5187
+   Number of public wires:          63
+   Number of public wire bits:    1714
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               4161
+     $_ANDNOT_                     973
+     $_AND_                         61
+     $_DFF_P_                       12
+     $_MUX_                        370
+     $_NAND_                       102
+     $_NOR_                        108
+     $_NOT_                         91
+     $_ORNOT_                      128
+     $_OR_                        1172
+     $_SDFFE_PP0P_                 641
+     $_SDFFE_PP1P_                   5
+     $_SDFF_PP0_                    18
+     $_XNOR_                        53
+     $_XOR_                        426
+     sha256_core                     1
+
+=== sha256_core ===
+
+   Number of wires:               5917
+   Number of wire bits:           8138
+   Number of public wires:          33
+   Number of public wire bits:    2223
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               6981
+     $_ANDNOT_                    1142
+     $_AND_                        200
+     $_DFFE_PP_                    768
+     $_DFF_P_                       35
+     $_MUX_                       1140
+     $_NAND_                       241
+     $_NOR_                        591
+     $_NOT_                        208
+     $_ORNOT_                      107
+     $_OR_                         841
+     $_SDFFE_PP0P_                 127
+     $_SDFFE_PP1P_                 136
+     $_XNOR_                       669
+     $_XOR_                        776
+
+=== design hierarchy ===
+
+   boot_ctrl                         1
+     sha256_core                     1
+
+   Number of wires:               9409
+   Number of wire bits:          13325
+   Number of public wires:          96
+   Number of public wire bits:    3937
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              11141
+     $_ANDNOT_                    2115
+     $_AND_                        261
+     $_DFFE_PP_                    768
+     $_DFF_P_                       47
+     $_MUX_                       1510
+     $_NAND_                       343
+     $_NOR_                        699
+     $_NOT_                        299
+     $_ORNOT_                      235
+     $_OR_                        2013
+     $_SDFFE_PP0P_                 768
+     $_SDFFE_PP1P_                 141
+     $_SDFF_PP0_                    18
+     $_XNOR_                       722
+     $_XOR_                       1202
+
+End of script. Logfile hash: 3a6c2113e9, CPU: user 4.28s system 0.08s, MEM: 61.54 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 24% 44x opt_expr (1 sec), 15% 32x opt_clean (0 sec), ...
+
+# flattened: yosys synth -flatten -top boot_ctrl; stat
+
+4. Printing statistics.
+
+=== boot_ctrl ===
+
+   Number of wires:               9329
+   Number of wire bits:          13245
+   Number of public wires:          96
+   Number of public wire bits:    3937
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              11060
+     $_ANDNOT_                    2155
+     $_AND_                        262
+     $_DFFE_PP_                    768
+     $_DFF_P_                       47
+     $_MUX_                       1511
+     $_NAND_                       277
+     $_NOR_                        673
+     $_NOT_                        216
+     $_ORNOT_                      246
+     $_OR_                        2054
+     $_SDFFE_PP0P_                 768
+     $_SDFFE_PP1P_                 141
+     $_SDFF_PP0_                    18
+     $_XNOR_                       673
+     $_XOR_                       1251
+
+# total cells 11060, flip-flops 1742

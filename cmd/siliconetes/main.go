@@ -15,11 +15,13 @@ import (
 	"time"
 
 	"github.com/k3s-io/kine/pkg/server"
+	"github.com/soheilhy/cmux"
 	"github.com/sirupsen/logrus"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/keepalive"
 
 	"github.com/tym83/siliconetes/pkg/chip"
+	"github.com/tym83/siliconetes/pkg/hostif"
 	"github.com/tym83/siliconetes/pkg/store"
 )
 
@@ -57,16 +59,29 @@ func main() {
 		grpc.KeepaliveParams(keepalive.ServerParameters{Time: 2 * time.Hour, Timeout: 20 * time.Second}),
 		grpc.MaxRecvMsgSize(16<<20),
 	)
-	server.New(st, "silicon", 5*time.Second, "3.5.21").Register(gs)
+	hostif.Serve(gs, server.New(st, "silicon", 5*time.Second, "3.5.21"))
 	lis, err := net.Listen("tcp", *listen)
 	if err != nil {
 		logrus.Fatalf("listen: %v", err)
 	}
+	// one port, two protocols: gRPC (etcd v3) and HTTP/1.1 (/version, /health) like etcd
+	mux := cmux.New(lis)
+	grpcL := mux.MatchWithWriters(cmux.HTTP2MatchHeaderFieldSendSettings("content-type", "application/grpc"))
+	httpL := mux.Match(cmux.HTTP1Fast())
+	hm := http.NewServeMux()
+	hm.HandleFunc("/version", func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte(`{"etcdserver":"3.5.21","etcdcluster":"3.5.0"}`))
+	})
+	hm.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte(`{"health":"true","reason":""}`))
+	})
+	go func() { _ = http.Serve(httpL, hm) }()
 	go func() {
-		if err := gs.Serve(lis); err != nil {
+		if err := gs.Serve(grpcL); err != nil {
 			logrus.Fatalf("serve: %v", err)
 		}
 	}()
+	go func() { _ = mux.Serve() }()
 
 	http.HandleFunc("/stats", func(w http.ResponseWriter, r *http.Request) {
 		s := ch.Stats()
@@ -94,5 +109,8 @@ func main() {
 	sig := make(chan os.Signal, 1)
 	signal.Notify(sig, syscall.SIGINT, syscall.SIGTERM)
 	<-sig
-	gs.GracefulStop()
+	gs.Stop()
+	if err := j.Close(); err != nil {
+		logrus.Errorf("journal close: %v", err)
+	}
 }

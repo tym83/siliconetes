@@ -1,0 +1,5 @@
+# sim/recon/run.sh
+Fri Jan  1 11:06:48 PM UTC 2027
+kicks=87 pass_cycles_converged=33 max_kick_to_done_cycles=37
+PASS
+- /Users/tym83/projects/infra-tomorrow/kube-silicon/sim/recon/tb_reconciler.sv:114: Verilog $finish

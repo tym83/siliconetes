@@ -1,0 +1,5 @@
+SMOKE PASS
+{"rev":9,"compact":9,"slots":6}
+-rw------- 1 tim tim 509 Jan  1 23:24 /var/lib/siliconetes/nvm.journal
+time="2027-01-01T23:24:39Z" level=info msg="store: compacted to 9, freed 3 versions"
+{"rev":9,"compact":9,"slots":6}

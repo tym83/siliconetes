@@ -144,7 +144,7 @@ module ose_top #(
     x = {hv[58:0], hv[63:59]} ^ w;
     x = x + 64'h9E37_79B9_7F4A_7C15;
     x = x ^ {17'd0, x[63:17]};
-    return x;
+    hash_mix = x;
   endfunction
 
   // bytes of word idx that belong to a prefix of plen bytes (little-endian byte order)
@@ -154,26 +154,26 @@ module ose_top #(
     rem = plen - {idx[12:0], 3'b000};
     if (rem >= 16'd8) m = {64{1'b1}};
     else m = ~({64{1'b1}} << {rem[2:0], 3'b000});
-    return m;
+    byte_mask = m;
   endfunction
 
   function automatic logic [15:0] words_of(input logic [15:0] nbytes);
     logic [15:0] t;
     t = nbytes + 16'd7;
-    return {3'd0, t[15:3]};
+    words_of = {3'd0, t[15:3]};
   endfunction
 
   function automatic logic [31:0] keys_addr(input logic [31:0] d, input logic [15:0] i);
-    return base_keys + d * KEYW + {16'd0, i};
+    keys_addr = base_keys + d * KEYW + {16'd0, i};
   endfunction
   function automatic logic [31:0] slot_addr(input logic [31:0] s, input logic [2:0] w);
-    return base_slot + {s[28:0], 3'b000} + {29'd0, w};
+    slot_addr = base_slot + {s[28:0], 3'b000} + {29'd0, w};
   endfunction
   function automatic logic [31:0] sub_addr(input logic [31:0] i, input logic [15:0] w);
-    return base_subs + i * (KEYW + 1) + {16'd0, w};
+    sub_addr = base_subs + i * (KEYW + 1) + {16'd0, w};
   endfunction
   function automatic logic [31:0] dir_addr(input logic [31:0] d, input logic w);
-    return base_dir + {d[30:0], w};
+    dir_addr = base_dir + {d[30:0], w};
   endfunction
 
   /* verilator lint_on UNUSEDSIGNAL */

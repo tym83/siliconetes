@@ -1,0 +1,5 @@
+# sim/netcard/run.sh
+Fri Jan  1 11:06:55 PM UTC 2027
+headers=3112 results=3112 flow_records=3100 (expected 3100) latency_cycles=6
+PASS
+- /Users/tym83/projects/infra-tomorrow/kube-silicon/sim/netcard/tb_netcard.sv:133: Verilog $finish

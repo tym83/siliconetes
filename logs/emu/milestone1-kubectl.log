@@ -1,0 +1,23 @@
+Fri Jan  1 23:37:13 UTC 2027
+NAME                    STATUS   ROLES           AGE   VERSION
+silicon-control-plane   Ready    control-plane   59s   v1.38.0
+silicon-worker          Ready    <none>          45s   v1.38.0
+silicon-worker2         Ready    <none>          45s   v1.38.0
+NAMESPACE            NAME                                            READY   STATUS    RESTARTS   AGE
+kube-system          coredns-5bd47d7fd4-lfk2r                        1/1     Running   0          49s
+kube-system          coredns-5bd47d7fd4-pntwz                        1/1     Running   0          49s
+kube-system          kindnet-4mlxb                                   1/1     Running   0          45s
+kube-system          kindnet-jqxx8                                   1/1     Running   0          49s
+kube-system          kindnet-p59b2                                   1/1     Running   0          45s
+kube-system          kube-apiserver-silicon-control-plane            1/1     Running   0          58s
+kube-system          kube-controller-manager-silicon-control-plane   1/1     Running   0          58s
+kube-system          kube-proxy-7t8hx                                1/1     Running   0          45s
+kube-system          kube-proxy-kr8ff                                1/1     Running   0          49s
+kube-system          kube-proxy-qp58n                                1/1     Running   0          45s
+kube-system          kube-scheduler-silicon-control-plane            1/1     Running   0          58s
+local-path-storage   local-path-provisioner-f8db87c5c-fbjzr          1/1     Running   0          49s
+[+]etcd ok
+[+]etcd-readiness ok
+    - --etcd-servers=http://172.18.0.1:2379
+0
+{"rev":637,"keys":403,"slots":637,"cmds":1606,"cycles":1062134}

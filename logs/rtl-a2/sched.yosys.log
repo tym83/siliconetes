@@ -1,0 +1,62 @@
+# yosys -p "read_verilog -sv rtl/sched/sched_core.sv; synth -top sched_core; stat"
+2.25. Printing statistics.
+
+=== sched_core ===
+
+   Number of wires:              10853
+   Number of wire bits:          13307
+   Number of public wires:         192
+   Number of public wire bits:    2637
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              13059
+     $_ANDNOT_                    1893
+     $_AND_                        150
+     $_MUX_                       2891
+     $_NAND_                        91
+     $_NOR_                       1037
+     $_NOT_                       1623
+     $_ORNOT_                      434
+     $_OR_                         626
+     $_SDFFCE_PN0P_               2208
+     $_SDFFE_PP0P_                 158
+     $_SDFFE_PP1P_                   1
+     $_SDFF_PP0_                    20
+     $_XNOR_                       577
+     $_XOR_                       1350
+
+2.26. Executing CHECK pass (checking for obvious problems).
+Checking module sched_core...
+Found and reported 0 problems.
+
+3. Printing statistics.
+
+=== sched_core ===
+
+   Number of wires:              10853
+   Number of wire bits:          13307
+   Number of public wires:         192
+   Number of public wire bits:    2637
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              13059
+     $_ANDNOT_                    1893
+     $_AND_                        150
+     $_MUX_                       2891
+     $_NAND_                        91
+     $_NOR_                       1037
+     $_NOT_                       1623
+     $_ORNOT_                      434
+     $_OR_                         626
+     $_SDFFCE_PN0P_               2208
+     $_SDFFE_PP0P_                 158
+     $_SDFFE_PP1P_                   1
+     $_SDFF_PP0_                    20
+     $_XNOR_                       577
+     $_XOR_                       1350
+
+End of script. Logfile hash: 288116c3d3, CPU: user 2.76s system 0.05s, MEM: 58.41 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 25% 34x opt_expr (0 sec), 18% 1x abc (0 sec), ...
