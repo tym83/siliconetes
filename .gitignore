@@ -4,3 +4,4 @@ obj_dir/
 *.vcd
 /siliconetes
 trace.out
+SESSION_LOG.md

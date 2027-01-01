@@ -1,0 +1,15 @@
+k8s.io/kubernetes/cmd/kubeadm/app.Run
+	k8s.io/kubernetes/cmd/kubeadm/app/kubeadm.go:48
+main.main
+	k8s.io/kubernetes/cmd/kubeadm/kubeadm.go:25
+runtime.main
+	runtime/proc.go:302
+runtime.goexit
+	runtime/asm_amd64.s:1264
+E0101 23:27:51.816512   11763 memcache.go:381] "Couldn't get current server API group list" err="the server could not find the requested resource"
+E0101 23:27:51.817829   11763 memcache.go:381] "Couldn't get current server API group list" err="the server could not find the requested resource"
+E0101 23:27:51.818981   11763 memcache.go:381] "Couldn't get current server API group list" err="the server could not find the requested resource"
+E0101 23:27:51.820146   11763 memcache.go:381] "Couldn't get current server API group list" err="the server could not find the requested resource"
+E0101 23:27:51.821368   11763 memcache.go:381] "Couldn't get current server API group list" err="the server could not find the requested resource"
+Error from server (NotFound): the server could not find the requested resource
+{"rev":319,"keys":233,"slots":316,"slow":0}

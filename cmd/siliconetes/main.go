@@ -21,6 +21,7 @@ import (
 	"google.golang.org/grpc/keepalive"
 
 	"github.com/tym83/siliconetes/pkg/chip"
+	"github.com/tym83/siliconetes/pkg/hostif"
 	"github.com/tym83/siliconetes/pkg/store"
 )
 
@@ -58,7 +59,7 @@ func main() {
 		grpc.KeepaliveParams(keepalive.ServerParameters{Time: 2 * time.Hour, Timeout: 20 * time.Second}),
 		grpc.MaxRecvMsgSize(16<<20),
 	)
-	server.New(st, "silicon", 5*time.Second, "3.5.21").Register(gs)
+	hostif.Serve(gs, server.New(st, "silicon", 5*time.Second, "3.5.21"))
 	lis, err := net.Listen("tcp", *listen)
 	if err != nil {
 		logrus.Fatalf("listen: %v", err)
@@ -108,5 +109,8 @@ func main() {
 	sig := make(chan os.Signal, 1)
 	signal.Notify(sig, syscall.SIGINT, syscall.SIGTERM)
 	<-sig
-	gs.GracefulStop()
+	gs.Stop()
+	if err := j.Close(); err != nil {
+		logrus.Errorf("journal close: %v", err)
+	}
 }

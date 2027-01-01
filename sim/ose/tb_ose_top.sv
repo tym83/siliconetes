@@ -114,6 +114,7 @@ module tb_ose_top;
       vec[i][10] = t10; vec[i][11] = t11; vec[i][12] = t12;
     end
     repeat (4) @(posedge clk);
+    @(negedge clk);
     rst = 0;
     while (!done && cycle < 200000) @(posedge clk);
     repeat (2) @(posedge clk);

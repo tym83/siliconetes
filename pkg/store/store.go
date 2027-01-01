@@ -66,10 +66,20 @@ func (s *Store) Start(ctx context.Context) error {
 		}
 		logrus.Infof("store: replayed %d journal records, revision %d", n, s.ch.Stats().CurRev)
 	}
+	// etcd starts at revision 1; kube-apiserver rejects resourceVersion 0 from storage.
+	// A fresh machine writes its boot record so the first revision the host sees is 1.
+	if s.ch.Stats().CurRev == 0 {
+		if _, err := s.Create(ctx, bootKey, []byte("siliconetes"), 0); err != nil {
+			return err
+		}
+	}
 	go s.leases.run(ctx)
 	s.leases.rescan()
 	return nil
 }
+
+// bootKey holds the boot record written on first power-on.
+const bootKey = "/siliconetes/boot"
 
 func isPrefix(k string) bool { return strings.HasSuffix(k, "/") }
 
