@@ -1,0 +1,43 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  rtl:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Verilator
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq verilator
+      - name: Run every block testbench
+        run: |
+          set -e
+          fail=0
+          for d in sim/*/; do
+            echo "::group::$d"
+            out=$(cd "$d" && bash run.sh 2>&1) || true
+            echo "$out" | tail -20
+            echo "::endgroup::"
+            if echo "$out" | grep -q '^PASS'; then echo "PASS $d"; else echo "FAIL $d"; fail=1; fi
+          done
+          exit $fail
+  emulator:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Install Verilator
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq verilator
+      - name: Build the chip model and the emulator
+        run: |
+          make -C emu/chip
+          GOFLAGS=-mod=mod go build -o bin/siliconetes ./cmd/siliconetes
+          GOFLAGS=-mod=mod go vet ./pkg/... ./cmd/... ./hack/...
+      - name: etcd v3 smoke test on the emulated chip
+        run: |
+          bin/siliconetes --listen 127.0.0.1:2379 --debug-listen 127.0.0.1:8080 --journal "" &
+          sleep 3
+          GOFLAGS=-mod=mod go run ./hack/smoke 127.0.0.1:2379
