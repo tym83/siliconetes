@@ -1,0 +1,53 @@
+# nginx Deployment, as written by hand for a GitOps repository
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: default
+  labels:
+    app.kubernetes.io/name: web
+    app.kubernetes.io/version: "1.27.3"
+  annotations:
+    kubernetes.io/change-cause: 'rollout to 1.27.3'
+spec:
+  replicas: 3
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: web
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: web
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.27.3
+        args: ["-g", "daemon off;"]
+        ports:
+        - containerPort: 80
+          name: http
+          protocol: TCP
+        env:
+        - name: GREETING
+          value: "hello \"world\""
+        - name: EMPTY
+          value: ''
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            memory: 256Mi   # no CPU limit on purpose
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+          periodSeconds: 10
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule

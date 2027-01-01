@@ -1,0 +1,6 @@
+$ sim/sha1/run.sh
+Fri Jan  1 10:54:06 PM UTC 2027
+blocks=21 errors=0 latency_per_block=82 cycles
+PASS
+- tb_sha1_core.sv:60: Verilog $finish
+exit=0

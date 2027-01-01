@@ -1,0 +1,3 @@
+Fri Jan  1 11:03:44 PM UTC 2027
+PASS
+- tb_ose_top.sv:125: Verilog $finish

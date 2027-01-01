@@ -1,0 +1,7 @@
+base: &defaults
+  replicas: 1
+derived:
+  <<: *defaults
+script: |
+  echo hi
+tagged: !!str 42

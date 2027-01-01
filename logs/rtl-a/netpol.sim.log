@@ -1,0 +1,8 @@
+$ sim/netpol/run.sh
+Fri Jan  1 10:53:51 PM UTC 2027
+burst of 400 packets: sent in 400 cycles, verdict latency 3 cycles
+burst of 400 packets: sent in 400 cycles, verdict latency 3 cycles
+packets=800 verdicts=800 errors=0
+PASS
+- tb_netpol_card.sv:132: Verilog $finish
+exit=0

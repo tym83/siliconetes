@@ -1,0 +1,98 @@
+// siliconetes runs the emulated Kubernetes computer's storage subsystem: the Verilated object
+// store engine behind the storage firmware, served to kube-apiserver as an etcd v3 endpoint.
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"net"
+	"net/http"
+	"os"
+	"os/signal"
+	"syscall"
+	"time"
+
+	"github.com/k3s-io/kine/pkg/server"
+	"github.com/sirupsen/logrus"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/keepalive"
+
+	"github.com/tym83/siliconetes/pkg/chip"
+	"github.com/tym83/siliconetes/pkg/store"
+)
+
+func main() {
+	listen := flag.String("listen", "0.0.0.0:2379", "etcd v3 gRPC listen address (host interface)")
+	debug := flag.String("debug-listen", "0.0.0.0:8080", "chip statistics endpoint")
+	journal := flag.String("journal", "/var/lib/siliconetes/nvm.journal", "NVM journal file (empty: volatile)")
+	clockMHz := flag.Float64("clock-mhz", 200, "chip clock for converting cycles to time")
+	latSRAM := flag.Uint("lat-sram", 1, "SRAM latency in cycles")
+	latDRAM := flag.Uint("lat-dram", 12, "DRAM latency in cycles")
+	verbose := flag.Bool("v", false, "verbose logging")
+	flag.Parse()
+	if *verbose {
+		logrus.SetLevel(logrus.DebugLevel)
+	}
+
+	ch := chip.New(chip.Config{Log2Buckets: 20, Log2Dirs: 19, Log2Slots: 22, Log2Ring: 22,
+		LatSRAM: uint32(*latSRAM), LatDRAM: uint32(*latDRAM)})
+	var j *store.Journal
+	if *journal != "" {
+		var err error
+		if j, err = store.OpenJournal(*journal); err != nil {
+			logrus.Fatalf("journal: %v", err)
+		}
+	}
+	st := store.New(ch, j)
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	if err := st.Start(ctx); err != nil {
+		logrus.Fatalf("start: %v", err)
+	}
+
+	gs := grpc.NewServer(
+		grpc.KeepaliveEnforcementPolicy(keepalive.EnforcementPolicy{MinTime: 5 * time.Second}),
+		grpc.KeepaliveParams(keepalive.ServerParameters{Time: 2 * time.Hour, Timeout: 20 * time.Second}),
+		grpc.MaxRecvMsgSize(16<<20),
+	)
+	server.New(st, "silicon", 5*time.Second, "3.5.21").Register(gs)
+	lis, err := net.Listen("tcp", *listen)
+	if err != nil {
+		logrus.Fatalf("listen: %v", err)
+	}
+	go func() {
+		if err := gs.Serve(lis); err != nil {
+			logrus.Fatalf("serve: %v", err)
+		}
+	}()
+
+	http.HandleFunc("/stats", func(w http.ResponseWriter, r *http.Request) {
+		s := ch.Stats()
+		ops := st.Metrics.Snapshot()
+		type opOut struct {
+			N                   uint64  `json:"n"`
+			AvgCycles           float64 `json:"avg_cycles"`
+			MinCycles, MaxCycles uint64
+			AvgMicros           float64 `json:"avg_us"`
+		}
+		out := map[string]opOut{}
+		for k, v := range ops {
+			avg := float64(v.Cycles) / float64(v.N)
+			out[k] = opOut{N: v.N, AvgCycles: avg, MinCycles: v.Min, MaxCycles: v.Max, AvgMicros: avg / *clockMHz}
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(map[string]interface{}{
+			"chip": s, "ops": out, "clock_mhz": *clockMHz, "watch_slow_path": st.Metrics.SlowPath(),
+			"chip_seconds": float64(s.Cycles) / (*clockMHz * 1e6),
+		})
+	})
+	go func() { _ = http.ListenAndServe(*debug, nil) }()
+
+	fmt.Fprintf(os.Stderr, "siliconetes: object store engine online, etcd v3 host interface on %s\n", *listen)
+	sig := make(chan os.Signal, 1)
+	signal.Notify(sig, syscall.SIGINT, syscall.SIGTERM)
+	<-sig
+	gs.GracefulStop()
+}

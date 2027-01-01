@@ -1,0 +1,6 @@
+obj_dir/
+*.o
+*.a
+*.vcd
+/siliconetes
+trace.out

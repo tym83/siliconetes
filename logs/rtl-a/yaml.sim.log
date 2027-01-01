@@ -1,0 +1,13 @@
+$ sim/yaml/run.sh
+Fri Jan  1 10:51:19 PM UTC 2027
+loaded bytes=12421 tokens=3832
+stream 0: bytes=1288 tokens=198 cycles=1464 cycles_per_byte_x1000=1136
+stream 1: bytes=383 tokens=78 cycles=458 cycles_per_byte_x1000=1195
+stream 2: bytes=358 tokens=56 cycles=374 cycles_per_byte_x1000=1044
+stream 3: bytes=92 tokens=30 cycles=116 cycles_per_byte_x1000=1260
+pass 0 done at cycle 16106, tokens checked=3832
+pass 1 done at cycle 37292, tokens checked=3832
+errors=0
+PASS
+- tb_yaml_lexer.sv:125: Verilog $finish
+exit=0

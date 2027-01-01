@@ -1,0 +1,6 @@
+$ sim/sha256/run.sh
+Fri Jan  1 10:54:12 PM UTC 2027
+blocks=22 errors=0 latency_per_block=66 cycles
+PASS
+- tb_sha256_core.sv:60: Verilog $finish
+exit=0
