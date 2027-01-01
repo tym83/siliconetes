@@ -1,0 +1,17 @@
+# python3 sim/netcard/netcard_ref.py --analyze sim/netcard/trace.out
+Fri Jan  1 11:07:04 PM UTC 2027
+ClusterIP 10.96.0.10:80, 3 endpoints, 1000 flows (RTL trace):
+  10.244.1.11   344 flows
+  10.244.1.12   328 flows
+  10.244.1.13   328 flows
+same flow, second pass, same backend: 1000/1000
+after endpoint 10.244.1.13 removal: flows of the removed endpoint moved 328/328, flows of the other endpoints moved 0/672
+  distribution after removal: 10.244.1.11 518, 10.244.1.12 482
+ClientIP affinity 10.96.0.20:443, timeout 10 s (RTL trace):
+  t=100 client 10.244.3.5  20 connections -> backends ['10.244.2.22'], affinity hits 19
+  t=100 client 10.244.3.6  20 connections -> backends ['10.244.2.21'], affinity hits 19
+  t=105 client 10.244.3.5  10 connections -> backends ['10.244.2.22'], affinity hits 10
+  t=130 client 10.244.3.5  10 connections -> backends ['10.244.2.21'], affinity hits 9
+  t=131 client 10.244.3.6  10 connections -> backends ['10.244.2.21'], affinity hits 9
+  t=132 client 10.244.3.5  10 connections -> backends ['10.244.2.22'], affinity hits 9
+LB_CHECKS_OK

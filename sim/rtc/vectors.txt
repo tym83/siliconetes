@@ -1,0 +1,31 @@
+# tb_rtc vectors, five hex fields: op a b c d (see tb_rtc.sv header).
+# Time runs at 4 cycles per sub-tick, 16 sub-ticks per second (64 cycles per second).
+6 0 0 0 0
+4 3c 0 0 0
+6 0 f 0 0
+4 4 0 0 0
+6 1 0 0 0
+# set the clock to 100.0 s
+1 64 0 0 0
+# node heartbeat leases: node-a (id 0a01) 102.0 s, node-b (0b02) 101.8 s, kube-scheduler lock (5c01) 105.0 s
+2 0 0a01 66 0
+2 1 0b02 65 8
+2 2 5c01 69 0
+7 40 0 0 0
+5 1 0b02 0 0
+# node-a renews before expiry: new expiry 103.4 s
+2 0 0a01 67 4
+7 20 0 0 0
+5 0 0a01 0 0
+# the scheduler lease is released (cancel) and must not fire
+3 2 0 0 0
+7 200 0 0 0
+# two leases expiring at the same time come out lowest index first
+2 3 0d04 71 0
+2 2 0c03 71 0
+5 2 0c03 0 0
+5 3 0d04 0 0
+# a lease already in the past expires at once
+2 1 0e05 1 0
+5 1 0e05 0 0
+0 0 0 0 0

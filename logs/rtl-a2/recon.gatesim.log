@@ -1,0 +1,8 @@
+# Gate-level check: yosys 0.33 'synth -flatten -top reconciler; write_verilog -noattr' netlist + simcells.v, Icarus on the workshop cluster (pod rtla2-icarus, tenant-silicon)
+Fri Jan  1 11:07:05 PM UTC 2027
+Icarus Verilog version 11.0 (stable) ()
+# iverilog -g2012 -o sim tb_reconciler.sv recon.gl.v simcells.v && vvp -n sim
+kicks=87 pass_cycles_converged=33 max_kick_to_done_cycles=37
+PASS
+# cmp sim/recon/trace.out (Verilator, RTL) with the gate-level trace.out (Icarus)
+TRACES IDENTICAL: 202 lines

@@ -1,0 +1,112 @@
+# tb_evt_fabric vectors, three hex fields: op a b (see tb_evt_fabric.sv header).
+# Source map: 0 watch Pods, 1 watch Nodes, 4 xbus descriptor, 5 GPU fault, 6 RTC lease EXPIRED, 7 UART rx.
+# SRC_CFG = enable | edge<<1 | prio<<2 | target<<8
+# 0: edge, reconciler 0 (scheduler)     -> 0x103
+# 1: edge, reconciler 1 (node controller) -> 0x203
+# 4: level, prio 3, CPU                 -> 0x00d
+# 5: level, prio 6, CPU                 -> 0x019
+# 6: level, reconciler 2 (node lifecycle) -> 0x301
+# 7: level, prio 1, CPU                 -> 0x005
+1 0 103
+1 1 203
+1 4 00d
+1 5 019
+1 6 301
+1 7 005
+2 5 019
+6 0 0
+# a disabled source (3) never pends
+3 8 0
+5 4 0
+2 20 0
+6 0 0
+3 0 0
+# watch event on Pods: edge -> kick reconciler 0, measured latency
+8 0 0
+3 0 0
+5 3 0
+6 0 1
+7 1 0
+6 0 0
+# watch event on Nodes
+8 1 0
+3 0 0
+7 2 0
+6 0 0
+# GPU fault to the CPU
+8 5 0
+2 22 6
+6 0 0
+1 22 6
+# level source still high after complete: pends again
+5 1 0
+6 1 0
+2 22 6
+1 22 6
+3 0 0
+5 1 0
+2 22 6
+1 22 6
+6 0 0
+# three CPU sources at once: claim order by priority 6 (src5), 3 (src4), 1 (src7)
+3 b0 0
+5 1 0
+2 20 b0
+2 22 6
+2 22 5
+2 22 8
+2 22 0
+# while in service nothing re-pends even though lines are high
+2 20 0
+6 0 0
+1 22 6
+1 22 5
+1 22 8
+3 0 0
+5 1 0
+2 20 b0
+2 22 6
+2 22 5
+2 22 8
+1 22 6
+1 22 5
+1 22 8
+# threshold 3: priorities 1 and 3 no longer interrupt, priority 6 still does
+1 21 3
+3 90 0
+5 2 0
+6 0 0
+2 22 0
+3 0 0
+8 5 0
+2 22 6
+3 0 0
+1 22 6
+# masked events stay pending and arrive once the threshold drops
+1 21 0
+2 22 5
+1 22 5
+2 22 8
+1 22 8
+# RTC lease expiry is a level kick to reconciler 2 until the line drops and it acks
+8 6 0
+7 4 0
+5 1 0
+6 0 4
+3 0 0
+5 1 0
+7 4 0
+6 0 0
+# software kick of reconciler 1 via SOFT_SET
+1 23 2
+6 0 2
+7 2 0
+6 0 0
+# pulse on a level source is remembered until claimed
+4 4 0
+5 3 0
+6 1 0
+2 22 5
+1 22 5
+6 0 0
+0 0 0

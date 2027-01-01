@@ -1,0 +1,253 @@
+# yosys synth -top xbus
+Yosys 0.33 (git sha1 2584903a060)
+4.25. Printing statistics.
+
+=== $paramod$20fede4e8e2c18b54b557b23809d75297a5d0799\xbus_ltssm ===
+
+   Number of wires:                204
+   Number of wire bits:            282
+   Number of public wires:          17
+   Number of public wire bits:      50
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                253
+     $_ANDNOT_                      58
+     $_AND_                         15
+     $_MUX_                         14
+     $_NAND_                        15
+     $_NOR_                          8
+     $_NOT_                         19
+     $_ORNOT_                       11
+     $_OR_                          48
+     $_SDFFE_PP0P_                  21
+     $_SDFF_PP0_                    17
+     $_XNOR_                         8
+     $_XOR_                         19
+
+=== $paramod$29b82def651c50afa50a0c5d7880be852672a1b1\devdisc ===
+
+   Number of wires:               1262
+   Number of wire bits:           1745
+   Number of public wires:          41
+   Number of public wire bits:     524
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1645
+     $_ANDNOT_                     457
+     $_AND_                         95
+     $_DFF_P_                        4
+     $_MUX_                         98
+     $_NAND_                        81
+     $_NOR_                         47
+     $_NOT_                         16
+     $_ORNOT_                       68
+     $_OR_                         388
+     $_SDFFE_PP0P_                 343
+     $_SDFFE_PP1P_                   1
+     $_SDFF_PP0_                     4
+     $_XNOR_                         5
+     $_XOR_                         38
+
+=== xbus ===
+
+   Number of wires:               1575
+   Number of wire bits:           2316
+   Number of public wires:          76
+   Number of public wire bits:     811
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1836
+     $_ANDNOT_                     604
+     $_AND_                         47
+     $_DFF_P_                        8
+     $_MUX_                        225
+     $_NAND_                        43
+     $_NOR_                         12
+     $_NOT_                         14
+     $_ORNOT_                      223
+     $_OR_                         149
+     $_SDFFE_PP0P_                 301
+     $_SDFF_PP0_                     7
+     $_XNOR_                       101
+     $_XOR_                         97
+     $paramod$20fede4e8e2c18b54b557b23809d75297a5d0799\xbus_ltssm      4
+     $paramod$29b82def651c50afa50a0c5d7880be852672a1b1\devdisc      1
+
+=== design hierarchy ===
+
+   xbus                              1
+     $paramod$20fede4e8e2c18b54b557b23809d75297a5d0799\xbus_ltssm      4
+     $paramod$29b82def651c50afa50a0c5d7880be852672a1b1\devdisc      1
+
+   Number of wires:               3653
+   Number of wire bits:           5189
+   Number of public wires:         185
+   Number of public wire bits:    1535
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               4488
+     $_ANDNOT_                    1293
+     $_AND_                        202
+     $_DFF_P_                       12
+     $_MUX_                        379
+     $_NAND_                       184
+     $_NOR_                         91
+     $_NOT_                        106
+     $_ORNOT_                      335
+     $_OR_                         729
+     $_SDFFE_PP0P_                 728
+     $_SDFFE_PP1P_                   1
+     $_SDFF_PP0_                    79
+     $_XNOR_                       138
+     $_XOR_                        211
+
+4.26. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod$20fede4e8e2c18b54b557b23809d75297a5d0799\xbus_ltssm...
+Checking module $paramod$29b82def651c50afa50a0c5d7880be852672a1b1\devdisc...
+Checking module xbus...
+Found and reported 0 problems.
+
+5. Printing statistics.
+
+=== $paramod$20fede4e8e2c18b54b557b23809d75297a5d0799\xbus_ltssm ===
+
+   Number of wires:                204
+   Number of wire bits:            282
+   Number of public wires:          17
+   Number of public wire bits:      50
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                253
+     $_ANDNOT_                      58
+     $_AND_                         15
+     $_MUX_                         14
+     $_NAND_                        15
+     $_NOR_                          8
+     $_NOT_                         19
+     $_ORNOT_                       11
+     $_OR_                          48
+     $_SDFFE_PP0P_                  21
+     $_SDFF_PP0_                    17
+     $_XNOR_                         8
+     $_XOR_                         19
+
+=== $paramod$29b82def651c50afa50a0c5d7880be852672a1b1\devdisc ===
+
+   Number of wires:               1262
+   Number of wire bits:           1745
+   Number of public wires:          41
+   Number of public wire bits:     524
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1645
+     $_ANDNOT_                     457
+     $_AND_                         95
+     $_DFF_P_                        4
+     $_MUX_                         98
+     $_NAND_                        81
+     $_NOR_                         47
+     $_NOT_                         16
+     $_ORNOT_                       68
+     $_OR_                         388
+     $_SDFFE_PP0P_                 343
+     $_SDFFE_PP1P_                   1
+     $_SDFF_PP0_                     4
+     $_XNOR_                         5
+     $_XOR_                         38
+
+=== xbus ===
+
+   Number of wires:               1575
+   Number of wire bits:           2316
+   Number of public wires:          76
+   Number of public wire bits:     811
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1836
+     $_ANDNOT_                     604
+     $_AND_                         47
+     $_DFF_P_                        8
+     $_MUX_                        225
+     $_NAND_                        43
+     $_NOR_                         12
+     $_NOT_                         14
+     $_ORNOT_                      223
+     $_OR_                         149
+     $_SDFFE_PP0P_                 301
+     $_SDFF_PP0_                     7
+     $_XNOR_                       101
+     $_XOR_                         97
+     $paramod$20fede4e8e2c18b54b557b23809d75297a5d0799\xbus_ltssm      4
+     $paramod$29b82def651c50afa50a0c5d7880be852672a1b1\devdisc      1
+
+=== design hierarchy ===
+
+   xbus                              1
+     $paramod$20fede4e8e2c18b54b557b23809d75297a5d0799\xbus_ltssm      4
+     $paramod$29b82def651c50afa50a0c5d7880be852672a1b1\devdisc      1
+
+   Number of wires:               3653
+   Number of wire bits:           5189
+   Number of public wires:         185
+   Number of public wire bits:    1535
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               4488
+     $_ANDNOT_                    1293
+     $_AND_                        202
+     $_DFF_P_                       12
+     $_MUX_                        379
+     $_NAND_                       184
+     $_NOR_                         91
+     $_NOT_                        106
+     $_ORNOT_                      335
+     $_OR_                         729
+     $_SDFFE_PP0P_                 728
+     $_SDFFE_PP1P_                   1
+     $_SDFF_PP0_                    79
+     $_XNOR_                       138
+     $_XOR_                        211
+
+Warnings: 2 unique messages, 2 total
+End of script. Logfile hash: b7693bd793, CPU: user 1.75s system 0.03s, MEM: 37.79 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 28% 39x opt_expr (0 sec), 16% 29x opt_clean (0 sec), ...
+
+# flattened: yosys synth -flatten -top xbus; stat
+
+5. Printing statistics.
+
+=== xbus ===
+
+   Number of wires:               3669
+   Number of wire bits:           5199
+   Number of public wires:         179
+   Number of public wire bits:    1523
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               4469
+     $_ANDNOT_                    1333
+     $_AND_                        176
+     $_DFF_P_                       12
+     $_MUX_                        384
+     $_NAND_                       136
+     $_NOR_                        108
+     $_NOT_                        108
+     $_ORNOT_                      333
+     $_OR_                         722
+     $_SDFFE_PP0P_                 728
+     $_SDFFE_PP1P_                   1
+     $_SDFF_PP0_                    79
+     $_XNOR_                       143
+     $_XOR_                        206
+
+# total cells 4469, flip-flops 820

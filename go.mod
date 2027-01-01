@@ -5,6 +5,7 @@ go 1.26.0
 require (
 	github.com/k3s-io/kine v1.14.2
 	github.com/sirupsen/logrus v1.9.4
+	github.com/soheilhy/cmux v0.1.5
 	go.etcd.io/etcd/client/v3 v3.6.4
 	google.golang.org/grpc v1.75.1
 )

@@ -1,0 +1,5 @@
+# sim/sched/run.sh
+Fri Jan  1 11:06:51 PM UTC 2027
+pods=1200 node_writes=2060 cycles_per_pod=17
+PASS
+- /Users/tym83/projects/infra-tomorrow/kube-silicon/sim/sched/tb_sched_core.sv:79: Verilog $finish

@@ -1,0 +1,6 @@
+# gate-level check: yosys synth -flatten -top xbus; Verilator + simcells.v; compare trace.out with RTL
+Fri Jan  1 11:03:26 PM UTC 2027
+Warning: Replacing memory \w_limit with list of registers. See rtl/xbus/xbus.sv:121
+Warning: Replacing memory \w_base with list of registers. See rtl/xbus/xbus.sv:121
+PASS
+GATE-LEVEL TRACE IDENTICAL TO RTL (115 lines)

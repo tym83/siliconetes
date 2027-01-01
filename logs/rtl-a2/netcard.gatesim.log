@@ -1,0 +1,8 @@
+# Gate-level check: yosys 0.33 'synth -top netcard; write_verilog -noattr' netlist + simcells.v, Icarus on the workshop cluster (pod rtla2-icarus, tenant-silicon)
+Fri Jan  1 11:07:55 PM UTC 2027
+Icarus Verilog version 11.0 (stable) ()
+# iverilog -g2012 -o sim tb_netcard.sv netcard.gl.v simcells.v && vvp -n sim
+headers=3112 results=3112 flow_records=3100 (expected 3100) latency_cycles=6
+PASS
+# cmp sim/netcard/trace.out (Verilator, RTL) with the gate-level trace.out (Icarus)
+TRACES IDENTICAL: 6236 lines

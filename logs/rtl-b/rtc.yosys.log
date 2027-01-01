@@ -1,0 +1,97 @@
+# yosys synth -top rtc
+Yosys 0.33 (git sha1 2584903a060)
+2.25. Printing statistics.
+
+=== rtc ===
+
+   Number of wires:               1045
+   Number of wire bits:           1473
+   Number of public wires:          33
+   Number of public wire bits:     441
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1339
+     $_ANDNOT_                     441
+     $_AND_                         50
+     $_DFFE_PP_                     52
+     $_MUX_                         93
+     $_NAND_                        33
+     $_NOR_                         18
+     $_NOT_                         11
+     $_ORNOT_                      153
+     $_OR_                          53
+     $_SDFFCE_PN0P_                156
+     $_SDFFE_PP0N_                  54
+     $_SDFFE_PP0P_                  37
+     $_SDFF_PP0_                     8
+     $_XNOR_                        79
+     $_XOR_                        101
+
+2.26. Executing CHECK pass (checking for obvious problems).
+Checking module rtc...
+Found and reported 0 problems.
+
+3. Printing statistics.
+
+=== rtc ===
+
+   Number of wires:               1045
+   Number of wire bits:           1473
+   Number of public wires:          33
+   Number of public wire bits:     441
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1339
+     $_ANDNOT_                     441
+     $_AND_                         50
+     $_DFFE_PP_                     52
+     $_MUX_                         93
+     $_NAND_                        33
+     $_NOR_                         18
+     $_NOT_                         11
+     $_ORNOT_                      153
+     $_OR_                          53
+     $_SDFFCE_PN0P_                156
+     $_SDFFE_PP0N_                  54
+     $_SDFFE_PP0P_                  37
+     $_SDFF_PP0_                     8
+     $_XNOR_                        79
+     $_XOR_                        101
+
+End of script. Logfile hash: 8d527a0efd, CPU: user 0.57s system 0.01s, MEM: 27.62 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 26% 32x opt_expr (0 sec), 14% 24x opt_clean (0 sec), ...
+
+# flattened: yosys synth -flatten -top rtc; stat
+
+3. Printing statistics.
+
+=== rtc ===
+
+   Number of wires:               1045
+   Number of wire bits:           1473
+   Number of public wires:          33
+   Number of public wire bits:     441
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1339
+     $_ANDNOT_                     441
+     $_AND_                         50
+     $_DFFE_PP_                     52
+     $_MUX_                         93
+     $_NAND_                        33
+     $_NOR_                         18
+     $_NOT_                         11
+     $_ORNOT_                      153
+     $_OR_                          53
+     $_SDFFCE_PN0P_                156
+     $_SDFFE_PP0N_                  54
+     $_SDFFE_PP0P_                  37
+     $_SDFF_PP0_                     8
+     $_XNOR_                        79
+     $_XOR_                        101
+
+# total cells 1339, flip-flops 307

@@ -1,0 +1,4 @@
+# python3 sim/sched/sched_ref.py --check sim/sched/trace.out
+Fri Jan  1 11:07:04 PM UTC 2027
+model_vs_rtl cases=1200 agree=1200 disagree=0 rtl_placed=710 rtl_none=490 rtl_cycles=[17]
+AGREE

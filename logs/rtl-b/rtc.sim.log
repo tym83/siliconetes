@@ -1,0 +1,16 @@
+# sim/rtc/run.sh
+Fri Jan  1 10:47:52 PM UTC 2027
+PASS
+- tb_rtc.sv:118: Verilog $finish
+--- trace.out
+4 6 00000000 0
+64 6 00000000 f
+68 6 00000001 0
+140 7 quiet
+167 5 1 0b02 00000065 8 latency=1
+202 7 quiet
+279 5 0 0a01 00000067 4 latency=1
+794 7 quiet
+903 5 2 0c03 00000071 0 latency=1
+905 5 3 0d04 00000071 0 latency=3
+909 5 1 0e05 00000071 1 latency=2
