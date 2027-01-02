@@ -1,0 +1,36 @@
+2027-01-02T01:54:13.600769Z devd slice-published reason=power-on generation=16 devices=0 taints=
+2027-01-02T01:54:13.601895Z devd kubelet-plugin-started driver=gpu.siliconetes.io
+2027-01-02T01:54:13.602882Z devd started node=silicon-worker pool=silicon-worker generation=16 partitions=true taint-via=slice clock=100cycles/ms
+2027-01-02T01:54:18.295599Z devd ctl op=plug fi_op=6 arg=0 cycle=448512
+2027-01-02T01:54:18.297152Z devd rtl-phase event=plug cycle=448512 delta=0 name="fault-injection op 6 (0 cycles)"
+2027-01-02T01:54:18.297198Z devd rtl-phase event=plug cycle=448513 delta=1 name="PRSNT# asserted"
+2027-01-02T01:54:18.297204Z devd rtl-phase event=plug cycle=448523 delta=11 name="presence debounced"
+2027-01-02T01:54:18.297209Z devd rtl-phase event=plug cycle=448524 delta=12 name="LTSSM Polling"
+2027-01-02T01:54:18.297215Z devd rtl-phase event=plug cycle=448533 delta=21 name="LTSSM Configuration"
+2027-01-02T01:54:18.297220Z devd rtl-phase event=plug cycle=448542 delta=30 name="LTSSM L0"
+2027-01-02T01:54:18.297225Z devd rtl-phase event=plug cycle=448542 delta=30 name="link up"
+2027-01-02T01:54:18.297229Z devd rtl-phase event=plug cycle=448545 delta=33 name="first configuration request (of 18 in discovery)"
+2027-01-02T01:54:18.297237Z devd rtl-phase event=plug cycle=448630 delta=118 name="last discovery configuration request"
+2027-01-02T01:54:18.297243Z devd rtl-phase event=plug cycle=448633 delta=121 name="descriptor offered (desc_valid)"
+2027-01-02T01:54:18.297249Z devd rtl-phase event=plug cycle=448634 delta=122 name="CPU interrupt (evt_fabric irq_cpu)"
+2027-01-02T01:54:18.297254Z devd rtl-phase event=plug cycle=448636 delta=124 name="descriptor first beat taken"
+2027-01-02T01:54:18.297258Z devd rtl-phase event=plug cycle=448698 delta=186 name="firmware enumeration done (BARs, windows, MSI-X, BAR0 reads)"
+2027-01-02T01:54:18.297265Z devd card-added cycle=448698 product="NVIDIA H100 SXM5 80GB" vendor=0x10de device=0x2330 uuid=GPU-93c11681-4acd-256b-6792-a4be99792f50 memoryMiB=81920 migSlices=7 bar0=0xe0000000 bar1=0x80000000 link=5x16 enumCycles=52
+2027-01-02T01:54:18.316503Z devd slice-published reason=card-added generation=17 devices=13 taints=
+2027-01-02T01:54:26.693313Z devd claim-prepared claim=gpu-demo/gpu-job-gpu-4jcbq devices=1 cdi=/var/run/cdi/siliconetes-gpu-8ea11893-aa4d-4990-bc54-519d5caa6212.json
+2027-01-02T01:54:31.317894Z devd ctl op=dbe fi_op=2 arg=32776 cycle=1698333
+2027-01-02T01:54:31.318090Z devd health source="fault interrupt" cycle=1698346 temp=35 sbe=8 dbe=1 xid=48 status=0x18 lost=false
+2027-01-02T01:54:31.337011Z devd slice-published reason=health generation=18 devices=13 taints=gpu.siliconetes.io/ecc-uncorrectable=1:NoExecute
+2027-01-02T01:54:34.495249Z devd claim-unprepared claim=gpu-demo/gpu-job-gpu-4jcbq uid=8ea11893-aa4d-4990-bc54-519d5caa6212
+2027-01-02T01:54:42.207645Z devd ctl op=unplug fi_op=5 arg=0 cycle=2742420
+2027-01-02T01:54:42.208893Z devd rtl-phase event=unplug cycle=2742420 delta=0 name="fault-injection op 5 (0 cycles)"
+2027-01-02T01:54:42.208925Z devd rtl-phase event=unplug cycle=2742421 delta=1 name="PRSNT# released"
+2027-01-02T01:54:42.208945Z devd rtl-phase event=unplug cycle=2742423 delta=3 name="LTSSM Recovery"
+2027-01-02T01:54:42.208962Z devd rtl-phase event=unplug cycle=2742431 delta=11 name="presence lost (debounced)"
+2027-01-02T01:54:42.208979Z devd rtl-phase event=unplug cycle=2742432 delta=12 name="LTSSM Detect"
+2027-01-02T01:54:42.208995Z devd rtl-phase event=unplug cycle=2742432 delta=12 name="link down"
+2027-01-02T01:54:42.209012Z devd rtl-phase event=unplug cycle=2742433 delta=13 name="descriptor offered (desc_valid)"
+2027-01-02T01:54:42.209029Z devd rtl-phase event=unplug cycle=2742434 delta=14 name="CPU interrupt (evt_fabric irq_cpu)"
+2027-01-02T01:54:42.209046Z devd rtl-phase event=unplug cycle=2742436 delta=16 name="descriptor first beat taken"
+2027-01-02T01:54:42.209063Z devd card-removed cycle=2742437
+2027-01-02T01:54:42.225326Z devd slice-published reason=card-removed generation=19 devices=0 taints=

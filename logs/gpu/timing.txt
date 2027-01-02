@@ -1,0 +1,57 @@
+GPU hot-plug timing trace (siliconetes-devd timing logs/gpu/devd.log logs/gpu/trace.log; recorded demo run, hack/gpu-demo/record.sh)
+Wall times are UTC receive times on the stand guest; cycle counts come from the Verilated RTL.
+
+1. Hot-plug in RTL (xbus + gpu_card + evt_fabric), cycles from the insertion pulse
+  +0      fault-injection op 6 (0 cycles)
+  +1      PRSNT# asserted
+  +11     presence debounced
+  +12     LTSSM Polling
+  +21     LTSSM Configuration
+  +30     LTSSM L0
+  +30     link up
+  +33     first configuration request (of 18 in discovery)
+  +118    last discovery configuration request
+  +121    descriptor offered (desc_valid)
+  +122    CPU interrupt (evt_fabric irq_cpu)
+  +124    descriptor first beat taken
+  +186    firmware enumeration done (BARs, windows, MSI-X, BAR0 reads)
+  card: NVIDIA H100 SXM5 80GB GPU-93c11681-4acd-256b-6792-a4be99792f50, 81920 MiB, 7 MIG slices, enumeration by firmware 52 cycles
+
+2. Plug to ResourceSlice (wall time)
+  ctl plug (fault-injection pulse)                           01:54:18.295599  +0.0 ms
+  firmware: ADDED descriptor handled, card enumerated        01:54:18.297265  +1.7 ms
+  both ResourceSlices written (devices, counters)            01:54:18.316503  +20.9 ms
+  ResourceSlice with devices seen by a watch                 01:54:18.310876  +15.3 ms
+
+3. ResourceClaim and pod (wall time, from the pod creation)
+  pod created (first watch event, Pending)                   01:54:26.163330  +0.0 ms
+  ResourceClaim allocated by the scheduler                   01:54:26.282509  +119.2 ms
+  pod bound to a node (spec.nodeName set)                    01:54:26.357204  +193.9 ms
+  kubelet plugin: claim prepared (CDI spec written)          01:54:26.693313  +530.0 ms
+  pod Running                                                01:54:26.982989  +819.7 ms
+  ResourceSlice seen -> pod bound: 8046.3 ms; ResourceSlice seen -> pod Running: 8672.1 ms
+
+4. Fault to taint to eviction (wall time)
+  fault: ctl op=dbe fi_op=2 arg=32776 cycle=1698333
+  fault injected                                             01:54:31.317894  +0.0 ms
+  firmware: fault interrupt claimed, telemetry read          01:54:31.318090  +0.2 ms
+  ResourceSlice updated with the device taint                01:54:31.337011  +19.1 ms
+  taint seen by a watch                                      01:54:31.330294  +12.4 ms
+  pod marked for eviction (DisruptionTarget / deletionTimestamp) 01:54:31.340658  +22.8 ms
+  pod deleted                                                01:54:35.274151  +3956.3 ms
+  firmware telemetry at the interrupt: health source="fault interrupt" cycle=1698346 temp=35 sbe=8 dbe=1 xid=48 status=0x18 lost=false
+
+5. Unplug to slice removal
+  RTL +0      fault-injection op 5 (0 cycles)
+  RTL +1      PRSNT# released
+  RTL +3      LTSSM Recovery
+  RTL +11     presence lost (debounced)
+  RTL +12     LTSSM Detect
+  RTL +12     link down
+  RTL +13     descriptor offered (desc_valid)
+  RTL +14     CPU interrupt (evt_fabric irq_cpu)
+  RTL +16     descriptor first beat taken
+  ctl unplug (surprise removal)                              01:54:42.207645  +0.0 ms
+  firmware: REMOVED descriptor handled                       01:54:42.209063  +1.4 ms
+  empty pool published at generation 19                      01:54:42.225326  +17.7 ms
+  empty slice seen by a watch (devices=0)                    01:54:42.219780  +12.1 ms

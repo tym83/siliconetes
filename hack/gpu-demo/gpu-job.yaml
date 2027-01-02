@@ -1,0 +1,32 @@
+# A pod that asks for one whole GPU of the emulated card through Dynamic Resource Allocation.
+apiVersion: resource.k8s.io/v1
+kind: ResourceClaimTemplate
+metadata:
+  name: one-gpu
+  namespace: gpu-demo
+spec:
+  spec:
+    devices:
+      requests:
+      - name: gpu
+        exactly:
+          deviceClassName: gpu.siliconetes.io
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: gpu-job
+  namespace: gpu-demo
+spec:
+  terminationGracePeriodSeconds: 1
+  resourceClaims:
+  - name: gpu
+    resourceClaimTemplateName: one-gpu
+  containers:
+  - name: job
+    image: busybox:1.37
+    imagePullPolicy: IfNotPresent
+    command: ["sh", "-c", "echo \"got $SILICONETES_GPU: $SILICONETES_GPU_PRODUCT $SILICONETES_GPU_UUID\"; sleep 3600"]
+    resources:
+      claims:
+      - name: gpu

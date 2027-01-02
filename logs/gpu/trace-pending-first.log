@@ -1,0 +1,23 @@
+2027-01-02T01:55:36.144607Z trace trace-started namespace=gpu-demo
+2027-01-02T01:55:36.240002Z trace claim name= state=bookmark allocated= reservedFor=0 deleting=false
+2027-01-02T01:55:36.240096Z trace rule name= state=bookmark key= effect=
+2027-01-02T01:55:36.242406Z trace slice name=silicon-worker-gpu.siliconetes.io-devices state=added generation=20 devices=0 counterSets=0 taints=-
+2027-01-02T01:55:36.242439Z trace slice name= state=bookmark generation=0 devices=0 counterSets=0 taints=-
+2027-01-02T01:55:36.264649Z trace pod name= state=seen phase= node= conditions=- deleting=false
+2027-01-02T01:55:36.793966Z trace pod name=gpu-job state=seen phase=Pending node= conditions=- deleting=false
+2027-01-02T01:55:36.885979Z trace claim name=gpu-job-gpu-lqhjs state=added allocated= reservedFor=0 deleting=false
+2027-01-02T01:55:42.008344Z trace slice name=silicon-worker-gpu.siliconetes.io-devices state=modified generation=21 devices=13 counterSets=0 taints=-
+2027-01-02T01:55:42.012297Z trace slice name=silicon-worker-gpu.siliconetes.io-counters state=added generation=21 devices=0 counterSets=1 taints=-
+2027-01-02T01:55:42.022612Z trace claim name=gpu-job-gpu-lqhjs state=modified allocated= reservedFor=0 deleting=false
+2027-01-02T01:55:42.024948Z trace claim name=gpu-job-gpu-lqhjs state=modified allocated=silicon-worker/gpu0 reservedFor=1 deleting=false
+2027-01-02T01:55:42.029843Z trace pod name=gpu-job state=seen phase=Pending node=silicon-worker conditions=PodScheduled deleting=false
+2027-01-02T01:55:42.039518Z trace pod name=gpu-job state=seen phase=Pending node=silicon-worker conditions=Initialized,PodScheduled deleting=false
+2027-01-02T01:55:42.582731Z trace pod name=gpu-job state=seen phase=Pending node=silicon-worker conditions=Initialized,PodReadyToStartContainers,PodScheduled deleting=false
+2027-01-02T01:55:42.739228Z trace pod name=gpu-job state=seen phase=Running node=silicon-worker conditions=ContainersReady,Initialized,PodReadyToStartContainers,PodScheduled,Ready deleting=false
+2027-01-02T01:55:42.845153Z trace pod name=gpu-job state=seen phase=Running node=silicon-worker conditions=ContainersReady,Initialized,PodReadyToStartContainers,PodScheduled,Ready deleting=true
+2027-01-02T01:55:45.632243Z trace pod name=gpu-job state=seen phase=Failed node=silicon-worker conditions=Initialized,PodScheduled deleting=true
+2027-01-02T01:55:45.639191Z trace claim name=gpu-job-gpu-lqhjs state=modified allocated= reservedFor=0 deleting=false
+2027-01-02T01:55:45.648288Z trace claim name=gpu-job-gpu-lqhjs state=deleted allocated= reservedFor=0 deleting=false
+2027-01-02T01:55:46.422011Z trace pod name=gpu-job state=deleted
+2027-01-02T01:55:46.516160Z trace slice name=silicon-worker-gpu.siliconetes.io-devices state=modified generation=22 devices=0 counterSets=0 taints=-
+2027-01-02T01:55:46.521288Z trace slice name=silicon-worker-gpu.siliconetes.io-counters state=deleted generation=21 devices=0 counterSets=1 taints=-

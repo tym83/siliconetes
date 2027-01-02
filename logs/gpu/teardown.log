@@ -1,0 +1,12 @@
+namespace "gpu-demo" deleted
+resourceslice.resource.k8s.io "silicon-worker-gpu.siliconetes.io-devices" deleted
+No resources found
+deviceclass.resource.k8s.io "gpu.siliconetes.io" deleted
+deviceclass.resource.k8s.io "mig.gpu.siliconetes.io" deleted
+--- after teardown
+No resources found
+Error from server (NotFound): namespaces "gpu-demo" not found
+/var/lib/kubelet/plugins_registry:
+
+/var/run/cdi:
+no trace process
