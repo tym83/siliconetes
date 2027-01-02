@@ -1,0 +1,29 @@
+
+5. Printing statistics.
+
+=== sched_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     9813 wires
+    12500 wire bits
+      194 public wires
+     2639 public wire bits
+       28 ports
+      275 port bits
+    12214 cells
+      129   $_ANDNOT_
+     1570   $_AND_
+     2143   $_MUX_
+     3152   $_NAND_
+      124   $_NOR_
+       89   $_NOT_
+      559   $_ORNOT_
+      483   $_OR_
+     2208   $_SDFFCE_PN0P_
+      158   $_SDFFE_PP0P_
+        1   $_SDFFE_PP1P_
+       20   $_SDFF_PP0_
+      196   $_XNOR_
+     1382   $_XOR_
+

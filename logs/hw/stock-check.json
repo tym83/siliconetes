@@ -1,0 +1,2432 @@
+{
+ "checked_utc": "2027-01-02T00:26:19Z",
+ "source": "https://wmsc.lcsc.com/ftps/wm/product/detail?productCode=<code> (public LCSC product record)",
+ "parts": {
+  "C11702": {
+   "mpn": "0402WGF1001TCE",
+   "brand": "UNI-ROYAL",
+   "desc": "1k\u03a9 \u00b11% 62.5mW 0402 Thick Film Resistor",
+   "package": "0402",
+   "stock": 4455600,
+   "prices": [
+    [
+     100,
+     0.0009
+    ],
+    [
+     1000,
+     0.0007
+    ],
+    [
+     3000,
+     0.0006
+    ],
+    [
+     10000,
+     0.0005
+    ]
+   ],
+   "min_buy": 100,
+   "mpn_expected": "generic 0402 1k 1%",
+   "boards": [
+    "ks-card",
+    "ks-card-net",
+    "ks-card-nvm",
+    "ks-card-pcie",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "0402WGF1001TCE",
+    "stock": 17715929,
+    "price": 0.0009,
+    "library": "base"
+   }
+  },
+  "C12624": {
+   "mpn": "KT-0603G",
+   "brand": "Hubei KENTO Elec",
+   "desc": "Emerald Green 525nm LED Indication - Discrete 3.1V 0603",
+   "package": "0603",
+   "stock": 232450,
+   "prices": [
+    [
+     50,
+     0.012
+    ],
+    [
+     500,
+     0.0094
+    ],
+    [
+     1500,
+     0.0079
+    ],
+    [
+     4000,
+     0.007
+    ],
+    [
+     24000,
+     0.0062
+    ],
+    [
+     48000,
+     0.0058
+    ]
+   ],
+   "min_buy": 50,
+   "mpn_expected": "KT-0603G",
+   "boards": [
+    "ks-card",
+    "ks-card-net",
+    "ks-card-nvm",
+    "ks-card-pcie",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "KT-0603G",
+    "stock": 245356,
+    "price": 0.0119,
+    "library": "expand"
+   }
+  },
+  "C12891": {
+   "mpn": "CL31A226KAHNNNE",
+   "brand": "Samsung Electro-Mechanics",
+   "desc": "22uF \u00b110% 25V Ceramic Capacitor X5R 1206",
+   "package": "1206",
+   "stock": 690620,
+   "prices": [
+    [
+     20,
+     0.062
+    ],
+    [
+     200,
+     0.0525
+    ],
+    [
+     600,
+     0.0477
+    ],
+    [
+     2000,
+     0.0437
+    ],
+    [
+     10000,
+     0.0423
+    ],
+    [
+     20000,
+     0.0414
+    ]
+   ],
+   "min_buy": 20,
+   "mpn_expected": "generic 1206 22uF 25V X5R",
+   "boards": [
+    "ks-card-pcie",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "CL31A226KAHNNNE",
+    "stock": 1462394,
+    "price": 0.0615,
+    "library": "base"
+   }
+  },
+  "C13585": {
+   "mpn": "CL31A106KBHNNNE",
+   "brand": "Samsung Electro-Mechanics",
+   "desc": "10uF \u00b110% 50V Ceramic Capacitor X5R 1206",
+   "package": "1206",
+   "stock": 1747290,
+   "prices": [
+    [
+     10,
+     0.0532
+    ],
+    [
+     100,
+     0.0421
+    ],
+    [
+     300,
+     0.0364
+    ],
+    [
+     2000,
+     0.0317
+    ],
+    [
+     4000,
+     0.0301
+    ],
+    [
+     10000,
+     0.029
+    ]
+   ],
+   "min_buy": 10,
+   "mpn_expected": "generic 1206 10uF 25V X5R",
+   "boards": [
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "CL31A106KBHNNNE",
+    "stock": 3754883,
+    "price": 0.0526,
+    "library": "base"
+   }
+  },
+  "C141836": {
+   "mpn": "TLV62569DBVR",
+   "brand": "TI",
+   "desc": "1.5MHz Step-down type Adjustable 600mV~5.5V 2A SOT-23-5 Voltage Regulators - DC DC Switching Regulators RoHS",
+   "package": "SOT-23-5",
+   "stock": 437100,
+   "prices": [
+    [
+     5,
+     0.0758
+    ],
+    [
+     50,
+     0.0599
+    ],
+    [
+     150,
+     0.0517
+    ],
+    [
+     500,
+     0.045
+    ],
+    [
+     3000,
+     0.0426
+    ],
+    [
+     6000,
+     0.041
+    ]
+   ],
+   "min_buy": 5,
+   "mpn_expected": "TLV62569DBVR",
+   "boards": [
+    "ks-card",
+    "ks-card-net",
+    "ks-card-nvm",
+    "ks-card-pcie",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "TLV62569DBVR",
+    "stock": 448043,
+    "price": 0.0751,
+    "library": "expand"
+   }
+  },
+  "C1525": {
+   "mpn": "CL05B104KO5NNNC",
+   "brand": "Samsung Electro-Mechanics",
+   "desc": "100nF \u00b110% 16V Ceramic Capacitor X7R 0402",
+   "package": "0402",
+   "stock": 22168200,
+   "prices": [
+    [
+     100,
+     0.0021
+    ],
+    [
+     1000,
+     0.0017
+    ],
+    [
+     3000,
+     0.0015
+    ],
+    [
+     10000,
+     0.0014
+    ],
+    [
+     50000,
+     0.0013
+    ]
+   ],
+   "min_buy": 100,
+   "mpn_expected": "generic 0402 100n X5R/X7R",
+   "boards": [
+    "ks-card",
+    "ks-card-net",
+    "ks-card-nvm",
+    "ks-card-pcie",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "CL05B104KO5NNNC",
+    "stock": 38281123,
+    "price": 0.0021,
+    "library": "base"
+   }
+  },
+  "C1549": {
+   "mpn": "0402CG180J500NT",
+   "brand": "FH",
+   "desc": "18pF \u00b15% 50V Ceramic Capacitor C0G 0402",
+   "package": "0402",
+   "stock": 375500,
+   "prices": [
+    [
+     100,
+     0.0017
+    ],
+    [
+     1000,
+     0.0013
+    ],
+    [
+     3000,
+     0.0011
+    ],
+    [
+     10000,
+     0.0009
+    ],
+    [
+     50000,
+     0.0008
+    ]
+   ],
+   "min_buy": 100,
+   "mpn_expected": "generic 0402 18p X5R/X7R",
+   "boards": [
+    "ks-card-net",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "0402CG180J500NT",
+    "stock": 675177,
+    "price": 0.0017,
+    "library": "base"
+   }
+  },
+  "C1550697": {
+   "mpn": "LFE5U-25F-6BG381C",
+   "brand": "Lattice",
+   "desc": "197 24000 6000 CABGA-381 FPGAs (Field Programmable Gate Array) RoHS",
+   "package": "CABGA-381",
+   "stock": 1,
+   "prices": [
+    [
+     1,
+     37.5002
+    ],
+    [
+     30,
+     35.6163
+    ]
+   ],
+   "min_buy": 1,
+   "mpn_expected": "LFE5U-25F-6BG381C",
+   "boards": [
+    "ks-card",
+    "ks-card-net",
+    "ks-card-nvm"
+   ],
+   "jlc": {
+    "mpn": "LFE5U-25F-6BG381C",
+    "stock": 1,
+    "price": 39.2573,
+    "library": "expand"
+   }
+  },
+  "C1550858": {
+   "mpn": "LFE5UM5G-25F-8BG381C",
+   "brand": "Lattice",
+   "desc": "197 24000 6000 CABGA-381 FPGAs (Field Programmable Gate Array) RoHS",
+   "package": "CABGA-381",
+   "stock": 0,
+   "prices": [
+    [
+     1,
+     20.1752
+    ],
+    [
+     200,
+     7.8078
+    ],
+    [
+     500,
+     7.5332
+    ],
+    [
+     1000,
+     7.3975
+    ]
+   ],
+   "min_buy": 1,
+   "mpn_expected": "LFE5UM5G-25F-8BG381C",
+   "boards": [
+    "ks-card-pcie"
+   ],
+   "jlc": {
+    "mpn": "LFE5UM5G-25F-8BG381C",
+    "stock": 0,
+    "price": 20.9391,
+    "library": "expand"
+   }
+  },
+  "C1551300": {
+   "mpn": "LFE5U-45F-6BG381C",
+   "brand": "Lattice",
+   "desc": "203 44000 11000 CABGA-381 FPGAs (Field Programmable Gate Array) RoHS",
+   "package": "CABGA-381",
+   "stock": 0,
+   "prices": [
+    [
+     1,
+     9.8791
+    ],
+    [
+     10,
+     9.5554
+    ]
+   ],
+   "min_buy": 1,
+   "mpn_expected": "LFE5U-45F-6BG381C",
+   "boards": [
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "LFE5U-45F-6BG381C",
+    "stock": 0,
+    "price": 9.8496,
+    "library": "expand"
+   }
+  },
+  "C165948": {
+   "mpn": "TYPE-C-31-M-12",
+   "brand": "Korean Hroparts Elec",
+   "desc": "USB-C (USB TYPE-C) Receptacle Connector 16 Position Surface Mount",
+   "package": "SMD",
+   "stock": 113685,
+   "prices": [
+    [
+     5,
+     0.1888
+    ],
+    [
+     50,
+     0.149
+    ],
+    [
+     150,
+     0.1296
+    ],
+    [
+     1000,
+     0.1051
+    ],
+    [
+     2000,
+     0.1004
+    ],
+    [
+     5000,
+     0.0975
+    ]
+   ],
+   "min_buy": 5,
+   "mpn_expected": "TYPE-C-31-M-12",
+   "boards": [
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "TYPE-C-31-M-12",
+    "stock": 138037,
+    "price": 0.1871,
+    "library": "expand"
+   }
+  },
+  "C16772": {
+   "mpn": "CL05B224KO5NNNC",
+   "brand": "Samsung Electro-Mechanics",
+   "desc": "220nF \u00b110% 16V Ceramic Capacitor X7R 0402",
+   "package": "0402",
+   "stock": 467450,
+   "prices": [
+    [
+     50,
+     0.0082
+    ],
+    [
+     500,
+     0.0064
+    ],
+    [
+     1500,
+     0.0056
+    ],
+    [
+     10000,
+     0.005
+    ],
+    [
+     20000,
+     0.0047
+    ],
+    [
+     50000,
+     0.0046
+    ]
+   ],
+   "min_buy": 50,
+   "mpn_expected": "generic 0402 220n X5R/X7R",
+   "boards": [
+    "ks-card-pcie"
+   ],
+   "jlc": {
+    "mpn": "CL05B224KO5NNNC",
+    "stock": 1002411,
+    "price": 0.0081,
+    "library": "base"
+   }
+  },
+  "C167869": {
+   "mpn": "FNR4030S2R2MT",
+   "brand": "cjiang",
+   "desc": "3.2A 2.2uH \u00b120% 5.8A 39m\u03a9 Magnetic Shielded Inductor SMD,4x4mm Fixed Inductors RoHS",
+   "package": "SMD,4x4mm",
+   "stock": 17170,
+   "prices": [
+    [
+     10,
+     0.0791
+    ],
+    [
+     100,
+     0.0618
+    ],
+    [
+     300,
+     0.0521
+    ],
+    [
+     2000,
+     0.0463
+    ],
+    [
+     4000,
+     0.0413
+    ],
+    [
+     10000,
+     0.0386
+    ]
+   ],
+   "min_buy": 10,
+   "mpn_expected": "FNR4030S2R2MT",
+   "boards": [
+    "ks-card",
+    "ks-card-net",
+    "ks-card-nvm",
+    "ks-card-pcie",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "FNR4030S2R2MT",
+    "stock": 17174,
+    "price": 0.0543,
+    "library": "expand"
+   }
+  },
+  "C167874": {
+   "mpn": "FNR4030S4R7MT",
+   "brand": "cjiang",
+   "desc": "2.3A 4.7uH \u00b120% 3.2A 78m\u03a9 Magnetic Shielded Inductor SMD,4x4mm Fixed Inductors RoHS",
+   "package": "SMD,4x4mm",
+   "stock": 151530,
+   "prices": [
+    [
+     10,
+     0.0791
+    ],
+    [
+     100,
+     0.0618
+    ],
+    [
+     300,
+     0.0521
+    ],
+    [
+     2000,
+     0.0463
+    ],
+    [
+     4000,
+     0.0413
+    ],
+    [
+     10000,
+     0.0386
+    ]
+   ],
+   "min_buy": 10,
+   "mpn_expected": "FNR4030S4R7MT",
+   "boards": [
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "FNR4030S4R7MT",
+    "stock": 151531,
+    "price": 0.0512,
+    "library": "expand"
+   }
+  },
+  "C17168": {
+   "mpn": "0402WGF0000TCE",
+   "brand": "UNI-ROYAL",
+   "desc": "0\u03a9 \u00b11% 62.5mW 0402 Thick Film Resistor",
+   "package": "0402",
+   "stock": 6076200,
+   "prices": [
+    [
+     100,
+     0.0011
+    ],
+    [
+     1000,
+     0.0008
+    ],
+    [
+     3000,
+     0.0007
+    ],
+    [
+     50000,
+     0.0006
+    ]
+   ],
+   "min_buy": 100,
+   "mpn_expected": "generic 0402 0 1%",
+   "boards": [
+    "ks-card",
+    "ks-card-net",
+    "ks-card-nvm",
+    "ks-card-pcie"
+   ],
+   "jlc": {
+    "mpn": "0402WGF0000TCE",
+    "stock": 14536858,
+    "price": 0.001,
+    "library": "base"
+   }
+  },
+  "C176945": {
+   "mpn": "AP2112K-2.5TRG1",
+   "brand": "DIODES",
+   "desc": "2.5V Positive Fixed SOT-25 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators RoHS",
+   "package": "SOT-25",
+   "stock": 1330,
+   "prices": [
+    [
+     5,
+     0.2208
+    ],
+    [
+     50,
+     0.1756
+    ],
+    [
+     150,
+     0.1563
+    ],
+    [
+     500,
+     0.1321
+    ],
+    [
+     3000,
+     0.1213
+    ],
+    [
+     6000,
+     0.1149
+    ]
+   ],
+   "min_buy": 5,
+   "mpn_expected": "AP2112K-2.5TRG1",
+   "boards": [
+    "ks-card",
+    "ks-card-net",
+    "ks-card-nvm",
+    "ks-card-pcie",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "AP2112K-2.5TRG1",
+    "stock": 1334,
+    "price": 0.2187,
+    "library": "expand"
+   }
+  },
+  "C19702": {
+   "mpn": "CL10A106KP8NNNC",
+   "brand": "Samsung Electro-Mechanics",
+   "desc": "10uF \u00b110% 10V Ceramic Capacitor X5R 0603",
+   "package": "0603",
+   "stock": 3530600,
+   "prices": [
+    [
+     20,
+     0.0132
+    ],
+    [
+     200,
+     0.011
+    ],
+    [
+     600,
+     0.01
+    ],
+    [
+     4000,
+     0.0093
+    ],
+    [
+     8000,
+     0.009
+    ],
+    [
+     20000,
+     0.0088
+    ]
+   ],
+   "min_buy": 20,
+   "mpn_expected": "generic 0603 10uF 10V X5R",
+   "boards": [
+    "ks-card",
+    "ks-card-net",
+    "ks-card-nvm",
+    "ks-card-pcie",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "CL10A106KP8NNNC",
+    "stock": 8292700,
+    "price": 0.0131,
+    "library": "base"
+   }
+  },
+  "C2003932": {
+   "mpn": "AX3HAF1-100.0000T",
+   "brand": "ABRACON",
+   "desc": "Oscillator 100MHz HCSL 3.3V SMD3225-6P",
+   "package": "SMD3225-6P",
+   "stock": 380,
+   "prices": [
+    [
+     1,
+     6.3625
+    ],
+    [
+     10,
+     5.4101
+    ],
+    [
+     30,
+     4.8281
+    ],
+    [
+     100,
+     4.3403
+    ]
+   ],
+   "min_buy": 1,
+   "mpn_expected": "AX3HAF1-100.0000T",
+   "boards": [
+    "ks-card-pcie"
+   ],
+   "jlc": {
+    "mpn": "AX3HAF1-100.0000T",
+    "stock": 380,
+    "price": 6.3032,
+    "library": "expand"
+   }
+  },
+  "C21004": {
+   "mpn": "SMD1812P300TF",
+   "brand": "RUILON",
+   "desc": "Polymeric PTC Resettable Fuse 8V 3A Surface Mount 1812",
+   "package": "1812",
+   "stock": 2910,
+   "prices": [
+    [
+     5,
+     0.171
+    ],
+    [
+     50,
+     0.1317
+    ],
+    [
+     150,
+     0.1149
+    ],
+    [
+     1500,
+     0.0898
+    ],
+    [
+     3000,
+     0.0805
+    ],
+    [
+     4500,
+     0.0749
+    ]
+   ],
+   "min_buy": 5,
+   "mpn_expected": "SMD1812P300TF",
+   "boards": [
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "SMD1812P300TF",
+    "stock": 3195,
+    "price": 0.1694,
+    "library": "expand"
+   }
+  },
+  "C22434582": {
+   "mpn": "PJ-063AH",
+   "brand": "Same Sky/CUI",
+   "desc": "Right Angle DC Power Jack -25\u2103~+85\u2103 2mm 6.5mm 8A 24V Through Hole Power Connectors ",
+   "package": "Through Hole",
+   "stock": 462,
+   "prices": [
+    [
+     1,
+     2.2011
+    ],
+    [
+     10,
+     1.8722
+    ],
+    [
+     30,
+     1.6673
+    ],
+    [
+     100,
+     1.4575
+    ],
+    [
+     500,
+     1.3616
+    ],
+    [
+     1000,
+     1.3203
+    ]
+   ],
+   "min_buy": 1,
+   "mpn_expected": "PJ-063AH",
+   "boards": [
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "PJ-063AH",
+    "stock": 556,
+    "price": 2.1819,
+    "library": "expand"
+   }
+  },
+  "C2286": {
+   "mpn": "KT-0603R",
+   "brand": "Hubei KENTO Elec",
+   "desc": "Red 645nm LED Indication - Discrete 2.4V 0603",
+   "package": "0603",
+   "stock": 5809600,
+   "prices": [
+    [
+     100,
+     0.0078
+    ],
+    [
+     1000,
+     0.0059
+    ],
+    [
+     4000,
+     0.0046
+    ],
+    [
+     8000,
+     0.004
+    ],
+    [
+     48000,
+     0.0038
+    ],
+    [
+     100000,
+     0.0036
+    ]
+   ],
+   "min_buy": 100,
+   "mpn_expected": "KT-0603R",
+   "boards": [
+    "ks-card",
+    "ks-card-net",
+    "ks-card-nvm",
+    "ks-card-pcie",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "KT-0603R",
+    "stock": 8426685,
+    "price": 0.0077,
+    "library": "base"
+   }
+  },
+  "C231329": {
+   "mpn": "B3U-1000P",
+   "brand": "OMRON",
+   "desc": "Tactile Switch SPST 153gf 1.6mm SMD (SMT) Tab 3mm x 2.5mm Surface Mount",
+   "package": "SMD,3x2.5mm",
+   "stock": 30880,
+   "prices": [
+    [
+     5,
+     0.1627
+    ],
+    [
+     50,
+     0.1239
+    ],
+    [
+     150,
+     0.1049
+    ],
+    [
+     500,
+     0.088
+    ],
+    [
+     3500,
+     0.0834
+    ],
+    [
+     7000,
+     0.0806
+    ]
+   ],
+   "min_buy": 5,
+   "mpn_expected": "B3U-1000P",
+   "boards": [
+    "ks-card",
+    "ks-card-net",
+    "ks-card-nvm",
+    "ks-card-pcie",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "B3U-1000P",
+    "stock": 30632,
+    "price": 0.1622,
+    "library": "expand"
+   }
+  },
+  "C238097": {
+   "error": "LCSC record: 'NoneType' object has no attribute 'get'",
+   "mpn_expected": "3000",
+   "boards": [
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "3000",
+    "stock": 3319,
+    "price": 0.3424,
+    "library": "expand"
+   }
+  },
+  "C25076": {
+   "mpn": "0402WGF1000TCE",
+   "brand": "UNI-ROYAL",
+   "desc": "100\u03a9 \u00b11% 62.5mW 0402 Thick Film Resistor",
+   "package": "0402",
+   "stock": 4321100,
+   "prices": [
+    [
+     100,
+     0.0011
+    ],
+    [
+     1000,
+     0.0008
+    ],
+    [
+     3000,
+     0.0007
+    ],
+    [
+     10000,
+     0.0006
+    ]
+   ],
+   "min_buy": 100,
+   "mpn_expected": "generic 0402 100 1%",
+   "boards": [
+    "ks-card-pcie"
+   ],
+   "jlc": {
+    "mpn": "0402WGF1000TCE",
+    "stock": 9440434,
+    "price": 0.0011,
+    "library": "base"
+   }
+  },
+  "C25092": {
+   "mpn": "0402WGF220JTCE",
+   "brand": "UNI-ROYAL",
+   "desc": "22\u03a9 \u00b11% 62.5mW 0402 Thick Film Resistor",
+   "package": "0402",
+   "stock": 1897300,
+   "prices": [
+    [
+     100,
+     0.001
+    ],
+    [
+     1000,
+     0.0008
+    ],
+    [
+     3000,
+     0.0007
+    ],
+    [
+     10000,
+     0.0006
+    ],
+    [
+     50000,
+     0.0005
+    ]
+   ],
+   "min_buy": 100,
+   "mpn_expected": "generic 0402 22 1%",
+   "boards": [
+    "ks-card",
+    "ks-card-net",
+    "ks-card-nvm",
+    "ks-card-pcie",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "0402WGF220JTCE",
+    "stock": 6494204,
+    "price": 0.001,
+    "library": "base"
+   }
+  },
+  "C25117": {
+   "mpn": "0402WGF4700TCE",
+   "brand": "UNI-ROYAL",
+   "desc": "470\u03a9 \u00b11% 62.5mW 0402 Thick Film Resistor",
+   "package": "0402",
+   "stock": 809600,
+   "prices": [
+    [
+     100,
+     0.0011
+    ],
+    [
+     1000,
+     0.0009
+    ],
+    [
+     3000,
+     0.0008
+    ],
+    [
+     10000,
+     0.0007
+    ],
+    [
+     50000,
+     0.0006
+    ]
+   ],
+   "min_buy": 100,
+   "mpn_expected": "generic 0402 470 1%",
+   "boards": [
+    "ks-card-net",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "0402WGF4700TCE",
+    "stock": 2054971,
+    "price": 0.0011,
+    "library": "base"
+   }
+  },
+  "C25120": {
+   "mpn": "0402WGF499JTCE",
+   "brand": "UNI-ROYAL",
+   "desc": "49.9\u03a9 \u00b11% 62.5mW 0402 Thick Film Resistor",
+   "package": "0402",
+   "stock": 528500,
+   "prices": [
+    [
+     100,
+     0.0011
+    ],
+    [
+     1000,
+     0.0009
+    ],
+    [
+     3000,
+     0.0007
+    ],
+    [
+     50000,
+     0.0006
+    ]
+   ],
+   "min_buy": 100,
+   "mpn_expected": "generic 0402 49R9 1%",
+   "boards": [
+    "ks-card-pcie"
+   ],
+   "jlc": {
+    "mpn": "0402WGF499JTCE",
+    "stock": 1392606,
+    "price": 0.0011,
+    "library": "base"
+   }
+  },
+  "C25741": {
+   "mpn": "0402WGF1003TCE",
+   "brand": "UNI-ROYAL",
+   "desc": "100k\u03a9 \u00b11% 62.5mW 0402 Thick Film Resistor",
+   "package": "0402",
+   "stock": 5233200,
+   "prices": [
+    [
+     100,
+     0.001
+    ],
+    [
+     1000,
+     0.0007
+    ],
+    [
+     3000,
+     0.0006
+    ],
+    [
+     50000,
+     0.0005
+    ]
+   ],
+   "min_buy": 100,
+   "mpn_expected": "generic 0402 100k 1%",
+   "boards": [
+    "ks-card",
+    "ks-card-net",
+    "ks-card-nvm",
+    "ks-card-pcie",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "0402WGF1003TCE",
+    "stock": 13717472,
+    "price": 0.001,
+    "library": "base"
+   }
+  },
+  "C25744": {
+   "mpn": "0402WGF1002TCE",
+   "brand": "UNI-ROYAL",
+   "desc": "10k\u03a9 \u00b11% 62.5mW 0402 Thick Film Resistor",
+   "package": "0402",
+   "stock": 9653700,
+   "prices": [
+    [
+     100,
+     0.0008
+    ],
+    [
+     1000,
+     0.0006
+    ],
+    [
+     3000,
+     0.0005
+    ],
+    [
+     10000,
+     0.0004
+    ]
+   ],
+   "min_buy": 100,
+   "mpn_expected": "generic 0402 10k 1%",
+   "boards": [
+    "ks-card",
+    "ks-card-net",
+    "ks-card-nvm",
+    "ks-card-pcie",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "0402WGF1002TCE",
+    "stock": 33477485,
+    "price": 0.0008,
+    "library": "base"
+   }
+  },
+  "C25750": {
+   "mpn": "0402WGF1203TCE",
+   "brand": "UNI-ROYAL",
+   "desc": "120k\u03a9 \u00b11% 62.5mW 0402 Thick Film Resistor",
+   "package": "0402",
+   "stock": 362600,
+   "prices": [
+    [
+     100,
+     0.001
+    ],
+    [
+     1000,
+     0.0008
+    ],
+    [
+     3000,
+     0.0007
+    ],
+    [
+     10000,
+     0.0006
+    ]
+   ],
+   "min_buy": 100,
+   "mpn_expected": "generic 0402 120k 1%",
+   "boards": [
+    "ks-card",
+    "ks-card-net",
+    "ks-card-nvm",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "0402WGF1203TCE",
+    "stock": 499576,
+    "price": 0.001,
+    "library": "expand"
+   }
+  },
+  "C25852": {
+   "mpn": "0402WGF1212TCE",
+   "brand": "UNI-ROYAL",
+   "desc": "12.1k\u03a9 \u00b11% 62.5mW 0402 Thick Film Resistor",
+   "package": "0402",
+   "stock": 348100,
+   "prices": [
+    [
+     100,
+     0.0012
+    ],
+    [
+     1000,
+     0.0009
+    ],
+    [
+     3000,
+     0.0008
+    ],
+    [
+     10000,
+     0.0007
+    ],
+    [
+     50000,
+     0.0006
+    ]
+   ],
+   "min_buy": 100,
+   "mpn_expected": "generic 0402 12k1 1%",
+   "boards": [
+    "ks-card-net",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "0402WGF1212TCE",
+    "stock": 383733,
+    "price": 0.0012,
+    "library": "expand"
+   }
+  },
+  "C25867": {
+   "mpn": "0402WGF1501TCE",
+   "brand": "UNI-ROYAL",
+   "desc": "1.5k\u03a9 \u00b11% 62.5mW 0402 Thick Film Resistor",
+   "package": "0402",
+   "stock": 867900,
+   "prices": [
+    [
+     100,
+     0.0018
+    ],
+    [
+     1000,
+     0.0014
+    ],
+    [
+     3000,
+     0.0012
+    ],
+    [
+     50000,
+     0.0009
+    ]
+   ],
+   "min_buy": 100,
+   "mpn_expected": "generic 0402 1k5 1%",
+   "boards": [
+    "ks-card-net",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "0402WGF1501TCE",
+    "stock": 1796727,
+    "price": 0.0018,
+    "library": "base"
+   }
+  },
+  "C25879": {
+   "mpn": "0402WGF2201TCE",
+   "brand": "UNI-ROYAL",
+   "desc": "2.2k\u03a9 \u00b11% 62.5mW 0402 Thick Film Resistor",
+   "package": "0402",
+   "stock": 2535000,
+   "prices": [
+    [
+     100,
+     0.001
+    ],
+    [
+     1000,
+     0.0008
+    ],
+    [
+     3000,
+     0.0007
+    ],
+    [
+     50000,
+     0.0006
+    ]
+   ],
+   "min_buy": 100,
+   "mpn_expected": "generic 0402 2k2 1%",
+   "boards": [
+    "ks-card",
+    "ks-card-net",
+    "ks-card-nvm",
+    "ks-card-pcie",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "0402WGF2201TCE",
+    "stock": 4468909,
+    "price": 0.001,
+    "library": "base"
+   }
+  },
+  "C25900": {
+   "mpn": "0402WGF4701TCE",
+   "brand": "UNI-ROYAL",
+   "desc": "4.7k\u03a9 \u00b11% 62.5mW 0402 Thick Film Resistor",
+   "package": "0402",
+   "stock": 3510500,
+   "prices": [
+    [
+     100,
+     0.001
+    ],
+    [
+     1000,
+     0.0008
+    ],
+    [
+     3000,
+     0.0007
+    ],
+    [
+     10000,
+     0.0006
+    ]
+   ],
+   "min_buy": 100,
+   "mpn_expected": "generic 0402 4k7 1%",
+   "boards": [
+    "ks-card",
+    "ks-card-net",
+    "ks-card-nvm",
+    "ks-card-pcie",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "0402WGF4701TCE",
+    "stock": 12437686,
+    "price": 0.001,
+    "library": "base"
+   }
+  },
+  "C25905": {
+   "mpn": "0402WGF5101TCE",
+   "brand": "UNI-ROYAL",
+   "desc": "5.1k\u03a9 \u00b11% 62.5mW 0402 Thick Film Resistor",
+   "package": "0402",
+   "stock": 4473400,
+   "prices": [
+    [
+     100,
+     0.0008
+    ],
+    [
+     1000,
+     0.0006
+    ],
+    [
+     3000,
+     0.0005
+    ],
+    [
+     50000,
+     0.0004
+    ]
+   ],
+   "min_buy": 100,
+   "mpn_expected": "generic 0402 5k1 1%",
+   "boards": [
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "0402WGF5101TCE",
+    "stock": 7958133,
+    "price": 0.0008,
+    "library": "base"
+   }
+  },
+  "C3179417": {
+   "mpn": "JK0654219NL",
+   "brand": "PULSE",
+   "desc": "Shielded Gold Phosphor Bronze Through Hole Modular/Ethernet Connector (RJ45) Jacks With Magnetics RoHS",
+   "package": "Through Hole",
+   "stock": 0,
+   "prices": [
+    [
+     1,
+     3.8335
+    ],
+    [
+     10,
+     3.7445
+    ],
+    [
+     30,
+     3.6851
+    ],
+    [
+     100,
+     3.6274
+    ]
+   ],
+   "min_buy": 1,
+   "mpn_expected": "JK0654219NL",
+   "boards": [
+    "ks-card-net",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "JK0654219NL",
+    "stock": 0,
+    "price": 3.8085,
+    "library": "expand"
+   }
+  },
+  "C32346": {
+   "mpn": "Q13FC13500004",
+   "brand": "EPSON",
+   "desc": "Crystal 32.768kHz \u00b120ppm 12.5pF 70k\u03a9 SMD3215-2P",
+   "package": "SMD3215-2P",
+   "stock": 112490,
+   "prices": [
+    [
+     5,
+     0.1479
+    ],
+    [
+     50,
+     0.1122
+    ],
+    [
+     150,
+     0.0948
+    ],
+    [
+     500,
+     0.0792
+    ],
+    [
+     3000,
+     0.0749
+    ],
+    [
+     6000,
+     0.0723
+    ]
+   ],
+   "min_buy": 5,
+   "mpn_expected": "Q13FC13500004",
+   "boards": [
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "Q13FC13500004",
+    "stock": 252014,
+    "price": 0.1465,
+    "library": "base"
+   }
+  },
+  "C34807": {
+   "mpn": "AT24C02D-SSHM-T",
+   "brand": "MICROCHIP",
+   "desc": "2Kbit 1MHz I2C SOIC-8 Memory RoHS",
+   "package": "SOIC-8",
+   "stock": 28810,
+   "prices": [
+    [
+     5,
+     0.2065
+    ],
+    [
+     50,
+     0.1598
+    ],
+    [
+     150,
+     0.1398
+    ],
+    [
+     500,
+     0.1148
+    ],
+    [
+     2500,
+     0.1084
+    ],
+    [
+     4000,
+     0.1017
+    ]
+   ],
+   "min_buy": 5,
+   "mpn_expected": "AT24C02D-SSHM-T",
+   "boards": [
+    "ks-card",
+    "ks-card-net",
+    "ks-card-nvm",
+    "ks-card-pcie"
+   ],
+   "jlc": {
+    "mpn": "AT24C02D-SSHM-T",
+    "stock": 29025,
+    "price": 0.2046,
+    "library": "expand"
+   }
+  },
+  "C37704": {
+   "mpn": "BAT54C,215",
+   "brand": "Nexperia",
+   "desc": "Diode Array 1 Pair Common Cathode 30V 200mA Surface Mount SOT-23",
+   "package": "SOT-23",
+   "stock": 530200,
+   "prices": [
+    [
+     50,
+     0.0123
+    ],
+    [
+     500,
+     0.0092
+    ],
+    [
+     3000,
+     0.0079
+    ],
+    [
+     6000,
+     0.0068
+    ],
+    [
+     24000,
+     0.0064
+    ],
+    [
+     51000,
+     0.0062
+    ]
+   ],
+   "min_buy": 50,
+   "mpn_expected": "BAT54C,215",
+   "boards": [
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "BAT54C,215",
+    "stock": 588356,
+    "price": 0.0122,
+    "library": "expand"
+   }
+  },
+  "C45783": {
+   "mpn": "CL21A226MAQNNNE",
+   "brand": "Samsung Electro-Mechanics",
+   "desc": "22uF \u00b120% 25V Ceramic Capacitor X5R 0805",
+   "package": "0805",
+   "stock": 1800180,
+   "prices": [
+    [
+     20,
+     0.0534
+    ],
+    [
+     200,
+     0.0442
+    ],
+    [
+     600,
+     0.0395
+    ],
+    [
+     2000,
+     0.0356
+    ],
+    [
+     10000,
+     0.0342
+    ],
+    [
+     20000,
+     0.0333
+    ]
+   ],
+   "min_buy": 20,
+   "mpn_expected": "generic 0805 22uF 10V X5R",
+   "boards": [
+    "ks-card",
+    "ks-card-net",
+    "ks-card-nvm",
+    "ks-card-pcie",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "CL21A226MAQNNNE",
+    "stock": 3924913,
+    "price": 0.053,
+    "library": "base"
+   }
+  },
+  "C460310": {
+   "mpn": "AP2112K-1.2TRG1",
+   "brand": "DIODES",
+   "desc": "1.2V Positive Fixed SOT-25 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators RoHS",
+   "package": "SOT-25",
+   "stock": 4430,
+   "prices": [
+    [
+     5,
+     0.2386
+    ],
+    [
+     50,
+     0.1943
+    ],
+    [
+     150,
+     0.1753
+    ],
+    [
+     500,
+     0.1516
+    ],
+    [
+     3000,
+     0.141
+    ],
+    [
+     6000,
+     0.1347
+    ]
+   ],
+   "min_buy": 5,
+   "mpn_expected": "AP2112K-1.2TRG1",
+   "boards": [
+    "ks-card-net",
+    "ks-card-pcie",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "AP2112K-1.2TRG1",
+    "stock": 4539,
+    "price": 0.2359,
+    "library": "expand"
+   }
+  },
+  "C492405": {
+   "mpn": "PZ254V-11-06P",
+   "brand": "XFCN",
+   "desc": "Pin Header 6 Position 2.54mm Pitch Single Row Through Hole -40\u2103~+105\u2103",
+   "package": "Through Hole,P=2.54mm",
+   "stock": 87020,
+   "prices": [
+    [
+     20,
+     0.0442
+    ],
+    [
+     200,
+     0.0359
+    ],
+    [
+     1000,
+     0.0288
+    ],
+    [
+     2000,
+     0.0257
+    ],
+    [
+     10000,
+     0.0232
+    ],
+    [
+     20000,
+     0.022
+    ]
+   ],
+   "min_buy": 20,
+   "mpn_expected": "PZ254V-11-06P",
+   "boards": [
+    "ks-card",
+    "ks-card-net",
+    "ks-card-nvm",
+    "ks-card-pcie",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "PZ254V-11-06P",
+    "stock": 87748,
+    "price": 0.0439,
+    "library": "expand"
+   }
+  },
+  "C52923": {
+   "mpn": "CL05A105KA5NQNC",
+   "brand": "Samsung Electro-Mechanics",
+   "desc": "1uF \u00b110% 25V Ceramic Capacitor X5R 0402",
+   "package": "0402",
+   "stock": 8345600,
+   "prices": [
+    [
+     100,
+     0.004
+    ],
+    [
+     1000,
+     0.0031
+    ],
+    [
+     3000,
+     0.0027
+    ],
+    [
+     10000,
+     0.0024
+    ],
+    [
+     50000,
+     0.0023
+    ],
+    [
+     100000,
+     0.0022
+    ]
+   ],
+   "min_buy": 100,
+   "mpn_expected": "generic 0402 1u X5R/X7R",
+   "boards": [
+    "ks-card",
+    "ks-card-net",
+    "ks-card-nvm",
+    "ks-card-pcie",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "CL05A105KA5NQNC",
+    "stock": 12940356,
+    "price": 0.0039,
+    "library": "base"
+   }
+  },
+  "C5444784": {
+   "mpn": "ATECC608B-SSHDA-B",
+   "brand": "MICROCHIP",
+   "desc": "SOIC-8 Specialized ICs RoHS",
+   "package": "SOIC-8",
+   "stock": 111,
+   "prices": [
+    [
+     1,
+     1.093
+    ],
+    [
+     10,
+     0.9078
+    ],
+    [
+     30,
+     0.8069
+    ],
+    [
+     100,
+     0.6912
+    ],
+    [
+     500,
+     0.6416
+    ],
+    [
+     1000,
+     0.6184
+    ]
+   ],
+   "min_buy": 1,
+   "mpn_expected": "ATECC608B-SSHDA-B",
+   "boards": [
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "ATECC608B-SSHDA-B",
+    "stock": 111,
+    "price": 1.0828,
+    "library": "expand"
+   }
+  },
+  "C585350": {
+   "mpn": "1040310811",
+   "brand": "MOLEX",
+   "desc": "Micro SD card (TF card) Connector and Ejector Push-Pull Surface Mount",
+   "package": "SMD",
+   "stock": 33259,
+   "prices": [
+    [
+     1,
+     0.6718
+    ],
+    [
+     10,
+     0.5401
+    ],
+    [
+     30,
+     0.4743
+    ],
+    [
+     100,
+     0.4084
+    ],
+    [
+     500,
+     0.3491
+    ],
+    [
+     1000,
+     0.3277
+    ]
+   ],
+   "min_buy": 1,
+   "mpn_expected": "104031-0811",
+   "boards": [
+    "ks-card-nvm"
+   ],
+   "jlc": {
+    "mpn": "1040310811",
+    "stock": 33244,
+    "price": 0.6684,
+    "library": "expand"
+   }
+  },
+  "C58758": {
+   "mpn": "KSZ9031RNXCA",
+   "brand": "MICROCHIP",
+   "desc": "PHY Transceiver RGMII QFN-48-EP(7x7) Drivers, Receivers, Transceivers RoHS",
+   "package": "QFN-48-EP(7x7)",
+   "stock": 27,
+   "prices": [
+    [
+     1,
+     6.1197
+    ],
+    [
+     10,
+     5.2833
+    ],
+    [
+     30,
+     4.6291
+    ],
+    [
+     100,
+     4.2018
+    ]
+   ],
+   "min_buy": 1,
+   "mpn_expected": "KSZ9031RNXCA",
+   "boards": [
+    "ks-card-net",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "KSZ9031RNXCA",
+    "stock": 27,
+    "price": 6.0526,
+    "library": "expand"
+   }
+  },
+  "C598487": {
+   "mpn": "10018783-11110TLF",
+   "brand": "Amphenol",
+   "desc": "Through Hole Edgeboard Connectors RoHS",
+   "package": "Through Hole",
+   "stock": 21,
+   "prices": [
+    [
+     1,
+     0.9971
+    ],
+    [
+     10,
+     0.9722
+    ],
+    [
+     30,
+     0.9573
+    ],
+    [
+     100,
+     0.9408
+    ]
+   ],
+   "min_buy": 1,
+   "mpn_expected": "10018783-11110TLF",
+   "boards": [
+    "ks-card-pcie"
+   ],
+   "jlc": {
+    "mpn": "10018783-11110TLF",
+    "stock": 21,
+    "price": 0.9861,
+    "library": "expand"
+   }
+  },
+  "C62246": {
+   "mpn": "W9825G6KH-6",
+   "brand": "Winbond",
+   "desc": "256Mbit 166MHz TSOP-54-10.2mm Memory RoHS",
+   "package": "TSOP-54-10.2mm",
+   "stock": 3192,
+   "prices": [
+    [
+     1,
+     5.2249
+    ],
+    [
+     10,
+     4.5354
+    ],
+    [
+     30,
+     4.1849
+    ],
+    [
+     108,
+     3.7137
+    ],
+    [
+     540,
+     3.545
+    ],
+    [
+     864,
+     3.4723
+    ]
+   ],
+   "min_buy": 1,
+   "mpn_expected": "W9825G6KH-6",
+   "boards": [
+    "ks-card",
+    "ks-card-net",
+    "ks-card-nvm",
+    "ks-card-pcie",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "W9825G6KH-6",
+    "stock": 3192,
+    "price": 5.1763,
+    "library": "expand"
+   }
+  },
+  "C6631482": {
+   "mpn": "HSEC8-130-01-L-DV-A",
+   "brand": "Samtec",
+   "desc": "0.8mm 60P Surface Mount,Vertical 2.8A SMD,P=0.8mm Edgeboard Connectors RoHS",
+   "package": "SMD,P=0.8mm",
+   "stock": 51,
+   "prices": [
+    [
+     1,
+     5.6008
+    ],
+    [
+     10,
+     4.7662
+    ],
+    [
+     30,
+     4.2586
+    ],
+    [
+     70,
+     3.8314
+    ]
+   ],
+   "min_buy": 1,
+   "mpn_expected": "HSEC8-130-01-L-DV-A",
+   "boards": [
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "HSEC8-130-01-L-DV-A",
+    "stock": 51,
+    "price": 5.5841,
+    "library": "expand"
+   }
+  },
+  "C669088": {
+   "mpn": "OT322525MJBA4SL",
+   "brand": "YXC Crystal Oscillators",
+   "desc": "Oscillator 25MHz \u00b110ppm CMOS 1.8V~3.3V SMD3225-4P",
+   "package": "SMD3225-4P",
+   "stock": 61330,
+   "prices": [
+    [
+     5,
+     0.5553
+    ],
+    [
+     50,
+     0.428
+    ],
+    [
+     150,
+     0.3652
+    ],
+    [
+     500,
+     0.281
+    ],
+    [
+     3000,
+     0.2644
+    ],
+    [
+     6000,
+     0.2562
+    ]
+   ],
+   "min_buy": 5,
+   "mpn_expected": "OT322525MJBA4SL",
+   "boards": [
+    "ks-card",
+    "ks-card-net",
+    "ks-card-nvm",
+    "ks-card-pcie",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "OT322525MJBA4SL",
+    "stock": 65577,
+    "price": 0.5504,
+    "library": "expand"
+   }
+  },
+  "C7440": {
+   "mpn": "PCF8563T/5,518",
+   "brand": "NXP",
+   "desc": "External Yes SO-8 Real Time Clocks RoHS",
+   "package": "SO-8",
+   "stock": 30521,
+   "prices": [
+    [
+     1,
+     0.5687
+    ],
+    [
+     10,
+     0.4681
+    ],
+    [
+     30,
+     0.3989
+    ],
+    [
+     100,
+     0.3396
+    ],
+    [
+     500,
+     0.3215
+    ],
+    [
+     1000,
+     0.3099
+    ]
+   ],
+   "min_buy": 1,
+   "mpn_expected": "PCF8563T/5,518",
+   "boards": [
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "PCF8563T/5,518",
+    "stock": 52300,
+    "price": 0.5652,
+    "library": "expand"
+   }
+  },
+  "C7519": {
+   "mpn": "USBLC6-2SC6",
+   "brand": "ST",
+   "desc": "17VC Clamp 5A Ipp ESD DIODE SOT-23-6L",
+   "package": "SOT-23-6L",
+   "stock": 33920,
+   "prices": [
+    [
+     5,
+     0.1681
+    ],
+    [
+     50,
+     0.1322
+    ],
+    [
+     150,
+     0.1146
+    ],
+    [
+     500,
+     0.099
+    ],
+    [
+     3000,
+     0.0947
+    ],
+    [
+     6000,
+     0.0921
+    ]
+   ],
+   "min_buy": 5,
+   "mpn_expected": "USBLC6-2SC6",
+   "boards": [
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "USBLC6-2SC6",
+    "stock": 35329,
+    "price": 0.1665,
+    "library": "expand"
+   }
+  },
+  "C780769": {
+   "mpn": "AP63203WU-7",
+   "brand": "DIODES",
+   "desc": "1.1MHz Step-down type Fixed 2A 3.3V TSOT-23-6 Voltage Regulators - DC DC Switching Regulators RoHS",
+   "package": "TSOT-23-6",
+   "stock": 0,
+   "prices": [
+    [
+     1,
+     1.4485
+    ],
+    [
+     10,
+     1.304
+    ],
+    [
+     30,
+     1.1677
+    ],
+    [
+     100,
+     1.0659
+    ],
+    [
+     500,
+     0.987
+    ],
+    [
+     1000,
+     0.9657
+    ]
+   ],
+   "min_buy": 1,
+   "mpn_expected": "AP63203WU-7",
+   "boards": [
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "AP63203WU-7",
+    "stock": 219,
+    "price": 1.4448,
+    "library": "expand"
+   }
+  },
+  "C830441": {
+   "mpn": "SiT9121AI-2B1-33E100.000000",
+   "brand": "SiTime",
+   "desc": "LVDS Programmable Oscillator 100MHz 3.3V SMD3225-6P",
+   "package": "SMD3225-6P",
+   "stock": 374,
+   "prices": [
+    [
+     1,
+     4.879
+    ],
+    [
+     10,
+     4.1328
+    ],
+    [
+     30,
+     3.6894
+    ],
+    [
+     100,
+     3.2394
+    ]
+   ],
+   "min_buy": 1,
+   "mpn_expected": "SiT9121AI-2B1-33E100.000000",
+   "boards": [
+    "ks-card-pcie"
+   ],
+   "jlc": {
+    "mpn": "SiT9121AI-2B1-33E100.000000",
+    "stock": 374,
+    "price": 4.8306,
+    "library": "expand"
+   }
+  },
+  "C84681": {
+   "mpn": "CH340C",
+   "brand": "WCH",
+   "desc": "Transceiver 2Mbps USB 2.0 SOP-16 Interface Controllers RoHS",
+   "package": "SOP-16",
+   "stock": 40488,
+   "prices": [
+    [
+     1,
+     0.5469
+    ],
+    [
+     10,
+     0.4566
+    ],
+    [
+     50,
+     0.3893
+    ],
+    [
+     100,
+     0.3351
+    ],
+    [
+     500,
+     0.3186
+    ],
+    [
+     1000,
+     0.3088
+    ]
+   ],
+   "min_buy": 1,
+   "mpn_expected": "CH340C",
+   "boards": [
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "CH340C",
+    "stock": 40488,
+    "price": 0.5455,
+    "library": "expand"
+   }
+  },
+  "C8678": {
+   "mpn": "SS34",
+   "brand": "MDD(Microdiode Semiconductor)",
+   "desc": "Diode Independent 40V 3A Surface Mount SMA(DO-214AC)",
+   "package": "SMA(DO-214AC)",
+   "stock": 2347100,
+   "prices": [
+    [
+     20,
+     0.0347
+    ],
+    [
+     200,
+     0.0277
+    ],
+    [
+     600,
+     0.0246
+    ],
+    [
+     5000,
+     0.0164
+    ],
+    [
+     10000,
+     0.0155
+    ],
+    [
+     20000,
+     0.0149
+    ]
+   ],
+   "min_buy": 20,
+   "mpn_expected": "SS34",
+   "boards": [
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "SS34",
+    "stock": 3245371,
+    "price": 0.0344,
+    "library": "base"
+   }
+  },
+  "C9006": {
+   "mpn": "X322525MOB4SI",
+   "brand": "YXC Crystal Oscillators",
+   "desc": "Crystal 25MHz \u00b110ppm 12pF SMD3225-4P",
+   "package": "SMD3225-4P",
+   "stock": 87795,
+   "prices": [
+    [
+     5,
+     0.0941
+    ],
+    [
+     50,
+     0.075
+    ],
+    [
+     150,
+     0.0651
+    ],
+    [
+     500,
+     0.057
+    ],
+    [
+     3000,
+     0.0487
+    ],
+    [
+     6000,
+     0.0468
+    ]
+   ],
+   "min_buy": 5,
+   "mpn_expected": "X322525MOB4SI",
+   "boards": [
+    "ks-card-net",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "X322525MOB4SI",
+    "stock": 255687,
+    "price": 0.0937,
+    "library": "base"
+   }
+  },
+  "C97521": {
+   "mpn": "W25Q128JVSIQ",
+   "brand": "Winbond",
+   "desc": "128Mbit 133MHz 2.7V~3.6V SPI SOIC-8-208mil Memory RoHS",
+   "package": "SOIC-8-208mil",
+   "stock": 14587,
+   "prices": [
+    [
+     1,
+     2.1829
+    ],
+    [
+     10,
+     1.9053
+    ],
+    [
+     30,
+     1.7103
+    ],
+    [
+     100,
+     1.5318
+    ],
+    [
+     500,
+     1.4492
+    ],
+    [
+     1000,
+     1.4145
+    ]
+   ],
+   "min_buy": 1,
+   "mpn_expected": "W25Q128JVSIQ",
+   "boards": [
+    "ks-card",
+    "ks-card-net",
+    "ks-card-nvm",
+    "ks-card-pcie",
+    "ks-main"
+   ],
+   "jlc": {
+    "mpn": "W25Q128JVSIQ",
+    "stock": 93576,
+    "price": 2.1639,
+    "library": "base"
+   }
+  }
+ }
+}

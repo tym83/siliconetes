@@ -1,0 +1,29 @@
+
+5. Printing statistics.
+
+=== sha256_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     4891 wires
+     7959 wire bits
+       37 public wires
+     2351 public wire bits
+        8 ports
+      774 port bits
+     6377 cells
+      194   $_ANDNOT_
+      911   $_AND_
+      768   $_DFFE_PP_
+       35   $_DFF_P_
+      848   $_MUX_
+     1433   $_NAND_
+       34   $_NOR_
+       17   $_NOT_
+       63   $_ORNOT_
+      561   $_OR_
+      127   $_SDFFE_PP0P_
+      136   $_SDFFE_PP1P_
+      579   $_XNOR_
+      671   $_XOR_
+

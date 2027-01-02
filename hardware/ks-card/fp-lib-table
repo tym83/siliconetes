@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "ks_pcie")(type "KiCad")(uri "${KIPRJMOD}/../lib/ks_pcie.pretty")(options "")(descr "PCIe x1 slot footprint converted from LCSC C598487"))
+)

@@ -1,0 +1,85 @@
+2027-01-02 01:40:17.803 INFO   Freerouting CLI v2.6.0 (build-date: 2026-11-25)
+2027-01-02 01:40:17.804 INFO   Hardware: 8 CPU cores, 9830 MB RAM
+2027-01-02 01:40:17.805 WARN   The '-mp' command-line flag is deprecated and will be removed in a future release; use '--router.autorouter.max_passes' instead.
+2027-01-02 01:40:17.883 WARN   Analytics tracking: first delivery failure in this window - /v1/analytics/track - IOException: Server returned HTTP response code: 403 for URL: https://api.freerouting.app/v1/analytics/track | Server response: <!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="…. Further failures will be aggregated and reported every 60 minutes.
+2027-01-02 01:40:18.069 INFO   [93D08A\6AD67F] Loading board file 'ks-main.dsn'...
+2027-01-02 01:40:18.167 INFO   4 multi-pin net-tie cluster(s) identified and indexed.
+2027-01-02 01:40:18.168 INFO   Auto-detected differential pair: /ETH_MDI_A (/ETH_MDI_AP, /ETH_MDI_AN)
+2027-01-02 01:40:18.168 INFO   Auto-detected differential pair: /ETH_MDI_B (/ETH_MDI_BP, /ETH_MDI_BN)
+2027-01-02 01:40:18.168 INFO   Auto-detected differential pair: /ETH_MDI_C (/ETH_MDI_CP, /ETH_MDI_CN)
+2027-01-02 01:40:18.168 INFO   [93D08A\6AD67F] Job '93D08A\6AD67F' started at 2027-01-02T01:40:18.168778308Z.
+2027-01-02 01:40:18.203 WARN   Failed to parse and read KiCad JSON board: Stack trace is imprecise, the top frames are missing and/or have wrong line numbers. To get precise stack traces, build the image with option -H:-ReduceImplicitExceptionStackTraceInformation
+2027-01-02 01:40:18.213 WARN   [93D08A\6AD67F] Unknown routing fallback strategy 'false' ignored; known strategies: no-neck, continue-auto-neck, continue-fine-neck, fanout-retry, short-escape, open-escape, direct-first, no-fanout, continue, continue-no-neck.
+2027-01-02 01:40:18.223 INFO   [93D08A\6AD67F] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=7.
+2027-01-02 01:40:18.256 INFO   [93D08A\6AD67F] Fanout stage started on board 'da02e46edd3a1ea7b7332a896e950385' with 910 of 1039 SMD pins needing fanout (129 already connected, 0 netless, 0 ignored).
+2027-01-02 01:40:18.260 INFO   BGA detector: identified component 'U1' (381 pins, pitch=800.00 um, lattice=ORTHOGONAL_GRID, rings=10)
+2027-01-02 01:40:18.260 INFO   [93D08A\6AD67F] BGA detector: identified component 'U1' (381 pins, pitch=800.00 um, lattice=ORTHOGONAL_GRID, rings=10)
+2027-01-02 01:40:18.260 INFO   BGA escape solver: generated 381/381 CPU escape proposal(s) for U1.
+2027-01-02 01:40:18.260 INFO   [93D08A\6AD67F] BGA escape solver: generated 381/381 CPU escape proposal(s) for U1.
+2027-01-02 01:40:18.312 INFO   BGA escape committer: committed 341/381 escapes (40 rejected by DRC)
+2027-01-02 01:40:18.312 INFO   BGA escape committer: committed 341/381 escape routes for U1 (40 rejected by DRC).
+2027-01-02 01:40:18.312 INFO   [93D08A\6AD67F] BGA escape committer: committed 341/381 escape routes for U1 (40 rejected by DRC).
+2027-01-02 01:40:18.385 INFO   [93D08A\6AD67F] Fanout pass #0 on board '550e0e3b935a82d5c59199308d7e8a70' completed in 0.00 seconds with 341 SMD pins fanouted, 0 not routed, 40 insert errors, +238 extra vias (0 SMD pins still to check in pass, ripup costs=0).
+2027-01-02 01:40:18.385 INFO   CPU fanout: bypassing 341 already-escaped BGA pin(s) to prevent redundant passes and stubs.
+2027-01-02 01:40:48.369 INFO   [93D08A\6AD67F] Fanout pass #1 on board '18c060a988e5fb43091d89ecb5444984' completed in 29.92 seconds with 618 SMD pins fanouted, 6 not routed, 0 insert errors, +417 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+2027-01-02 01:40:53.623 INFO   [93D08A\6AD67F] Fanout pass #2 on board '1b5b7fb6a75804409112d3fd18e861f2' completed in 5.22 seconds with 74 SMD pins fanouted, 12 not routed, 0 insert errors, +25 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+2027-01-02 01:40:57.690 INFO   [93D08A\6AD67F] Fanout pass #3 on board 'dae8a9205bed5ea89ed37e61ea1abc38' completed in 4.02 seconds with 32 SMD pins fanouted, 1 not routed, 0 insert errors, +7 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+2027-01-02 01:41:00.576 INFO   [93D08A\6AD67F] Fanout pass #4 on board '543914789a9e41af80aac6422cdc68af' completed in 2.86 seconds with 23 SMD pins fanouted, 1 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=400).
+2027-01-02 01:41:04.344 INFO   [93D08A\6AD67F] Fanout pass #5 on board 'ca5521a15b436ee8b0b058d0294053e2' completed in 3.74 seconds with 25 SMD pins fanouted, 1 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=500).
+2027-01-02 01:41:07.250 INFO   [93D08A\6AD67F] Fanout pass #6 on board '85062281dd9c7dd91b50d46afc9c4675' completed in 2.88 seconds with 23 SMD pins fanouted, 1 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=600).
+2027-01-02 01:41:10.948 INFO   [93D08A\6AD67F] Fanout pass #7 on board '99a613eb5f8fda6b4ab32c0ccc3c3997' completed in 3.67 seconds with 25 SMD pins fanouted, 1 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=700).
+2027-01-02 01:41:13.910 INFO   [93D08A\6AD67F] Fanout pass #8 on board '5b484ab23b46c07f02b66b8b9d119598' completed in 2.93 seconds with 23 SMD pins fanouted, 1 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=800).
+2027-01-02 01:41:17.591 INFO   [93D08A\6AD67F] Fanout pass #9 on board 'e9456e5f700a2d974c91501aaf0fb490' completed in 3.65 seconds with 25 SMD pins fanouted, 1 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=900).
+2027-01-02 01:41:20.501 INFO   [93D08A\6AD67F] Fanout pass #10 on board '06658c0ceef8bc5d3ed2f8b241e0435f' completed in 2.88 seconds with 23 SMD pins fanouted, 1 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=1000).
+2027-01-02 01:41:24.130 INFO   [93D08A\6AD67F] Fanout pass #11 on board 'e58e8ba00e88cec221b9a52e9acdd9b5' completed in 3.60 seconds with 25 SMD pins fanouted, 1 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=1100).
+2027-01-02 01:41:27.043 INFO   [93D08A\6AD67F] Fanout pass #12 on board 'fafc0c504a138614145d91b1f23f5377' completed in 2.89 seconds with 23 SMD pins fanouted, 1 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=1200).
+2027-01-02 01:41:30.690 INFO   [93D08A\6AD67F] Fanout pass #13 on board '78de534aa1f54138adacb2140ef4122d' completed in 3.62 seconds with 25 SMD pins fanouted, 1 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=1300).
+2027-01-02 01:41:33.612 INFO   [93D08A\6AD67F] Fanout pass #14 on board 'dfb7a1739bba8f76902b122d326408ab' completed in 2.89 seconds with 23 SMD pins fanouted, 1 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=1400).
+2027-01-02 01:41:37.206 INFO   [93D08A\6AD67F] Fanout pass #15 on board '53828235df86af40a9552d86db4b46af' completed in 3.57 seconds with 25 SMD pins fanouted, 1 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=1500).
+2027-01-02 01:41:40.098 INFO   [93D08A\6AD67F] Fanout pass #16 on board 'c477ce2017bddfd4422f9a46dbb95435' completed in 2.86 seconds with 23 SMD pins fanouted, 1 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=1600).
+2027-01-02 01:41:43.810 INFO   [93D08A\6AD67F] Fanout pass #17 on board '9422d83937dcb32c79f3c151e212f0ba' completed in 3.69 seconds with 25 SMD pins fanouted, 1 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=1700).
+2027-01-02 01:41:46.688 INFO   [93D08A\6AD67F] Fanout pass #18 on board 'f012164d68cd9f5c5b02c292e5cbdf8b' completed in 2.85 seconds with 23 SMD pins fanouted, 1 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=1800).
+2027-01-02 01:41:50.295 INFO   [93D08A\6AD67F] Fanout pass #19 on board '33dc28de3018eee72911764b3a8c6fcb' completed in 3.58 seconds with 25 SMD pins fanouted, 1 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=1900).
+2027-01-02 01:41:53.164 INFO   [93D08A\6AD67F] Fanout pass #20 on board '2178561d113f4c5606cda6ff161d4a5b' completed in 2.84 seconds with 23 SMD pins fanouted, 1 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=2000).
+2027-01-02 01:41:53.250 INFO   [93D08A\6AD67F] Fanout stage completed: started with 1039 total SMD pins, completed in 94.83 seconds, escaped pins: 945/1039 (91.0%), using 94.96 total CPU seconds, 28.30 GB total allocated, and 73.3 MB peak heap usage.
+2027-01-02 01:41:53.606 INFO   [93D08A\6AD67F] Auto-routing stage started on board '2178561d113f4c5606cda6ff161d4a5b' with baseline score 552.00 for 252 unrouted items.
+2027-01-02 01:45:19.526 INFO   [93D08A\6AD67F] Auto-routing pass #1 on board '2178561d113f4c5606cda6ff161d4a5b' was completed in 205.77 seconds with score 797.33 (114 unrouted and 0 violations).
+2027-01-02 01:49:55.771 INFO   [93D08A\6AD67F] Auto-routing pass #2 on board '745590181d20316cee8a8d796eda782e' was completed in 276.01 seconds with score 893.33 (60 unrouted and 0 violations).
+2027-01-02 01:51:14.005 INFO   [93D08A\6AD67F] Auto-routing pass #3 on board '1d7a70f76bce26b78b0ade9c6aa16fb0' was completed in 77.99 seconds with score 902.22 (55 unrouted and 0 violations).
+2027-01-02 01:52:36.042 INFO   [93D08A\6AD67F] Auto-routing pass #4 on board 'a1de383a3277535f4c66a9f029a6e501' was completed in 81.79 seconds with score 937.78 (35 unrouted and 0 violations).
+2027-01-02 01:54:06.709 INFO   [93D08A\6AD67F] Auto-routing pass #5 on board '3d1f045d869883b522ae5c7508796264' was completed in 90.41 seconds with score 971.56 (16 unrouted and 0 violations).
+2027-01-02 01:55:10.609 INFO   [93D08A\6AD67F] Auto-routing pass #6 on board '648847e4ace08bedd27c7a70d34733b1' was completed in 63.64 seconds with score 978.67 (12 unrouted and 0 violations).
+2027-01-02 01:55:59.649 INFO   [93D08A\6AD67F] Auto-routing pass #7 on board '3d72b097d96f0beee8611d5cbaecaa6f' was completed in 48.76 seconds with score 987.56 (7 unrouted and 0 violations).
+2027-01-02 01:56:52.895 INFO   [93D08A\6AD67F] Auto-routing pass #8 on board '9e91461ccaf6891aa16936303a6ad628' was completed in 52.99 seconds with score 987.56 (7 unrouted and 0 violations).
+2027-01-02 01:57:40.569 INFO   [93D08A\6AD67F] Auto-routing pass #9 on board 'a4c006e948ef12eee477f7b1ec82ef53' was completed in 47.39 seconds with score 991.11 (5 unrouted and 0 violations).
+2027-01-02 01:58:22.062 INFO   [93D08A\6AD67F] Auto-routing pass #10 on board '76b734c76f2eb693ce14f85f9de8e0a7' was completed in 41.21 seconds with score 987.56 (7 unrouted and 0 violations).
+2027-01-02 01:59:02.368 INFO   [93D08A\6AD67F] Auto-routing pass #11 on board '7793c10fc6742873ca3b5dee8f97a3b1' was completed in 40.02 seconds with score 994.67 (3 unrouted and 0 violations).
+2027-01-02 01:59:41.874 INFO   [93D08A\6AD67F] Auto-routing pass #12 on board '3149343d38998038b6ca625beefe7b6a' was completed in 39.22 seconds with score 994.67 (3 unrouted and 0 violations).
+2027-01-02 02:00:20.359 INFO   [93D08A\6AD67F] Auto-routing pass #13 on board '73298134f7536ce18c295e535c255918' was completed in 38.16 seconds with score 994.67 (3 unrouted and 0 violations).
+2027-01-02 02:00:39.753 INFO   [93D08A\6AD67F] Auto-routing pass #14 on board '92e5a8fb8bcc3dc836aaa3eb28266731' was completed in 19.07 seconds with score 994.67 (3 unrouted and 0 violations).
+2027-01-02 02:00:59.708 INFO   [93D08A\6AD67F] Auto-routing pass #15 on board '408aede5bf0b911cfce2bc4005d8dd01' was completed in 19.13 seconds with score 992.89 (4 unrouted and 0 violations).
+2027-01-02 02:01:18.529 INFO   [93D08A\6AD67F] Auto-routing pass #16 on board '2094761e91dd659fb61a01fa4ffde28a' was completed in 18.55 seconds with score 994.67 (3 unrouted and 0 violations).
+2027-01-02 02:01:57.550 INFO   [93D08A\6AD67F] Auto-routing pass #17 on board '9a91c2d73322ee39ab5e25b7c42cf8d6' was completed in 38.74 seconds with score 994.67 (3 unrouted and 0 violations).
+2027-01-02 02:01:57.898 INFO   [93D08A\6AD67F] Last-mile rip-up removed 24 blocking trace(s) or via(s) around 3 remaining connection(s).
+2027-01-02 02:02:30.577 INFO   [93D08A\6AD67F] Auto-routing pass #18 on board '8064bf6696e85835b4562fb79cf314e6' was completed in 32.46 seconds with score 985.78 (8 unrouted and 0 violations).
+2027-01-02 02:02:54.393 INFO   [93D08A\6AD67F] Auto-routing pass #19 on board 'd1848aeecfdf96e47797bb20ab2d2212' was completed in 23.55 seconds with score 996.44 (2 unrouted and 0 violations).
+2027-01-02 02:03:14.804 INFO   [93D08A\6AD67F] Auto-routing pass #20 on board '64ad16c09d07dcc65836b2542e026745' was completed in 20.11 seconds with score 998.22 (1 unrouted and 0 violations).
+2027-01-02 02:03:35.414 INFO   [93D08A\6AD67F] Auto-routing pass #21 on board 'd8b1881776f3907a9b82c67364824712' was completed in 20.34 seconds with score 998.22 (1 unrouted and 0 violations).
+2027-01-02 02:03:55.384 INFO   [93D08A\6AD67F] Auto-routing pass #22 on board 'd8b1881776f3907a9b82c67364824712' was completed in 19.91 seconds with score 998.22 (1 unrouted and 0 violations).
+2027-01-02 02:03:55.766 INFO   [93D08A\6AD67F] Auto-routing pass #23 on board 'd8b1881776f3907a9b82c67364824712' was completed in 0.30 seconds with score 998.22 (1 unrouted and 0 violations).
+2027-01-02 02:03:56.080 INFO   [93D08A\6AD67F] Last-mile rip-up removed 24 blocking trace(s) or via(s) around 1 remaining connection(s).
+2027-01-02 02:04:15.890 INFO   [93D08A\6AD67F] Auto-routing pass #24 on board 'd8b1881776f3907a9b82c67364824712' was completed in 19.59 seconds with score 998.22 (1 unrouted and 0 violations).
+2027-01-02 02:04:33.964 INFO   [93D08A\6AD67F] Auto-routing pass #25 on board 'd8b1881776f3907a9b82c67364824712' was completed in 18.02 seconds with score 998.22 (1 unrouted and 0 violations).
+2027-01-02 02:04:51.897 INFO   [93D08A\6AD67F] Auto-routing pass #26 on board 'd8b1881776f3907a9b82c67364824712' was completed in 17.88 seconds with score 998.22 (1 unrouted and 0 violations).
+2027-01-02 02:05:09.648 INFO   [93D08A\6AD67F] Auto-routing pass #27 on board 'd8b1881776f3907a9b82c67364824712' was completed in 17.70 seconds with score 998.22 (1 unrouted and 0 violations).
+2027-01-02 02:05:27.642 INFO   [93D08A\6AD67F] Auto-routing pass #28 on board 'd8b1881776f3907a9b82c67364824712' was completed in 17.94 seconds with score 998.22 (1 unrouted and 0 violations).
+2027-01-02 02:05:28.000 INFO   [93D08A\6AD67F] Auto-routing pass #29 on board 'd8b1881776f3907a9b82c67364824712' was completed in 0.30 seconds with score 998.22 (1 unrouted and 0 violations).
+2027-01-02 02:05:45.893 INFO   [93D08A\6AD67F] Auto-routing pass #30 on board 'd8b1881776f3907a9b82c67364824712' was completed in 17.84 seconds with score 998.22 (1 unrouted and 0 violations).
+2027-01-02 02:05:45.968 INFO   [93D08A\6AD67F] The router's best score (998.22) has not improved by more than 0.5 points since pass #20. Stopping the auto-router after 30 passes (1 item still unconnected).
+The following connections could not be routed -- please review your design (e.g. check pad clearances, trace width rules, and available routing space):
+  Net '/SD_DQ15' (1 unrouted connection):
+    - U3-53  ->  U1-N16
+2027-01-02 02:05:46.443 INFO   [93D08A\6AD67F] Auto-routing stage completed: started with 736 unrouted nets, completed in 1528.06 seconds, final score: 998.22 (1 unrouted and 0 violations), using 0.00 total CPU seconds, 0.00 GB total allocated, and 600.5 MB peak heap usage.
+2027-01-02 02:05:46.470 INFO   [93D08A\6AD67F] Job '93D08A\6AD67F' finished with state: COMPLETED (elapsed: 25 minutes 28.30 seconds, finished at UTC: 2027-01-02T02:05:46.470596497Z).
+2027-01-02 02:05:46.495 INFO   Saving output file '/work/hw/ks-main/ks-main.ses' (SES)...
+2027-01-02 02:05:46.495 INFO   Successfully saved output file '/work/hw/ks-main/ks-main.ses' (329159 bytes).

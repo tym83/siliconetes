@@ -1,0 +1,71 @@
+{
+ "checked_utc": "2027-01-02T00:26:19Z",
+ "boards_built": 1,
+ "boards": {
+  "ks-main": {
+   "parts": 158,
+   "lines": 49,
+   "total_usd": 54.78,
+   "spend_at_min_order_usd": 72.44,
+   "fpga_usd": 9.88,
+   "no_price": [],
+   "out_of_stock_lcsc": [
+    "LFE5U-45F-6BG381C",
+    "JK0654219NL",
+    "AP63203WU-7"
+   ],
+   "out_of_stock_lcsc_and_jlc": [
+    "LFE5U-45F-6BG381C",
+    "JK0654219NL"
+   ]
+  },
+  "ks-card": {
+   "parts": 75,
+   "lines": 25,
+   "total_usd": 46.8,
+   "spend_at_min_order_usd": 57.6,
+   "fpga_usd": 37.5,
+   "no_price": [],
+   "out_of_stock_lcsc": [],
+   "out_of_stock_lcsc_and_jlc": []
+  },
+  "ks-card-net": {
+   "parts": 109,
+   "lines": 33,
+   "total_usd": 57.17,
+   "spend_at_min_order_usd": 69.8,
+   "fpga_usd": 37.5,
+   "no_price": [],
+   "out_of_stock_lcsc": [
+    "JK0654219NL"
+   ],
+   "out_of_stock_lcsc_and_jlc": [
+    "JK0654219NL"
+   ]
+  },
+  "ks-card-nvm": {
+   "parts": 88,
+   "lines": 26,
+   "total_usd": 49.68,
+   "spend_at_min_order_usd": 60.46,
+   "fpga_usd": 37.5,
+   "no_price": [],
+   "out_of_stock_lcsc": [],
+   "out_of_stock_lcsc_and_jlc": []
+  },
+  "ks-card-pcie": {
+   "parts": 102,
+   "lines": 32,
+   "total_usd": 42.08,
+   "spend_at_min_order_usd": 55.48,
+   "fpga_usd": 20.18,
+   "no_price": [],
+   "out_of_stock_lcsc": [
+    "LFE5UM5G-25F-8BG381C"
+   ],
+   "out_of_stock_lcsc_and_jlc": [
+    "LFE5UM5G-25F-8BG381C"
+   ]
+  }
+ }
+}

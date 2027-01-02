@@ -1,0 +1,30 @@
+
+7. Printing statistics.
+
+=== xbus ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     3466 wires
+     5154 wire bits
+      190 public wires
+     1546 public wire bits
+       47 ports
+      544 port bits
+     4377 cells
+      169   $_ANDNOT_
+     1243   $_AND_
+       12   $_DFF_P_
+      179   $_MUX_
+      631   $_NAND_
+      260   $_NOR_
+      243   $_NOT_
+      322   $_ORNOT_
+      370   $_OR_
+      728   $_SDFFE_PP0P_
+        1   $_SDFFE_PP1P_
+       79   $_SDFF_PP0_
+       34   $_XNOR_
+      101   $_XOR_
+        5   $scopeinfo
+
