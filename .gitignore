@@ -6,3 +6,8 @@ obj_dir/
 trace.out
 SESSION_LOG.md
 emu/boot/obj_dir/
+pkg/*/zz_libhash.go
+bin/
+emu/gitops/sha1/
+emu/gitops/yaml/
+emu/gitops/recon/

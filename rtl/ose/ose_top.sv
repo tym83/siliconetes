@@ -129,6 +129,25 @@ module ose_top #(
   logic [63:0] c_crev;
   logic [31:0] c_prev, c_flags;
   logic [31:0] sub_i;
+  // active-lane register: the fan-out visits only lanes with a subscription
+  logic [NSUB-1:0] sub_act;
+  logic [31:0] fo_first, fo_next;
+
+  // index of the lowest active lane at or above `from`, NSUB if there is none (priority encoder)
+  function automatic [31:0] next_active(input logic [NSUB-1:0] act, input logic [31:0] from);
+    logic hit;
+    next_active = NSUB;
+    hit = 1'b0;
+    for (int i = 0; i < NSUB; i++) begin
+      if (!hit && act[i] && 32'(i) >= from) begin
+        next_active = 32'(i);
+        hit = 1'b1;
+      end
+    end
+  endfunction
+
+  assign fo_first = next_active(sub_act, 32'd0);
+  assign fo_next  = next_active(sub_act, sub_i + 32'd1);
   logic [15:0] sub_len;
   logic [NSUB-1:0] match_q;
   logic [31:0] iter_dir;
@@ -266,7 +285,7 @@ module ose_top #(
       s_rev <= 64'd0; s_crev <= 64'd0; s_lease <= 64'd0; s_vptr <= 64'd0;
       s_prev <= NULL_SLOT; s_dir <= 32'd0; s_vlen <= 32'd0; s_flags <= 32'd0;
       c_crev <= 64'd0; c_prev <= NULL_SLOT; c_flags <= 32'd0;
-      sub_i <= 32'd0; sub_len <= 16'd0;
+      sub_i <= 32'd0; sub_len <= 16'd0; sub_act <= '0;
       iter_dir <= 32'd0; iter_rev <= 64'd0; count_q <= 32'd0;
       r_status <= ST_OK; r_last <= 1'b1;
       cp_slot <= 32'd0; cp_walk <= 32'd0; cp_bucket <= 32'd0;
@@ -490,7 +509,7 @@ module ose_top #(
         S_RING_WR: if (step) begin
           s_rev <= rev_q; s_crev <= c_crev; s_prev <= c_prev; s_dir <= dir_idx;
           s_lease <= arg_lease; s_vptr <= arg_vptr; s_vlen <= arg_vlen; s_flags <= c_flags;
-          cur_slot <= new_slot; sub_i <= 32'd0; match_q <= '0;
+          cur_slot <= new_slot; sub_i <= fo_first; match_q <= '0;
           st <= S_FO_SUB;
         end
 
@@ -514,7 +533,7 @@ module ose_top #(
             match_q[sub_i[SUBW-1:0]] <= 1'b1; st <= S_FO_NEXT;
           end else begin wi <= wi + 16'd1; st <= S_FO_CMP_A; end
         end
-        S_FO_NEXT: begin sub_i <= sub_i + 32'd1; st <= S_FO_SUB; end
+        S_FO_NEXT: begin sub_i <= fo_next; st <= S_FO_SUB; end
         S_FO_EMIT: begin
           if (!ev_valid) begin
             ev_valid <= 1'b1; ev_rev <= rev_q; ev_slot <= new_slot; ev_match <= match_q;
@@ -581,6 +600,7 @@ module ose_top #(
         // program a subscription: cmd_rev[0] active, cmd_rev[1] exact, cmd_arg index
         S_SUB_W0: if (step) begin
           wi <= 16'd0;
+          sub_act[arg_arg[SUBW-1:0]] <= arg_rev[0];
           r_status <= ST_OK; r_last <= 1'b1; after_resp <= S_IDLE;
           st <= (kwords == 16'd0) ? S_RESP : S_SUB_RD;
         end

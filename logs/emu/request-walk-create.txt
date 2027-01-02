@@ -1,0 +1,78 @@
+# Signal walk of one CREATE (etcd Txn from the smoke client, key /registry/pods/default/nginx), emulator with NSUB=256 lanes, 1 active
+# captured with /trace on the debug port, converted by hack/trace/vcd2walk.py; Sat Jan  2 12:13:03 AM UTC 2027
+     1  state  S_DISPATCH
+     2  state  S_HASH_RD
+     4  state  S_HASH_MIX
+     4  mem    read  CMDK[0]          -> 0x727473696765722f
+     5  state  S_HASH_RD
+     7  state  S_HASH_MIX
+     7  mem    read  CMDK[1]          -> 0x642f73646f702f79
+     8  state  S_HASH_RD
+    10  state  S_HASH_MIX
+    10  mem    read  CMDK[2]          -> 0x6e2f746c75616665
+    11  state  S_HASH_RD
+    13  state  S_HASH_MIX
+    13  mem    read  CMDK[3]          -> 0x00000000786e6967
+    14  state  S_PROBE_START
+    15  state  S_PROBE_RD
+    17  state  S_PROBE_DIR
+    17  mem    read  HT[721445]       -> 0x0000000000000000
+    18  state  S_LOOKUP_DONE
+    19  state  S_DIR_ALLOC
+    20  state  S_HT_WR
+    22  state  S_DIRW0_WR
+    22  mem    write HT[721445]       <- 0x8a8eb27700000001
+    24  state  S_KEYCOPY_RD
+    24  mem    write DIR[1].w0        <- 0x000b0225001c0001
+    26  state  S_KEYCOPY_WR
+    26  mem    read  CMDK[0]          -> 0x727473696765722f
+    39  state  S_KEYCOPY_RD
+    39  mem    write KEYS[1].w0       <- 0x727473696765722f
+    41  state  S_KEYCOPY_WR
+    41  mem    read  CMDK[1]          -> 0x642f73646f702f79
+    54  state  S_KEYCOPY_RD
+    54  mem    write KEYS[1].w1       <- 0x642f73646f702f79
+    56  state  S_KEYCOPY_WR
+    56  mem    read  CMDK[2]          -> 0x6e2f746c75616665
+    69  state  S_KEYCOPY_RD
+    69  mem    write KEYS[1].w2       <- 0x6e2f746c75616665
+    71  state  S_KEYCOPY_WR
+    71  mem    read  CMDK[3]          -> 0x00000000786e6967
+    84  state  S_COMMIT
+    84  mem    write KEYS[1].w3       <- 0x00000000786e6967
+    85  state  S_SW0
+    98  state  S_SW1
+    98  mem    write SLOT[1].w0       <- 0x0000000000000002
+   111  state  S_SW2
+   111  mem    write SLOT[1].w1       <- 0x0000000000000002
+   124  state  S_SW3
+   124  mem    write SLOT[1].w2       <- 0xffffffff00000001
+   137  state  S_SW4
+   137  mem    write SLOT[1].w3       <- 0x0000000000000000
+   150  state  S_SW5
+   150  mem    write SLOT[1].w4       <- 0x0000000000001040
+   163  state  S_HEAD_WR
+   163  mem    write SLOT[1].w5       <- 0x0000000200000002
+   165  state  S_RING_WR
+   165  mem    write DIR[1].w1        <- 0x0000000000000001
+   178  state  S_FO_SUB
+   178  mem    write RING[2]          <- 0x0000000000000001
+   180  state  S_FO_CMP_A
+   180  mem    read  SUBS[0]          -> 0x800000000000000f
+   182  state  S_FO_CMP_B
+   182  mem    read  SUBS[1]          -> 0x727473696765722f
+   184  state  S_FO_CMP_A
+   184  mem    read  CMDK[0]          -> 0x727473696765722f
+   186  state  S_FO_CMP_B
+   186  mem    read  SUBS[2]          -> 0x002f73646f702f79
+   188  state  S_FO_NEXT
+   188  mem    read  CMDK[1]          -> 0x642f73646f702f79
+   189  state  S_FO_SUB
+   190  state  S_FO_EMIT
+   191  state  S_RESP
+   191  event  watch event for rev 2 to the fan-out
+   192  state  S_RESP_WAIT
+   192  resp   status OK rev 2
+   193  state  S_IDLE
+
+193 cycles traced; 14 memory reads, 14 memory writes

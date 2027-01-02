@@ -1,0 +1,4 @@
+# Same command before the active-lane register (fan-out visited all 256 lanes)
+   958  state  S_IDLE
+
+958 cycles traced; 269 memory reads, 14 memory writes

@@ -5,7 +5,7 @@ RTL := ../../rtl/ose/ose_top.sv
 OBJ := obj_dir
 CXXFLAGS := -O2 -fPIC -std=c++17 -I$(OBJ) -I$(VROOT)/include -I$(VROOT)/include/vltstd -faligned-new -w
 
-all: libchip.a
+all: libchip.a ../../pkg/chip/zz_libhash.go
 
 $(OBJ)/Vose_top__ALL.a: $(RTL)
 	$(VERILATOR) --cc --trace -O3 --x-assign fast --x-initial fast -GNSUB=256 -GKEYW=64 \
@@ -28,3 +28,8 @@ libchip.a: chip.o verilated.o verilated_vcd_c.o verilated_threads.o $(OBJ)/Vose_
 clean-build:
 	@echo "remove obj_dir and *.o/*.a by hand if needed"
 .PHONY: all clean-build
+
+# Go's build cache does not track static libraries named in cgo LDFLAGS; a generated constant
+# with their digest makes the package hash change whenever the Verilated model changes.
+../../pkg/chip/zz_libhash.go: libchip.a
+	sh ../libhash.sh chip $@ libchip.a
