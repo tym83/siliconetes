@@ -1,0 +1,8 @@
+# NetworkPolicy e2e (kubernetes test tarball v1.38.0, ginkgo --nodes=4, focus '\[sig-network\] Netpol', skip SCTP), kind cluster silicon on the emulated chip, 2027-01-02
+## with the network card enforcing (kindnet policy off, card LB mode card)
+Ran 46 of 3303 Specs in 99.384 seconds
+SUCCESS! -- 46 Passed | 0 Failed | 0 Pending | 3257 Skipped
+card verdicts during the run: 2026 headers judged by the RTL, 423 dropped by policy, all with rtl_latency_cycles=6; 1543 Service connections NATed to the card's backend; no table overflow warnings (0)
+## baseline: no enforcement at all (kindnet policy off, card off, nftables hooks removed)
+Ran 46 of 3303 Specs in 324.690 seconds
+FAIL! -- 5 Passed | 41 Failed | 0 Pending | 3257 Skipped
