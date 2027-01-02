@@ -1,0 +1,80 @@
+
+4. Printing statistics.
+
+=== $paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000 ===
+
+   Number of wires:               3130
+   Number of wire bits:           5112
+   Numbexit=0
+ublic wires:          64
+   Number of public wire bits:    2046
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3154
+     $_ANDNOT_                     792
+     $_AND_                         13
+     $_MUX_                         44
+     $_NAND_                        21
+     $_NOR_                         32
+     $_NOT_                          6
+     $_ORNOT_                      331
+     $_OR_                        1123
+     $_SDFFE_PP0N_                   1
+     $_SDFFE_PP0P_                  51
+     $_XNOR_                        64
+     $_XOR_                        676
+
+=== scan_filter ===
+
+   Number of wires:               2325
+   Number of wire bits:           4300
+   Number of public wires:          68
+   Number of public wire bits:    2036
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2622
+     $_ANDNOT_                     766
+     $_AND_                         41
+     $_DFF_P_                       11
+     $_MUX_                        465
+     $_NAND_                       173
+     $_NOR_                         78
+     $_NOT_                        136
+     $_ORNOT_                      113
+     $_OR_                         203
+     $_SDFFE_PP0P_                 295
+     $_SDFF_PP0_                     9
+     $_XNOR_                       104
+     $_XOR_                        227
+     $paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000      1
+
+=== design hierarchy ===
+
+   scan_filter                       1
+     $paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000      1
+
+   Number of wires:               5455
+   Number of wire bits:           9412
+   Number of public wires:         132
+   Number of public wire bits:    4082
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               5775
+     $_ANDNOT_                    1558
+     $_AND_                         54
+     $_DFF_P_                       11
+     $_MUX_                        509
+     $_NAND_                       194
+     $_NOR_                        110
+     $_NOT_                        142
+     $_ORNOT_                      444
+     $_OR_                        1326
+     $_SDFFE_PP0N_                   1
+     $_SDFFE_PP0P_                 346
+     $_SDFF_PP0_                     9
+     $_XNOR_                       168
+     $_XOR_                        903
+

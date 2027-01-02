@@ -1,0 +1,6 @@
+$ sim/pgcard/mvcc_vis/run.sh
+Sat Jan  2 12:44:28 AM UTC 2027
+tuples=4000 results=4000 errors=0 cycles=4003 (throughput 1 tuple/clock, latency 1 clock)
+PASS
+- tb_mvcc_vis.sv:85: Verilog $finish
+exit=0

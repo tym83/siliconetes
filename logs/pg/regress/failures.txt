@@ -1,0 +1,133 @@
+failed statements by cause
+   355  syntax the card parser does not know
+        e.g. insert.sql:43: 'CREATE TABLE large_tuple_test (a int, b text) WITH (fillfactor = 10);'
+   321  feature not on the card
+        e.g. insert.sql:27: "insert into inserttest values(10, 20, '40'), (-1, 2, DEFAULT),\n    ((select 2), (select i from (valu"
+   274  cascade: table not created by an earlier unsupported statement
+        e.g. insert.sql:47: 'INSERT INTO large_tuple_test (select 1, NULL);'
+   112  different result rows (order without ORDER BY, state from earlier statements)
+        e.g. delete.sql:18: 'SELECT id, a, char_length(b) FROM delete_test;'
+    74  cascade: transaction aborted by an earlier unsupported statement
+        e.g. transactions.sql:12: 'INSERT INTO xacttest VALUES\n  (56, 7.8),\n  (100, 99.097),\n  (0, 0.09561),\n  (42, 324.78);'
+     8  card fails, PostgreSQL succeeds
+        e.g. delete.sql:8: "INSERT INTO delete_test (a, b) VALUES (50, repeat('x', 10000));"
+     8  PostgreSQL fails, card succeeds
+        e.g. int2.sql:31: 'SELECT * FROM INT2_TBL AS f(a, b);'
+     3  both fail, error text differs
+        e.g. delete.sql:16: 'DELETE FROM delete_test dt WHERE delete_test.a > 25;'
+
+features reported as not supported (statements)
+    68  SAVEPOINT
+    53  this CREATE statement
+    46  this DROP statement
+    40  function format()
+    31  function to_char()
+    22  ROLLBACK TO SAVEPOINT
+    10  multiple-column UPDATE
+     8  type "numeric"
+     6  UPDATE ... FROM
+     5  type "float8"
+     4  INSERT ... ON CONFLICT
+     3  array types
+     3  type "float4"
+     3  function quote_literal()
+     2  scalar subqueries
+     2  type int2vector
+     2  function float8()
+     2  function sillysrf()
+     2  function to_date()
+     1  type "regclass"
+     1  type "insert_pos_ints"
+     1  type "insert_nnarray"
+     1  type "insert_test_domain"
+     1  type "oid"
+     1  row constructors
+     1  UNION, INTERSECT and EXCEPT
+     1  SELECT FOR UPDATE/SHARE
+     1  function reverse()
+
+syntax the card parser rejects (statements)
+    74  CREATE ... stopped at "partition"
+        e.g. insert.sql:195: 'create table range_parted (\n\ta text,\n\tb int\n) partition by range (a, (b+0));'
+    36  (continuation) ... stopped at "AND"
+        e.g. transactions.sql:621: ''
+    30  ALTER ... stopped at "alter"
+        e.g. insert.sql:379: 'alter table mlparted11 drop a;'
+    20  INSERT ... stopped at "["
+        e.g. insert.sql:73: 'insert into inserttest (f2[1], f2[2]) values (1,2);'
+    19  INSERT ... stopped at "."
+        e.g. insert.sql:82: "insert into inserttest (f3.if1, f3.if2) values (1,array['foo']);"
+    15  CREATE ... stopped at "PARTITION"
+        e.g. update.sql:141: 'CREATE TABLE upsert_test (\n    a   INT PRIMARY KEY,\n    b   TEXT\n) PARTITION BY LIST (a);'
+    14  ALTER ... stopped at "ALTER"
+        e.g. insert.sql:44: 'ALTER TABLE large_tuple_test ALTER COLUMN b SET STORAGE plain;'
+    14  CREATE ... stopped at "$"
+        e.g. insert.sql:414: 'create function mlparted11_trig_fn()\nreturns trigger AS\n$$\nbegin\n  NEW.b := 4;\n  return NE'
+    14  :SHOW_DATA; ... stopped at "C"
+        e.g. update.sql:213: ':show_data;'
+    12  EXPLAIN ... stopped at "explain"
+        e.g. select.sql:196: "explain (costs off)\nselect * from onek2 where unique2 = 11 and stringu1 = 'ATAAAA';"
+    11  SET ... stopped at ";"
+        e.g. insert.sql:524: 'set role regress_insert_other_user;'
+    11  FETCH ... stopped at "FETCH"
+        e.g. transactions.sql:279: '\t\tFETCH 10 FROM c;'
+     8  SELECT ... stopped at "array"
+        e.g. text.sql:47: 'select concat(variadic array[1,2,3]);'
+     8  COMMIT ... stopped at "AND"
+        e.g. transactions.sql:455: 'COMMIT AND CHAIN;  -- TBLOCK_END'
+     7  RESET ... stopped at "AUTHORIZATION"
+        e.g. update.sql:356: 'RESET SESSION AUTHORIZATION;'
+     6  START ... stopped at ","
+        e.g. transactions.sql:449: 'START TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ WRITE, DEFERRABLE;'
+     5  GRANT ... stopped at "grant"
+        e.g. insert.sql:521: 'grant select (a) on key_desc_1 to regress_insert_other_user;'
+     5  REVOKE ... stopped at "revoke"
+        e.g. insert.sql:537: 'revoke all on key_desc from regress_insert_other_user;'
+     5  FETCH ... stopped at "fetch"
+        e.g. transactions.sql:385: 'fetch from foo;'
+     5  ROLLBACK ... stopped at "AND"
+        e.g. transactions.sql:509: 'ROLLBACK AND CHAIN;  -- TBLOCK_ABORT_PENDING'
+     4  DECLARE ... stopped at "DECLARE"
+        e.g. transactions.sql:277: '\tDECLARE c CURSOR FOR SELECT unique2 FROM tenk1 ORDER BY unique2;'
+     3  SELECT ... stopped at "NULL"
+        e.g. text.sql:49: "select concat_ws(',', variadic NULL::int[]);"
+     3  WITH ... stopped at "WITH"
+        e.g. update.sql:111: "WITH aaa AS (SELECT 1 AS a, 'Foo' AS b) INSERT INTO upsert_test\n  VALUES (1, 'Bar') ON CON"
+     2  CREATE ... stopped at "like"
+        e.g. insert.sql:378: 'create table mlparted11 (like mlparted1);'
+     2  WITH ... stopped at "with"
+        e.g. insert.sql:448: 'with ins (a, b, c) as\n  (insert into mlparted (b, a) select s.a, 1 from generate_series(2,'
+     2  SELECT ... stopped at "*"
+        e.g. select.sql:100: 'SELECT p.name, p.age FROM person* p;'
+     2  SELECT ... stopped at "left"
+        e.g. text.sql:39: "select i, left('ahoj', i), right('ahoj', i) from generate_series(-5, 5) t(i) order by i;"
+     2  DECLARE ... stopped at "declare"
+        e.g. transactions.sql:384: 'declare foo cursor for select * from trans_abc;'
+     2  EXPLAIN ... stopped at "EXPLAIN"
+        e.g. update.sql:99: 'EXPLAIN (VERBOSE, COSTS OFF)\nUPDATE update_test t\n  SET (a, b) = (SELECT b, a FROM update_'
+     2  CREATE ... stopped at "check"
+        e.g. update.sql:535: 'create table utr1 (a int check (a in (1)), q text, b text);'
+     1  CREATE ... stopped at "WITH"
+        e.g. insert.sql:43: 'CREATE TABLE large_tuple_test (a int, b text) WITH (fillfactor = 10);'
+     1  SELECT ... stopped at "TABLE"
+        e.g. int2.sql:33: 'SELECT * FROM (TABLE int2_tbl) AS s (a, b);'
+     1  SELECT ... stopped at "VALUES"
+        e.g. select.sql:149: 'SELECT * FROM nocols n, LATERAL (VALUES(n.*)) v;'
+     1  SELECT ... stopped at "10"
+        e.g. text.sql:53: "select concat_ws(',', variadic 10);"
+     1  SELECT ... stopped at "array_agg"
+        e.g. text.sql:99: "select format(string_agg('%s',','), variadic array_agg(i))\nfrom generate_series(1,200) g(i"
+     1  BEGIN ... stopped at "DEFERRABLE"
+        e.g. transactions.sql:49: 'BEGIN TRANSACTION DEFERRABLE;'
+     1  PREPARE ... stopped at "PREPARE"
+        e.g. transactions.sql:111: 'PREPARE test AS UPDATE writetest SET a = 0; -- ok'
+     1  EXECUTE ... stopped at "EXECUTE"
+        e.g. transactions.sql:112: 'EXECUTE test; -- fail'
+     1  CLOSE ... stopped at "CLOSE"
+        e.g. transactions.sql:284: '\tCLOSE c;'
+     1  UPDATE ... stopped at "*"
+        e.g. update.sql:48: 'UPDATE update_test SET a = v.* FROM (VALUES(100, 20)) AS v(i, j)\n  WHERE update_test.b = v'
+     1  GRANT ... stopped at "GRANT"
+        e.g. update.sql:346: 'GRANT ALL ON range_parted, mintab TO regress_range_parted_user;'
+     1  REVOKE ... stopped at "REVOKE"
+        e.g. update.sql:419: 'REVOKE ALL ON range_parted, mintab FROM regress_range_parted_user;'

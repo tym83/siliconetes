@@ -1,0 +1,44 @@
+[A] DROP TABLE IF EXISTS accounts;
+[A] NOTICE:  table "accounts" does not exist, skipping
+[A] CREATE TABLE accounts (id int4, balance int8, owner text);
+[A] INSERT INTO accounts VALUES (1, 100, 'alice'), (2, 50, 'bob');
+[A] SET siliconetes.scan_notice = on;
+                                        [B] SET siliconetes.scan_notice = on;
+                                        [B] SELECT * FROM accounts WHERE id = 1;
+                                        [B] NOTICE:  accounts: card scan: pages=1 tuples=2 terms=1 match=1 clog=2 slow=0 recheck=0 cycles: dma=1024 filter=40
+                                        [B]  id | balance | owner 
+                                        [B] ----+---------+-------
+                                        [B]   1 |     100 | alice
+                                        [B] (1 row)
+                                        [B] 
+[A] BEGIN;
+[A] UPDATE accounts SET balance = balance + 900 WHERE id = 1;
+[A] NOTICE:  accounts: card scan: pages=1 tuples=2 terms=1 match=1 clog=0 slow=0 recheck=0 cycles: dma=1024 filter=18
+[A] SELECT * FROM accounts WHERE id = 1;
+[A] NOTICE:  accounts: card scan: pages=1 tuples=3 terms=1 match=1 clog=0 slow=0 recheck=0 cycles: dma=1024 filter=25
+[A]  id | balance | owner 
+[A] ----+---------+-------
+[A]   1 |    1000 | alice
+[A] (1 row)
+[A] 
+                                        [B] SELECT * FROM accounts WHERE id = 1;
+                                        [B] NOTICE:  accounts: card scan: pages=1 tuples=3 terms=1 match=1 clog=0 slow=0 recheck=0 cycles: dma=1024 filter=25
+                                        [B]  id | balance | owner 
+                                        [B] ----+---------+-------
+                                        [B]   1 |     100 | alice
+                                        [B] (1 row)
+                                        [B] 
+[A] COMMIT;
+                                        [B] SELECT * FROM accounts WHERE id = 1;
+                                        [B] NOTICE:  accounts: card scan: pages=1 tuples=3 terms=1 match=1 clog=2 slow=0 recheck=0 cycles: dma=1024 filter=47
+                                        [B]  id | balance | owner 
+                                        [B] ----+---------+-------
+                                        [B]   1 |    1000 | alice
+                                        [B] (1 row)
+                                        [B] 
+                                        [B] SHOW siliconetes.card_stats;
+                                        [B]                                                    siliconetes.card_stats                                                    
+                                        [B] -----------------------------------------------------------------------------------------------------------------------------
+                                        [B]  cycles=1335719 dma=641846 scan=340923 crc=352950 pages=615 scans=12701 tuples=43085 wal_records=22163 wal_crc_cycles=352950
+                                        [B] (1 row)
+                                        [B] 

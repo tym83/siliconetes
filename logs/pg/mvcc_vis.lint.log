@@ -1,0 +1,3 @@
+$ verilator --lint-only -Wall --top-module mvcc_vis rtl/pgcard/mvcc_vis.sv
+Sat Jan  2 12:44:28 AM UTC 2027
+exit=0

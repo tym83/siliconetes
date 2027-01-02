@@ -1,0 +1,1664 @@
+{
+ "summary": {
+  "statements": 99,
+  "passed": 99,
+  "failed": 0,
+  "failed_unsupported_feature": 0
+ },
+ "items": [
+  {
+   "line": 8,
+   "sql": "SELECT 1 AS one;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " one ",
+    "-----",
+    "   1",
+    "(1 row)"
+   ],
+   "got": [
+    " one ",
+    "-----",
+    "   1",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 15,
+   "sql": "SELECT true AS true;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ],
+   "got": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 17,
+   "sql": "SELECT false AS false;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " false ",
+    "-------",
+    " f",
+    "(1 row)"
+   ],
+   "got": [
+    " false ",
+    "-------",
+    " f",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 19,
+   "sql": "SELECT bool 't' AS true;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ],
+   "got": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 21,
+   "sql": "SELECT bool '   f           ' AS false;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " false ",
+    "-------",
+    " f",
+    "(1 row)"
+   ],
+   "got": [
+    " false ",
+    "-------",
+    " f",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 23,
+   "sql": "SELECT bool 'true' AS true;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ],
+   "got": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 25,
+   "sql": "SELECT bool 'test' AS error;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  invalid input syntax for type boolean: \"test\"",
+    "LINE 1: SELECT bool 'test' AS error;",
+    "                    ^"
+   ],
+   "got": [
+    "ERROR:  invalid input syntax for type boolean: \"test\"",
+    "LINE 1: SELECT bool 'test' AS error;",
+    "                    ^"
+   ]
+  },
+  {
+   "line": 27,
+   "sql": "SELECT bool 'false' AS false;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " false ",
+    "-------",
+    " f",
+    "(1 row)"
+   ],
+   "got": [
+    " false ",
+    "-------",
+    " f",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 29,
+   "sql": "SELECT bool 'foo' AS error;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  invalid input syntax for type boolean: \"foo\"",
+    "LINE 1: SELECT bool 'foo' AS error;",
+    "                    ^"
+   ],
+   "got": [
+    "ERROR:  invalid input syntax for type boolean: \"foo\"",
+    "LINE 1: SELECT bool 'foo' AS error;",
+    "                    ^"
+   ]
+  },
+  {
+   "line": 31,
+   "sql": "SELECT bool 'y' AS true;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ],
+   "got": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 33,
+   "sql": "SELECT bool 'yes' AS true;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ],
+   "got": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 35,
+   "sql": "SELECT bool 'yeah' AS error;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  invalid input syntax for type boolean: \"yeah\"",
+    "LINE 1: SELECT bool 'yeah' AS error;",
+    "                    ^"
+   ],
+   "got": [
+    "ERROR:  invalid input syntax for type boolean: \"yeah\"",
+    "LINE 1: SELECT bool 'yeah' AS error;",
+    "                    ^"
+   ]
+  },
+  {
+   "line": 37,
+   "sql": "SELECT bool 'n' AS false;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " false ",
+    "-------",
+    " f",
+    "(1 row)"
+   ],
+   "got": [
+    " false ",
+    "-------",
+    " f",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 39,
+   "sql": "SELECT bool 'no' AS false;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " false ",
+    "-------",
+    " f",
+    "(1 row)"
+   ],
+   "got": [
+    " false ",
+    "-------",
+    " f",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 41,
+   "sql": "SELECT bool 'nay' AS error;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  invalid input syntax for type boolean: \"nay\"",
+    "LINE 1: SELECT bool 'nay' AS error;",
+    "                    ^"
+   ],
+   "got": [
+    "ERROR:  invalid input syntax for type boolean: \"nay\"",
+    "LINE 1: SELECT bool 'nay' AS error;",
+    "                    ^"
+   ]
+  },
+  {
+   "line": 43,
+   "sql": "SELECT bool 'on' AS true;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ],
+   "got": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 45,
+   "sql": "SELECT bool 'off' AS false;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " false ",
+    "-------",
+    " f",
+    "(1 row)"
+   ],
+   "got": [
+    " false ",
+    "-------",
+    " f",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 47,
+   "sql": "SELECT bool 'of' AS false;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " false ",
+    "-------",
+    " f",
+    "(1 row)"
+   ],
+   "got": [
+    " false ",
+    "-------",
+    " f",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 49,
+   "sql": "SELECT bool 'o' AS error;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  invalid input syntax for type boolean: \"o\"",
+    "LINE 1: SELECT bool 'o' AS error;",
+    "                    ^"
+   ],
+   "got": [
+    "ERROR:  invalid input syntax for type boolean: \"o\"",
+    "LINE 1: SELECT bool 'o' AS error;",
+    "                    ^"
+   ]
+  },
+  {
+   "line": 51,
+   "sql": "SELECT bool 'on_' AS error;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  invalid input syntax for type boolean: \"on_\"",
+    "LINE 1: SELECT bool 'on_' AS error;",
+    "                    ^"
+   ],
+   "got": [
+    "ERROR:  invalid input syntax for type boolean: \"on_\"",
+    "LINE 1: SELECT bool 'on_' AS error;",
+    "                    ^"
+   ]
+  },
+  {
+   "line": 53,
+   "sql": "SELECT bool 'off_' AS error;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  invalid input syntax for type boolean: \"off_\"",
+    "LINE 1: SELECT bool 'off_' AS error;",
+    "                    ^"
+   ],
+   "got": [
+    "ERROR:  invalid input syntax for type boolean: \"off_\"",
+    "LINE 1: SELECT bool 'off_' AS error;",
+    "                    ^"
+   ]
+  },
+  {
+   "line": 55,
+   "sql": "SELECT bool '1' AS true;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ],
+   "got": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 57,
+   "sql": "SELECT bool '11' AS error;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  invalid input syntax for type boolean: \"11\"",
+    "LINE 1: SELECT bool '11' AS error;",
+    "                    ^"
+   ],
+   "got": [
+    "ERROR:  invalid input syntax for type boolean: \"11\"",
+    "LINE 1: SELECT bool '11' AS error;",
+    "                    ^"
+   ]
+  },
+  {
+   "line": 59,
+   "sql": "SELECT bool '0' AS false;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " false ",
+    "-------",
+    " f",
+    "(1 row)"
+   ],
+   "got": [
+    " false ",
+    "-------",
+    " f",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 61,
+   "sql": "SELECT bool '000' AS error;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  invalid input syntax for type boolean: \"000\"",
+    "LINE 1: SELECT bool '000' AS error;",
+    "                    ^"
+   ],
+   "got": [
+    "ERROR:  invalid input syntax for type boolean: \"000\"",
+    "LINE 1: SELECT bool '000' AS error;",
+    "                    ^"
+   ]
+  },
+  {
+   "line": 63,
+   "sql": "SELECT bool '' AS error;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  invalid input syntax for type boolean: \"\"",
+    "LINE 1: SELECT bool '' AS error;",
+    "                    ^"
+   ],
+   "got": [
+    "ERROR:  invalid input syntax for type boolean: \"\"",
+    "LINE 1: SELECT bool '' AS error;",
+    "                    ^"
+   ]
+  },
+  {
+   "line": 66,
+   "sql": "SELECT pg_input_is_valid('true', 'bool');",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " pg_input_is_valid ",
+    "-------------------",
+    " t",
+    "(1 row)"
+   ],
+   "got": [
+    " pg_input_is_valid ",
+    "-------------------",
+    " t",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 67,
+   "sql": "SELECT pg_input_is_valid('asdf', 'bool');",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " pg_input_is_valid ",
+    "-------------------",
+    " f",
+    "(1 row)"
+   ],
+   "got": [
+    " pg_input_is_valid ",
+    "-------------------",
+    " f",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 68,
+   "sql": "SELECT * FROM pg_input_error_info('junk', 'bool');",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "                    message                    | detail | hint | sql_error_code ",
+    "-----------------------------------------------+--------+------+----------------",
+    " invalid input syntax for type boolean: \"junk\" |        |      | 22P02",
+    "(1 row)"
+   ],
+   "got": [
+    "                    message                    | detail | hint | sql_error_code ",
+    "-----------------------------------------------+--------+------+----------------",
+    " invalid input syntax for type boolean: \"junk\" |        |      | 22P02",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 72,
+   "sql": "SELECT bool 't' or bool 'f' AS true;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ],
+   "got": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 74,
+   "sql": "SELECT bool 't' and bool 'f' AS false;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " false ",
+    "-------",
+    " f",
+    "(1 row)"
+   ],
+   "got": [
+    " false ",
+    "-------",
+    " f",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 76,
+   "sql": "SELECT not bool 'f' AS true;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ],
+   "got": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 78,
+   "sql": "SELECT bool 't' = bool 'f' AS false;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " false ",
+    "-------",
+    " f",
+    "(1 row)"
+   ],
+   "got": [
+    " false ",
+    "-------",
+    " f",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 80,
+   "sql": "SELECT bool 't' <> bool 'f' AS true;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ],
+   "got": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 82,
+   "sql": "SELECT bool 't' > bool 'f' AS true;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ],
+   "got": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 84,
+   "sql": "SELECT bool 't' >= bool 'f' AS true;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ],
+   "got": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 86,
+   "sql": "SELECT bool 'f' < bool 't' AS true;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ],
+   "got": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 88,
+   "sql": "SELECT bool 'f' <= bool 't' AS true;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ],
+   "got": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 91,
+   "sql": "SELECT 'TrUe'::text::boolean AS true, 'fAlse'::text::boolean AS false;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " true | false ",
+    "------+-------",
+    " t    | f",
+    "(1 row)"
+   ],
+   "got": [
+    " true | false ",
+    "------+-------",
+    " t    | f",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 93,
+   "sql": "SELECT '    true   '::text::boolean AS true,\n       '     FALSE'::text::boolean AS false;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " true | false ",
+    "------+-------",
+    " t    | f",
+    "(1 row)"
+   ],
+   "got": [
+    " true | false ",
+    "------+-------",
+    " t    | f",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 94,
+   "sql": "SELECT true::boolean::text AS true, false::boolean::text AS false;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " true | false ",
+    "------+-------",
+    " true | false",
+    "(1 row)"
+   ],
+   "got": [
+    " true | false ",
+    "------+-------",
+    " true | false",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 96,
+   "sql": "SELECT '  tru e '::text::boolean AS invalid;    -- error",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  invalid input syntax for type boolean: \"  tru e \""
+   ],
+   "got": [
+    "ERROR:  invalid input syntax for type boolean: \"  tru e \""
+   ]
+  },
+  {
+   "line": 97,
+   "sql": "SELECT ''::text::boolean AS invalid;            -- error",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  invalid input syntax for type boolean: \"\""
+   ],
+   "got": [
+    "ERROR:  invalid input syntax for type boolean: \"\""
+   ]
+  },
+  {
+   "line": 99,
+   "sql": "CREATE TABLE BOOLTBL1 (f1 bool);",
+   "ok": true,
+   "unsupported": false,
+   "expected": [],
+   "got": []
+  },
+  {
+   "line": 101,
+   "sql": "INSERT INTO BOOLTBL1 (f1) VALUES (bool 't');",
+   "ok": true,
+   "unsupported": false,
+   "expected": [],
+   "got": []
+  },
+  {
+   "line": 103,
+   "sql": "INSERT INTO BOOLTBL1 (f1) VALUES (bool 'True');",
+   "ok": true,
+   "unsupported": false,
+   "expected": [],
+   "got": []
+  },
+  {
+   "line": 105,
+   "sql": "INSERT INTO BOOLTBL1 (f1) VALUES (bool 'true');",
+   "ok": true,
+   "unsupported": false,
+   "expected": [],
+   "got": []
+  },
+  {
+   "line": 109,
+   "sql": "SELECT BOOLTBL1.* FROM BOOLTBL1;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " f1 ",
+    "----",
+    " t",
+    " t",
+    " t",
+    "(3 rows)"
+   ],
+   "got": [
+    " f1 ",
+    "----",
+    " t",
+    " t",
+    " t",
+    "(3 rows)"
+   ]
+  },
+  {
+   "line": 114,
+   "sql": "SELECT BOOLTBL1.*\n   FROM BOOLTBL1\n   WHERE f1 = bool 'true';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " f1 ",
+    "----",
+    " t",
+    " t",
+    " t",
+    "(3 rows)"
+   ],
+   "got": [
+    " f1 ",
+    "----",
+    " t",
+    " t",
+    " t",
+    "(3 rows)"
+   ]
+  },
+  {
+   "line": 119,
+   "sql": "SELECT BOOLTBL1.*\n   FROM BOOLTBL1\n   WHERE f1 <> bool 'false';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " f1 ",
+    "----",
+    " t",
+    " t",
+    " t",
+    "(3 rows)"
+   ],
+   "got": [
+    " f1 ",
+    "----",
+    " t",
+    " t",
+    " t",
+    "(3 rows)"
+   ]
+  },
+  {
+   "line": 123,
+   "sql": "SELECT BOOLTBL1.*\n   FROM BOOLTBL1\n   WHERE booleq(bool 'false', f1);",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " f1 ",
+    "----",
+    "(0 rows)"
+   ],
+   "got": [
+    " f1 ",
+    "----",
+    "(0 rows)"
+   ]
+  },
+  {
+   "line": 125,
+   "sql": "INSERT INTO BOOLTBL1 (f1) VALUES (bool 'f');",
+   "ok": true,
+   "unsupported": false,
+   "expected": [],
+   "got": []
+  },
+  {
+   "line": 129,
+   "sql": "SELECT BOOLTBL1.*\n   FROM BOOLTBL1\n   WHERE f1 = bool 'false';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " f1 ",
+    "----",
+    " f",
+    "(1 row)"
+   ],
+   "got": [
+    " f1 ",
+    "----",
+    " f",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 132,
+   "sql": "CREATE TABLE BOOLTBL2 (f1 bool);",
+   "ok": true,
+   "unsupported": false,
+   "expected": [],
+   "got": []
+  },
+  {
+   "line": 134,
+   "sql": "INSERT INTO BOOLTBL2 (f1) VALUES (bool 'f');",
+   "ok": true,
+   "unsupported": false,
+   "expected": [],
+   "got": []
+  },
+  {
+   "line": 136,
+   "sql": "INSERT INTO BOOLTBL2 (f1) VALUES (bool 'false');",
+   "ok": true,
+   "unsupported": false,
+   "expected": [],
+   "got": []
+  },
+  {
+   "line": 138,
+   "sql": "INSERT INTO BOOLTBL2 (f1) VALUES (bool 'False');",
+   "ok": true,
+   "unsupported": false,
+   "expected": [],
+   "got": []
+  },
+  {
+   "line": 140,
+   "sql": "INSERT INTO BOOLTBL2 (f1) VALUES (bool 'FALSE');",
+   "ok": true,
+   "unsupported": false,
+   "expected": [],
+   "got": []
+  },
+  {
+   "line": 145,
+   "sql": "INSERT INTO BOOLTBL2 (f1)\n   VALUES (bool 'XXX');",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  invalid input syntax for type boolean: \"XXX\"",
+    "LINE 2:    VALUES (bool 'XXX');",
+    "                        ^"
+   ],
+   "got": [
+    "ERROR:  invalid input syntax for type boolean: \"XXX\"",
+    "LINE 2:    VALUES (bool 'XXX');",
+    "                        ^"
+   ]
+  },
+  {
+   "line": 148,
+   "sql": "SELECT BOOLTBL2.* FROM BOOLTBL2;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " f1 ",
+    "----",
+    " f",
+    " f",
+    " f",
+    " f",
+    "(4 rows)"
+   ],
+   "got": [
+    " f1 ",
+    "----",
+    " f",
+    " f",
+    " f",
+    " f",
+    "(4 rows)"
+   ]
+  },
+  {
+   "line": 153,
+   "sql": "SELECT BOOLTBL1.*, BOOLTBL2.*\n   FROM BOOLTBL1, BOOLTBL2\n   WHERE BOOLTBL2.f1 <> BOOLTBL1.f1;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " f1 | f1 ",
+    "----+----",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    "(12 rows)"
+   ],
+   "got": [
+    " f1 | f1 ",
+    "----+----",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    "(12 rows)"
+   ]
+  },
+  {
+   "line": 158,
+   "sql": "SELECT BOOLTBL1.*, BOOLTBL2.*\n   FROM BOOLTBL1, BOOLTBL2\n   WHERE boolne(BOOLTBL2.f1,BOOLTBL1.f1);",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " f1 | f1 ",
+    "----+----",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    "(12 rows)"
+   ],
+   "got": [
+    " f1 | f1 ",
+    "----+----",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    "(12 rows)"
+   ]
+  },
+  {
+   "line": 163,
+   "sql": "SELECT BOOLTBL1.*, BOOLTBL2.*\n   FROM BOOLTBL1, BOOLTBL2\n   WHERE BOOLTBL2.f1 = BOOLTBL1.f1 and BOOLTBL1.f1 = bool 'false';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " f1 | f1 ",
+    "----+----",
+    " f  | f",
+    " f  | f",
+    " f  | f",
+    " f  | f",
+    "(4 rows)"
+   ],
+   "got": [
+    " f1 | f1 ",
+    "----+----",
+    " f  | f",
+    " f  | f",
+    " f  | f",
+    " f  | f",
+    "(4 rows)"
+   ]
+  },
+  {
+   "line": 169,
+   "sql": "SELECT BOOLTBL1.*, BOOLTBL2.*\n   FROM BOOLTBL1, BOOLTBL2\n   WHERE BOOLTBL2.f1 = BOOLTBL1.f1 or BOOLTBL1.f1 = bool 'true'\n   ORDER BY BOOLTBL1.f1, BOOLTBL2.f1;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " f1 | f1 ",
+    "----+----",
+    " f  | f",
+    " f  | f",
+    " f  | f",
+    " f  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    "(16 rows)"
+   ],
+   "got": [
+    " f1 | f1 ",
+    "----+----",
+    " f  | f",
+    " f  | f",
+    " f  | f",
+    " f  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    " t  | f",
+    "(16 rows)"
+   ]
+  },
+  {
+   "line": 179,
+   "sql": "SELECT f1\n   FROM BOOLTBL1\n   WHERE f1 IS TRUE;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " f1 ",
+    "----",
+    " t",
+    " t",
+    " t",
+    "(3 rows)"
+   ],
+   "got": [
+    " f1 ",
+    "----",
+    " t",
+    " t",
+    " t",
+    "(3 rows)"
+   ]
+  },
+  {
+   "line": 183,
+   "sql": "SELECT f1\n   FROM BOOLTBL1\n   WHERE f1 IS NOT FALSE;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " f1 ",
+    "----",
+    " t",
+    " t",
+    " t",
+    "(3 rows)"
+   ],
+   "got": [
+    " f1 ",
+    "----",
+    " t",
+    " t",
+    " t",
+    "(3 rows)"
+   ]
+  },
+  {
+   "line": 187,
+   "sql": "SELECT f1\n   FROM BOOLTBL1\n   WHERE f1 IS FALSE;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " f1 ",
+    "----",
+    " f",
+    "(1 row)"
+   ],
+   "got": [
+    " f1 ",
+    "----",
+    " f",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 191,
+   "sql": "SELECT f1\n   FROM BOOLTBL1\n   WHERE f1 IS NOT TRUE;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " f1 ",
+    "----",
+    " f",
+    "(1 row)"
+   ],
+   "got": [
+    " f1 ",
+    "----",
+    " f",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 195,
+   "sql": "SELECT f1\n   FROM BOOLTBL2\n   WHERE f1 IS TRUE;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " f1 ",
+    "----",
+    "(0 rows)"
+   ],
+   "got": [
+    " f1 ",
+    "----",
+    "(0 rows)"
+   ]
+  },
+  {
+   "line": 199,
+   "sql": "SELECT f1\n   FROM BOOLTBL2\n   WHERE f1 IS NOT FALSE;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " f1 ",
+    "----",
+    "(0 rows)"
+   ],
+   "got": [
+    " f1 ",
+    "----",
+    "(0 rows)"
+   ]
+  },
+  {
+   "line": 203,
+   "sql": "SELECT f1\n   FROM BOOLTBL2\n   WHERE f1 IS FALSE;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " f1 ",
+    "----",
+    " f",
+    " f",
+    " f",
+    " f",
+    "(4 rows)"
+   ],
+   "got": [
+    " f1 ",
+    "----",
+    " f",
+    " f",
+    " f",
+    " f",
+    "(4 rows)"
+   ]
+  },
+  {
+   "line": 207,
+   "sql": "SELECT f1\n   FROM BOOLTBL2\n   WHERE f1 IS NOT TRUE;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " f1 ",
+    "----",
+    " f",
+    " f",
+    " f",
+    " f",
+    "(4 rows)"
+   ],
+   "got": [
+    " f1 ",
+    "----",
+    " f",
+    " f",
+    " f",
+    " f",
+    "(4 rows)"
+   ]
+  },
+  {
+   "line": 212,
+   "sql": "CREATE TABLE BOOLTBL3 (d text, b bool, o int);",
+   "ok": true,
+   "unsupported": false,
+   "expected": [],
+   "got": []
+  },
+  {
+   "line": 213,
+   "sql": "INSERT INTO BOOLTBL3 (d, b, o) VALUES ('true', true, 1);",
+   "ok": true,
+   "unsupported": false,
+   "expected": [],
+   "got": []
+  },
+  {
+   "line": 214,
+   "sql": "INSERT INTO BOOLTBL3 (d, b, o) VALUES ('false', false, 2);",
+   "ok": true,
+   "unsupported": false,
+   "expected": [],
+   "got": []
+  },
+  {
+   "line": 215,
+   "sql": "INSERT INTO BOOLTBL3 (d, b, o) VALUES ('null', null, 3);",
+   "ok": true,
+   "unsupported": false,
+   "expected": [],
+   "got": []
+  },
+  {
+   "line": 225,
+   "sql": "SELECT\n    d,\n    b IS TRUE AS istrue,\n    b IS NOT TRUE AS isnottrue,\n    b IS FALSE AS isfalse,\n    b IS NOT FALSE AS isnotfalse,\n    b IS UNKNOWN AS isunknown,\n    b IS NOT UNKNOWN AS isnotunknown\nFROM booltbl3 ORDER BY o;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "   d   | istrue | isnottrue | isfalse | isnotfalse | isunknown | isnotunknown ",
+    "-------+--------+-----------+---------+------------+-----------+--------------",
+    " true  | t      | f         | f       | t          | f         | t",
+    " false | f      | t         | t       | f          | f         | t",
+    " null  | f      | t         | f       | t          | t         | f",
+    "(3 rows)"
+   ],
+   "got": [
+    "   d   | istrue | isnottrue | isfalse | isnotfalse | isunknown | isnotunknown ",
+    "-------+--------+-----------+---------+------------+-----------+--------------",
+    " true  | t      | f         | f       | t          | f         | t",
+    " false | f      | t         | t       | f          | f         | t",
+    " null  | f      | t         | f       | t          | t         | f",
+    "(3 rows)"
+   ]
+  },
+  {
+   "line": 231,
+   "sql": "CREATE TABLE booltbl4(isfalse bool, istrue bool, isnul bool);",
+   "ok": true,
+   "unsupported": false,
+   "expected": [],
+   "got": []
+  },
+  {
+   "line": 232,
+   "sql": "INSERT INTO booltbl4 VALUES (false, true, null);",
+   "ok": true,
+   "unsupported": false,
+   "expected": [],
+   "got": []
+  },
+  {
+   "line": 233,
+   "sql": "\\pset null '(null)'",
+   "ok": true,
+   "unsupported": false,
+   "expected": [],
+   "got": []
+  },
+  {
+   "line": 237,
+   "sql": "SELECT istrue AND isnul AND istrue FROM booltbl4;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " ?column? ",
+    "----------",
+    " (null)",
+    "(1 row)"
+   ],
+   "got": [
+    " ?column? ",
+    "----------",
+    " (null)",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 238,
+   "sql": "SELECT istrue AND istrue AND isnul FROM booltbl4;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " ?column? ",
+    "----------",
+    " (null)",
+    "(1 row)"
+   ],
+   "got": [
+    " ?column? ",
+    "----------",
+    " (null)",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 239,
+   "sql": "SELECT isnul AND istrue AND istrue FROM booltbl4;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " ?column? ",
+    "----------",
+    " (null)",
+    "(1 row)"
+   ],
+   "got": [
+    " ?column? ",
+    "----------",
+    " (null)",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 240,
+   "sql": "SELECT isfalse AND isnul AND istrue FROM booltbl4;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " ?column? ",
+    "----------",
+    " f",
+    "(1 row)"
+   ],
+   "got": [
+    " ?column? ",
+    "----------",
+    " f",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 241,
+   "sql": "SELECT istrue AND isfalse AND isnul FROM booltbl4;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " ?column? ",
+    "----------",
+    " f",
+    "(1 row)"
+   ],
+   "got": [
+    " ?column? ",
+    "----------",
+    " f",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 242,
+   "sql": "SELECT isnul AND istrue AND isfalse FROM booltbl4;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " ?column? ",
+    "----------",
+    " f",
+    "(1 row)"
+   ],
+   "got": [
+    " ?column? ",
+    "----------",
+    " f",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 246,
+   "sql": "SELECT isfalse OR isnul OR isfalse FROM booltbl4;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " ?column? ",
+    "----------",
+    " (null)",
+    "(1 row)"
+   ],
+   "got": [
+    " ?column? ",
+    "----------",
+    " (null)",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 247,
+   "sql": "SELECT isfalse OR isfalse OR isnul FROM booltbl4;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " ?column? ",
+    "----------",
+    " (null)",
+    "(1 row)"
+   ],
+   "got": [
+    " ?column? ",
+    "----------",
+    " (null)",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 248,
+   "sql": "SELECT isnul OR isfalse OR isfalse FROM booltbl4;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " ?column? ",
+    "----------",
+    " (null)",
+    "(1 row)"
+   ],
+   "got": [
+    " ?column? ",
+    "----------",
+    " (null)",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 249,
+   "sql": "SELECT isfalse OR isnul OR istrue FROM booltbl4;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " ?column? ",
+    "----------",
+    " t",
+    "(1 row)"
+   ],
+   "got": [
+    " ?column? ",
+    "----------",
+    " t",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 250,
+   "sql": "SELECT istrue OR isfalse OR isnul FROM booltbl4;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " ?column? ",
+    "----------",
+    " t",
+    "(1 row)"
+   ],
+   "got": [
+    " ?column? ",
+    "----------",
+    " t",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 251,
+   "sql": "SELECT isnul OR istrue OR isfalse FROM booltbl4;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " ?column? ",
+    "----------",
+    " t",
+    "(1 row)"
+   ],
+   "got": [
+    " ?column? ",
+    "----------",
+    " t",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 254,
+   "sql": "SELECT 0::boolean;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " bool ",
+    "------",
+    " f",
+    "(1 row)"
+   ],
+   "got": [
+    " bool ",
+    "------",
+    " f",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 255,
+   "sql": "SELECT 1::boolean;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " bool ",
+    "------",
+    " t",
+    "(1 row)"
+   ],
+   "got": [
+    " bool ",
+    "------",
+    " t",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 256,
+   "sql": "SELECT 2::boolean;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " bool ",
+    "------",
+    " t",
+    "(1 row)"
+   ],
+   "got": [
+    " bool ",
+    "------",
+    " t",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 266,
+   "sql": "DROP TABLE  BOOLTBL1;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [],
+   "got": []
+  },
+  {
+   "line": 268,
+   "sql": "DROP TABLE  BOOLTBL2;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [],
+   "got": []
+  },
+  {
+   "line": 270,
+   "sql": "DROP TABLE  BOOLTBL3;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [],
+   "got": []
+  },
+  {
+   "line": 272,
+   "sql": "DROP TABLE  BOOLTBL4;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [],
+   "got": []
+  }
+ ]
+}

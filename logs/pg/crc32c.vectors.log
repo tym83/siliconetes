@@ -1,0 +1,4 @@
+$ python3 sim/pgcard/crc32c/gen_vectors.py
+Sat Jan  2 12:44:26 AM UTC 2027
+messages=105 bytes=56181 beats=7926 check("123456789")=e3069283
+exit=0

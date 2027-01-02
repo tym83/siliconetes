@@ -1,0 +1,122 @@
+{
+ "summary": {
+  "statements": 10,
+  "passed": 7,
+  "failed": 3,
+  "failed_unsupported_feature": 0
+ },
+ "items": [
+  {
+   "line": 5,
+   "sql": "CREATE TABLE delete_test (\n    id SERIAL PRIMARY KEY,\n    a INT,\n    b text\n);",
+   "ok": true,
+   "unsupported": false,
+   "expected": [],
+   "got": []
+  },
+  {
+   "line": 7,
+   "sql": "INSERT INTO delete_test (a) VALUES (10);",
+   "ok": true,
+   "unsupported": false,
+   "expected": [],
+   "got": []
+  },
+  {
+   "line": 8,
+   "sql": "INSERT INTO delete_test (a, b) VALUES (50, repeat('x', 10000));",
+   "ok": false,
+   "unsupported": false,
+   "expected": [],
+   "got": [
+    "ERROR:  row is too big: size 10036, maximum size 8160"
+   ]
+  },
+  {
+   "line": 9,
+   "sql": "INSERT INTO delete_test (a) VALUES (100);",
+   "ok": true,
+   "unsupported": false,
+   "expected": [],
+   "got": []
+  },
+  {
+   "line": 12,
+   "sql": "DELETE FROM delete_test AS dt WHERE dt.a > 75;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [],
+   "got": []
+  },
+  {
+   "line": 16,
+   "sql": "DELETE FROM delete_test dt WHERE delete_test.a > 25;",
+   "ok": false,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  invalid reference to FROM-clause entry for table \"delete_test\"",
+    "LINE 1: DELETE FROM delete_test dt WHERE delete_test.a > 25;",
+    "                                         ^",
+    "HINT:  Perhaps you meant to reference the table alias \"dt\"."
+   ],
+   "got": [
+    "ERROR:  missing FROM-clause entry for table \"delete_test\"",
+    "LINE 1: DELETE FROM delete_test dt WHERE delete_test.a > 25;",
+    "                                         ^"
+   ]
+  },
+  {
+   "line": 18,
+   "sql": "SELECT id, a, char_length(b) FROM delete_test;",
+   "ok": false,
+   "unsupported": false,
+   "expected": [
+    " id | a  | char_length ",
+    "----+----+-------------",
+    "  1 | 10 |            ",
+    "  2 | 50 |       10000",
+    "(2 rows)"
+   ],
+   "got": [
+    " id | a  | char_length ",
+    "----+----+-------------",
+    "  1 | 10 |            ",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 21,
+   "sql": "DELETE FROM delete_test WHERE a > 25;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [],
+   "got": []
+  },
+  {
+   "line": 23,
+   "sql": "SELECT id, a, char_length(b) FROM delete_test;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " id | a  | char_length ",
+    "----+----+-------------",
+    "  1 | 10 |            ",
+    "(1 row)"
+   ],
+   "got": [
+    " id | a  | char_length ",
+    "----+----+-------------",
+    "  1 | 10 |            ",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 25,
+   "sql": "DROP TABLE delete_test;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [],
+   "got": []
+  }
+ ]
+}

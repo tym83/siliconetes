@@ -1,0 +1,14 @@
+postgres source: REL_19_0 5c839a2a08b9b87a349be97371fac6c5a2873b10
+psql: psql (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)
+test           statements   passed   failed  unsupported
+boolean                99       99        0            0
+int2                   76       69        7            4
+int4                  101       92        9            9
+int8                  174      141       33           32
+text                   74       12       62           47
+select                 91       53       38           14
+insert                403       31      372           32
+update                289       26      263           82
+delete                 10        7        3            0
+transactions          517      149      368          101
+TOTAL                1834      679     1155          321

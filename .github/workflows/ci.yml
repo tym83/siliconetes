@@ -37,6 +37,7 @@ jobs:
           make -C emu/boot
           make -C emu/gitops
           make -C emu/netcard
+          make -C emu/pgcard
           GOFLAGS=-mod=mod go build -o bin/siliconetes ./cmd/siliconetes
           GOFLAGS=-mod=mod go vet ./pkg/... ./cmd/... ./hack/...
           GOFLAGS=-mod=mod go test ./pkg/lms ./pkg/gitops ./pkg/netcard
