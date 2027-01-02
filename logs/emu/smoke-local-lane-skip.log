@@ -1,0 +1,23 @@
+Sat Jan  2 01:51:58 AM UTC 2027
+### bin/siliconetes --journal "" (current main: lane skip, occupancy register, signed boot); hack/smoke; /stats
+ok:   create /registry/pods/default/nginx rev=2
+ok:   second create fails (key exists)
+ok:   update with matching resourceVersion 2
+ok:   update with stale resourceVersion 2 is rejected
+ok:   get returns v2 mod=3 create=2
+ok:   historical get at rev 2 returns v1
+ok:   prefix list returns 6 pods (got 6)
+ok:   list is sorted by key
+ok:   paged list: 2 items, more=true, count=6
+ok:   count only = 6
+ok:   delete with matching revision
+ok:   deleted key is gone
+ok:   watch delivered 8 events: [PUT /registry/pods/default/nginx PUT /registry/pods/default/nginx PUT /registry/pods/kube-system/p0 PUT /registry/pods/kube-system/p1 PUT /registry/pods/kube-system/p2 PUT /registry/pods/kube-system/p3 PUT /registry/pods/kube-system/p4 DELETE /registry/pods/default/nginx prev=v2]
+ok:   watch from revision 2 replays 3 events for the key
+ok:   compact to 10
+{"level":"warn","ts":"2027-01-02T02:52:02.158395+0100","logger":"etcd-client","caller":"v3@v3.6.4/retry_interceptor.go:65","msg":"retrying of unary invoker failed","target":"etcd-endpoints://0x39f6e4d08b40/127.0.0.1:23797","method":"/etcdserverpb.KV/Range","attempt":0,"error":"rpc error: code = OutOfRange desc = etcdserver: mvcc: required revision has been compacted"}
+ok:   read below compaction fails: etcdserver: mvcc: required revision has been compacted
+ok:   live data survives compaction (5 pods)
+SMOKE PASS
+{"chip":{"Cycles":9232,"SRAMReads":393,"SRAMWrites":42,"DRAMReads":504,"DRAMWrites":100,"DMAWords":383,"Commands":29,"CurRev":10,"CompactRev":10,"SlotsUsed":7,"KeysUsed":7},"chip_seconds":0.00018464,"clock_mhz":50,"ops":{"compact":{"n":1,"avg_cycles":1108,"MinCycles":1108,"MaxCycles":1108,"avg_us":22.16},"create":{"n":9,"avg_cycles":184.55555555555554,"MinCycles":164,"MaxCycles":193,"avg_us":3.691111111111111},"delete":{"n":1,"avg_cycles":271,"MinCycles":271,"MaxCycles":271,"avg_us":5.42},"get":{"n":5,"avg_cycles":176.2,"MinCycles":146,"MaxCycles":243,"avg_us":3.5239999999999996},"hist":{"n":1,"avg_cycles":1040,"MinCycles":1040,"MaxCycles":1040,"avg_us":20.8},"scan":{"n":6,"avg_cycles":630.5,"MinCycles":107,"MaxCycles":758,"avg_us":12.61},"sub":{"n":4,"avg_cycles":12,"MinCycles":6,"MaxCycles":22,"avg_us":0.24},"update":{"n":2,"avg_cycles":217.5,"MinCycles":164,"MaxCycles":271,"avg_us":4.35}},"watch_slow_path":0}
+
