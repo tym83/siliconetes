@@ -1,0 +1,49 @@
+Warning: No PCF file specified; IO pins will be placed automatically
+
+Info: Packing constants..
+Info: Packing IOs..
+Info: Packing LUT-FFs..
+Info:     3727 LCs used as LUT4 only
+Info:      258 LCs used as LUT4 and DFF
+Info: Packing non-LUT FFs..
+Info:     2721 LCs used as DFF only
+Info: Packing carries..
+Info:        2 LCs used as CARRY only
+Info: Packing indirect carry+LUT pairs...
+Info:        1 LUTs merged into carry LCs
+Info: Packing RAMs..
+Info: Placing PLLs..
+Info: Packing special functions..
+Info: Packing PLLs..
+Info: Promoting globals..
+Info: promoting clk$SB_IO_IN (fanout 2979)
+Info: promoting ish[0] [reset] (fanout 161)
+Info: promoting dut.wr_en_SB_LUT4_I1_O_SB_LUT4_I3_O[1] [reset] (fanout 81)
+Info: promoting dut.wr_en_SB_LUT4_I1_1_O_SB_LUT4_I3_I2_SB_LUT4_I1_2_I2_SB_LUT4_I1_O[1] [reset] (fanout 81)
+Info: promoting dut.wr_en_SB_LUT4_I1_1_O_SB_LUT4_I3_I2_SB_LUT4_I1_1_I2_SB_LUT4_I1_I2_SB_LUT4_I2_1_O[1] [reset] (fanout 81)
+Info: promoting dut.act_ready_SB_LUT4_I2_O_SB_LUT4_I1_O_SB_LUT4_I3_1_O [cen] (fanout 84)
+Info: promoting dut.d_vld[0]_SB_DFFESR_Q_E [cen] (fanout 81)
+Info: promoting dut.d_vld[10]_SB_DFFESR_Q_E [cen] (fanout 81)
+Info: Constraining chains...
+Info:        3 LCs used to legalise carry chains.
+Info: Checksum: 0x9cef29cc
+
+Info: Device utilisation:
+Info: 	         ICESTORM_LC:    6712/   5280   127%
+Info: 	        ICESTORM_RAM:       0/     30     0%
+Info: 	               SB_IO:       4/     39    10%
+Info: 	               SB_GB:       8/      8   100%
+Info: 	        ICESTORM_PLL:       0/      1     0%
+Info: 	         SB_WARMBOOT:       0/      1     0%
+Info: 	        ICESTORM_DSP:       0/      8     0%
+Info: 	      ICESTORM_HFOSC:       0/      1     0%
+Info: 	      ICESTORM_LFOSC:       0/      1     0%
+Info: 	              SB_I2C:       0/      2     0%
+Info: 	              SB_SPI:       0/      2     0%
+Info: 	              IO_I3C:       0/      2     0%
+Info: 	         SB_LEDDA_IP:       0/      1     0%
+Info: 	         SB_RGBA_DRV:       0/      1     0%
+Info: 	      ICESTORM_SPRAM:       0/      4     0%
+Info: 	      SB_FILTER_50NS:       0/      2     0%
+ERROR: Attempting to place 6712 cells of category 'ICESTORM_LC', but only 5280 available in device.
+1 warning, 1 error

@@ -1,0 +1,10 @@
+{
+    "json_h": "/work/runs/ose/runs/r1/01-yosys-jsonheader/ose_top.h.json",
+    "nl": "/work/runs/ose/runs/r1/02-yosys-synthesis/ose_top.nl.v",
+    "metrics": {
+        "design__instance__count": 24663,
+        "design__instance__area": 177579.0624,
+        "design__instance_unmapped__count": 0,
+        "synthesis__check_error__count": 0
+    }
+}

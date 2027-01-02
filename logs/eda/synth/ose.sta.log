@@ -1,0 +1,264 @@
+OpenROAD lln-26.4.post6 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0227] LEF file: /work/pdk/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef, created 14 layers, 25 vias
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /work/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef at line 2.
+
+[INFO ODB-0227] LEF file: /work/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef, created 437 library cells
+netlist only, no buffering:
+clk period_min = 22.84 fmax = 43.79
+[INFO ORD-0030] Using 4 thread(s).
+[INFO IFP-0107] Defining die area using utilization: 40.00% and aspect ratio: 1.
+[WARNING IFP-0028] Core area lower left (10.000, 10.000) snapped to (10.120, 10.880).
+[INFO IFP-0001] Added 223 rows of 1325 site unithd.
+[INFO IFP-0100] Die BBox:  (  0.000  0.000 ) ( 630.030 630.030 ) um
+[INFO IFP-0101] Core BBox: ( 10.120 10.880 ) ( 619.620 617.440 ) um
+[INFO IFP-0102] Core area:                       369698.320 um^2
+[INFO IFP-0103] Total instances area:            148855.264 um^2
+[INFO IFP-0104] Effective utilization:                0.403
+[INFO IFP-0105] Number of instances:                  19754
+Found 0 macro blocks.
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0001] Number of available slots 2284
+[INFO PPL-0002] Number of I/O             1740
+[INFO PPL-0003] Number of I/O w/sink      1740
+[INFO PPL-0004] Number of I/O w/o sink    0
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 766662.75 um.
+[INFO GPL-0001] ---- Initialize GPL Main Data Structures
+[INFO GPL-0002] DBU: 1000
+[INFO GPL-0003] SiteSize: (  0.460  2.720 ) um
+[INFO GPL-0004] CoreBBox: ( 10.120 10.880 ) ( 619.620 617.440 ) um
+[INFO GPL-0016] Core area:                  369698.320 um^2
+[INFO GPL-0036] Movable instances area:     148855.264 um^2
+[INFO GPL-0037] Total instances area:       148855.264 um^2
+[INFO GPL-0035] Pin density area adjust:     22055.756 um^2
+[INFO GPL-0032] ---- Initialize Region: Top-level
+[INFO GPL-0006] Number of instances:             19754
+[INFO GPL-0007] Movable instances:               19754
+[INFO GPL-0008] Fixed instances:                     0
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                  20580
+[INFO GPL-0011] Number of pins:                  73114
+[INFO GPL-0012] Die BBox:       (  0.000  0.000 ) ( 630.030 630.030 ) um
+[INFO GPL-0013] Placement BBox: ( 10.120 10.880 ) ( 619.620 617.440 ) um
+[INFO GPL-0014] Region name: top-level.
+[INFO GPL-0015] Region area:                369698.320 um^2
+[INFO GPL-0017] Fixed instances area:            0.000 um^2
+[INFO GPL-0018] Movable instances area:     170911.020 um^2
+[INFO GPL-0019] Utilization:                    46.230 %
+[INFO GPL-0020] Standard cells area:        170911.020 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[INFO GPL-0005] ---- Execute Conjugate Gradient Initial Placement.
+[INFO GPL-0051] Source of initial instance position counters:
+	Odb location = 0	Core center = 19754	Region center = 0
+[InitialPlace]  Iter: 1 conjugate gradient residual: 0.00047793 HPWL: 1291890630
+[InitialPlace]  Iter: 2 conjugate gradient residual: 0.00030616 HPWL: 898496848
+[InitialPlace]  Iter: 3 conjugate gradient residual: 0.00028514 HPWL: 885831434
+[InitialPlace]  Iter: 4 conjugate gradient residual: 0.00020480 HPWL: 874506873
+[InitialPlace]  Iter: 5 conjugate gradient residual: 0.00001756 HPWL: 868660478
+[InitialPlace]  Iter: 6 conjugate gradient residual: 0.00001131 HPWL: 867007459
+[InitialPlace]  Iter: 7 conjugate gradient residual: 0.00001982 HPWL: 865763974
+[InitialPlace]  Iter: 8 conjugate gradient residual: 0.00002387 HPWL: 865376972
+[InitialPlace]  Iter: 9 conjugate gradient residual: 0.00004259 HPWL: 864896882
+[InitialPlace]  Iter: 10 conjugate gradient residual: 0.00000846 HPWL: 864930546
+[INFO GPL-0033] ---- Initialize Nesterov Region: Top-level
+[INFO GPL-0023] Placement target density:       0.6000
+[INFO GPL-0024] Movable insts average area:      8.652 um^2
+[INFO GPL-0025] Ideal bin area:                 14.420 um^2
+[INFO GPL-0026] Ideal bin count:                 25637
+[INFO GPL-0027] Total bin area:             369698.320 um^2
+[INFO GPL-0028] Bin count (X, Y):         128 ,    128
+[INFO GPL-0029] Bin size (W * H):       4.762 *  4.739 um
+[INFO GPL-0030] Number of bins:                  16384
+[INFO GPL-0084] ---- Execute Nesterov Global Placement.
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+        0 |   0.9314 |  9.135934e+05 |   +0.00% |  2.35e-15 |      
+       10 |   0.7913 |  1.017414e+06 |  +11.36% |  3.76e-15 |      
+       20 |   0.7467 |  9.956912e+05 |   -2.14% |  6.12e-15 |      
+       30 |   0.7434 |  9.806727e+05 |   -1.51% |  9.97e-15 |      
+       40 |   0.7507 |  9.763727e+05 |   -0.44% |  1.62e-14 |      
+       50 |   0.7524 |  9.785132e+05 |   +0.22% |  2.64e-14 |      
+       60 |   0.7497 |  9.783830e+05 |   -0.01% |  4.31e-14 |      
+       70 |   0.7497 |  9.769950e+05 |   -0.14% |  7.02e-14 |      
+       80 |   0.7489 |  9.759700e+05 |   -0.10% |  1.14e-13 |      
+       90 |   0.7484 |  9.752602e+05 |   -0.07% |  1.86e-13 |      
+      100 |   0.7480 |  9.746052e+05 |   -0.07% |  3.03e-13 |      
+      110 |   0.7479 |  9.744252e+05 |   -0.02% |  4.94e-13 |      
+      120 |   0.7475 |  9.741717e+05 |   -0.03% |  8.04e-13 |      
+      130 |   0.7471 |  9.741943e+05 |   +0.00% |  1.31e-12 |      
+      140 |   0.7465 |  9.743467e+05 |   +0.02% |  2.13e-12 |      
+      150 |   0.7461 |  9.748465e+05 |   +0.05% |  3.48e-12 |      
+      160 |   0.7452 |  9.754309e+05 |   +0.06% |  5.66e-12 |      
+      170 |   0.7437 |  9.766915e+05 |   +0.13% |  9.22e-12 |      
+      180 |   0.7412 |  9.795258e+05 |   +0.29% |  1.50e-11 |      
+      190 |   0.7367 |  9.835457e+05 |   +0.41% |  2.45e-11 |      
+      200 |   0.7285 |  9.888829e+05 |   +0.54% |  3.98e-11 |      
+      210 |   0.7192 |  9.944575e+05 |   +0.56% |  6.49e-11 |      
+      220 |   0.7047 |  9.997057e+05 |   +0.53% |  1.06e-10 |      
+      230 |   0.6811 |  1.005342e+06 |   +0.56% |  1.72e-10 |      
+      240 |   0.6452 |  1.012860e+06 |   +0.75% |  2.80e-10 |      
+      250 |   0.5978 |  1.015039e+06 |   +0.22% |  4.56e-10 |      
+      260 |   0.5524 |  1.023309e+06 |   +0.81% |  7.42e-10 |      
+      270 |   0.5066 |  1.037587e+06 |   +1.40% |  1.21e-09 |      
+      280 |   0.4519 |  1.052689e+06 |   +1.46% |  1.97e-09 |      
+      290 |   0.4157 |  1.063074e+06 |   +0.99% |  3.20e-09 |      
+      300 |   0.3830 |  1.060976e+06 |   -0.20% |  5.21e-09 |      
+      310 |   0.3441 |  1.056091e+06 |   -0.46% |  8.49e-09 |      
+      320 |   0.3160 |  1.053101e+06 |   -0.28% |  1.25e-08 |      
+      330 |   0.2930 |  1.051912e+06 |   -0.11% |  1.84e-08 |      
+      340 |   0.2677 |  1.049066e+06 |   -0.27% |  2.71e-08 |      
+      350 |   0.2412 |  1.048069e+06 |   -0.09% |  4.00e-08 |      
+      360 |   0.2186 |  1.045877e+06 |   -0.21% |  5.89e-08 |      
+      370 |   0.1955 |  1.044644e+06 |   -0.12% |  8.68e-08 |      
+      380 |   0.1766 |  1.043637e+06 |   -0.10% |  1.28e-07 |      
+      390 |   0.1545 |  1.042990e+06 |   -0.06% |  1.88e-07 |      
+      400 |   0.1370 |  1.042606e+06 |   -0.04% |  2.77e-07 |      
+      410 |   0.1194 |  1.042592e+06 |   -0.00% |  4.09e-07 |      
+      420 |   0.1037 |  1.042825e+06 |   +0.02% |  6.02e-07 |      
+      423 |   0.0991 |  1.042953e+06 |          |  7.03e-07 |      
+---------------------------------------------------------------
+[INFO GPL-1001] Global placement finished at iteration 423
+[INFO GPL-1002] Placed Cell Area            170911.0204
+[INFO GPL-1003] Available Free Area         369698.3200
+[INFO GPL-1004] Minimum Feasible Density        0.4700 (cell_area / free_area)
+[INFO GPL-1006]   Suggested Target Densities:
+[INFO GPL-1007]     - For 90% usage of free space: 0.5137
+[INFO GPL-1008]     - For 80% usage of free space: 0.5779
+[INFO GPL-1009]     - For 50% usage of free space: 0.9246
+[INFO GPL-1014] Final placement area: 170911.02 (+0.00%)
+[INFO GPL-1018] Final HPWL (um): 1043862.13
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |     20581
+    final |    +11.9% |       0 |    1774 |           368 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 110 slew violations.
+[INFO RSZ-0035] Found 368 fanout violations.
+[INFO RSZ-0038] Inserted 1774 buffers in 368 nets.
+[INFO RSZ-0504] Runtime: 2.19s
+after placement and repair_design:
+Startpoint: _36024_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _35638_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000 ^ _36024_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.304    0.304 ^ _36024_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.507    0.811 ^ fanout1296/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+   0.579    1.390 ^ fanout1294/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+   0.356    1.746 ^ _27117_/X (sky130_fd_sc_hd__xor2_1)
+   0.123    1.870 v _27119_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.176    2.045 ^ _27120_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.089    2.134 v _27121_/Y (sky130_fd_sc_hd__nor2_1)
+   0.390    2.524 v _27123_/X (sky130_fd_sc_hd__maj3_1)
+   0.402    2.926 v _27126_/X (sky130_fd_sc_hd__maj3_1)
+   0.402    3.328 v _27128_/X (sky130_fd_sc_hd__maj3_1)
+   0.372    3.700 v _27130_/X (sky130_fd_sc_hd__maj3_1)
+   0.243    3.943 v _27132_/X (sky130_fd_sc_hd__or2_1)
+   0.123    4.066 ^ _27133_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.096    4.162 v _27134_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.229    4.391 v _27136_/X (sky130_fd_sc_hd__or2_1)
+   0.121    4.512 ^ _27137_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.118    4.630 v _27138_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.397    5.027 v _27139_/X (sky130_fd_sc_hd__maj3_1)
+   0.386    5.413 v _27140_/X (sky130_fd_sc_hd__maj3_1)
+   0.150    5.563 v _27141_/Y (sky130_fd_sc_hd__nand2b_1)
+   0.119    5.682 ^ _27142_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.059    5.741 v _27143_/Y (sky130_fd_sc_hd__nor2_1)
+   0.176    5.918 ^ _27144_/Y (sky130_fd_sc_hd__nor2_1)
+   0.177    6.095 ^ _27145_/X (sky130_fd_sc_hd__a21o_1)
+   0.124    6.219 ^ _27147_/X (sky130_fd_sc_hd__o21a_1)
+   0.136    6.354 ^ _27148_/X (sky130_fd_sc_hd__and2_1)
+   0.141    6.495 ^ _27149_/Y (sky130_fd_sc_hd__o21bai_1)
+   0.106    6.601 v _27150_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.224    6.825 v _27151_/X (sky130_fd_sc_hd__or2_1)
+   0.128    6.953 v _27152_/X (sky130_fd_sc_hd__o21a_1)
+   0.380    7.333 v _27153_/X (sky130_fd_sc_hd__maj3_1)
+   0.204    7.537 ^ _27154_/Y (sky130_fd_sc_hd__o21bai_1)
+   0.121    7.658 v _27155_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.397    8.055 v _27156_/X (sky130_fd_sc_hd__maj3_1)
+   0.370    8.425 v _27158_/X (sky130_fd_sc_hd__maj3_1)
+   0.225    8.650 v _27159_/X (sky130_fd_sc_hd__or2_1)
+   0.126    8.776 ^ _27160_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.097    8.873 v _27161_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.154    9.028 v _27162_/Y (sky130_fd_sc_hd__nand2b_1)
+   0.123    9.150 ^ _27163_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.113    9.263 v _27164_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.197    9.460 ^ _27165_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.122    9.581 v _27166_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.396    9.978 v _27167_/X (sky130_fd_sc_hd__maj3_1)
+   0.159   10.136 ^ _27170_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.091   10.227 v _27171_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.135   10.363 ^ _27172_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.110   10.473 v _27173_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.126   10.598 ^ _27174_/Y (sky130_fd_sc_hd__nor2_1)
+   0.081   10.679 v _27175_/Y (sky130_fd_sc_hd__nor2_1)
+   0.375   11.054 v _27176_/X (sky130_fd_sc_hd__maj3_1)
+   0.148   11.202 v _27177_/Y (sky130_fd_sc_hd__nand2b_1)
+   0.116   11.318 ^ _27178_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.106   11.424 v _27179_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.141   11.565 v _27181_/Y (sky130_fd_sc_hd__nand2b_1)
+   0.119   11.684 ^ _27182_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.149   11.833 ^ _27183_/X (sky130_fd_sc_hd__o21a_1)
+   0.137   11.969 ^ _27184_/X (sky130_fd_sc_hd__and2_1)
+   0.062   12.031 v _27185_/Y (sky130_fd_sc_hd__nor2_1)
+   0.384   12.415 v _27186_/X (sky130_fd_sc_hd__maj3_1)
+   0.393   12.808 v _27187_/X (sky130_fd_sc_hd__maj3_1)
+   0.131   12.939 ^ _27188_/Y (sky130_fd_sc_hd__nor2_1)
+   0.068   13.008 v _27190_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.123   13.131 ^ _27192_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.116   13.246 v _27193_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.194   13.441 ^ _27194_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.112   13.553 v _27195_/Y (sky130_fd_sc_hd__a21boi_1)
+   0.222   13.775 v _27196_/X (sky130_fd_sc_hd__or2_1)
+   0.124   13.899 ^ _27197_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.072   13.970 v _27198_/Y (sky130_fd_sc_hd__nor2_1)
+   0.319   14.289 v _27199_/X (sky130_fd_sc_hd__or3_1)
+   0.131   14.420 ^ _27200_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.113   14.533 v _27201_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.205   14.738 v _27203_/X (sky130_fd_sc_hd__o21a_1)
+   0.361   15.099 v _27204_/X (sky130_fd_sc_hd__maj3_1)
+   0.165   15.263 v _27205_/Y (sky130_fd_sc_hd__nand2b_1)
+   0.126   15.389 ^ _27206_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.098   15.487 v _27207_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.155   15.642 v _27208_/Y (sky130_fd_sc_hd__nand2b_1)
+   0.088   15.730 ^ _27209_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.156   15.886 ^ _27211_/X (sky130_fd_sc_hd__and2_1)
+   0.064   15.951 v _27212_/Y (sky130_fd_sc_hd__nor2_1)
+   0.209   16.159 ^ _27216_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.092   16.252 v _27217_/Y (sky130_fd_sc_hd__o21ai_1)
+   0.166   16.418 v _27218_/Y (sky130_fd_sc_hd__nand2b_1)
+   0.230   16.648 ^ _27220_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.180   16.828 ^ _27222_/X (sky130_fd_sc_hd__o21a_1)
+   0.064   16.893 v _19014_/Y (sky130_fd_sc_hd__nor3_1)
+   0.304   17.196 ^ _19019_/Y (sky130_fd_sc_hd__nor4b_1)
+   0.076   17.273 v _19022_/Y (sky130_fd_sc_hd__nor3_1)
+   0.000   17.273 v _35638_/D (sky130_fd_sc_hd__dfxtp_1)
+           17.273   data arrival time
+
+  10.000   10.000   clock clk (rise edge)
+   0.000   10.000   clock network delay (ideal)
+   0.000   10.000   clock reconvergence pessimism
+           10.000 ^ _35638_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.134    9.866   library setup time
+            9.866   data required time
+-----------------------------------------------------------
+            9.866   data required time
+          -17.273   data arrival time
+-----------------------------------------------------------
+           -7.407   slack (VIOLATED)
+
+
+wns max -7.407
+worst slack max -7.407
+clk period_min = 17.41 fmax = 57.45

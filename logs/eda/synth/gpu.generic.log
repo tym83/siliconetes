@@ -1,0 +1,2228 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72 (git sha1 fef57373cb4dd79fa27f5f4d1e8e0fcbf8502026, Release, Clang /nix/store/jk1gs3v3ykcn4k7kdwrl5i20gpf6g7nj-clang-wrapper-21.1.8/bin/clang++ 21.1.8)
+
+-- Running command `read_verilog -sv -DSYNTHESIS  /work/ks/rtl/gpu/gpu_card.sv ; ; hierarchy -check -top gpu_card; synth -top gpu_card -flatten ; splitnets; opt_clean -purge;   tee -o /work/ks/logs/eda/synth/gpu.generic.stat stat; write_verilog -noattr /work/ks/eda/netlists/gpu.generic.v' --
+
+1. Executing Verilog-2005 frontend: /work/ks/rtl/gpu/gpu_card.sv
+Parsing SystemVerilog input from `/work/ks/rtl/gpu/gpu_card.sv' to AST representation.
+Generating RTLIL representation for module `\gpu_card'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \gpu_card
+
+2.2. Analyzing design hierarchy..
+Top module:  \gpu_card
+Removed 0 unused modules.
+
+3. Executing SYNTH pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \gpu_card
+
+3.1.2. Analyzing design hierarchy..
+Top module:  \gpu_card
+Removed 0 unused modules.
+
+3.2. Executing PROC pass (convert processes to netlists).
+
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 21 switch rules as full_case in process $/work/ks/rtl/gpu/gpu_card.sv:140$proc$40 in module gpu_card.
+Removed a total of 0 dead cases.
+
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 20 assignments to connections.
+
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~29 debug messages>
+
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+     1/95: $6$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$166
+     2/95: $6$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_DATA[31:0]$165
+     3/95: $6$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_ADDR[2:0]$164
+     4/95: $5$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$162
+     5/95: $5$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_DATA[31:0]$161
+     6/95: $5$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_ADDR[2:0]$160
+     7/95: $8\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:224$6.$result[2:0]$158
+     8/95: $7\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:224$6.$result[2:0]$156
+     9/95: $7\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:224$6.p[2:0]$157
+    10/95: $6\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:224$6.p[2:0]$154
+    11/95: $6\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:224$6.$result[2:0]$153
+    12/95: $6\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$151
+    13/95: $5\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$147
+    14/95: $5\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.o[23:0]$148
+    15/95: $5\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:224$6.p[2:0]$150
+    16/95: $5\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:224$6.$result[2:0]$149
+    17/95: $4\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:224$6.p[2:0]$142
+    18/95: $4\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:224$6.$result[2:0]$141
+    19/95: $4\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.o[23:0]$140
+    20/95: $4\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$139
+    21/95: $4$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$145
+    22/95: $4$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_DATA[31:0]$144
+    23/95: $4$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_ADDR[2:0]$143
+    24/95: $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137
+    25/95: $4\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$135
+    26/95: $4\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.dw[5:0]$136
+    27/95: $3\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.dw[5:0]$126
+    28/95: $3\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$125
+    29/95: $3$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$133
+    30/95: $3$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_DATA[31:0]$132
+    31/95: $3$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_ADDR[2:0]$131
+    32/95: $3\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:224$6.p[2:0]$130
+    33/95: $3\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:224$6.$result[2:0]$129
+    34/95: $3\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.o[23:0]$128
+    35/95: $3\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$127
+    36/95: $2$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$123
+    37/95: $2$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_DATA[31:0]$122
+    38/95: $2$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_ADDR[2:0]$121
+    39/95: $2\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:224$6.p[2:0]$120
+    40/95: $2\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:224$6.$result[2:0]$119
+    41/95: $2\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.o[23:0]$118
+    42/95: $2\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$117
+    43/95: $2\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.dw[5:0]$116
+    44/95: $2\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$115
+    45/95: $4\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:202$3.$result[2:0]$114
+    46/95: $3\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:202$3.$result[2:0]$112
+    47/95: $3\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:202$3.p[2:0]$113
+    48/95: $2\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:202$3.p[2:0]$109
+    49/95: $2\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:202$3.$result[2:0]$108
+    50/95: $1$fordecl_block$1.i[31:0]$64
+    51/95: $1$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$80
+    52/95: $1$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$79
+    53/95: $1$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$78
+    54/95: $1$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$77
+    55/95: $1$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$76
+    56/95: $1$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$75
+    57/95: $1$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$74
+    58/95: $1$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$73
+    59/95: $0\cpl_valid[0:0]
+    60/95: $0\c2h_sym[2:0]
+    61/95: $1$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$83
+    62/95: $1$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_DATA[31:0]$82
+    63/95: $1$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_ADDR[2:0]$81
+    64/95: $1\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:224$6.p[2:0]$72
+    65/95: $1\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:224$6.$result[2:0]$71
+    66/95: $1\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.o[23:0]$70
+    67/95: $1\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$69
+    68/95: $1\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.dw[5:0]$68
+    69/95: $1\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$67
+    70/95: $1\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:202$3.p[2:0]$66
+    71/95: $1\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:202$3.$result[2:0]$65
+    72/95: $0\irq_mask[7:0]
+    73/95: $0\mig_busy[4:0]
+    74/95: $0\mig_err[0:0]
+    75/95: $0\mig_inst[2:0]
+    76/95: $0\mig_profile[2:0]
+    77/95: $0\xid[7:0]
+    78/95: $0\storm_dbe[0:0]
+    79/95: $0\storm_left[14:0]
+    80/95: $0\sbe_th[15:0]
+    81/95: $0\dbe_cnt[15:0]
+    82/95: $0\sbe_cnt[15:0]
+    83/95: $0\ramp_cnt[1:0]
+    84/95: $0\temp_tgt[7:0]
+    85/95: $0\temp[7:0]
+    86/95: $0\msix_ctl[1:0]
+    87/95: $0\bar1_hi[3:0]
+    88/95: $0\bar0_hi[7:0]
+    89/95: $0\cmd[2:0]
+    90/95: $0\lerr_cnt[15:0]
+    91/95: $0\link_up[0:0]
+    92/95: $0\dead[0:0]
+    93/95: $0\present[0:0]
+    94/95: $0\cpl_ur[0:0]
+    95/95: $0\cpl_data[31:0]
+
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\gpu_card.\c2h_sym' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1322' with positive edge clock.
+Creating register for signal `\gpu_card.\cpl_valid' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1323' with positive edge clock.
+Creating register for signal `\gpu_card.\cpl_data' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1324' with positive edge clock.
+Creating register for signal `\gpu_card.\cpl_ur' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1325' with positive edge clock.
+Creating register for signal `\gpu_card.\present' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1326' with positive edge clock.
+Creating register for signal `\gpu_card.\dead' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1327' with positive edge clock.
+Creating register for signal `\gpu_card.\link_up' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1328' with positive edge clock.
+Creating register for signal `\gpu_card.\lerr_cnt' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1329' with positive edge clock.
+Creating register for signal `\gpu_card.\cmd' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1330' with positive edge clock.
+Creating register for signal `\gpu_card.\bar0_hi' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1331' with positive edge clock.
+Creating register for signal `\gpu_card.\bar1_hi' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1332' with positive edge clock.
+Creating register for signal `\gpu_card.\msix_ctl' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1333' with positive edge clock.
+Creating register for signal `\gpu_card.\temp' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1334' with positive edge clock.
+Creating register for signal `\gpu_card.\temp_tgt' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1335' with positive edge clock.
+Creating register for signal `\gpu_card.\ramp_cnt' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1336' with positive edge clock.
+Creating register for signal `\gpu_card.\sbe_cnt' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1337' with positive edge clock.
+Creating register for signal `\gpu_card.\dbe_cnt' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1338' with positive edge clock.
+Creating register for signal `\gpu_card.\sbe_th' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1339' with positive edge clock.
+Creating register for signal `\gpu_card.\storm_left' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1340' with positive edge clock.
+Creating register for signal `\gpu_card.\storm_dbe' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1341' with positive edge clock.
+Creating register for signal `\gpu_card.\xid' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1342' with positive edge clock.
+Creating register for signal `\gpu_card.\mig_profile' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1343' with positive edge clock.
+Creating register for signal `\gpu_card.\mig_inst' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1344' with positive edge clock.
+Creating register for signal `\gpu_card.\mig_err' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1345' with positive edge clock.
+Creating register for signal `\gpu_card.\mig_busy' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1346' with positive edge clock.
+Creating register for signal `\gpu_card.\irq_mask' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1347' with positive edge clock.
+Creating register for signal `\gpu_card.$fordecl_block$1.i' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1348' with positive edge clock.
+Creating register for signal `\gpu_card.\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:202$3.$result' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1349' with positive edge clock.
+Creating register for signal `\gpu_card.\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:202$3.p' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1350' with positive edge clock.
+Creating register for signal `\gpu_card.\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1351' with positive edge clock.
+Creating register for signal `\gpu_card.\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.dw' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1352' with positive edge clock.
+Creating register for signal `\gpu_card.\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1353' with positive edge clock.
+Creating register for signal `\gpu_card.\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.o' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1354' with positive edge clock.
+Creating register for signal `\gpu_card.\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:224$6.$result' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1355' with positive edge clock.
+Creating register for signal `\gpu_card.\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:224$6.p' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1356' with positive edge clock.
+Creating register for signal `\gpu_card.$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1357' with positive edge clock.
+Creating register for signal `\gpu_card.$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1358' with positive edge clock.
+Creating register for signal `\gpu_card.$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1359' with positive edge clock.
+Creating register for signal `\gpu_card.$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1360' with positive edge clock.
+Creating register for signal `\gpu_card.$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1361' with positive edge clock.
+Creating register for signal `\gpu_card.$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1362' with positive edge clock.
+Creating register for signal `\gpu_card.$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1363' with positive edge clock.
+Creating register for signal `\gpu_card.$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1364' with positive edge clock.
+Creating register for signal `\gpu_card.$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_ADDR' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1365' with positive edge clock.
+Creating register for signal `\gpu_card.$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_DATA' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1366' with positive edge clock.
+Creating register for signal `\gpu_card.$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1367' with positive edge clock.
+
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 29 empty switches in `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+Removing empty process `gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+Cleaned up 29 empty switches.
+
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+<suppressed ~101 debug messages>
+
+3.3. Executing CHECK pass (checking for obvious problems).
+Checking module gpu_card...
+Found and reported 0 problems.
+
+3.4. Executing FLATTEN pass (flatten design).
+
+3.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+
+3.6. Executing CHECK pass (checking for obvious problems).
+Checking module gpu_card...
+Found and reported 0 problems.
+
+3.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+Removed 147 unused cells and 601 unused wires.
+<suppressed ~152 debug messages>
+
+3.8. Executing OPT pass (performing simple optimizations).
+
+3.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+
+3.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 389 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Computing hashes of 369 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+<suppressed ~60 debug messages>
+Removed a total of 20 cells.
+
+3.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gpu_card..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $procmux$1055: \storm_dbe -> 1'0
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$775.
+    dead port 2/2 on $mux $procmux$772.
+    dead port 2/2 on $mux $procmux$770.
+    dead port 1/2 on $mux $procmux$722.
+    dead port 1/2 on $mux $procmux$716.
+    dead port 1/2 on $mux $procmux$710.
+    dead port 1/2 on $mux $procmux$668.
+    dead port 2/2 on $mux $procmux$665.
+    dead port 1/2 on $mux $procmux$659.
+    dead port 2/2 on $mux $procmux$656.
+    dead port 1/2 on $mux $procmux$650.
+    dead port 2/2 on $mux $procmux$647.
+    dead port 1/2 on $mux $procmux$599.
+    dead port 2/2 on $mux $procmux$596.
+    dead port 1/2 on $mux $procmux$594.
+    dead port 1/2 on $mux $procmux$592.
+    dead port 1/2 on $mux $procmux$569.
+    dead port 2/2 on $mux $procmux$566.
+    dead port 2/2 on $mux $procmux$564.
+    dead port 1/2 on $mux $procmux$557.
+    dead port 2/2 on $mux $procmux$554.
+    dead port 2/2 on $mux $procmux$552.
+    dead port 1/2 on $mux $procmux$545.
+    dead port 2/2 on $mux $procmux$542.
+    dead port 2/2 on $mux $procmux$540.
+    dead port 1/2 on $mux $procmux$425.
+    dead port 2/2 on $mux $procmux$422.
+    dead port 2/2 on $mux $procmux$420.
+    dead port 2/2 on $mux $procmux$417.
+    dead port 1/2 on $mux $procmux$415.
+    dead port 1/2 on $mux $procmux$265.
+    dead port 2/2 on $mux $procmux$262.
+    dead port 2/2 on $mux $procmux$260.
+    dead port 1/2 on $mux $procmux$257.
+    dead port 1/2 on $mux $procmux$250.
+    dead port 2/2 on $mux $procmux$247.
+    dead port 2/2 on $mux $procmux$245.
+    dead port 1/2 on $mux $procmux$242.
+    dead port 1/2 on $mux $procmux$235.
+    dead port 2/2 on $mux $procmux$232.
+    dead port 2/2 on $mux $procmux$230.
+    dead port 1/2 on $mux $procmux$227.
+    dead port 1/2 on $mux $procmux$220.
+    dead port 2/2 on $mux $procmux$217.
+    dead port 2/2 on $mux $procmux$215.
+    dead port 1/2 on $mux $procmux$212.
+    dead port 2/2 on $mux $procmux$209.
+    dead port 1/2 on $mux $procmux$202.
+    dead port 2/2 on $mux $procmux$199.
+    dead port 2/2 on $mux $procmux$197.
+    dead port 1/2 on $mux $procmux$194.
+    dead port 2/2 on $mux $procmux$191.
+    dead port 1/2 on $mux $procmux$184.
+    dead port 2/2 on $mux $procmux$181.
+    dead port 2/2 on $mux $procmux$179.
+    dead port 1/2 on $mux $procmux$176.
+    dead port 2/2 on $mux $procmux$173.
+Removed 57 multiplexer ports.
+<suppressed ~403 debug messages>
+
+3.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gpu_card.
+    Consolidated identical input bits for $mux cell $procmux$832:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0]
+      New connections: $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [31:1] = { $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] }
+    Consolidated identical input bits for $mux cell $procmux$829:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0]
+      New connections: $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [31:1] = { $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] }
+    Consolidated identical input bits for $mux cell $procmux$826:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0]
+      New connections: $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [31:1] = { $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] }
+    Consolidated identical input bits for $mux cell $procmux$823:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0]
+      New connections: $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [31:1] = { $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] }
+    Consolidated identical input bits for $mux cell $procmux$820:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0]
+      New connections: $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [31:1] = { $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] }
+    Consolidated identical input bits for $mux cell $procmux$817:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0]
+      New connections: $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [31:1] = { $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] }
+    Consolidated identical input bits for $mux cell $procmux$814:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0]
+      New connections: $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [31:1] = { $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] }
+    Consolidated identical input bits for $mux cell $procmux$811:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0]
+      New connections: $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [31:1] = { $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] }
+    New ctrl vector for $pmux cell $procmux$763: { $auto$opt_reduce.cc:137:opt_pmux$1378 $procmux$766_CMP $procmux$767_CMP $procmux$768_CMP }
+    New ctrl vector for $pmux cell $procmux$277: { $auto$opt_reduce.cc:137:opt_pmux$1380 $procmux$280_CMP $procmux$281_CMP $procmux$282_CMP }
+    Consolidated identical input bits for $mux cell $procmux$171:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$171_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$171_Y [0]
+      New connections: $procmux$171_Y [31:1] = { $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] $procmux$171_Y [0] }
+  Optimizing cells in module \gpu_card.
+    Consolidated identical input bits for $mux cell $procmux$224:
+      Old ports: A=0, B=$6$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$166, Y=$procmux$224_Y
+      New ports: A=1'0, B=$procmux$171_Y [0], Y=$procmux$224_Y [0]
+      New connections: $procmux$224_Y [31:1] = { $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] $procmux$224_Y [0] }
+  Optimizing cells in module \gpu_card.
+    Consolidated identical input bits for $mux cell $procmux$537:
+      Old ports: A=$5$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$162, B=0, Y=$procmux$537_Y
+      New ports: A=$procmux$224_Y [0], B=1'0, Y=$procmux$537_Y [0]
+      New connections: $procmux$537_Y [31:1] = { $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] $procmux$537_Y [0] }
+  Optimizing cells in module \gpu_card.
+    Consolidated identical input bits for $mux cell $procmux$645:
+      Old ports: A=0, B=$4$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$145, Y=$procmux$645_Y
+      New ports: A=1'0, B=$procmux$537_Y [0], Y=$procmux$645_Y [0]
+      New connections: $procmux$645_Y [31:1] = { $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] $procmux$645_Y [0] }
+  Optimizing cells in module \gpu_card.
+    Consolidated identical input bits for $mux cell $procmux$707:
+      Old ports: A=0, B=$3$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$133, Y=$procmux$707_Y
+      New ports: A=1'0, B=$procmux$645_Y [0], Y=$procmux$707_Y [0]
+      New connections: $procmux$707_Y [31:1] = { $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] $procmux$707_Y [0] }
+  Optimizing cells in module \gpu_card.
+    Consolidated identical input bits for $mux cell $procmux$847:
+      Old ports: A=$2$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$123, B=0, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60
+      New ports: A=$procmux$707_Y [0], B=1'0, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0]
+      New connections: $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [31:1] = { $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] }
+  Optimizing cells in module \gpu_card.
+Performed a total of 17 changes.
+
+3.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 313 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Computing hashes of 306 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+<suppressed ~21 debug messages>
+Removed a total of 7 cells.
+
+3.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+Removed 0 unused cells and 85 unused wires.
+<suppressed ~1 debug messages>
+
+3.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+
+3.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gpu_card..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~308 debug messages>
+
+3.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gpu_card.
+Performed a total of 0 changes.
+
+3.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 306 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+
+3.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+
+3.8.16. Finished fast OPT passes. (There is nothing left to do.)
+
+3.9. Executing FSM pass (extract and optimize FSM).
+
+3.9.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking gpu_card.mig_inst as FSM state register:
+    Users of register don't seem to benefit from recoding.
+
+3.9.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+3.9.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+
+3.9.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.9.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+3.9.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+3.9.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+3.10. Executing OPT pass (performing simple optimizations).
+
+3.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+
+3.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 306 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gpu_card..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~308 debug messages>
+
+3.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gpu_card.
+Performed a total of 0 changes.
+
+3.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 306 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$1347 ($dff) from module gpu_card (D = $procmux$893_Y, Q = \irq_mask, rval = 8'00011111).
+Adding EN signal on $auto$ff.cc:337:slice$1381 ($sdff) from module gpu_card (D = \req_wdata [7:0], Q = \irq_mask).
+Adding SRST signal on $procdff$1346 ($dff) from module gpu_card (D = $procmux$925_Y, Q = \mig_busy, rval = 5'00000).
+Adding SRST signal on $procdff$1345 ($dff) from module gpu_card (D = $procmux$954_Y, Q = \mig_err, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$1386 ($sdff) from module gpu_card (D = $procmux$940_Y, Q = \mig_err).
+Adding SRST signal on $procdff$1344 ($dff) from module gpu_card (D = $procmux$989_Y, Q = \mig_inst, rval = 3'001).
+Adding SRST signal on $procdff$1343 ($dff) from module gpu_card (D = $procmux$1018_Y, Q = \mig_profile, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$1391 ($sdff) from module gpu_card (D = \req_wdata [2:0], Q = \mig_profile).
+Adding SRST signal on $procdff$1342 ($dff) from module gpu_card (D = $procmux$1050_Y, Q = \xid, rval = 8'00000000).
+Adding SRST signal on $procdff$1341 ($dff) from module gpu_card (D = $procmux$1066_Y, Q = \storm_dbe, rval = 1'0).
+Adding SRST signal on $procdff$1340 ($dff) from module gpu_card (D = $procmux$1080_Y, Q = \storm_left, rval = 15'000000000000000).
+Adding SRST signal on $procdff$1339 ($dff) from module gpu_card (D = $procmux$1098_Y, Q = \sbe_th, rval = 16'0000000001000000).
+Adding EN signal on $auto$ff.cc:337:slice$1400 ($sdff) from module gpu_card (D = \req_wdata [15:0], Q = \sbe_th).
+Adding SRST signal on $procdff$1338 ($dff) from module gpu_card (D = $procmux$1124_Y, Q = \dbe_cnt, rval = 16'0000000000000000).
+Adding SRST signal on $procdff$1337 ($dff) from module gpu_card (D = $procmux$1151_Y, Q = \sbe_cnt, rval = 16'0000000000000000).
+Adding SRST signal on $procdff$1336 ($dff) from module gpu_card (D = $procmux$1159_Y, Q = \ramp_cnt, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$1406 ($sdff) from module gpu_card (D = $procmux$1157_Y, Q = \ramp_cnt).
+Adding SRST signal on $procdff$1335 ($dff) from module gpu_card (D = $procmux$1171_Y, Q = \temp_tgt, rval = 8'00100011).
+Adding EN signal on $auto$ff.cc:337:slice$1408 ($sdff) from module gpu_card (D = \fi_arg [7:0], Q = \temp_tgt).
+Adding SRST signal on $procdff$1334 ($dff) from module gpu_card (D = $procmux$1179_Y, Q = \temp, rval = 8'00100011).
+Adding EN signal on $auto$ff.cc:337:slice$1412 ($sdff) from module gpu_card (D = $/work/ks/rtl/gpu/gpu_card.sv:185$ternary$100_Y, Q = \temp).
+Adding SRST signal on $procdff$1333 ($dff) from module gpu_card (D = $procmux$1193_Y, Q = \msix_ctl, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$1416 ($sdff) from module gpu_card (D = \req_wdata [31:30], Q = \msix_ctl).
+Adding SRST signal on $procdff$1332 ($dff) from module gpu_card (D = $procmux$1208_Y, Q = \bar1_hi, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$1422 ($sdff) from module gpu_card (D = \req_wdata [31:28], Q = \bar1_hi).
+Adding SRST signal on $procdff$1331 ($dff) from module gpu_card (D = $procmux$1224_Y, Q = \bar0_hi, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$1428 ($sdff) from module gpu_card (D = \req_wdata [31:24], Q = \bar0_hi).
+Adding SRST signal on $procdff$1330 ($dff) from module gpu_card (D = $procmux$1241_Y, Q = \cmd, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$1434 ($sdff) from module gpu_card (D = \req_wdata [2:0], Q = \cmd).
+Adding SRST signal on $procdff$1329 ($dff) from module gpu_card (D = $procmux$1250_Y, Q = \lerr_cnt, rval = 16'0000000000000000).
+Adding SRST signal on $procdff$1328 ($dff) from module gpu_card (D = $procmux$1258_Y, Q = \link_up, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$1441 ($sdff) from module gpu_card (D = $procmux$1258_Y, Q = \link_up).
+Adding SRST signal on $procdff$1327 ($dff) from module gpu_card (D = $procmux$1270_Y, Q = \dead, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$1447 ($sdff) from module gpu_card (D = 1'1, Q = \dead).
+Adding SRST signal on $procdff$1326 ($dff) from module gpu_card (D = $procmux$1278_Y, Q = \present, rval = 1'1).
+Adding EN signal on $auto$ff.cc:337:slice$1451 ($sdff) from module gpu_card (D = 1'0, Q = \present).
+Adding SRST signal on $procdff$1325 ($dff) from module gpu_card (D = $procmux$1293_Y, Q = \cpl_ur, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$1455 ($sdff) from module gpu_card (D = $procmux$1291_Y, Q = \cpl_ur).
+Adding SRST signal on $procdff$1324 ($dff) from module gpu_card (D = $procmux$1317_Y, Q = \cpl_data, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$1457 ($sdff) from module gpu_card (D = $procmux$1315_Y, Q = \cpl_data).
+Adding SRST signal on $procdff$1323 ($dff) from module gpu_card (D = $procmux$835_Y, Q = \cpl_valid, rval = 1'0).
+Adding SRST signal on $procdff$1322 ($dff) from module gpu_card (D = $/work/ks/rtl/gpu/gpu_card.sv:175$ternary$88_Y [2], Q = \c2h_sym [2], rval = 1'0).
+Adding SRST signal on $procdff$1322 ($dff) from module gpu_card (D = \h2c_sym [1:0], Q = \c2h_sym [1:0], rval = 2'00).
+
+3.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+Removed 78 unused cells and 78 unused wires.
+<suppressed ~79 debug messages>
+
+3.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+<suppressed ~1 debug messages>
+
+3.10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gpu_card..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~220 debug messages>
+
+3.10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gpu_card.
+Performed a total of 0 changes.
+
+3.10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 250 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Computing hashes of 246 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+3.10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+3.10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+
+3.10.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.10.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gpu_card..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~220 debug messages>
+
+3.10.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gpu_card.
+Performed a total of 0 changes.
+
+3.10.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 246 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.10.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.10.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+
+3.10.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+
+3.10.23. Finished fast OPT passes. (There is nothing left to do.)
+
+3.11. Executing WREDUCE pass (reducing word size of cells).
+Removed top 29 address bits (of 32) from memory init port gpu_card.$auto$proc_memwr.cc:46:proc_memwr$1368 (scratch).
+Removed top 29 address bits (of 32) from memory init port gpu_card.$auto$proc_memwr.cc:46:proc_memwr$1369 (scratch).
+Removed top 29 address bits (of 32) from memory init port gpu_card.$auto$proc_memwr.cc:46:proc_memwr$1370 (scratch).
+Removed top 29 address bits (of 32) from memory init port gpu_card.$auto$proc_memwr.cc:46:proc_memwr$1371 (scratch).
+Removed top 29 address bits (of 32) from memory init port gpu_card.$auto$proc_memwr.cc:46:proc_memwr$1372 (scratch).
+Removed top 29 address bits (of 32) from memory init port gpu_card.$auto$proc_memwr.cc:46:proc_memwr$1373 (scratch).
+Removed top 29 address bits (of 32) from memory init port gpu_card.$auto$proc_memwr.cc:46:proc_memwr$1374 (scratch).
+Removed top 29 address bits (of 32) from memory init port gpu_card.$auto$proc_memwr.cc:46:proc_memwr$1375 (scratch).
+Removed top 1 bits (of 8) from port B of cell gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:70$ge$16 ($ge).
+Removed top 1 bits (of 8) from port B of cell gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:70$ge$17 ($ge).
+Removed top 1 bits (of 8) from port A of cell gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:71$and$22 ($and).
+Removed top 1 bits (of 3) from port B of cell gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:176$eq$89 ($eq).
+Removed top 2 bits (of 3) from port B of cell gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:177$eq$91 ($eq).
+Removed top 15 bits (of 16) from port B of cell gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:179$sub$94 ($sub).
+Removed top 7 bits (of 8) from port B of cell gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:185$add$98 ($add).
+Removed top 7 bits (of 8) from port B of cell gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:185$sub$99 ($sub).
+Removed top 14 bits (of 15) from port B of cell gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:191$sub$103 ($sub).
+Removed top 15 bits (of 16) from port B of cell gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:192$add$105 ($add).
+Removed top 15 bits (of 16) from port B of cell gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:195$add$106 ($add).
+Removed top 4 bits (of 5) from port B of cell gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:202$eq$111 ($eq).
+Removed top 7 bits (of 32) from mux cell gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:100$ternary$138 ($mux).
+Removed top 1 bits (of 3) from port B of cell gpu_card.$procmux$280_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell gpu_card.$procmux$281_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell gpu_card.$procmux$282_CMP0 ($eq).
+Removed top 18 bits (of 24) from port B of cell gpu_card.$procmux$404_CMP0 ($eq).
+Removed top 18 bits (of 24) from port B of cell gpu_card.$procmux$406_CMP0 ($eq).
+Removed top 19 bits (of 24) from port B of cell gpu_card.$procmux$408_CMP0 ($eq).
+Removed top 19 bits (of 24) from port B of cell gpu_card.$procmux$410_CMP0 ($eq).
+Removed top 20 bits (of 24) from port B of cell gpu_card.$procmux$412_CMP0 ($eq).
+Removed top 21 bits (of 24) from port B of cell gpu_card.$procmux$413_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell gpu_card.$procmux$576_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell gpu_card.$procmux$577_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell gpu_card.$procmux$578_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell gpu_card.$procmux$579_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell gpu_card.$procmux$580_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell gpu_card.$procmux$582_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell gpu_card.$procmux$583_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell gpu_card.$procmux$584_CMP0 ($eq).
+Removed top 2 bits (of 6) from port B of cell gpu_card.$procmux$585_CMP0 ($eq).
+Removed top 2 bits (of 6) from port B of cell gpu_card.$procmux$586_CMP0 ($eq).
+Removed top 4 bits (of 6) from port B of cell gpu_card.$procmux$589_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell gpu_card.$procmux$766_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell gpu_card.$procmux$767_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell gpu_card.$procmux$768_CMP0 ($eq).
+Removed top 18 bits (of 24) from port B of cell gpu_card.$procmux$884_CMP0 ($eq).
+Removed top 20 bits (of 24) from port B of cell gpu_card.$procmux$1009_CMP0 ($eq).
+Removed top 19 bits (of 24) from port B of cell gpu_card.$procmux$1034_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell gpu_card.$procmux$1049_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell gpu_card.$procmux$1065_CMP0 ($eq).
+Removed top 19 bits (of 24) from port B of cell gpu_card.$procmux$1142_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell gpu_card.$procmux$1170_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell gpu_card.$procmux$1187_CMP0 ($eq).
+Removed top 3 bits (of 6) from port B of cell gpu_card.$procmux$1202_CMP0 ($eq).
+Removed top 3 bits (of 6) from port B of cell gpu_card.$procmux$1218_CMP0 ($eq).
+Removed top 5 bits (of 6) from port B of cell gpu_card.$procmux$1235_CMP0 ($eq).
+Removed top 7 bits (of 32) from wire gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:100$ternary$138_Y.
+Removed top 1 bits (of 8) from wire gpu_card.status.
+
+3.12. Executing PEEPOPT pass (run peephole optimizers).
+
+3.13. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+3.14. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module gpu_card:
+  creating $macc model for $/work/ks/rtl/gpu/gpu_card.sv:201$sub$110 ($sub).
+  creating $macc model for $/work/ks/rtl/gpu/gpu_card.sv:195$add$106 ($add).
+  creating $macc model for $/work/ks/rtl/gpu/gpu_card.sv:192$add$105 ($add).
+  creating $macc model for $/work/ks/rtl/gpu/gpu_card.sv:191$sub$103 ($sub).
+  creating $macc model for $/work/ks/rtl/gpu/gpu_card.sv:186$add$101 ($add).
+  creating $macc model for $/work/ks/rtl/gpu/gpu_card.sv:185$sub$99 ($sub).
+  creating $macc model for $/work/ks/rtl/gpu/gpu_card.sv:185$add$98 ($add).
+  creating $macc model for $/work/ks/rtl/gpu/gpu_card.sv:179$sub$94 ($sub).
+  creating $alu model for $macc $/work/ks/rtl/gpu/gpu_card.sv:179$sub$94.
+  creating $alu model for $macc $/work/ks/rtl/gpu/gpu_card.sv:185$add$98.
+  creating $alu model for $macc $/work/ks/rtl/gpu/gpu_card.sv:185$sub$99.
+  creating $alu model for $macc $/work/ks/rtl/gpu/gpu_card.sv:186$add$101.
+  creating $alu model for $macc $/work/ks/rtl/gpu/gpu_card.sv:191$sub$103.
+  creating $alu model for $macc $/work/ks/rtl/gpu/gpu_card.sv:192$add$105.
+  creating $alu model for $macc $/work/ks/rtl/gpu/gpu_card.sv:195$add$106.
+  creating $alu model for $macc $/work/ks/rtl/gpu/gpu_card.sv:201$sub$110.
+  creating $alu model for $/work/ks/rtl/gpu/gpu_card.sv:185$lt$97 ($lt): new $alu
+  creating $alu model for $/work/ks/rtl/gpu/gpu_card.sv:70$ge$18 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/gpu/gpu_card.sv:70$ge$17 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/gpu/gpu_card.sv:70$ge$16 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/gpu/gpu_card.sv:202$eq$111 ($eq): merged with $/work/ks/rtl/gpu/gpu_card.sv:201$sub$110.
+  creating $alu model for $/work/ks/rtl/gpu/gpu_card.sv:182$ne$95 ($ne): merged with $/work/ks/rtl/gpu/gpu_card.sv:185$lt$97.
+  creating $alu cell for $/work/ks/rtl/gpu/gpu_card.sv:70$ge$16: $auto$alumacc.cc:578:replace_alu$1472
+  creating $alu cell for $/work/ks/rtl/gpu/gpu_card.sv:70$ge$17: $auto$alumacc.cc:578:replace_alu$1485
+  creating $alu cell for $/work/ks/rtl/gpu/gpu_card.sv:70$ge$18: $auto$alumacc.cc:578:replace_alu$1498
+  creating $alu cell for $/work/ks/rtl/gpu/gpu_card.sv:185$lt$97, $/work/ks/rtl/gpu/gpu_card.sv:182$ne$95: $auto$alumacc.cc:578:replace_alu$1511
+  creating $alu cell for $/work/ks/rtl/gpu/gpu_card.sv:201$sub$110, $/work/ks/rtl/gpu/gpu_card.sv:202$eq$111: $auto$alumacc.cc:578:replace_alu$1520
+  creating $alu cell for $/work/ks/rtl/gpu/gpu_card.sv:195$add$106: $auto$alumacc.cc:578:replace_alu$1525
+  creating $alu cell for $/work/ks/rtl/gpu/gpu_card.sv:192$add$105: $auto$alumacc.cc:578:replace_alu$1528
+  creating $alu cell for $/work/ks/rtl/gpu/gpu_card.sv:191$sub$103: $auto$alumacc.cc:578:replace_alu$1531
+  creating $alu cell for $/work/ks/rtl/gpu/gpu_card.sv:186$add$101: $auto$alumacc.cc:578:replace_alu$1534
+  creating $alu cell for $/work/ks/rtl/gpu/gpu_card.sv:185$sub$99: $auto$alumacc.cc:578:replace_alu$1537
+  creating $alu cell for $/work/ks/rtl/gpu/gpu_card.sv:185$add$98: $auto$alumacc.cc:578:replace_alu$1540
+  creating $alu cell for $/work/ks/rtl/gpu/gpu_card.sv:179$sub$94: $auto$alumacc.cc:578:replace_alu$1543
+  created 12 $alu and 0 $macc cells.
+
+3.15. Executing SHARE pass (SAT-based resource sharing).
+
+3.16. Executing OPT pass (performing simple optimizations).
+
+3.16.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+<suppressed ~2 debug messages>
+
+3.16.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 263 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.16.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gpu_card..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~220 debug messages>
+
+3.16.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gpu_card.
+Performed a total of 0 changes.
+
+3.16.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 263 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.16.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.16.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+Removed 1 unused cells and 7 unused wires.
+<suppressed ~2 debug messages>
+
+3.16.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+
+3.16.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.16.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gpu_card..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~220 debug messages>
+
+3.16.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gpu_card.
+Performed a total of 0 changes.
+
+3.16.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 262 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.16.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.16.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+
+3.16.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+
+3.16.16. Finished fast OPT passes. (There is nothing left to do.)
+
+3.17. Executing MEMORY pass.
+
+3.17.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+3.17.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 28 transformations.
+
+3.17.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing gpu_card.scratch write port 0.
+  Analyzing gpu_card.scratch write port 1.
+  Analyzing gpu_card.scratch write port 2.
+  Analyzing gpu_card.scratch write port 3.
+  Analyzing gpu_card.scratch write port 4.
+  Analyzing gpu_card.scratch write port 5.
+  Analyzing gpu_card.scratch write port 6.
+  Analyzing gpu_card.scratch write port 7.
+  Analyzing gpu_card.scratch write port 8.
+
+3.17.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+3.17.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\scratch'[0] in module `\gpu_card':
+    FF found, but with a mux select that doesn't seem to correspond to transparency logic.
+Checking read port address `\scratch'[0] in module `\gpu_card':
+    no address FF found.
+
+3.17.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+
+3.17.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating write ports of memory gpu_card.scratch by address:
+  Merging ports 0, 1 (address 3'000).
+  Merging ports 0, 2 (address 3'000).
+  Merging ports 0, 3 (address 3'000).
+  Merging ports 0, 4 (address 3'000).
+  Merging ports 6, 7 (address 3'110).
+Consolidating write ports of memory gpu_card.scratch by address:
+  Merging ports 1, 2 (address 3'101).
+Consolidating write ports of memory gpu_card.scratch by address:
+Consolidating write ports of memory gpu_card.scratch using sat-based resource sharing:
+
+3.17.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+3.17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+
+3.17.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+
+3.19. Executing OPT pass (performing simple optimizations).
+
+3.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+<suppressed ~38 debug messages>
+
+3.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 230 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.19.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.19.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+Removed 0 unused cells and 29 unused wires.
+<suppressed ~1 debug messages>
+
+3.19.5. Finished fast OPT passes.
+
+3.20. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \scratch in module \gpu_card:
+  created 8 $dff cells and 0 static cells of width 32.
+  read interface: 0 $dff and 7 $mux cells.
+  write interface: 24 write mux blocks.
+
+3.21. Executing OPT pass (performing simple optimizations).
+
+3.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+<suppressed ~33 debug messages>
+
+3.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 283 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.21.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gpu_card..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~212 debug messages>
+
+3.21.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gpu_card.
+    Consolidated identical input bits for $pmux cell $procmux$403:
+      Old ports: A=0, B={ 96'000110000000000000000000101000010000000000000001010000000000000000000000000000000000000000000111 \status [5] 24'000000000000000000000000 \mig_inst 1'0 \mig_profile 24'000000000000000000000000 \temp 16'0000000000000000 \sbe_cnt 16'0000000000000000 \dbe_cnt 24'000000000000000000000000 \xid 25'0000000000000000000000000 \mig_err \status [5:0] 24'000000000000000000000000 \irq_mask 16'0000000000000000 \sbe_th }, Y=$6\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$151
+      New ports: A=19'0000000000000000000, B={ 57'010000000001010000100101000000000000000000000000000000111 \status [5] 11'00000000000 \mig_inst 1'0 \mig_profile 11'00000000000 \temp 3'000 \sbe_cnt 3'000 \dbe_cnt 11'00000000000 \xid 12'000000000000 \mig_err \status [5:0] 11'00000000000 \irq_mask 3'000 \sbe_th }, Y={ $6\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$151 [31] $6\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$151 [27] $6\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$151 [16:0] }
+      New connections: { $6\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$151 [30:28] $6\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$151 [26:17] } = { 2'00 $6\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$151 [27] 10'0000000000 }
+    Consolidated identical input bits for $mux cell $/work/ks/rtl/gpu/gpu_card.sv:100$ternary$138:
+      Old ports: A=25'0000000000000000000000000, B=25'1000001010000000000000000, Y=$/work/ks/rtl/gpu/gpu_card.sv:100$ternary$138_Y
+      New ports: A=1'0, B=1'1, Y=$/work/ks/rtl/gpu/gpu_card.sv:100$ternary$138_Y [16]
+      New connections: { $/work/ks/rtl/gpu/gpu_card.sv:100$ternary$138_Y [24:17] $/work/ks/rtl/gpu/gpu_card.sv:100$ternary$138_Y [15:0] } = { $/work/ks/rtl/gpu/gpu_card.sv:100$ternary$138_Y [16] 5'00000 $/work/ks/rtl/gpu/gpu_card.sv:100$ternary$138_Y [16] 17'00000000000000000 }
+  Optimizing cells in module \gpu_card.
+    Consolidated identical input bits for $pmux cell $procmux$575:
+      Old ports: A=0, B={ 61'0010001100110000000100001101111000000000000100000000000000000 \cmd 32'00000011000000100000000010100001 \bar0_hi 24'000000000000000000000000 \bar1_hi 163'0000000000000000000000001000000000000000000000000000010000000000000000000000000000011111111100000000000000100110000000010000000000000000000000000001000001010000000 $/work/ks/rtl/gpu/gpu_card.sv:100$ternary$138_Y \msix_ctl 190'0000000000011101110000000100010000000011110000000000000000000000000000111100000001000000000000110001010001000000000000000010010000000100000010000000100000011101000100001100010111010000100000 }, Y=$5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137
+      New ports: A=27'000000000000000000000000000, B={ 51'001000110110000100011011110000000000010000000000000 \cmd 27'000000110000100000010100001 \bar0_hi 19'0000000000000000000 \bar1_hi 138'000000000000000000010000000000000000000000010000000000000000000000001111111110000000000001010000000100000000000000000000001000001010000000 $/work/ks/rtl/gpu/gpu_card.sv:100$ternary$138_Y [16] 3'000 $/work/ks/rtl/gpu/gpu_card.sv:100$ternary$138_Y [16] 1'0 $/work/ks/rtl/gpu/gpu_card.sv:100$ternary$138_Y [16] 13'0000000000000 \msix_ctl 160'0000000001111100000010001000000001110000000000000000000000001110000100000000000110001010010000000000001001000000010000100001000000111010001000110011110000100000 }, Y={ $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [31:24] $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [22:20] $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [18:16] $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [13:12] $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [10:0] }
+      New connections: { $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [23] $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [19] $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [15:14] $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [11] } = { $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [22] 2'00 $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [13] 1'0 }
+    Consolidated identical input bits for $mux cell $procmux$1307:
+      Old ports: A=$6\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$151, B=0, Y=$procmux$1307_Y
+      New ports: A={ $6\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$151 [31] $6\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$151 [27] $6\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$151 [16:0] }, B=19'0000000000000000000, Y={ $procmux$1307_Y [31] $procmux$1307_Y [27] $procmux$1307_Y [16:0] }
+      New connections: { $procmux$1307_Y [30:28] $procmux$1307_Y [26:17] } = { 2'00 $procmux$1307_Y [27] 10'0000000000 }
+  Optimizing cells in module \gpu_card.
+    Consolidated identical input bits for $mux cell $procmux$1313:
+      Old ports: A=$5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137, B=0, Y=$procmux$1313_Y
+      New ports: A={ $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [31:24] $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [22:20] $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [18:16] $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [13:12] $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [10:0] }, B=27'000000000000000000000000000, Y={ $procmux$1313_Y [31:24] $procmux$1313_Y [22:20] $procmux$1313_Y [18:16] $procmux$1313_Y [13:12] $procmux$1313_Y [10:0] }
+      New connections: { $procmux$1313_Y [23] $procmux$1313_Y [19] $procmux$1313_Y [15:14] $procmux$1313_Y [11] } = { $procmux$1313_Y [22] 2'00 $procmux$1313_Y [13] 1'0 }
+  Optimizing cells in module \gpu_card.
+Performed a total of 5 changes.
+
+3.21.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 283 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.21.6. Executing OPT_SHARE pass.
+    Found cells that share an operand and can be merged by moving the $mux $/work/ks/rtl/gpu/gpu_card.sv:185$ternary$100 in front of them:
+        $auto$alumacc.cc:578:replace_alu$1537
+        $auto$alumacc.cc:578:replace_alu$1540
+
+3.21.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.21.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+Removed 0 unused cells and 52 unused wires.
+<suppressed ~1 debug messages>
+
+3.21.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+<suppressed ~3 debug messages>
+
+3.21.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.21.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gpu_card..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~211 debug messages>
+
+3.21.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gpu_card.
+    Consolidated identical input bits for $mux cell $auto$opt_share.cc:245:merge_operators$1734:
+      Old ports: A=8'11111111, B=8'00000001, Y=$auto$rtlil.cc:3334:Mux$1735
+      New ports: A=1'1, B=1'0, Y=$auto$rtlil.cc:3334:Mux$1735 [1]
+      New connections: { $auto$rtlil.cc:3334:Mux$1735 [7:2] $auto$rtlil.cc:3334:Mux$1735 [0] } = { $auto$rtlil.cc:3334:Mux$1735 [1] $auto$rtlil.cc:3334:Mux$1735 [1] $auto$rtlil.cc:3334:Mux$1735 [1] $auto$rtlil.cc:3334:Mux$1735 [1] $auto$rtlil.cc:3334:Mux$1735 [1] $auto$rtlil.cc:3334:Mux$1735 [1] 1'1 }
+  Optimizing cells in module \gpu_card.
+Performed a total of 1 changes.
+
+3.21.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 281 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.21.14. Executing OPT_SHARE pass.
+
+3.21.15. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\scratch[0]$1556 ($dff) from module gpu_card (D = $memory\scratch$wrmux[0][2][0]$y$1618, Q = \scratch[0]).
+Adding EN signal on $memory\scratch[1]$1558 ($dff) from module gpu_card (D = $memory\scratch$wrmux[1][2][0]$y$1634, Q = \scratch[1]).
+Adding EN signal on $memory\scratch[2]$1560 ($dff) from module gpu_card (D = $memory\scratch$wrmux[2][2][0]$y$1652, Q = \scratch[2]).
+Adding EN signal on $memory\scratch[3]$1562 ($dff) from module gpu_card (D = $memory\scratch$wrmux[3][2][0]$y$1666, Q = \scratch[3]).
+Adding EN signal on $memory\scratch[4]$1564 ($dff) from module gpu_card (D = $memory\scratch$wrmux[4][2][0]$y$1686, Q = \scratch[4]).
+Adding EN signal on $memory\scratch[5]$1566 ($dff) from module gpu_card (D = $memory\scratch$wrmux[5][2][0]$y$1700, Q = \scratch[5]).
+Adding EN signal on $memory\scratch[6]$1568 ($dff) from module gpu_card (D = $memory\scratch$wrmux[6][2][0]$y$1716, Q = \scratch[6]).
+Adding EN signal on $memory\scratch[7]$1570 ($dff) from module gpu_card (D = $memory\scratch$wrmux[7][2][0]$y$1730, Q = \scratch[7]).
+
+3.21.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+3.21.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+<suppressed ~17 debug messages>
+
+3.21.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.21.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gpu_card..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~201 debug messages>
+
+3.21.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gpu_card.
+Performed a total of 0 changes.
+
+3.21.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 281 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.21.22. Executing OPT_SHARE pass.
+
+3.21.23. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:337:slice$1738 ($dffe) from module gpu_card (D = \req_wdata, Q = \scratch[0], rval = 0).
+Adding SRST signal on $auto$ff.cc:337:slice$1741 ($dffe) from module gpu_card (D = \req_wdata, Q = \scratch[1], rval = 0).
+Adding SRST signal on $auto$ff.cc:337:slice$1744 ($dffe) from module gpu_card (D = \req_wdata, Q = \scratch[2], rval = 0).
+Adding SRST signal on $auto$ff.cc:337:slice$1747 ($dffe) from module gpu_card (D = \req_wdata, Q = \scratch[3], rval = 0).
+Adding SRST signal on $auto$ff.cc:337:slice$1750 ($dffe) from module gpu_card (D = \req_wdata, Q = \scratch[4], rval = 0).
+Adding SRST signal on $auto$ff.cc:337:slice$1753 ($dffe) from module gpu_card (D = \req_wdata, Q = \scratch[5], rval = 0).
+Adding SRST signal on $auto$ff.cc:337:slice$1756 ($dffe) from module gpu_card (D = \req_wdata, Q = \scratch[6], rval = 0).
+Adding SRST signal on $auto$ff.cc:337:slice$1759 ($dffe) from module gpu_card (D = \req_wdata, Q = \scratch[7], rval = 0).
+
+3.21.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+Removed 8 unused cells and 16 unused wires.
+<suppressed ~9 debug messages>
+
+3.21.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+
+3.21.26. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.21.27. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gpu_card..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~185 debug messages>
+
+3.21.28. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gpu_card.
+Performed a total of 0 changes.
+
+3.21.29. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 273 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.21.30. Executing OPT_SHARE pass.
+
+3.21.31. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.21.32. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+
+3.21.33. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+
+3.21.34. Finished fast OPT passes. (There is nothing left to do.)
+
+3.22. Executing TECHMAP pass (map to technology primitives).
+
+3.22.1. Executing Verilog-2005 frontend: /nix/store/cqzdx90wfgnnnv5s684n6jm566pc66jy-yosys-0.72/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/nix/store/cqzdx90wfgnnnv5s684n6jm566pc66jy-yosys-0.72/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+3.22.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_not.
+Using template $paramod$befd47b1c77b68561d11d0cb61a0fae29b79f34c\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$a40b3a69ab2154dca9743e30e1e84efb03b892b4\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_or.
+Using template $paramod$6df0329addda9228fcc2546de2aaf14ad26c98e1\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $ne.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_90_alu for cells of type $alu.
+Using template $paramod$dc04b7d98e503a7bab16fce2df70e6e2c5ca34d6\_90_alu for cells of type $alu.
+Using template $paramod$2af30114e9bd4ccb04dad757b3f0a8f6bf0615b0\_90_alu for cells of type $alu.
+Using template $paramod$675ee3ed071b156aa661bdfa838b7e469d095ac0\_90_alu for cells of type $alu.
+Using template $paramod$175e67c02b86e96b1288b9dc100122520d7240d8\_90_alu for cells of type $alu.
+Using template $paramod$a1665ef28c749ebcdbe9aecd466e644647b56463\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $sdffce.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000110 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001111 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001111 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1690 debug messages>
+
+3.23. Executing OPT pass (performing simple optimizations).
+
+3.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+<suppressed ~2364 debug messages>
+
+3.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 3059 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Computing hashes of 2794 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Computing hashes of 2692 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Computing hashes of 2657 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+<suppressed ~1206 debug messages>
+Removed a total of 402 cells.
+
+3.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+Removed 127 unused cells and 1594 unused wires.
+<suppressed ~128 debug messages>
+
+3.23.5. Finished fast OPT passes.
+
+3.24. Executing ABC pass (technology mapping using ABC).
+
+3.24.1. Summary of detected clock domains:
+  3 cells in clk=\clk, en={ }, arst={ }, srst=$auto$simple.cc:254:combine_resets$1442
+  49 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$1388, arst={ }, srst=$/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+  18 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$1445, arst={ }, srst=$auto$simple.cc:254:combine_resets$1442
+  7 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$1449, arst={ }, srst=$/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+  15 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$1453, arst={ }, srst=$/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+  106 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$1383, arst={ }, srst=$/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+  25 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$1395, arst={ }, srst=$/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+  57 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$1402, arst={ }, srst=$/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+  15 cells in clk=\clk, en=!$auto$rtlil.cc:3201:ReduceAnd$1517, arst={ }, srst=$/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+  19 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$1410, arst={ }, srst=$/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+  119 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$1414, arst={ }, srst=$/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+  15 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$1420, arst={ }, srst=$/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+  21 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$1426, arst={ }, srst=$/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+  33 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$1432, arst={ }, srst=$/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+  28 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$1438, arst={ }, srst=$/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+  1007 cells in clk=\clk, en={ }, arst={ }, srst=$/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+  570 cells in clk=\clk, en=\accept, arst={ }, srst=$/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+  3 cells in clk=\clk, en={ }, arst={ }, srst=$auto$simple.cc:254:combine_resets$1464
+  69 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$1739, arst={ }, srst=!$memory\scratch$wren[0][2][0]$y$1616
+  35 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$1742, arst={ }, srst=!$memory\scratch$wren[1][2][0]$y$1632
+  69 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$1745, arst={ }, srst=!$memory\scratch$wren[2][2][0]$y$1650
+  35 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$1748, arst={ }, srst=!$memory\scratch$wren[3][2][0]$y$1664
+  69 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$1751, arst={ }, srst=!$memory\scratch$wren[4][2][0]$y$1684
+  35 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$1754, arst={ }, srst=!$memory\scratch$wren[5][2][0]$y$1698
+  68 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$1757, arst={ }, srst=!$memory\scratch$wren[6][2][0]$y$1714
+  40 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$1760, arst={ }, srst=!$memory\scratch$wren[7][2][0]$y$1728
+
+3.24.2. Extracting gate netlist of module `\gpu_card' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, synchronously reset by $auto$simple.cc:254:combine_resets$1442
+
+3.24.3. Extracting gate netlist of module `\gpu_card' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$1388, synchronously reset by $/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+
+3.24.4. Extracting gate netlist of module `\gpu_card' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$1445, synchronously reset by $auto$simple.cc:254:combine_resets$1442
+
+3.24.5. Extracting gate netlist of module `\gpu_card' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$1449, synchronously reset by $/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+
+3.24.6. Extracting gate netlist of module `\gpu_card' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$1453, synchronously reset by $/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+
+3.24.7. Extracting gate netlist of module `\gpu_card' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$1383, synchronously reset by $/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+
+3.24.8. Extracting gate netlist of module `\gpu_card' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$1395, synchronously reset by $/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+
+3.24.9. Extracting gate netlist of module `\gpu_card' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$1402, synchronously reset by $/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+
+3.24.10. Extracting gate netlist of module `\gpu_card' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by !$auto$rtlil.cc:3201:ReduceAnd$1517, synchronously reset by $/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+
+3.24.11. Extracting gate netlist of module `\gpu_card' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$1410, synchronously reset by $/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+
+3.24.12. Extracting gate netlist of module `\gpu_card' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$1414, synchronously reset by $/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+
+3.24.13. Extracting gate netlist of module `\gpu_card' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$1420, synchronously reset by $/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+
+3.24.14. Extracting gate netlist of module `\gpu_card' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$1426, synchronously reset by $/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+
+3.24.15. Extracting gate netlist of module `\gpu_card' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$1432, synchronously reset by $/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+
+3.24.16. Extracting gate netlist of module `\gpu_card' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$1438, synchronously reset by $/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+
+3.24.17. Extracting gate netlist of module `\gpu_card' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, synchronously reset by $/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+
+3.24.18. Extracting gate netlist of module `\gpu_card' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by \accept, synchronously reset by $/work/ks/rtl/gpu/gpu_card.sv:141$logic_or$63_Y
+
+3.24.19. Extracting gate netlist of module `\gpu_card' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, synchronously reset by $auto$simple.cc:254:combine_resets$1464
+
+3.24.20. Extracting gate netlist of module `\gpu_card' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$1739, synchronously reset by !$memory\scratch$wren[0][2][0]$y$1616
+
+3.24.21. Extracting gate netlist of module `\gpu_card' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$1742, synchronously reset by !$memory\scratch$wren[1][2][0]$y$1632
+
+3.24.22. Extracting gate netlist of module `\gpu_card' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$1745, synchronously reset by !$memory\scratch$wren[2][2][0]$y$1650
+
+3.24.23. Extracting gate netlist of module `\gpu_card' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$1748, synchronously reset by !$memory\scratch$wren[3][2][0]$y$1664
+
+3.24.24. Extracting gate netlist of module `\gpu_card' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$1751, synchronously reset by !$memory\scratch$wren[4][2][0]$y$1684
+
+3.24.25. Extracting gate netlist of module `\gpu_card' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$1754, synchronously reset by !$memory\scratch$wren[5][2][0]$y$1698
+
+3.24.26. Extracting gate netlist of module `\gpu_card' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$1757, synchronously reset by !$memory\scratch$wren[6][2][0]$y$1714
+
+3.24.27. Extracting gate netlist of module `\gpu_card' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$1760, synchronously reset by !$memory\scratch$wren[7][2][0]$y$1728
+
+3.24.27.1. Executed ABC.
+Extracted 2 gates and 7 wires to a netlist network with 4 inputs and 2 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.27.2. Re-integrating ABC results.
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        4
+ABC RESULTS:          output signals:        2
+Removing temp directory.
+
+3.24.27.1. Executed ABC.
+Extracted 48 gates and 68 wires to a netlist network with 19 inputs and 8 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.27.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        7
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOR cells:        5
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:               XOR cells:        1
+ABC RESULTS:        internal signals:       41
+ABC RESULTS:           input signals:       19
+ABC RESULTS:          output signals:        8
+Removing temp directory.
+
+3.24.27.1. Executed ABC.
+Extracted 17 gates and 24 wires to a netlist network with 7 inputs and 5 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.27.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        3
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:        internal signals:       12
+ABC RESULTS:           input signals:        7
+ABC RESULTS:          output signals:        5
+Removing temp directory.
+
+3.24.27.1. Executed ABC.
+Extracted 6 gates and 12 wires to a netlist network with 6 inputs and 4 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.27.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        2
+ABC RESULTS:           input signals:        6
+ABC RESULTS:          output signals:        4
+Removing temp directory.
+
+3.24.27.1. Executed ABC.
+Extracted 14 gates and 27 wires to a netlist network with 13 inputs and 6 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.27.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        3
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:              NAND cells:        2
+ABC RESULTS:               NOR cells:        4
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        8
+ABC RESULTS:           input signals:       13
+ABC RESULTS:          output signals:        6
+Removing temp directory.
+
+3.24.27.1. Executed ABC.
+Extracted 98 gates and 169 wires to a netlist network with 71 inputs and 22 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.27.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       42
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:              NAND cells:       11
+ABC RESULTS:               NOR cells:       11
+ABC RESULTS:                OR cells:       11
+ABC RESULTS:        internal signals:       76
+ABC RESULTS:           input signals:       71
+ABC RESULTS:          output signals:       22
+Removing temp directory.
+
+3.24.27.1. Executed ABC.
+Extracted 22 gates and 33 wires to a netlist network with 11 inputs and 14 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.27.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        6
+ABC RESULTS:              NAND cells:        2
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        7
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:        8
+ABC RESULTS:           input signals:       11
+ABC RESULTS:          output signals:       14
+Removing temp directory.
+
+3.24.27.1. Executed ABC.
+Extracted 41 gates and 66 wires to a netlist network with 25 inputs and 36 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.27.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       20
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:       16
+ABC RESULTS:                OR cells:        3
+ABC RESULTS:        internal signals:        5
+ABC RESULTS:           input signals:       25
+ABC RESULTS:          output signals:       36
+Removing temp directory.
+
+3.24.27.1. Executed ABC.
+Extracted 13 gates and 24 wires to a netlist network with 10 inputs and 7 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.27.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        7
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:               XOR cells:        1
+ABC RESULTS:        internal signals:        7
+ABC RESULTS:           input signals:       10
+ABC RESULTS:          output signals:        7
+Removing temp directory.
+
+3.24.27.1. Executed ABC.
+Extracted 11 gates and 22 wires to a netlist network with 11 inputs and 9 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.27.2. Re-integrating ABC results.
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               NOT cells:        8
+ABC RESULTS:        internal signals:        2
+ABC RESULTS:           input signals:       11
+ABC RESULTS:          output signals:        9
+Removing temp directory.
+
+3.24.27.1. Executed ABC.
+Extracted 111 gates and 145 wires to a netlist network with 34 inputs and 37 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.27.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       27
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:              NAND cells:       35
+ABC RESULTS:               NOR cells:        7
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:       13
+ABC RESULTS:              XNOR cells:        4
+ABC RESULTS:               XOR cells:       12
+ABC RESULTS:        internal signals:       74
+ABC RESULTS:           input signals:       34
+ABC RESULTS:          output signals:       37
+Removing temp directory.
+
+3.24.27.1. Executed ABC.
+Extracted 13 gates and 23 wires to a netlist network with 10 inputs and 9 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.27.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        3
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:             ORNOT cells:        2
+ABC RESULTS:        internal signals:        4
+ABC RESULTS:           input signals:       10
+ABC RESULTS:          output signals:        9
+Removing temp directory.
+
+3.24.27.1. Executed ABC.
+Extracted 17 gates and 32 wires to a netlist network with 15 inputs and 14 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.27.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        6
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:        5
+ABC RESULTS:               XOR cells:        4
+ABC RESULTS:        internal signals:        3
+ABC RESULTS:           input signals:       15
+ABC RESULTS:          output signals:       14
+Removing temp directory.
+
+3.24.27.1. Executed ABC.
+Extracted 25 gates and 46 wires to a netlist network with 21 inputs and 23 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.27.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       10
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:        5
+ABC RESULTS:               XOR cells:        8
+ABC RESULTS:        internal signals:        2
+ABC RESULTS:           input signals:       21
+ABC RESULTS:          output signals:       23
+Removing temp directory.
+
+3.24.27.1. Executed ABC.
+Extracted 25 gates and 48 wires to a netlist network with 23 inputs and 10 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.27.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       10
+ABC RESULTS:            ANDNOT cells:        4
+ABC RESULTS:               NOR cells:        5
+ABC RESULTS:                OR cells:        3
+ABC RESULTS:        internal signals:       15
+ABC RESULTS:           input signals:       23
+ABC RESULTS:          output signals:       10
+Removing temp directory.
+
+3.24.27.1. Executed ABC.
+Extracted 926 gates and 1070 wires to a netlist network with 142 inputs and 181 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.27.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      164
+ABC RESULTS:            ANDNOT cells:       44
+ABC RESULTS:               MUX cells:        4
+ABC RESULTS:              NAND cells:      119
+ABC RESULTS:               NOR cells:       11
+ABC RESULTS:               NOT cells:        8
+ABC RESULTS:                OR cells:       72
+ABC RESULTS:             ORNOT cells:       10
+ABC RESULTS:              XNOR cells:       37
+ABC RESULTS:               XOR cells:       25
+ABC RESULTS:        internal signals:      747
+ABC RESULTS:           input signals:      142
+ABC RESULTS:          output signals:      181
+Removing temp directory.
+
+3.24.27.1. Executed ABC.
+Extracted 537 gates and 814 wires to a netlist network with 275 inputs and 37 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.27.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      108
+ABC RESULTS:            ANDNOT cells:       14
+ABC RESULTS:               MUX cells:       80
+ABC RESULTS:              NAND cells:      174
+ABC RESULTS:               NOR cells:       52
+ABC RESULTS:               NOT cells:        6
+ABC RESULTS:                OR cells:       35
+ABC RESULTS:             ORNOT cells:       26
+ABC RESULTS:        internal signals:      502
+ABC RESULTS:           input signals:      275
+ABC RESULTS:          output signals:       37
+Removing temp directory.
+
+3.24.27.1. Executed ABC.
+Extracted 1 gates and 3 wires to a netlist network with 2 inputs and 1 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.27.2. Re-integrating ABC results.
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        2
+ABC RESULTS:          output signals:        1
+Removing temp directory.
+
+3.24.27.1. Executed ABC.
+Extracted 37 gates and 106 wires to a netlist network with 69 inputs and 36 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.27.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               MUX cells:       32
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       69
+ABC RESULTS:          output signals:       36
+Removing temp directory.
+
+3.24.27.1. Executed ABC.
+Extracted 3 gates and 7 wires to a netlist network with 4 inputs and 2 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.27.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        4
+ABC RESULTS:          output signals:        2
+Removing temp directory.
+
+3.24.27.1. Executed ABC.
+Extracted 37 gates and 107 wires to a netlist network with 70 inputs and 36 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.27.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               MUX cells:       32
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       70
+ABC RESULTS:          output signals:       36
+Removing temp directory.
+
+3.24.27.1. Executed ABC.
+Extracted 3 gates and 7 wires to a netlist network with 4 inputs and 2 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.27.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        4
+ABC RESULTS:          output signals:        2
+Removing temp directory.
+
+3.24.27.1. Executed ABC.
+Extracted 37 gates and 107 wires to a netlist network with 70 inputs and 36 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.27.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               MUX cells:       32
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       70
+ABC RESULTS:          output signals:       36
+Removing temp directory.
+
+3.24.27.1. Executed ABC.
+Extracted 3 gates and 7 wires to a netlist network with 4 inputs and 2 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.27.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:        4
+ABC RESULTS:          output signals:        2
+Removing temp directory.
+
+3.24.27.1. Executed ABC.
+Extracted 36 gates and 106 wires to a netlist network with 70 inputs and 35 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.27.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        3
+ABC RESULTS:               MUX cells:       32
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        1
+ABC RESULTS:           input signals:       70
+ABC RESULTS:          output signals:       35
+Removing temp directory.
+
+3.24.27.1. Executed ABC.
+Extracted 8 gates and 17 wires to a netlist network with 8 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.27.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        5
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        6
+ABC RESULTS:           input signals:        8
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+Removing global temp directory.
+
+3.25. Executing OPT pass (performing simple optimizations).
+
+3.25.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+<suppressed ~1 debug messages>
+
+3.25.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 1970 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Computing hashes of 1958 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+<suppressed ~36 debug messages>
+Removed a total of 12 cells.
+
+3.25.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.25.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+Removed 0 unused cells and 1885 unused wires.
+<suppressed ~1 debug messages>
+
+3.25.5. Finished fast OPT passes.
+
+3.26. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `gpu_card'. Setting top module to gpu_card.
+
+3.26.1. Analyzing design hierarchy..
+Top module:  \gpu_card
+
+3.26.2. Analyzing design hierarchy..
+Top module:  \gpu_card
+Removed 0 unused modules.
+
+3.27. Printing statistics.
+
+=== gpu_card ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1489 wires
+     2136 wire bits
+       54 public wires
+      576 public wire bits
+       19 ports
+      140 port bits
+     1958 cells
+       79   $_ANDNOT_
+      429   $_AND_
+      212   $_MUX_
+      345   $_NAND_
+      103   $_NOR_
+       51   $_NOT_
+       39   $_ORNOT_
+      169   $_OR_
+      256   $_SDFFCE_PN0P_
+        2   $_SDFFE_PP0N_
+       84   $_SDFFE_PP0P_
+       13   $_SDFFE_PP1P_
+       83   $_SDFF_PP0_
+        1   $_SDFF_PP1_
+       41   $_XNOR_
+       51   $_XOR_
+
+3.28. Executing CHECK pass (checking for obvious problems).
+Checking module gpu_card...
+Found and reported 0 problems.
+
+4. Executing SPLITNETS pass (splitting up multi-bit signals).
+
+5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+Removed 0 unused cells and 78 unused wires.
+<suppressed ~26 debug messages>
+
+6. Printing statistics.
+
+=== gpu_card ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1937 wires
+     2058 wire bits
+      430 public wires
+      551 public wire bits
+       19 ports
+      140 port bits
+     1958 cells
+       79   $_ANDNOT_
+      429   $_AND_
+      212   $_MUX_
+      345   $_NAND_
+      103   $_NOR_
+       51   $_NOT_
+       39   $_ORNOT_
+      169   $_OR_
+      256   $_SDFFCE_PN0P_
+        2   $_SDFFE_PP0N_
+       84   $_SDFFE_PP0P_
+       13   $_SDFFE_PP1P_
+       83   $_SDFF_PP0_
+        1   $_SDFF_PP1_
+       41   $_XNOR_
+       51   $_XOR_
+
+7. Executing Verilog backend.
+
+7.1. Executing BMUXMAP pass.
+
+7.2. Executing DEMUXMAP pass.
+Dumping module `\gpu_card'.
+
+End of script. Logfile hash: 7ba747257a, time: 0.43s, user: 0.29s, system: 0.05s, MEM: 43.66 MB peak
+Yosys 0.72 (git sha1 fef57373cb4dd79fa27f5f4d1e8e0fcbf8502026, Release, Clang /nix/store/jk1gs3v3ykcn4k7kdwrl5i20gpf6g7nj-clang-wrapper-21.1.8/bin/clang++ 21.1.8)
+Time spent: 76% 1x abc (0 sec), 4% 27x opt_clean (0 sec), ...

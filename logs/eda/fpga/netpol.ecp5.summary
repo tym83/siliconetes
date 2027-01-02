@@ -1,0 +1,1 @@
+netpol ecp5 block_lut4=2203 block_ff=1634 block_bram=0 block_lutram=0 placed_trellis_comb=2262/83640 fmax_MHz=76.9

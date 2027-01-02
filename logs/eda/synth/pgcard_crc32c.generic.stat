@@ -1,0 +1,28 @@
+
+6. Printing statistics.
+
+=== crc32c ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1217 wires
+     1314 wire bits
+       74 public wires
+      171 public wire bits
+       10 ports
+      107 port bits
+     1240 cells
+        8   $_ANDNOT_
+       17   $_AND_
+      258   $_MUX_
+       16   $_NAND_
+       18   $_NOR_
+       85   $_NOT_
+       22   $_ORNOT_
+       34   $_OR_
+       32   $_SDFFE_PP0P_
+       32   $_SDFFE_PP1P_
+        1   $_SDFF_PP0_
+      545   $_XNOR_
+      172   $_XOR_
+

@@ -1,0 +1,1 @@
+pgcard_scan_filter ecp5 block_lut4=2252 block_ff=363 block_bram=0 block_lutram=0 placed_trellis_comb=2618/83640 fmax_MHz=61.6

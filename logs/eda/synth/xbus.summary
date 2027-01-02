@@ -1,0 +1,1 @@
+xbus top=xbus generic_cells=4457 sky130_cells=4299 flops=820 area_um2=35129.942400 worst_slack_ns=2.633 reg2reg_period_ns=7.25 fmax_MHz=135.7

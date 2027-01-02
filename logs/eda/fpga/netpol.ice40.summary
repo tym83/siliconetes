@@ -1,0 +1,1 @@
+netpol ice40 block_lut4=2191 block_ff=1634 block_bram=0 block_lutram=0 placed_icestorm_lc=3857/5280 fmax_MHz=19.0

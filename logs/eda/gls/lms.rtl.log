@@ -1,0 +1,2 @@
+PASS (12 vectors)
+- /work/ks/sim/lms/tb_lms_verify.sv:62: Verilog $finish

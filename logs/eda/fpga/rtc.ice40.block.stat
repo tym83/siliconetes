@@ -1,0 +1,20 @@
+
+4. Printing statistics.
+
+=== rtc ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      540 wires
+     1092 wire bits
+      540 public wires
+     1092 public wire bits
+       22 ports
+      193 port bits
+      859 cells
+      178   SB_CARRY
+       52   SB_DFFE
+      247   SB_DFFESR
+        8   SB_DFFSR
+      374   SB_LUT4
+

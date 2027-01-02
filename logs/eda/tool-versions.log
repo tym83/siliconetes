@@ -1,0 +1,26 @@
+# librelane container (ghcr.io/librelane/librelane:3.1.1)
+LibreLane v3.1.1
+Copyright ©2025-2026 LibreLane Contributors
+Available under the Apache License, version 2. Included with the source code,
+Yosys 0.72 (git sha1 fef57373cb4dd79fa27f5f4d1e8e0fcbf8502026, Release, Clang /nix/store/jk1gs3v3ykcn4k7kdwrl5i20gpf6g7nj-clang-wrapper-21.1.8/bin/clang++ 21.1.8)
+lln-26.4.post6 
+3.1.0
+8.3.706
+Netgen 1.5.336 compiled on Tue Dec  8 15:36:09 UTC 2026
+KLayout 0.30.14
+Icarus Verilog version 13.0 (stable) (v13_0)
+Verilator 5.054 2026-11-01 rev v5.054
+ciel 3.3.0
+18519922fbe66f4bb44388c662ab9bb1daa19f5318519922fbe66f4bb44388c662ab9bb1daa19f53
+# tools container (ubuntu:24.04 + apt + OSS CAD Suite)
+** ngspice-42 : Circuit level simulation program
+** Copyright 2001-2023, The ngspice team.
+** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html
+** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html
+Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+Icarus Verilog version 12.0 (stable) ()
+matplotlib 3.6.3 numpy 1.26.4
+Yosys 0.72+165 (git sha1 890d93049, Release, Clang /usr/bin/clang++ 21.1.8)
+"nextpnr-ecp5" -- Next Generation Place and Route (Version nextpnr-0.11.1-266-g4f840b1d)
+"nextpnr-ice40" -- Next Generation Place and Route (Version nextpnr-0.11.1-266-g4f840b1d)
+sv2v v0.0.13

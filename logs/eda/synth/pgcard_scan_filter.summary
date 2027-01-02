@@ -1,0 +1,1 @@
+pgcard_scan_filter top=scan_filter generic_cells=5517 sky130_cells=3864 flops=363 area_um2=29300.601600 worst_slack_ns=2.439 reg2reg_period_ns=7.56 fmax_MHz=132.3

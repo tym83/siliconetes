@@ -1,0 +1,1 @@
+netcard top=netcard generic_cells=26451 sky130_cells=24790 flops=7384 area_um2=325285.724800 worst_slack_ns=-7.464 reg2reg_period_ns=17.46 fmax_MHz=57.3

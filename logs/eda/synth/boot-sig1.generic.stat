@@ -1,0 +1,30 @@
+
+10. Printing statistics.
+
+=== boot_ctrl ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    34554 wires
+    35306 wire bits
+     7275 public wires
+     8027 public wire bits
+       38 ports
+      790 port bits
+    34574 cells
+     1291   $_ANDNOT_
+     6819   $_AND_
+     2304   $_DFFE_PP_
+      142   $_DFF_P_
+     3942   $_MUX_
+     6296   $_NAND_
+     1013   $_NOR_
+      534   $_NOT_
+      301   $_ORNOT_
+     2798   $_OR_
+     3651   $_SDFFE_PP0P_
+      415   $_SDFFE_PP1P_
+       44   $_SDFF_PP0_
+     2217   $_XNOR_
+     2807   $_XOR_
+

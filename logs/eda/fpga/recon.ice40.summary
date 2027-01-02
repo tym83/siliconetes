@@ -1,0 +1,1 @@
+recon ice40 block_lut4=3888 block_ff=2754 block_bram=0 block_lutram=0 pnr=FAILED

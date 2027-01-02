@@ -1,0 +1,2 @@
+PASS
+- /work/gls/ose/tb_gate.sv:126: Verilog $finish

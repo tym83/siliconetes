@@ -1,0 +1,2430 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72+165 (git sha1 890d93049, Release, Clang /usr/bin/clang++ 21.1.8)
+
+-- Running command `read_verilog -sv -DSYNTHESIS  /work/ks/rtl/gpu/gpu_card.sv ; hierarchy -check -top gpu_card;  synth_ecp5 -top gpu_card; tee -o /work/ks/logs/eda/fpga/gpu.ecp5.block.stat stat' --
+
+1. Executing Verilog-2005 frontend: /work/ks/rtl/gpu/gpu_card.sv
+Parsing SystemVerilog input from `/work/ks/rtl/gpu/gpu_card.sv' to AST representation.
+Generating RTLIL representation for module `\gpu_card'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \gpu_card
+
+2.2. Analyzing design hierarchy..
+Top module:  \gpu_card
+Removed 0 unused modules.
+
+3. Executing SYNTH_LATTICE pass.
+
+3.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_sim_ecp5.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_sim_ecp5.v' to AST representation.
+Generating RTLIL representation for module `\LUT4'.
+Generating RTLIL representation for module `\$__ABC9_LUT5'.
+Generating RTLIL representation for module `\$__ABC9_LUT6'.
+Generating RTLIL representation for module `\$__ABC9_LUT7'.
+Generating RTLIL representation for module `\L6MUX21'.
+Generating RTLIL representation for module `\TRELLIS_RAM16X2'.
+Generating RTLIL representation for module `\PFUMX'.
+Generating RTLIL representation for module `\TRELLIS_DPR16X4'.
+Generating RTLIL representation for module `\DPR16X4C'.
+Generating RTLIL representation for module `\LUT2'.
+Generating RTLIL representation for module `\TRELLIS_FF'.
+Generating RTLIL representation for module `\TRELLIS_IO'.
+Generating RTLIL representation for module `\INV'.
+Generating RTLIL representation for module `\TRELLIS_COMB'.
+Generating RTLIL representation for module `\VLO'.
+Generating RTLIL representation for module `\VHI'.
+Generating RTLIL representation for module `\FD1P3AX'.
+Generating RTLIL representation for module `\FD1P3AY'.
+Generating RTLIL representation for module `\FD1P3BX'.
+Generating RTLIL representation for module `\FD1P3DX'.
+Generating RTLIL representation for module `\FD1P3IX'.
+Generating RTLIL representation for module `\FD1P3JX'.
+Generating RTLIL representation for module `\FD1S3AX'.
+Generating RTLIL representation for module `\FD1S3AY'.
+Generating RTLIL representation for module `\FD1S3BX'.
+Generating RTLIL representation for module `\FD1S3DX'.
+Generating RTLIL representation for module `\FD1S3IX'.
+Generating RTLIL representation for module `\FD1S3JX'.
+Generating RTLIL representation for module `\IFS1P3BX'.
+Generating RTLIL representation for module `\IFS1P3DX'.
+Generating RTLIL representation for module `\IFS1P3IX'.
+Generating RTLIL representation for module `\IFS1P3JX'.
+Generating RTLIL representation for module `\OFS1P3BX'.
+Generating RTLIL representation for module `\OFS1P3DX'.
+Generating RTLIL representation for module `\OFS1P3IX'.
+Generating RTLIL representation for module `\OFS1P3JX'.
+Generating RTLIL representation for module `\IB'.
+Generating RTLIL representation for module `\IBPU'.
+Generating RTLIL representation for module `\IBPD'.
+Generating RTLIL representation for module `\OB'.
+Generating RTLIL representation for module `\OBZ'.
+Generating RTLIL representation for module `\OBZPU'.
+Generating RTLIL representation for module `\OBZPD'.
+Generating RTLIL representation for module `\OBCO'.
+Generating RTLIL representation for module `\BB'.
+Generating RTLIL representation for module `\BBPU'.
+Generating RTLIL representation for module `\BBPD'.
+Generating RTLIL representation for module `\ILVDS'.
+Generating RTLIL representation for module `\OLVDS'.
+Generating RTLIL representation for module `\CCU2C'.
+Generating RTLIL representation for module `\DP16KD'.
+Successfully finished Verilog frontend.
+
+3.2. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_bb_ecp5.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_bb_ecp5.v' to AST representation.
+Generating RTLIL representation for module `\GSR'.
+Generating RTLIL representation for module `\PUR'.
+Generating RTLIL representation for module `\SGSR'.
+Generating RTLIL representation for module `\PDPW16KD'.
+Generating RTLIL representation for module `\MULT18X18D'.
+Generating RTLIL representation for module `\ALU54B'.
+Generating RTLIL representation for module `\CLKDIVF'.
+Generating RTLIL representation for module `\PCSCLKDIV'.
+Generating RTLIL representation for module `\DCSC'.
+Generating RTLIL representation for module `\DCCA'.
+Generating RTLIL representation for module `\ECLKSYNCB'.
+Generating RTLIL representation for module `\ECLKBRIDGECS'.
+Generating RTLIL representation for module `\DELAYF'.
+Generating RTLIL representation for module `\DELAYG'.
+Generating RTLIL representation for module `\USRMCLK'.
+Generating RTLIL representation for module `\DQSBUFM'.
+Generating RTLIL representation for module `\DDRDLLA'.
+Generating RTLIL representation for module `\DLLDELD'.
+Generating RTLIL representation for module `\IDDRX1F'.
+Generating RTLIL representation for module `\IDDRX2F'.
+Generating RTLIL representation for module `\IDDR71B'.
+Generating RTLIL representation for module `\IDDRX2DQA'.
+Generating RTLIL representation for module `\ODDRX1F'.
+Generating RTLIL representation for module `\ODDRX2F'.
+Generating RTLIL representation for module `\ODDR71B'.
+Generating RTLIL representation for module `\OSHX2A'.
+Generating RTLIL representation for module `\TSHX2DQA'.
+Generating RTLIL representation for module `\TSHX2DQSA'.
+Generating RTLIL representation for module `\ODDRX2DQA'.
+Generating RTLIL representation for module `\ODDRX2DQSB'.
+Generating RTLIL representation for module `\EHXPLLL'.
+Generating RTLIL representation for module `\DTR'.
+Generating RTLIL representation for module `\OSCG'.
+Generating RTLIL representation for module `\EXTREFB'.
+Generating RTLIL representation for module `\JTAGG'.
+Generating RTLIL representation for module `\DCUA'.
+Successfully finished Verilog frontend.
+
+3.3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.3.1. Analyzing design hierarchy..
+Top module:  \gpu_card
+
+3.3.2. Analyzing design hierarchy..
+Top module:  \gpu_card
+Removed 0 unused modules.
+
+3.4. Executing PROC pass (convert processes to netlists).
+
+3.4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 21 switch rules as full_case in process $/work/ks/rtl/gpu/gpu_card.sv:140$proc$40 in module gpu_card.
+Removed a total of 0 dead cases.
+
+3.4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 20 assignments to connections.
+
+3.4.4. Executing PROC_INIT pass (extract init attributes).
+
+3.4.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~29 debug messages>
+
+3.4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+<suppressed ~95 debug messages>
+
+3.4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\gpu_card.\c2h_sym' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1547' with positive edge clock.
+Creating register for signal `\gpu_card.\cpl_valid' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1548' with positive edge clock.
+Creating register for signal `\gpu_card.\cpl_data' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1549' with positive edge clock.
+Creating register for signal `\gpu_card.\cpl_ur' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1550' with positive edge clock.
+Creating register for signal `\gpu_card.\present' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1551' with positive edge clock.
+Creating register for signal `\gpu_card.\dead' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1552' with positive edge clock.
+Creating register for signal `\gpu_card.\link_up' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1553' with positive edge clock.
+Creating register for signal `\gpu_card.\lerr_cnt' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1554' with positive edge clock.
+Creating register for signal `\gpu_card.\cmd' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1555' with positive edge clock.
+Creating register for signal `\gpu_card.\bar0_hi' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1556' with positive edge clock.
+Creating register for signal `\gpu_card.\bar1_hi' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1557' with positive edge clock.
+Creating register for signal `\gpu_card.\msix_ctl' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1558' with positive edge clock.
+Creating register for signal `\gpu_card.\temp' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1559' with positive edge clock.
+Creating register for signal `\gpu_card.\temp_tgt' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1560' with positive edge clock.
+Creating register for signal `\gpu_card.\ramp_cnt' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1561' with positive edge clock.
+Creating register for signal `\gpu_card.\sbe_cnt' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1562' with positive edge clock.
+Creating register for signal `\gpu_card.\dbe_cnt' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1563' with positive edge clock.
+Creating register for signal `\gpu_card.\sbe_th' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1564' with positive edge clock.
+Creating register for signal `\gpu_card.\storm_left' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1565' with positive edge clock.
+Creating register for signal `\gpu_card.\storm_dbe' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1566' with positive edge clock.
+Creating register for signal `\gpu_card.\xid' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1567' with positive edge clock.
+Creating register for signal `\gpu_card.\mig_profile' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1568' with positive edge clock.
+Creating register for signal `\gpu_card.\mig_inst' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1569' with positive edge clock.
+Creating register for signal `\gpu_card.\mig_err' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1570' with positive edge clock.
+Creating register for signal `\gpu_card.\mig_busy' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1571' with positive edge clock.
+Creating register for signal `\gpu_card.\irq_mask' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1572' with positive edge clock.
+Creating register for signal `\gpu_card.$fordecl_block$1.i' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1573' with positive edge clock.
+Creating register for signal `\gpu_card.\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:202$3.$result' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1574' with positive edge clock.
+Creating register for signal `\gpu_card.\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:202$3.p' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1575' with positive edge clock.
+Creating register for signal `\gpu_card.\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1576' with positive edge clock.
+Creating register for signal `\gpu_card.\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.dw' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1577' with positive edge clock.
+Creating register for signal `\gpu_card.\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1578' with positive edge clock.
+Creating register for signal `\gpu_card.\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.o' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1579' with positive edge clock.
+Creating register for signal `\gpu_card.\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:224$6.$result' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1580' with positive edge clock.
+Creating register for signal `\gpu_card.\mig_count$func$/work/ks/rtl/gpu/gpu_card.sv:224$6.p' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1581' with positive edge clock.
+Creating register for signal `\gpu_card.$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1582' with positive edge clock.
+Creating register for signal `\gpu_card.$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1583' with positive edge clock.
+Creating register for signal `\gpu_card.$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1584' with positive edge clock.
+Creating register for signal `\gpu_card.$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1585' with positive edge clock.
+Creating register for signal `\gpu_card.$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1586' with positive edge clock.
+Creating register for signal `\gpu_card.$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1587' with positive edge clock.
+Creating register for signal `\gpu_card.$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1588' with positive edge clock.
+Creating register for signal `\gpu_card.$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1589' with positive edge clock.
+Creating register for signal `\gpu_card.$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_ADDR' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1590' with positive edge clock.
+Creating register for signal `\gpu_card.$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_DATA' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1591' with positive edge clock.
+Creating register for signal `\gpu_card.$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN' using process `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+  created $dff cell `$procdff$1592' with positive edge clock.
+
+3.4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 29 empty switches in `\gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+Removing empty process `gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:140$proc$40'.
+Cleaned up 29 empty switches.
+
+3.4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+<suppressed ~101 debug messages>
+
+3.5. Executing CHECK pass (checking for obvious problems).
+Checking module gpu_card...
+Found and reported 0 problems.
+
+3.6. Executing FLATTEN pass (flatten design).
+
+3.7. Executing TRIBUF pass.
+
+3.8. Executing DEMINOUT pass (demote inout ports to input or output).
+
+3.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+
+3.10. Executing CHECK pass (checking for obvious problems).
+Checking module gpu_card...
+Found and reported 0 problems.
+
+3.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+Removed 147 unused cells and 601 unused wires.
+<suppressed ~152 debug messages>
+
+3.12. Executing OPT pass (performing simple optimizations).
+
+3.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+
+3.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 389 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Computing hashes of 369 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+<suppressed ~60 debug messages>
+Removed a total of 20 cells.
+
+3.12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gpu_card..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $procmux$1280: \storm_dbe -> 1'0
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$1000.
+    dead port 2/2 on $mux $procmux$997.
+    dead port 2/2 on $mux $procmux$995.
+    dead port 1/2 on $mux $procmux$947.
+    dead port 1/2 on $mux $procmux$941.
+    dead port 1/2 on $mux $procmux$935.
+    dead port 1/2 on $mux $procmux$893.
+    dead port 2/2 on $mux $procmux$890.
+    dead port 1/2 on $mux $procmux$884.
+    dead port 2/2 on $mux $procmux$881.
+    dead port 1/2 on $mux $procmux$875.
+    dead port 2/2 on $mux $procmux$872.
+    dead port 1/2 on $mux $procmux$824.
+    dead port 2/2 on $mux $procmux$821.
+    dead port 1/2 on $mux $procmux$819.
+    dead port 1/2 on $mux $procmux$817.
+    dead port 1/2 on $mux $procmux$794.
+    dead port 2/2 on $mux $procmux$791.
+    dead port 2/2 on $mux $procmux$789.
+    dead port 1/2 on $mux $procmux$782.
+    dead port 2/2 on $mux $procmux$779.
+    dead port 2/2 on $mux $procmux$777.
+    dead port 1/2 on $mux $procmux$770.
+    dead port 2/2 on $mux $procmux$767.
+    dead port 2/2 on $mux $procmux$765.
+    dead port 1/2 on $mux $procmux$650.
+    dead port 2/2 on $mux $procmux$647.
+    dead port 2/2 on $mux $procmux$645.
+    dead port 2/2 on $mux $procmux$642.
+    dead port 1/2 on $mux $procmux$640.
+    dead port 1/2 on $mux $procmux$490.
+    dead port 2/2 on $mux $procmux$487.
+    dead port 2/2 on $mux $procmux$485.
+    dead port 1/2 on $mux $procmux$482.
+    dead port 1/2 on $mux $procmux$475.
+    dead port 2/2 on $mux $procmux$472.
+    dead port 2/2 on $mux $procmux$470.
+    dead port 1/2 on $mux $procmux$467.
+    dead port 1/2 on $mux $procmux$460.
+    dead port 2/2 on $mux $procmux$457.
+    dead port 2/2 on $mux $procmux$455.
+    dead port 1/2 on $mux $procmux$452.
+    dead port 1/2 on $mux $procmux$445.
+    dead port 2/2 on $mux $procmux$442.
+    dead port 2/2 on $mux $procmux$440.
+    dead port 1/2 on $mux $procmux$437.
+    dead port 2/2 on $mux $procmux$434.
+    dead port 1/2 on $mux $procmux$427.
+    dead port 2/2 on $mux $procmux$424.
+    dead port 2/2 on $mux $procmux$422.
+    dead port 1/2 on $mux $procmux$419.
+    dead port 2/2 on $mux $procmux$416.
+    dead port 1/2 on $mux $procmux$409.
+    dead port 2/2 on $mux $procmux$406.
+    dead port 2/2 on $mux $procmux$404.
+    dead port 1/2 on $mux $procmux$401.
+    dead port 2/2 on $mux $procmux$398.
+Removed 57 multiplexer ports.
+<suppressed ~403 debug messages>
+
+3.12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gpu_card.
+    Consolidated identical input bits for $mux cell $procmux$1057:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0]
+      New connections: $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [31:1] = { $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$7_EN[31:0]$50 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1054:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0]
+      New connections: $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [31:1] = { $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$8_EN[31:0]$51 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1051:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0]
+      New connections: $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [31:1] = { $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$9_EN[31:0]$52 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1048:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0]
+      New connections: $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [31:1] = { $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$10_EN[31:0]$53 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1045:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0]
+      New connections: $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [31:1] = { $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$11_EN[31:0]$54 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1042:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0]
+      New connections: $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [31:1] = { $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$12_EN[31:0]$55 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1039:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0]
+      New connections: $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [31:1] = { $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$13_EN[31:0]$56 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1036:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0]
+      New connections: $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [31:1] = { $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:168$14_EN[31:0]$57 [0] }
+    New ctrl vector for $pmux cell $procmux$988: { $auto$opt_reduce.cc:138:opt_pmux$1603 $procmux$991_CMP $procmux$992_CMP $procmux$993_CMP }
+    New ctrl vector for $pmux cell $procmux$502: { $auto$opt_reduce.cc:138:opt_pmux$1605 $procmux$505_CMP $procmux$506_CMP $procmux$507_CMP }
+    Consolidated identical input bits for $mux cell $procmux$396:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$396_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$396_Y [0]
+      New connections: $procmux$396_Y [31:1] = { $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] $procmux$396_Y [0] }
+  Optimizing cells in module \gpu_card.
+    Consolidated identical input bits for $mux cell $procmux$449:
+      Old ports: A=0, B=$6$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$166, Y=$procmux$449_Y
+      New ports: A=1'0, B=$procmux$396_Y [0], Y=$procmux$449_Y [0]
+      New connections: $procmux$449_Y [31:1] = { $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] $procmux$449_Y [0] }
+  Optimizing cells in module \gpu_card.
+    Consolidated identical input bits for $mux cell $procmux$762:
+      Old ports: A=$5$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$162, B=0, Y=$procmux$762_Y
+      New ports: A=$procmux$449_Y [0], B=1'0, Y=$procmux$762_Y [0]
+      New connections: $procmux$762_Y [31:1] = { $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] $procmux$762_Y [0] }
+  Optimizing cells in module \gpu_card.
+    Consolidated identical input bits for $mux cell $procmux$870:
+      Old ports: A=0, B=$4$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$145, Y=$procmux$870_Y
+      New ports: A=1'0, B=$procmux$762_Y [0], Y=$procmux$870_Y [0]
+      New connections: $procmux$870_Y [31:1] = { $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] $procmux$870_Y [0] }
+  Optimizing cells in module \gpu_card.
+    Consolidated identical input bits for $mux cell $procmux$932:
+      Old ports: A=0, B=$3$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$133, Y=$procmux$932_Y
+      New ports: A=1'0, B=$procmux$870_Y [0], Y=$procmux$932_Y [0]
+      New connections: $procmux$932_Y [31:1] = { $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] $procmux$932_Y [0] }
+  Optimizing cells in module \gpu_card.
+    Consolidated identical input bits for $mux cell $procmux$1072:
+      Old ports: A=$2$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$123, B=0, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60
+      New ports: A=$procmux$932_Y [0], B=1'0, Y=$0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0]
+      New connections: $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [31:1] = { $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] $0$memwr$\scratch$/work/ks/rtl/gpu/gpu_card.sv:241$15_EN[31:0]$60 [0] }
+  Optimizing cells in module \gpu_card.
+Performed a total of 17 changes.
+
+3.12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 313 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Computing hashes of 306 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+<suppressed ~21 debug messages>
+Removed a total of 7 cells.
+
+3.12.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+Removed 0 unused cells and 85 unused wires.
+<suppressed ~1 debug messages>
+
+3.12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+
+3.12.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.12.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gpu_card..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~308 debug messages>
+
+3.12.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gpu_card.
+Performed a total of 0 changes.
+
+3.12.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 306 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.12.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.12.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+
+3.12.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+
+3.12.16. Finished fast OPT passes. (There is nothing left to do.)
+
+3.13. Executing FSM pass (extract and optimize FSM).
+
+3.13.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking gpu_card.mig_inst as FSM state register:
+    Users of register don't seem to benefit from recoding.
+
+3.13.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+3.13.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.13.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+
+3.13.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.13.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+3.13.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+3.13.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+3.14. Executing OPT pass (performing simple optimizations).
+
+3.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+
+3.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 306 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gpu_card..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~308 debug messages>
+
+3.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gpu_card.
+Performed a total of 0 changes.
+
+3.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 306 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$1572 ($dff) from module gpu_card (D = $procmux$1118_Y, Q = \irq_mask, rval = 8'00011111).
+Adding EN signal on $auto$ff.cc:338:slice$1606 ($sdff) from module gpu_card (D = \req_wdata [7:0], Q = \irq_mask).
+Adding SRST signal on $procdff$1571 ($dff) from module gpu_card (D = $procmux$1150_Y, Q = \mig_busy, rval = 5'00000).
+Adding SRST signal on $procdff$1570 ($dff) from module gpu_card (D = $procmux$1179_Y, Q = \mig_err, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$1611 ($sdff) from module gpu_card (D = $procmux$1165_Y, Q = \mig_err).
+Adding SRST signal on $procdff$1569 ($dff) from module gpu_card (D = $procmux$1214_Y, Q = \mig_inst, rval = 3'001).
+Adding SRST signal on $procdff$1568 ($dff) from module gpu_card (D = $procmux$1243_Y, Q = \mig_profile, rval = 3'000).
+Adding EN signal on $auto$ff.cc:338:slice$1616 ($sdff) from module gpu_card (D = \req_wdata [2:0], Q = \mig_profile).
+Adding SRST signal on $procdff$1567 ($dff) from module gpu_card (D = $procmux$1275_Y, Q = \xid, rval = 8'00000000).
+Adding SRST signal on $procdff$1566 ($dff) from module gpu_card (D = $procmux$1291_Y, Q = \storm_dbe, rval = 1'0).
+Adding SRST signal on $procdff$1565 ($dff) from module gpu_card (D = $procmux$1305_Y, Q = \storm_left, rval = 15'000000000000000).
+Adding SRST signal on $procdff$1564 ($dff) from module gpu_card (D = $procmux$1323_Y, Q = \sbe_th, rval = 16'0000000001000000).
+Adding EN signal on $auto$ff.cc:338:slice$1625 ($sdff) from module gpu_card (D = \req_wdata [15:0], Q = \sbe_th).
+Adding SRST signal on $procdff$1563 ($dff) from module gpu_card (D = $procmux$1349_Y, Q = \dbe_cnt, rval = 16'0000000000000000).
+Adding SRST signal on $procdff$1562 ($dff) from module gpu_card (D = $procmux$1376_Y, Q = \sbe_cnt, rval = 16'0000000000000000).
+Adding SRST signal on $procdff$1561 ($dff) from module gpu_card (D = $procmux$1384_Y, Q = \ramp_cnt, rval = 2'00).
+Adding EN signal on $auto$ff.cc:338:slice$1631 ($sdff) from module gpu_card (D = $procmux$1382_Y, Q = \ramp_cnt).
+Adding SRST signal on $procdff$1560 ($dff) from module gpu_card (D = $procmux$1396_Y, Q = \temp_tgt, rval = 8'00100011).
+Adding EN signal on $auto$ff.cc:338:slice$1633 ($sdff) from module gpu_card (D = \fi_arg [7:0], Q = \temp_tgt).
+Adding SRST signal on $procdff$1559 ($dff) from module gpu_card (D = $procmux$1404_Y, Q = \temp, rval = 8'00100011).
+Adding EN signal on $auto$ff.cc:338:slice$1637 ($sdff) from module gpu_card (D = $/work/ks/rtl/gpu/gpu_card.sv:185$ternary$100_Y, Q = \temp).
+Adding SRST signal on $procdff$1558 ($dff) from module gpu_card (D = $procmux$1418_Y, Q = \msix_ctl, rval = 2'00).
+Adding EN signal on $auto$ff.cc:338:slice$1641 ($sdff) from module gpu_card (D = \req_wdata [31:30], Q = \msix_ctl).
+Adding SRST signal on $procdff$1557 ($dff) from module gpu_card (D = $procmux$1433_Y, Q = \bar1_hi, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:338:slice$1647 ($sdff) from module gpu_card (D = \req_wdata [31:28], Q = \bar1_hi).
+Adding SRST signal on $procdff$1556 ($dff) from module gpu_card (D = $procmux$1449_Y, Q = \bar0_hi, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:338:slice$1653 ($sdff) from module gpu_card (D = \req_wdata [31:24], Q = \bar0_hi).
+Adding SRST signal on $procdff$1555 ($dff) from module gpu_card (D = $procmux$1466_Y, Q = \cmd, rval = 3'000).
+Adding EN signal on $auto$ff.cc:338:slice$1659 ($sdff) from module gpu_card (D = \req_wdata [2:0], Q = \cmd).
+Adding SRST signal on $procdff$1554 ($dff) from module gpu_card (D = $procmux$1475_Y, Q = \lerr_cnt, rval = 16'0000000000000000).
+Adding SRST signal on $procdff$1553 ($dff) from module gpu_card (D = $procmux$1483_Y, Q = \link_up, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$1666 ($sdff) from module gpu_card (D = $procmux$1483_Y, Q = \link_up).
+Adding SRST signal on $procdff$1552 ($dff) from module gpu_card (D = $procmux$1495_Y, Q = \dead, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$1672 ($sdff) from module gpu_card (D = 1'1, Q = \dead).
+Adding SRST signal on $procdff$1551 ($dff) from module gpu_card (D = $procmux$1503_Y, Q = \present, rval = 1'1).
+Adding EN signal on $auto$ff.cc:338:slice$1676 ($sdff) from module gpu_card (D = 1'0, Q = \present).
+Adding SRST signal on $procdff$1550 ($dff) from module gpu_card (D = $procmux$1518_Y, Q = \cpl_ur, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$1680 ($sdff) from module gpu_card (D = $procmux$1516_Y, Q = \cpl_ur).
+Adding SRST signal on $procdff$1549 ($dff) from module gpu_card (D = $procmux$1542_Y, Q = \cpl_data, rval = 0).
+Adding EN signal on $auto$ff.cc:338:slice$1682 ($sdff) from module gpu_card (D = $procmux$1540_Y, Q = \cpl_data).
+Adding SRST signal on $procdff$1548 ($dff) from module gpu_card (D = $procmux$1060_Y, Q = \cpl_valid, rval = 1'0).
+Adding SRST signal on $procdff$1547 ($dff) from module gpu_card (D = $/work/ks/rtl/gpu/gpu_card.sv:175$ternary$88_Y [2], Q = \c2h_sym [2], rval = 1'0).
+Adding SRST signal on $procdff$1547 ($dff) from module gpu_card (D = \h2c_sym [1:0], Q = \c2h_sym [1:0], rval = 2'00).
+
+3.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+Removed 78 unused cells and 78 unused wires.
+<suppressed ~79 debug messages>
+
+3.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+<suppressed ~1 debug messages>
+
+3.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gpu_card..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~220 debug messages>
+
+3.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gpu_card.
+Performed a total of 0 changes.
+
+3.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 250 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Computing hashes of 246 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+3.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+3.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+
+3.14.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.14.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gpu_card..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~220 debug messages>
+
+3.14.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gpu_card.
+Performed a total of 0 changes.
+
+3.14.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 246 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.14.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.14.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+
+3.14.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+
+3.14.23. Finished fast OPT passes. (There is nothing left to do.)
+
+3.15. Executing WREDUCE pass (reducing word size of cells).
+Removed top 29 address bits (of 32) from memory init port gpu_card.$auto$proc_memwr.cc:47:proc_memwr$1593 (scratch).
+Removed top 29 address bits (of 32) from memory init port gpu_card.$auto$proc_memwr.cc:47:proc_memwr$1594 (scratch).
+Removed top 29 address bits (of 32) from memory init port gpu_card.$auto$proc_memwr.cc:47:proc_memwr$1595 (scratch).
+Removed top 29 address bits (of 32) from memory init port gpu_card.$auto$proc_memwr.cc:47:proc_memwr$1596 (scratch).
+Removed top 29 address bits (of 32) from memory init port gpu_card.$auto$proc_memwr.cc:47:proc_memwr$1597 (scratch).
+Removed top 29 address bits (of 32) from memory init port gpu_card.$auto$proc_memwr.cc:47:proc_memwr$1598 (scratch).
+Removed top 29 address bits (of 32) from memory init port gpu_card.$auto$proc_memwr.cc:47:proc_memwr$1599 (scratch).
+Removed top 29 address bits (of 32) from memory init port gpu_card.$auto$proc_memwr.cc:47:proc_memwr$1600 (scratch).
+Removed top 1 bits (of 8) from port B of cell gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:70$ge$16 ($ge).
+Removed top 1 bits (of 8) from port B of cell gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:70$ge$17 ($ge).
+Removed top 1 bits (of 8) from port A of cell gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:71$and$22 ($and).
+Removed top 1 bits (of 3) from port B of cell gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:176$eq$89 ($eq).
+Removed top 2 bits (of 3) from port B of cell gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:177$eq$91 ($eq).
+Removed top 15 bits (of 16) from port B of cell gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:179$sub$94 ($sub).
+Removed top 7 bits (of 8) from port B of cell gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:185$add$98 ($add).
+Removed top 7 bits (of 8) from port B of cell gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:185$sub$99 ($sub).
+Removed top 14 bits (of 15) from port B of cell gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:191$sub$103 ($sub).
+Removed top 15 bits (of 16) from port B of cell gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:192$add$105 ($add).
+Removed top 15 bits (of 16) from port B of cell gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:195$add$106 ($add).
+Removed top 4 bits (of 5) from port B of cell gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:202$eq$111 ($eq).
+Removed top 7 bits (of 32) from mux cell gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:100$ternary$138 ($mux).
+Removed top 1 bits (of 3) from port B of cell gpu_card.$procmux$505_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell gpu_card.$procmux$506_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell gpu_card.$procmux$507_CMP0 ($eq).
+Removed top 18 bits (of 24) from port B of cell gpu_card.$procmux$629_CMP0 ($eq).
+Removed top 18 bits (of 24) from port B of cell gpu_card.$procmux$631_CMP0 ($eq).
+Removed top 19 bits (of 24) from port B of cell gpu_card.$procmux$633_CMP0 ($eq).
+Removed top 19 bits (of 24) from port B of cell gpu_card.$procmux$635_CMP0 ($eq).
+Removed top 20 bits (of 24) from port B of cell gpu_card.$procmux$637_CMP0 ($eq).
+Removed top 21 bits (of 24) from port B of cell gpu_card.$procmux$638_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell gpu_card.$procmux$801_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell gpu_card.$procmux$802_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell gpu_card.$procmux$803_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell gpu_card.$procmux$804_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell gpu_card.$procmux$805_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell gpu_card.$procmux$807_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell gpu_card.$procmux$808_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell gpu_card.$procmux$809_CMP0 ($eq).
+Removed top 2 bits (of 6) from port B of cell gpu_card.$procmux$810_CMP0 ($eq).
+Removed top 2 bits (of 6) from port B of cell gpu_card.$procmux$811_CMP0 ($eq).
+Removed top 4 bits (of 6) from port B of cell gpu_card.$procmux$814_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell gpu_card.$procmux$991_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell gpu_card.$procmux$992_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell gpu_card.$procmux$993_CMP0 ($eq).
+Removed top 18 bits (of 24) from port B of cell gpu_card.$procmux$1109_CMP0 ($eq).
+Removed top 20 bits (of 24) from port B of cell gpu_card.$procmux$1234_CMP0 ($eq).
+Removed top 19 bits (of 24) from port B of cell gpu_card.$procmux$1259_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell gpu_card.$procmux$1274_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell gpu_card.$procmux$1290_CMP0 ($eq).
+Removed top 19 bits (of 24) from port B of cell gpu_card.$procmux$1367_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell gpu_card.$procmux$1395_CMP0 ($eq).
+Removed top 1 bits (of 6) from port B of cell gpu_card.$procmux$1412_CMP0 ($eq).
+Removed top 3 bits (of 6) from port B of cell gpu_card.$procmux$1427_CMP0 ($eq).
+Removed top 3 bits (of 6) from port B of cell gpu_card.$procmux$1443_CMP0 ($eq).
+Removed top 5 bits (of 6) from port B of cell gpu_card.$procmux$1460_CMP0 ($eq).
+Removed top 7 bits (of 32) from wire gpu_card.$/work/ks/rtl/gpu/gpu_card.sv:100$ternary$138_Y.
+Removed top 1 bits (of 8) from wire gpu_card.status.
+
+3.16. Executing PEEPOPT pass (run peephole optimizers).
+
+3.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+3.18. Executing SHARE pass (SAT-based resource sharing).
+
+3.19. Executing TECHMAP pass (map to technology primitives).
+
+3.19.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/cmp2lut.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/cmp2lut.v' to AST representation.
+Generating RTLIL representation for module `\_90_lut_cmp_'.
+Successfully finished Verilog frontend.
+
+3.19.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~109 debug messages>
+
+3.20. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+
+3.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+
+3.22. Executing TECHMAP pass (map to technology primitives).
+
+3.22.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/mul2dsp.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+3.22.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+3.23. Executing TECHMAP pass (map to technology primitives).
+
+3.23.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/lattice/dsp_map_18x18.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/lattice/dsp_map_18x18.v' to AST representation.
+Generating RTLIL representation for module `$__MUL18X18'.
+Successfully finished Verilog frontend.
+
+3.23.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~3 debug messages>
+
+3.24. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module gpu_card:
+  creating $macc model for $/work/ks/rtl/gpu/gpu_card.sv:201$sub$110 ($sub).
+  creating $macc model for $/work/ks/rtl/gpu/gpu_card.sv:195$add$106 ($add).
+  creating $macc model for $/work/ks/rtl/gpu/gpu_card.sv:192$add$105 ($add).
+  creating $macc model for $/work/ks/rtl/gpu/gpu_card.sv:191$sub$103 ($sub).
+  creating $macc model for $/work/ks/rtl/gpu/gpu_card.sv:186$add$101 ($add).
+  creating $macc model for $/work/ks/rtl/gpu/gpu_card.sv:185$sub$99 ($sub).
+  creating $macc model for $/work/ks/rtl/gpu/gpu_card.sv:185$add$98 ($add).
+  creating $macc model for $/work/ks/rtl/gpu/gpu_card.sv:179$sub$94 ($sub).
+  creating $alu model for $macc $/work/ks/rtl/gpu/gpu_card.sv:179$sub$94.
+  creating $alu model for $macc $/work/ks/rtl/gpu/gpu_card.sv:185$add$98.
+  creating $alu model for $macc $/work/ks/rtl/gpu/gpu_card.sv:185$sub$99.
+  creating $alu model for $macc $/work/ks/rtl/gpu/gpu_card.sv:186$add$101.
+  creating $alu model for $macc $/work/ks/rtl/gpu/gpu_card.sv:191$sub$103.
+  creating $alu model for $macc $/work/ks/rtl/gpu/gpu_card.sv:192$add$105.
+  creating $alu model for $macc $/work/ks/rtl/gpu/gpu_card.sv:195$add$106.
+  creating $alu model for $macc $/work/ks/rtl/gpu/gpu_card.sv:201$sub$110.
+  creating $alu model for $/work/ks/rtl/gpu/gpu_card.sv:185$lt$97 ($lt): new $alu
+  creating $alu model for $/work/ks/rtl/gpu/gpu_card.sv:70$ge$18 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/gpu/gpu_card.sv:70$ge$17 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/gpu/gpu_card.sv:70$ge$16 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/gpu/gpu_card.sv:202$eq$111 ($eq): merged with $/work/ks/rtl/gpu/gpu_card.sv:201$sub$110.
+  creating $alu model for $/work/ks/rtl/gpu/gpu_card.sv:182$ne$95 ($ne): merged with $/work/ks/rtl/gpu/gpu_card.sv:185$lt$97.
+  creating $alu cell for $/work/ks/rtl/gpu/gpu_card.sv:70$ge$16: $auto$alumacc.cc:577:replace_alu$1697
+  creating $alu cell for $/work/ks/rtl/gpu/gpu_card.sv:70$ge$17: $auto$alumacc.cc:577:replace_alu$1710
+  creating $alu cell for $/work/ks/rtl/gpu/gpu_card.sv:70$ge$18: $auto$alumacc.cc:577:replace_alu$1723
+  creating $alu cell for $/work/ks/rtl/gpu/gpu_card.sv:185$lt$97, $/work/ks/rtl/gpu/gpu_card.sv:182$ne$95: $auto$alumacc.cc:577:replace_alu$1736
+  creating $alu cell for $/work/ks/rtl/gpu/gpu_card.sv:201$sub$110, $/work/ks/rtl/gpu/gpu_card.sv:202$eq$111: $auto$alumacc.cc:577:replace_alu$1745
+  creating $alu cell for $/work/ks/rtl/gpu/gpu_card.sv:195$add$106: $auto$alumacc.cc:577:replace_alu$1750
+  creating $alu cell for $/work/ks/rtl/gpu/gpu_card.sv:192$add$105: $auto$alumacc.cc:577:replace_alu$1753
+  creating $alu cell for $/work/ks/rtl/gpu/gpu_card.sv:191$sub$103: $auto$alumacc.cc:577:replace_alu$1756
+  creating $alu cell for $/work/ks/rtl/gpu/gpu_card.sv:186$add$101: $auto$alumacc.cc:577:replace_alu$1759
+  creating $alu cell for $/work/ks/rtl/gpu/gpu_card.sv:185$sub$99: $auto$alumacc.cc:577:replace_alu$1762
+  creating $alu cell for $/work/ks/rtl/gpu/gpu_card.sv:185$add$98: $auto$alumacc.cc:577:replace_alu$1765
+  creating $alu cell for $/work/ks/rtl/gpu/gpu_card.sv:179$sub$94: $auto$alumacc.cc:577:replace_alu$1768
+  created 12 $alu and 0 $macc cells.
+
+3.25. Executing OPT pass (performing simple optimizations).
+
+3.25.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+<suppressed ~2 debug messages>
+
+3.25.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 263 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.25.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gpu_card..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~220 debug messages>
+
+3.25.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gpu_card.
+Performed a total of 0 changes.
+
+3.25.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 263 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.25.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.25.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+Removed 1 unused cells and 7 unused wires.
+<suppressed ~2 debug messages>
+
+3.25.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+
+3.25.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.25.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gpu_card..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~220 debug messages>
+
+3.25.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gpu_card.
+Performed a total of 0 changes.
+
+3.25.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 262 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.25.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.25.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+
+3.25.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+
+3.25.16. Finished fast OPT passes. (There is nothing left to do.)
+
+3.26. Executing MEMORY pass.
+
+3.26.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+3.26.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 28 transformations.
+
+3.26.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing gpu_card.scratch write port 0.
+  Analyzing gpu_card.scratch write port 1.
+  Analyzing gpu_card.scratch write port 2.
+  Analyzing gpu_card.scratch write port 3.
+  Analyzing gpu_card.scratch write port 4.
+  Analyzing gpu_card.scratch write port 5.
+  Analyzing gpu_card.scratch write port 6.
+  Analyzing gpu_card.scratch write port 7.
+  Analyzing gpu_card.scratch write port 8.
+
+3.26.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+3.26.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\scratch'[0] in module `\gpu_card':
+    FF found, but with a mux select that doesn't seem to correspond to transparency logic.
+Checking read port address `\scratch'[0] in module `\gpu_card':
+    no address FF found.
+
+3.26.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+
+3.26.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating write ports of memory gpu_card.scratch by address:
+  Merging ports 0, 1 (address 3'000).
+  Merging ports 0, 2 (address 3'000).
+  Merging ports 0, 3 (address 3'000).
+  Merging ports 0, 4 (address 3'000).
+  Merging ports 6, 7 (address 3'110).
+Consolidating write ports of memory gpu_card.scratch by address:
+  Merging ports 1, 2 (address 3'101).
+Consolidating write ports of memory gpu_card.scratch by address:
+Consolidating write ports of memory gpu_card.scratch using sat-based resource sharing:
+
+3.26.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+3.26.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+
+3.26.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.27. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+
+3.28. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+using FF mapping for memory gpu_card.scratch
+<suppressed ~36 debug messages>
+
+3.29. Executing TECHMAP pass (map to technology primitives).
+
+3.29.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/lattice/lutrams_map_trellis.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/lattice/lutrams_map_trellis.v' to AST representation.
+Generating RTLIL representation for module `$__TRELLIS_DPR16X4_'.
+Successfully finished Verilog frontend.
+
+3.29.2. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/lattice/brams_map_16kd.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/lattice/brams_map_16kd.v' to AST representation.
+Generating RTLIL representation for module `$__DP16KD_'.
+Generating RTLIL representation for module `$__PDPW16KD_'.
+Successfully finished Verilog frontend.
+
+3.29.3. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~5 debug messages>
+
+3.30. Executing OPT pass (performing simple optimizations).
+
+3.30.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+<suppressed ~30 debug messages>
+
+3.30.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 231 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.30.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.30.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+Removed 0 unused cells and 28 unused wires.
+<suppressed ~1 debug messages>
+
+3.30.5. Finished fast OPT passes.
+
+3.31. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \scratch in module \gpu_card:
+  created 8 $dff cells and 0 static cells of width 32.
+  read interface: 0 $dff and 7 $mux cells.
+  write interface: 24 write mux blocks.
+
+3.32. Executing OPT pass (performing simple optimizations).
+
+3.32.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+<suppressed ~34 debug messages>
+
+3.32.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 283 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.32.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gpu_card..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~220 debug messages>
+
+3.32.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gpu_card.
+    Consolidated identical input bits for $pmux cell $procmux$628:
+      Old ports: A=0, B={ 96'000110000000000000000000101000010000000000000001010000000000000000000000000000000000000000000111 \status [5] 24'000000000000000000000000 \mig_inst 1'0 \mig_profile 24'000000000000000000000000 \temp 16'0000000000000000 \sbe_cnt 16'0000000000000000 \dbe_cnt 24'000000000000000000000000 \xid 25'0000000000000000000000000 \mig_err \status [5:0] 24'000000000000000000000000 \irq_mask 16'0000000000000000 \sbe_th }, Y=$6\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$151
+      New ports: A=19'0000000000000000000, B={ 57'010000000001010000100101000000000000000000000000000000111 \status [5] 11'00000000000 \mig_inst 1'0 \mig_profile 11'00000000000 \temp 3'000 \sbe_cnt 3'000 \dbe_cnt 11'00000000000 \xid 12'000000000000 \mig_err \status [5:0] 11'00000000000 \irq_mask 3'000 \sbe_th }, Y={ $6\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$151 [31] $6\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$151 [27] $6\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$151 [16:0] }
+      New connections: { $6\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$151 [30:28] $6\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$151 [26:17] } = { 2'00 $6\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$151 [27] 10'0000000000 }
+    Consolidated identical input bits for $mux cell $/work/ks/rtl/gpu/gpu_card.sv:100$ternary$138:
+      Old ports: A=25'0000000000000000000000000, B=25'1000001010000000000000000, Y=$/work/ks/rtl/gpu/gpu_card.sv:100$ternary$138_Y
+      New ports: A=1'0, B=1'1, Y=$/work/ks/rtl/gpu/gpu_card.sv:100$ternary$138_Y [16]
+      New connections: { $/work/ks/rtl/gpu/gpu_card.sv:100$ternary$138_Y [24:17] $/work/ks/rtl/gpu/gpu_card.sv:100$ternary$138_Y [15:0] } = { $/work/ks/rtl/gpu/gpu_card.sv:100$ternary$138_Y [16] 5'00000 $/work/ks/rtl/gpu/gpu_card.sv:100$ternary$138_Y [16] 17'00000000000000000 }
+  Optimizing cells in module \gpu_card.
+    Consolidated identical input bits for $pmux cell $procmux$800:
+      Old ports: A=0, B={ 61'0010001100110000000100001101111000000000000100000000000000000 \cmd 32'00000011000000100000000010100001 \bar0_hi 24'000000000000000000000000 \bar1_hi 163'0000000000000000000000001000000000000000000000000000010000000000000000000000000000011111111100000000000000100110000000010000000000000000000000000001000001010000000 $/work/ks/rtl/gpu/gpu_card.sv:100$ternary$138_Y \msix_ctl 190'0000000000011101110000000100010000000011110000000000000000000000000000111100000001000000000000110001010001000000000000000010010000000100000010000000100000011101000100001100010111010000100000 }, Y=$5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137
+      New ports: A=27'000000000000000000000000000, B={ 51'001000110110000100011011110000000000010000000000000 \cmd 27'000000110000100000010100001 \bar0_hi 19'0000000000000000000 \bar1_hi 138'000000000000000000010000000000000000000000010000000000000000000000001111111110000000000001010000000100000000000000000000001000001010000000 $/work/ks/rtl/gpu/gpu_card.sv:100$ternary$138_Y [16] 3'000 $/work/ks/rtl/gpu/gpu_card.sv:100$ternary$138_Y [16] 1'0 $/work/ks/rtl/gpu/gpu_card.sv:100$ternary$138_Y [16] 13'0000000000000 \msix_ctl 160'0000000001111100000010001000000001110000000000000000000000001110000100000000000110001010010000000000001001000000010000100001000000111010001000110011110000100000 }, Y={ $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [31:24] $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [22:20] $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [18:16] $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [13:12] $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [10:0] }
+      New connections: { $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [23] $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [19] $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [15:14] $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [11] } = { $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [22] 2'00 $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [13] 1'0 }
+    Consolidated identical input bits for $mux cell $procmux$1532:
+      Old ports: A=$6\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$151, B=0, Y=$procmux$1532_Y
+      New ports: A={ $6\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$151 [31] $6\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$151 [27] $6\bar0_read$func$/work/ks/rtl/gpu/gpu_card.sv:221$5.$result[31:0]$151 [16:0] }, B=19'0000000000000000000, Y={ $procmux$1532_Y [31] $procmux$1532_Y [27] $procmux$1532_Y [16:0] }
+      New connections: { $procmux$1532_Y [30:28] $procmux$1532_Y [26:17] } = { 2'00 $procmux$1532_Y [27] 10'0000000000 }
+  Optimizing cells in module \gpu_card.
+    Consolidated identical input bits for $mux cell $procmux$1538:
+      Old ports: A=$5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137, B=0, Y=$procmux$1538_Y
+      New ports: A={ $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [31:24] $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [22:20] $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [18:16] $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [13:12] $5\cfg_read$func$/work/ks/rtl/gpu/gpu_card.sv:212$4.$result[31:0]$137 [10:0] }, B=27'000000000000000000000000000, Y={ $procmux$1538_Y [31:24] $procmux$1538_Y [22:20] $procmux$1538_Y [18:16] $procmux$1538_Y [13:12] $procmux$1538_Y [10:0] }
+      New connections: { $procmux$1538_Y [23] $procmux$1538_Y [19] $procmux$1538_Y [15:14] $procmux$1538_Y [11] } = { $procmux$1538_Y [22] 2'00 $procmux$1538_Y [13] 1'0 }
+  Optimizing cells in module \gpu_card.
+Performed a total of 5 changes.
+
+3.32.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 283 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.32.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.32.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+Removed 0 unused cells and 47 unused wires.
+<suppressed ~1 debug messages>
+
+3.32.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+<suppressed ~1 debug messages>
+
+3.32.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.32.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gpu_card..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~219 debug messages>
+
+3.32.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gpu_card.
+Performed a total of 0 changes.
+
+3.32.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 282 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.32.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\scratch[0]$1781 ($dff) from module gpu_card (D = $memory\scratch$wrmux[0][2][0]$y$1843, Q = \scratch[0]).
+Adding EN signal on $memory\scratch[1]$1783 ($dff) from module gpu_card (D = $memory\scratch$wrmux[1][2][0]$y$1859, Q = \scratch[1]).
+Adding EN signal on $memory\scratch[2]$1785 ($dff) from module gpu_card (D = $memory\scratch$wrmux[2][2][0]$y$1877, Q = \scratch[2]).
+Adding EN signal on $memory\scratch[3]$1787 ($dff) from module gpu_card (D = $memory\scratch$wrmux[3][2][0]$y$1891, Q = \scratch[3]).
+Adding EN signal on $memory\scratch[4]$1789 ($dff) from module gpu_card (D = $memory\scratch$wrmux[4][2][0]$y$1911, Q = \scratch[4]).
+Adding EN signal on $memory\scratch[5]$1791 ($dff) from module gpu_card (D = $memory\scratch$wrmux[5][2][0]$y$1925, Q = \scratch[5]).
+Adding EN signal on $memory\scratch[6]$1793 ($dff) from module gpu_card (D = $memory\scratch$wrmux[6][2][0]$y$1941, Q = \scratch[6]).
+Adding EN signal on $memory\scratch[7]$1795 ($dff) from module gpu_card (D = $memory\scratch$wrmux[7][2][0]$y$1955, Q = \scratch[7]).
+
+3.32.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+3.32.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+<suppressed ~16 debug messages>
+
+3.32.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.32.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gpu_card..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~211 debug messages>
+
+3.32.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gpu_card.
+Performed a total of 0 changes.
+
+3.32.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 282 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.32.20. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:338:slice$1956 ($dffe) from module gpu_card (D = \req_wdata, Q = \scratch[0], rval = 0).
+Adding SRST signal on $auto$ff.cc:338:slice$1959 ($dffe) from module gpu_card (D = \req_wdata, Q = \scratch[1], rval = 0).
+Adding SRST signal on $auto$ff.cc:338:slice$1962 ($dffe) from module gpu_card (D = \req_wdata, Q = \scratch[2], rval = 0).
+Adding SRST signal on $auto$ff.cc:338:slice$1965 ($dffe) from module gpu_card (D = \req_wdata, Q = \scratch[3], rval = 0).
+Adding SRST signal on $auto$ff.cc:338:slice$1968 ($dffe) from module gpu_card (D = \req_wdata, Q = \scratch[4], rval = 0).
+Adding SRST signal on $auto$ff.cc:338:slice$1971 ($dffe) from module gpu_card (D = \req_wdata, Q = \scratch[5], rval = 0).
+Adding SRST signal on $auto$ff.cc:338:slice$1974 ($dffe) from module gpu_card (D = \req_wdata, Q = \scratch[6], rval = 0).
+Adding SRST signal on $auto$ff.cc:338:slice$1977 ($dffe) from module gpu_card (D = \req_wdata, Q = \scratch[7], rval = 0).
+
+3.32.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+Removed 8 unused cells and 16 unused wires.
+<suppressed ~9 debug messages>
+
+3.32.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+
+3.32.23. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.32.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gpu_card..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~195 debug messages>
+
+3.32.25. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gpu_card.
+Performed a total of 0 changes.
+
+3.32.26. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 274 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.32.27. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.32.28. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+
+3.32.29. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+
+3.32.30. Finished fast OPT passes. (There is nothing left to do.)
+
+3.33. Executing TECHMAP pass (map to technology primitives).
+
+3.33.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/techmap.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+3.33.2. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v' to AST representation.
+Generating RTLIL representation for module `\_80_ccu2c_alu'.
+Successfully finished Verilog frontend.
+
+3.33.3. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$befd47b1c77b68561d11d0cb61a0fae29b79f34c\_80_ccu2c_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$a40b3a69ab2154dca9743e30e1e84efb03b892b4\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$6df0329addda9228fcc2546de2aaf14ad26c98e1\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$dc04b7d98e503a7bab16fce2df70e6e2c5ca34d6\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$2af30114e9bd4ccb04dad757b3f0a8f6bf0615b0\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$675ee3ed071b156aa661bdfa838b7e469d095ac0\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$175e67c02b86e96b1288b9dc100122520d7240d8\_90_alu for cells of type $alu.
+Using template $paramod$403a3c2fa431a154c52a6a5429d7a6260b5d144f\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$a1665ef28c749ebcdbe9aecd466e644647b56463\_80_ccu2c_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $sdffce.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~973 debug messages>
+
+3.34. Executing OPT pass (performing simple optimizations).
+
+3.34.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+<suppressed ~2000 debug messages>
+
+3.34.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 2761 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Computing hashes of 2503 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Computing hashes of 2407 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Computing hashes of 2373 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+<suppressed ~1164 debug messages>
+Removed a total of 388 cells.
+
+3.34.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.34.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+Removed 140 unused cells and 1490 unused wires.
+<suppressed ~141 debug messages>
+
+3.34.5. Finished fast OPT passes.
+
+3.35. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+
+3.36. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+
+3.37. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 2745 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Computing hashes of 2497 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Computing hashes of 2249 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+<suppressed ~1488 debug messages>
+Removed a total of 496 cells.
+
+3.38. Executing TECHMAP pass (map to technology primitives).
+
+3.38.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v' to AST representation.
+Generating RTLIL representation for module `$_DFF_N_'.
+Generating RTLIL representation for module `$_DFF_P_'.
+Generating RTLIL representation for module `$_DFFE_NN_'.
+Generating RTLIL representation for module `$_DFFE_PN_'.
+Generating RTLIL representation for module `$_DFFE_NP_'.
+Generating RTLIL representation for module `$_DFFE_PP_'.
+Generating RTLIL representation for module `$_DFF_NP0_'.
+Generating RTLIL representation for module `$_DFF_NP1_'.
+Generating RTLIL representation for module `$_DFF_PP0_'.
+Generating RTLIL representation for module `$_DFF_PP1_'.
+Generating RTLIL representation for module `$_SDFF_NP0_'.
+Generating RTLIL representation for module `$_SDFF_NP1_'.
+Generating RTLIL representation for module `$_SDFF_PP0_'.
+Generating RTLIL representation for module `$_SDFF_PP1_'.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_DFFE_NP0N_'.
+Generating RTLIL representation for module `$_DFFE_NP1N_'.
+Generating RTLIL representation for module `$_DFFE_PP0N_'.
+Generating RTLIL representation for module `$_DFFE_PP1N_'.
+Generating RTLIL representation for module `$_SDFFE_NP0P_'.
+Generating RTLIL representation for module `$_SDFFE_NP1P_'.
+Generating RTLIL representation for module `$_SDFFE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFE_PP1P_'.
+Generating RTLIL representation for module `$_SDFFE_NP0N_'.
+Generating RTLIL representation for module `$_SDFFE_NP1N_'.
+Generating RTLIL representation for module `$_SDFFE_PP0N_'.
+Generating RTLIL representation for module `$_SDFFE_PP1N_'.
+Generating RTLIL representation for module `$_ALDFF_NP_'.
+Generating RTLIL representation for module `$_ALDFF_PP_'.
+Generating RTLIL representation for module `$_ALDFFE_NPN_'.
+Generating RTLIL representation for module `$_ALDFFE_NPP_'.
+Generating RTLIL representation for module `$_ALDFFE_PPN_'.
+Generating RTLIL representation for module `$_ALDFFE_PPP_'.
+Generating RTLIL representation for module `\FD1P3AX'.
+Generating RTLIL representation for module `\FD1P3AY'.
+Generating RTLIL representation for module `\FD1P3BX'.
+Generating RTLIL representation for module `\FD1P3DX'.
+Generating RTLIL representation for module `\FD1P3IX'.
+Generating RTLIL representation for module `\FD1P3JX'.
+Generating RTLIL representation for module `\FD1S3AX'.
+Generating RTLIL representation for module `\FD1S3AY'.
+Generating RTLIL representation for module `\FD1S3BX'.
+Generating RTLIL representation for module `\FD1S3DX'.
+Generating RTLIL representation for module `\FD1S3IX'.
+Generating RTLIL representation for module `\FD1S3JX'.
+Generating RTLIL representation for module `\IFS1P3BX'.
+Generating RTLIL representation for module `\IFS1P3DX'.
+Generating RTLIL representation for module `\IFS1P3IX'.
+Generating RTLIL representation for module `\IFS1P3JX'.
+Generating RTLIL representation for module `\OFS1P3BX'.
+Generating RTLIL representation for module `\OFS1P3DX'.
+Generating RTLIL representation for module `\OFS1P3IX'.
+Generating RTLIL representation for module `\OFS1P3JX'.
+Generating RTLIL representation for module `\IB'.
+Generating RTLIL representation for module `\IBPU'.
+Generating RTLIL representation for module `\IBPD'.
+Generating RTLIL representation for module `\OB'.
+Generating RTLIL representation for module `\OBZ'.
+Generating RTLIL representation for module `\OBZPU'.
+Generating RTLIL representation for module `\OBZPD'.
+Generating RTLIL representation for module `\OBCO'.
+Generating RTLIL representation for module `\BB'.
+Generating RTLIL representation for module `\BBPU'.
+Generating RTLIL representation for module `\BBPD'.
+Generating RTLIL representation for module `\ILVDS'.
+Generating RTLIL representation for module `\OLVDS'.
+Successfully finished Verilog frontend.
+
+3.38.2. Continuing TECHMAP pass.
+Using template $_SDFFE_PP1P_ for cells of type $_SDFFE_PP1P_.
+Using template $_SDFFE_PP0P_ for cells of type $_SDFFE_PP0P_.
+Using template $_SDFF_PP0_ for cells of type $_SDFF_PP0_.
+Using template $_SDFF_PP1_ for cells of type $_SDFF_PP1_.
+Using template $_SDFFE_PP0N_ for cells of type $_SDFFE_PP0N_.
+No more expansions possible.
+<suppressed ~510 debug messages>
+
+3.39. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+
+3.40. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+
+3.41. Executing LATTICE_GSR pass (implement FF init values).
+Handling GSR in gpu_card.
+
+3.42. Executing ATTRMVCP pass (move or copy attributes).
+
+3.43. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+Removed 0 unused cells and 3046 unused wires.
+<suppressed ~1 debug messages>
+
+3.44. Executing CHECK pass (checking for obvious problems).
+Checking module gpu_card...
+Found and reported 0 problems.
+
+3.45. Executing TECHMAP pass (map to technology primitives).
+
+3.45.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/lattice/latches_map.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/lattice/latches_map.v' to AST representation.
+Generating RTLIL representation for module `$_DLATCH_N_'.
+Generating RTLIL representation for module `$_DLATCH_P_'.
+Successfully finished Verilog frontend.
+
+3.45.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+3.46. Executing ABC9 pass.
+
+3.46.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+3.46.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+3.46.3. Executing SCC pass (detecting logic loops).
+Found 0 SCCs in module gpu_card.
+Found 0 SCCs.
+
+3.46.4. Executing ABC9_OPS pass (helper functions for ABC9).
+
+3.46.5. Executing TECHMAP pass (map to technology primitives).
+
+3.46.5.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/techmap.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+3.46.5.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~166 debug messages>
+
+3.46.6. Executing OPT pass (performing simple optimizations).
+
+3.46.6.1. Executing OPT_EXPR pass (perform const folding).
+
+3.46.6.2. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+3.46.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Removed 0 multiplexer ports.
+
+3.46.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+Performed a total of 0 changes.
+
+3.46.6.5. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+3.46.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.46.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+
+3.46.6.8. Executing OPT_EXPR pass (perform const folding).
+
+3.46.6.9. Finished fast OPT passes. (There is nothing left to do.)
+
+3.46.7. Executing TECHMAP pass (map to technology primitives).
+
+3.46.7.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/abc9_map.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/abc9_map.v' to AST representation.
+Lexer warning: The SystemVerilog keyword `bit' (at /work/opt/oss-cad-suite/lib/../share/yosys/abc9_map.v:35) is not recognized unless read_verilog is called with -sv!
+Generating RTLIL representation for module `$__ABC9_BARRIER_MAP'.
+Successfully finished Verilog frontend.
+
+3.46.7.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~3 debug messages>
+
+3.46.8. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/abc9_model.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/abc9_model.v' to AST representation.
+Generating RTLIL representation for module `$__ABC9_DELAY'.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__DFF_N__$abc9_flop'.
+Generating RTLIL representation for module `$__DFF_P__$abc9_flop'.
+Successfully finished Verilog frontend.
+
+3.46.9. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~2 debug messages>
+
+3.46.10. Executing ABC9_OPS pass (helper functions for ABC9).
+
+3.46.11. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~2 debug messages>
+
+3.46.12. Executing TECHMAP pass (map to technology primitives).
+
+3.46.12.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/techmap.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+3.46.12.2. Continuing TECHMAP pass.
+Using template $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C for cells of type $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\LUT2\INIT=4'1010 for cells of type LUT2.
+Using template $paramod\LUT4\INIT=16'1001011010101010 for cells of type LUT4.
+Using extmapper simplemap for cells of type $mux.
+No more expansions possible.
+<suppressed ~204 debug messages>
+
+3.46.13. Executing OPT pass (performing simple optimizations).
+
+3.46.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+<suppressed ~18 debug messages>
+
+3.46.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 59 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Computing hashes of 57 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+3.46.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gpu_card..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.46.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gpu_card.
+Performed a total of 0 changes.
+
+3.46.13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 57 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.46.13.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.46.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+Removed 0 unused cells and 55 unused wires.
+<suppressed ~1 debug messages>
+
+3.46.13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+
+3.46.13.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.46.13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \gpu_card..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.46.13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \gpu_card.
+Performed a total of 0 changes.
+
+3.46.13.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\gpu_card'.
+Computing hashes of 57 cells of `\gpu_card'.
+Finding duplicate cells in `\gpu_card'.
+Removed a total of 0 cells.
+
+3.46.13.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.46.13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \gpu_card..
+
+3.46.13.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module gpu_card.
+
+3.46.13.16. Finished fast OPT passes. (There is nothing left to do.)
+
+3.46.14. Executing AIGMAP pass (map logic to AIG).
+Module gpu_card: replaced 1401 cells with 8488 new cells, skipped 848 cells.
+  replaced 4 cell types:
+     927 $_MUX_
+       8 $_ORNOT_
+     429 $_OR_
+      37 $_XOR_
+  not replaced 4 cell types:
+     208 $_AND_
+     139 $_NOT_
+     439 TRELLIS_FF
+      62 $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C
+
+3.46.14.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+3.46.14.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+3.46.14.3. Executing XAIGER2 backend.
+<suppressed ~555 debug messages>
+Extracted 3803 AND gates and 0 wires from module `gpu_card' to a netlist network with 717 inputs and 2364 outputs.
+
+3.46.14.4. Executing ABC9_EXE pass (technology mapping using ABC9).
+
+3.46.14.5. Executing ABC9.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_lut <abc-temp-dir>/input.lut 
+ABC: + read_box <abc-temp-dir>/input.box 
+ABC: + &read <abc-temp-dir>/input.xaig 
+ABC: + &ps 
+ABC: <abc-temp-dir>/input : i/o =    531/   1806  and =    3079  lev =   24 (4.21)  mem = 0.08 MB  box = 62  bb = 0
+ABC: + &scorr 
+ABC: Warning: The network is combinational.
+ABC: + &sweep 
+ABC: + &dc2 
+ABC: + &dch -f -r 
+ABC: + &ps 
+ABC: <abc-temp-dir>/input : i/o =    531/   1806  and =    2886  lev =   13 (2.41)  mem = 0.08 MB  ch =  384  box = 62  bb = 0
+ABC: cst =       0  cls =    289  lit =     384  unused =    2930  proof =     0
+ABC: + &if -W 300 -v 
+ABC: K = 7. Memory (bytes): Truth =    0. Cut =   80. Obj =  160. Set =  816. CutMin = no
+ABC: Node =    2886.  Ch =   289.  Total mem =    1.00 MB. Peak cut mem =    0.07 MB.
+ABC: P:  Del = 2793.00.  Ar =    2413.0.  Edge =     2846.  Cut =    34798.  T =     0.01 sec
+ABC: P:  Del = 2792.00.  Ar =    2459.0.  Edge =     2890.  Cut =    34455.  T =     0.01 sec
+ABC: P:  Del = 2792.00.  Ar =    1990.0.  Edge =     3128.  Cut =    60655.  T =     0.01 sec
+ABC: F:  Del = 2792.00.  Ar =    1036.0.  Edge =     2667.  Cut =    46453.  T =     0.01 sec
+ABC: A:  Del = 2792.00.  Ar =     974.0.  Edge =     2420.  Cut =    41624.  T =     0.01 sec
+ABC: A:  Del = 2792.00.  Ar =     965.0.  Edge =     2418.  Cut =    41817.  T =     0.01 sec
+ABC: Total time =     0.05 sec
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + &mfs 
+ABC: + &ps -l 
+ABC: <abc-temp-dir>/input : i/o =    531/   1806  and =    2158  lev =   15 (2.34)  mem = 0.09 MB  box = 62  bb = 0
+ABC: Mapping (K=7)  :  lut =    575  edge =    2372  lev =    6 (1.10)  levB =   12  mem = 0.03 MB
+ABC: LUT = 575 : 2=43 7.5 %  3=74 12.9 %  4=289 50.3 %  5=128 22.3 %  6=19 3.3 %  7=22 3.8 %  Ave = 4.13
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + &verify -y 
+ABC: Networks are equivalent.  Time =     0.07 sec
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + time 
+ABC: elapse: 0.35 seconds, total: 0.35 seconds
+
+3.46.14.6. Executing AIGER frontend.
+<suppressed ~10 debug messages>
+Removed 2974 unused cells and 4405 unused wires.
+
+3.46.14.7. Executing ABC_OPS_REINTEGRATE pass (reintegrate ABC mapped design into module).
+ABC RESULTS:              $lut cells:      578
+ABC RESULTS:   $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C cells:       62
+ABC RESULTS:           input signals:       77
+ABC RESULTS:          output signals:        8
+<suppressed ~2337 debug messages>
+Removing temp directory.
+
+3.46.15. Executing TECHMAP pass (map to technology primitives).
+
+3.46.15.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/abc9_unmap.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/abc9_unmap.v' to AST representation.
+Generating RTLIL representation for module `$__DFF_x__$abc9_flop'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Successfully finished Verilog frontend.
+
+3.46.15.2. Continuing TECHMAP pass.
+Using template $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C for cells of type $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C.
+No more expansions possible.
+<suppressed ~69 debug messages>
+Removed 82 unused cells and 3666 unused wires.
+
+3.47. Executing TECHMAP pass (map to technology primitives).
+
+3.47.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v' to AST representation.
+Generating RTLIL representation for module `$_DFF_N_'.
+Generating RTLIL representation for module `$_DFF_P_'.
+Generating RTLIL representation for module `$_DFFE_NN_'.
+Generating RTLIL representation for module `$_DFFE_PN_'.
+Generating RTLIL representation for module `$_DFFE_NP_'.
+Generating RTLIL representation for module `$_DFFE_PP_'.
+Generating RTLIL representation for module `$_DFF_NP0_'.
+Generating RTLIL representation for module `$_DFF_NP1_'.
+Generating RTLIL representation for module `$_DFF_PP0_'.
+Generating RTLIL representation for module `$_DFF_PP1_'.
+Generating RTLIL representation for module `$_SDFF_NP0_'.
+Generating RTLIL representation for module `$_SDFF_NP1_'.
+Generating RTLIL representation for module `$_SDFF_PP0_'.
+Generating RTLIL representation for module `$_SDFF_PP1_'.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_DFFE_NP0N_'.
+Generating RTLIL representation for module `$_DFFE_NP1N_'.
+Generating RTLIL representation for module `$_DFFE_PP0N_'.
+Generating RTLIL representation for module `$_DFFE_PP1N_'.
+Generating RTLIL representation for module `$_SDFFE_NP0P_'.
+Generating RTLIL representation for module `$_SDFFE_NP1P_'.
+Generating RTLIL representation for module `$_SDFFE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFE_PP1P_'.
+Generating RTLIL representation for module `$_SDFFE_NP0N_'.
+Generating RTLIL representation for module `$_SDFFE_NP1N_'.
+Generating RTLIL representation for module `$_SDFFE_PP0N_'.
+Generating RTLIL representation for module `$_SDFFE_PP1N_'.
+Generating RTLIL representation for module `$_ALDFF_NP_'.
+Generating RTLIL representation for module `$_ALDFF_PP_'.
+Generating RTLIL representation for module `$_ALDFFE_NPN_'.
+Generating RTLIL representation for module `$_ALDFFE_NPP_'.
+Generating RTLIL representation for module `$_ALDFFE_PPN_'.
+Generating RTLIL representation for module `$_ALDFFE_PPP_'.
+Generating RTLIL representation for module `\FD1P3AX'.
+Generating RTLIL representation for module `\FD1P3AY'.
+Generating RTLIL representation for module `\FD1P3BX'.
+Generating RTLIL representation for module `\FD1P3DX'.
+Generating RTLIL representation for module `\FD1P3IX'.
+Generating RTLIL representation for module `\FD1P3JX'.
+Generating RTLIL representation for module `\FD1S3AX'.
+Generating RTLIL representation for module `\FD1S3AY'.
+Generating RTLIL representation for module `\FD1S3BX'.
+Generating RTLIL representation for module `\FD1S3DX'.
+Generating RTLIL representation for module `\FD1S3IX'.
+Generating RTLIL representation for module `\FD1S3JX'.
+Generating RTLIL representation for module `\IFS1P3BX'.
+Generating RTLIL representation for module `\IFS1P3DX'.
+Generating RTLIL representation for module `\IFS1P3IX'.
+Generating RTLIL representation for module `\IFS1P3JX'.
+Generating RTLIL representation for module `\OFS1P3BX'.
+Generating RTLIL representation for module `\OFS1P3DX'.
+Generating RTLIL representation for module `\OFS1P3IX'.
+Generating RTLIL representation for module `\OFS1P3JX'.
+Generating RTLIL representation for module `\IB'.
+Generating RTLIL representation for module `\IBPU'.
+Generating RTLIL representation for module `\IBPD'.
+Generating RTLIL representation for module `\OB'.
+Generating RTLIL representation for module `\OBZ'.
+Generating RTLIL representation for module `\OBZPU'.
+Generating RTLIL representation for module `\OBZPD'.
+Generating RTLIL representation for module `\OBCO'.
+Generating RTLIL representation for module `\BB'.
+Generating RTLIL representation for module `\BBPU'.
+Generating RTLIL representation for module `\BBPD'.
+Generating RTLIL representation for module `\ILVDS'.
+Generating RTLIL representation for module `\OLVDS'.
+Generating RTLIL representation for module `$lut'.
+Successfully finished Verilog frontend.
+
+3.47.2. Continuing TECHMAP pass.
+Using template $paramod$e1c19855d6b34d80487dfac5975a8ed635b75d4f$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0010 for cells of type $lut.
+Using template $paramod$865395c0228487a64a8e4011cecafc2c64b79f2b$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0001 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01000000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0100 for cells of type $lut.
+Using template $paramod$571404c0889eaf57f492cb5e37f8acb5df5852f9$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1000 for cells of type $lut.
+Using template $paramod$973818279bc95792902f3c09371fd2407d04a2a5$lut for cells of type $lut.
+Using template $paramod$be48d952fcad8a16b8d84daa4c48a3065f343e5e$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10000000 for cells of type $lut.
+Using template $paramod$658b9ed803f0d3d335616d3858b53e0a2522f1e8$lut for cells of type $lut.
+Using template $paramod$6e238df02989b317f10820a22773676e71120644$lut for cells of type $lut.
+Using template $paramod$d0e2cda39391606d46b58a28438fbf4233177490$lut for cells of type $lut.
+Using template $paramod$d315acbf930db7c20b3f4ac2dad3b7982b1f437c$lut for cells of type $lut.
+Using template $paramod$cbb2dfe31d344d3326d567c2ed5a4b2a29f63219$lut for cells of type $lut.
+Using template $paramod$d79ef41e7047de1e26cfac41fc11e1cfb4ce835f$lut for cells of type $lut.
+Using template $paramod$51f09467e40de53c6edaa1074acf47337b836f7c$lut for cells of type $lut.
+Using template $paramod$e7fa813675354f20c694ab2d4d9ecca5b21f170c$lut for cells of type $lut.
+Using template $paramod$37c9af120c85145419565a9ccf4ceb7397fbbe92$lut for cells of type $lut.
+Using template $paramod$057ec71729eca16233589e1a8c2264ade2c2bf20$lut for cells of type $lut.
+Using template $paramod$f42064ad4bb1296d410c81ca56ce203096708bc3$lut for cells of type $lut.
+Using template $paramod$f9813472aa48e533b3838c6f2316dc2e78c66111$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0110 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001001 for cells of type $lut.
+Using template $paramod$8512f4fb47fa9596f76cdbe5b407a5b54df368e7$lut for cells of type $lut.
+Using template $paramod$67866ce6ce8e28d840bb0e08a717641f042e6be3$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000001 for cells of type $lut.
+Using template $paramod$9d86735a665af3c1da46d993ca9fb8a1a8b4a873$lut for cells of type $lut.
+Using template $paramod$0f8159fadd78a05fb43005dbda57063674d862f0$lut for cells of type $lut.
+Using template $paramod$c217e185eb8e6463ca272982ba8c5940fa90d81f$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01001100 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00010011 for cells of type $lut.
+Using template $paramod$5e9374f44a27c3f8a1c38af244ec43ceb4fb8d4f$lut for cells of type $lut.
+Using template $paramod$7991e43c533565df3969b82a304afcde859daeba$lut for cells of type $lut.
+Using template $paramod$650d6bda0785f10fcae4d584cfd41d56587d67db$lut for cells of type $lut.
+Using template $paramod$b1680225cc6a5792caa95f54b8b3218fae21705d$lut for cells of type $lut.
+Using template $paramod$c3145b9d07aa00f343378f4c544cb133a0749b9c$lut for cells of type $lut.
+Using template $paramod$b28b4ecbaa07efdcc51c93348ccdc2395f8b41c1$lut for cells of type $lut.
+Using template $paramod$adb84e058b0f32ce56f004e6ffa19883ace75fc0$lut for cells of type $lut.
+Using template $paramod$c1a19a87ccbbb03d43a72335db63f692ddf82cc1$lut for cells of type $lut.
+Using template $paramod$097592bb16245531f0716c5ddb18d7090f9c7d9d$lut for cells of type $lut.
+Using template $paramod$9b742027133b4fde85a5459539c0c07da9610d18$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00100000 for cells of type $lut.
+Using template $paramod$7ffc04c088a4897014506d1e561a14b627924059$lut for cells of type $lut.
+Using template $paramod$7da7d7bde408365fd9edb48231a23e665dbb7ed8$lut for cells of type $lut.
+Using template $paramod$240e171f8bae87a2fe4bee672a3055fa35afe320$lut for cells of type $lut.
+Using template $paramod$b9aa10638f8a6853e58a1987af7ebe46418cf502$lut for cells of type $lut.
+Using template $paramod$debfdf4023dce4012f02f4506d0c3ff1a1ae73c8$lut for cells of type $lut.
+Using template $paramod$11ec7271d8e6e5aeaace08c13e4c601f10e31038$lut for cells of type $lut.
+Using template $paramod$a9825d1da060129fec6106f63dced409ac7120a0$lut for cells of type $lut.
+Using template $paramod$a9a0d3da8e2570975000fd954dff796c3807df01$lut for cells of type $lut.
+Using template $paramod$77970d38e1d966d0c74631f307544f2efca4cbe7$lut for cells of type $lut.
+Using template $paramod$c446f16ae871501e8cfcb6f3455ccf6f8e545e87$lut for cells of type $lut.
+Using template $paramod$f329471abfc3d33a0c54fa800ada6b7f22f95f8e$lut for cells of type $lut.
+Using template $paramod$526d09a9bf9f1d3d7d361e3ac93ce8dbeb8c58f0$lut for cells of type $lut.
+Using template $paramod$74190755306950a81a07803293f7549508f6f157$lut for cells of type $lut.
+Using template $paramod$6e46ec5a196ba1a24b8e69ab094cadc07c13ac1f$lut for cells of type $lut.
+Using template $paramod$a63014c5e66a56dc5e61848489c809a59ebe7c34$lut for cells of type $lut.
+Using template $paramod$d0aba71a7ea9c43ba4e04d936be46de775c59df0$lut for cells of type $lut.
+Using template $paramod$2ea69c779d6c1b79ac5a87b0d1523c67d5628dba$lut for cells of type $lut.
+Using template $paramod$179512a187da069f3b79ef6612a41e494e7d54b6$lut for cells of type $lut.
+Using template $paramod$7c16f98578054b4e5fe49862089c7b6e80ecafdc$lut for cells of type $lut.
+Using template $paramod$1c3c9f782a6b219d8240278b20bcebe9be77bcd6$lut for cells of type $lut.
+Using template $paramod$52953750219effadf43093a566baf492fdd6b6c8$lut for cells of type $lut.
+Using template $paramod$8829675bb8c52553aed9f101ec0d5ef0c865e5c7$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10101000 for cells of type $lut.
+Using template $paramod$27b3b0c79ce87e7c373d2a889cd1f4231824b45d$lut for cells of type $lut.
+Using template $paramod$355b44c9fea23e82c377a6f2876b97afe91b18c2$lut for cells of type $lut.
+Using template $paramod$cb62976481286afef426d2f9795505583b43d916$lut for cells of type $lut.
+Using template $paramod$272652f6c6fbe9a75eff76e45cc7e2788835518b$lut for cells of type $lut.
+Using template $paramod$02f222530db39a8a31d75f48a5f0ca4b0932388c$lut for cells of type $lut.
+Using template $paramod$2645ed3928f2726e8ccb403cb23252de43b617d7$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000111 for cells of type $lut.
+Using template $paramod$aa87f4b44361d4073f55a64babebb83974861eee$lut for cells of type $lut.
+Using template $paramod$bd577025cfc5b1f79f8baac47abf2586ce6f393f$lut for cells of type $lut.
+Using template $paramod$b55f45c6dc20e6c434e3ecfaac16a92e424cd4fe$lut for cells of type $lut.
+Using template $paramod$6db79590637c1ca8037ebef3fe7e5bf31ea8f06e$lut for cells of type $lut.
+Using template $paramod$df60faa07ee5fca1f1a8a1c3152a79bdd97bf168$lut for cells of type $lut.
+Using template $paramod$6b7c9c56fc2a32a479d463d5f3b0d3f4673b67f1$lut for cells of type $lut.
+Using template $paramod$aa34e0d617b67119eff5ca310e22dab283728bb3$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10111001 for cells of type $lut.
+Using template $paramod$671ddf76c4b1ab32656d628127b56269dd3b2cfd$lut for cells of type $lut.
+Using template $paramod$5d909457b62873e01d056e2ff6b4dc98a14cb400$lut for cells of type $lut.
+Using template $paramod$153c6cdaaddbc43e6ef3facd06aa851de33910ae$lut for cells of type $lut.
+Using template $paramod$3581c575be4cf28852ea29b1ceeb440e657dd1f1$lut for cells of type $lut.
+Using template $paramod$c2d38c7e46215bf9bccd945b3e282a080233c9d1$lut for cells of type $lut.
+Using template $paramod$bfa79e6c0cfd27dfa98af2c2a5a9963b2c011138$lut for cells of type $lut.
+Using template $paramod$ffc2ea81a65101fbef8a332deddf112494d27163$lut for cells of type $lut.
+Using template $paramod$3ca2b0dddade3c0ed725e2b066f584688df39050$lut for cells of type $lut.
+Using template $paramod$f018a7e4ca8822caff6181047b9c03ae5bf40a75$lut for cells of type $lut.
+Using template $paramod$873c285bdccf0ac2b60d2304ea5cd14bf211d2a6$lut for cells of type $lut.
+Using template $paramod$f85f1073c412d406200a6a72283f918c8b751314$lut for cells of type $lut.
+Using template $paramod$101238f3d8d49ab12a9b49a2f01cd503b26e9c61$lut for cells of type $lut.
+Using template $paramod$251994398653c4cf8de320f1e306e535d5d2d624$lut for cells of type $lut.
+Using template $paramod$5d3dadd5af7c2682ded55e3d67ba0385febe74ed$lut for cells of type $lut.
+Using template $paramod$7d813eb49700f971f2635a434700eafdfa816bc3$lut for cells of type $lut.
+Using template $paramod$231e46cf10830b8257466c79d4d6f6aafa4ac5e8$lut for cells of type $lut.
+Using template $paramod$d8251ea73828e264c2facb28dbe84d77dd2b6080$lut for cells of type $lut.
+Using template $paramod$ab8bb87959c5d7cfa27886cee1355b38e054a61a$lut for cells of type $lut.
+Using template $paramod$30305e55a780880b9c824fe3509a4d981acb0f2b$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01010001 for cells of type $lut.
+Using template $paramod$82abb8f9ddaac453e6ee24bf456879be259b8e87$lut for cells of type $lut.
+Using template $paramod$ad741188a8c0fa07c111295c0d82aaf317b1cef3$lut for cells of type $lut.
+Using template $paramod$6cbc6c0e30f6d37adb4249d415c7633cdffbaaa1$lut for cells of type $lut.
+Using template $paramod$aa7fee92502a274e5a1b4d568437f1f0929d08e0$lut for cells of type $lut.
+Using template $paramod$82b4a585d1edcb5c6e755dc9bd3392228a1c1304$lut for cells of type $lut.
+Using template $paramod$8da02996bc6ce025fcc2ce1dafd66f4b38a423f1$lut for cells of type $lut.
+Using template $paramod$8adf7fbd410d2cc654c288d5be5f7508ee8809b0$lut for cells of type $lut.
+Using template $paramod$f546bd96bcec6e3bf1b78bdea64b0f5bbbaff6df$lut for cells of type $lut.
+Using template $paramod$6d6beead1425af15cf78b27fd9b11b41b5d4bce8$lut for cells of type $lut.
+Using template $paramod$972ca206c3b4b8f5b06cd106d82bf4d284333def$lut for cells of type $lut.
+Using template $paramod$8d7a8d6e3356de09670738ba85f2c6b874f6b06d$lut for cells of type $lut.
+Using template $paramod$2d07c1a6c53c7b878509360922c4fa5ebedc3011$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10010000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11011000 for cells of type $lut.
+Using template $paramod$dcba541ad53a9873d71bfba6c13dc2a8e2a60a79$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001011 for cells of type $lut.
+Using template $paramod$fda6887b37f599177ed9cb69271d882b63df7e66$lut for cells of type $lut.
+Using template $paramod$47a8214374025465e226fa66bee690ff33268a25$lut for cells of type $lut.
+Using template $paramod$15c7bfdd802f52e24132d601c04e398b72a498d8$lut for cells of type $lut.
+Using template $paramod$2a06181c0ba9c8a2a36d515717f5ce10996aa4c8$lut for cells of type $lut.
+Using template $paramod$e84def7035a68a2d18569f5f9c6d146d821daa01$lut for cells of type $lut.
+Using template $paramod$eba7de026ff587370e320127e266317dae097a89$lut for cells of type $lut.
+Using template $paramod$b05a8bb4f4fca5f380785549a1a53a8067ea12dc$lut for cells of type $lut.
+Using template $paramod$872def176acf0af46aee1a4df67a9291309e3c01$lut for cells of type $lut.
+Using template $paramod$f78a660e229202caa9ec9659eaa74c8352f42d5f$lut for cells of type $lut.
+Using template $paramod$1e1676070de551667ffdae7531edc631da9d672e$lut for cells of type $lut.
+Using template $paramod$85b779ce5ab505dbf25e5e046fb43ca2b76b878b$lut for cells of type $lut.
+Using template $paramod$8cbea9aade5176d35c5769a0a1b491fe901c08a3$lut for cells of type $lut.
+Using template $paramod$3a0a392069bc969f34c65c546a8c56fbbb67e282$lut for cells of type $lut.
+Using template $paramod$916ef8cee8a35959ad6e6b573c74adffbe129ef9$lut for cells of type $lut.
+Using template $paramod$ba411ce21a930b106152b9ea3df1e0bddf55a441$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10010011 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11100001 for cells of type $lut.
+Using template $paramod$e51a8a571bee774247b38f52d6e85fd62ae52cea$lut for cells of type $lut.
+Using template $paramod$364c9ffbffac467d60dfec81bba4e18476c15602$lut for cells of type $lut.
+Using template $paramod$adc0b354bb960519a616db7423a6274fc380540e$lut for cells of type $lut.
+Using template $paramod$f8f63b209b7230e81958663ff24fef1613156af7$lut for cells of type $lut.
+Using template $paramod$620586420e818d3afa7e5b51fcf19f5c6ea83ad4$lut for cells of type $lut.
+Using template $paramod$06e62c2045624c211a1abe4f2f36c8f22c688165$lut for cells of type $lut.
+Using template $paramod$cacc24b727aea3ef9702f9684893b99072b837f9$lut for cells of type $lut.
+Using template $paramod$3114ea1153fea5d4f2ab0afd260dea6c729d960c$lut for cells of type $lut.
+Using template $paramod$f8141920f5146e393f7d41840109279eda939ded$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001110 for cells of type $lut.
+Using template $paramod$ab95f1aee730689a124cc3244781d4919bb24a69$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00101000 for cells of type $lut.
+Using template $paramod$000fa2164e1f538c16460571efee2b6209a086cc$lut for cells of type $lut.
+Using template $paramod$02159d94193858a51e4e8d873666b9a864082ac5$lut for cells of type $lut.
+Using template $paramod$beae4210b922fc9ba2fcc4008a7474b475e38c50$lut for cells of type $lut.
+Using template $paramod$b45e5cb971154e30a797eecb0461619c3eeae12d$lut for cells of type $lut.
+Using template $paramod$aaf2ef5cf75121bbc717334d538c8a2de3e26e03$lut for cells of type $lut.
+Using template $paramod$eb6dfd98d38c1cd1b4ab51cd3cc181968d383b7e$lut for cells of type $lut.
+Using template $paramod$238ce1c123ccd5620a61157a2c5350ee6fc4d4ff$lut for cells of type $lut.
+Using template $paramod$de3406006c16cf7256a0a2fdcbb1597ad8f6cb54$lut for cells of type $lut.
+Using template $paramod$d4649ab668a85d4687d7924713da2ad248493b9e$lut for cells of type $lut.
+Using template $paramod$c68764406e77f1879d314725723181d09a4d71d6$lut for cells of type $lut.
+Using template $paramod$66cfa457f3bf0a90e11a4f3cf9336b993db8c18a$lut for cells of type $lut.
+Using template $paramod$5afdc7428159757eedf89ce514f7efa32b31c8e7$lut for cells of type $lut.
+Using template $paramod$d79e8c7f0cb3bd049a34d82ec5fe688d444e5a52$lut for cells of type $lut.
+Using template $paramod$b431bfd938e35871dd0b7668e1503c7e8b9d491c$lut for cells of type $lut.
+Using template $paramod$d93f9baec1dc6b680e8cdda0a311bef4ab0def7c$lut for cells of type $lut.
+Using template $paramod$918bd6996f46ed498b4bac983e900bfcdab8c66f$lut for cells of type $lut.
+Using template $paramod$2ae22ed255cc0f3746c71b5da2407ee38a2a66e6$lut for cells of type $lut.
+Using template $paramod$3b56205e0e57b3ea26d80fc7983017f83663129e$lut for cells of type $lut.
+Using template $paramod$2786920815096e450ca4a116ae6fa496dc276bb4$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01110000 for cells of type $lut.
+Using template $paramod$f24ba3ced4b870f8e829f5ac5a8af88573350e6f$lut for cells of type $lut.
+Using template $paramod$b4f85a6321a00b090afc4e21d68e7b99eb94d149$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11010000 for cells of type $lut.
+Using template $paramod$d9922e15eb5da1acc26e937540cc16b16c2ad42c$lut for cells of type $lut.
+Using template $paramod$b1dd59e4dd5db000d0ab3344338451d93a78c8e3$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000001\LUT=2'01 for cells of type $lut.
+Using template $paramod$b4f15f202f50520dbc381cd0880ac94f830f05a8$lut for cells of type $lut.
+Using template $paramod$cf9ed8360e0d005bd4bd4ed833c403d49d202e63$lut for cells of type $lut.
+Using template $paramod$031639056602a9dab4a0894878194a35372df974$lut for cells of type $lut.
+Using template $paramod$ceb96d01ed93ed043f2d0e9d59fa4c674a5cc74e$lut for cells of type $lut.
+Using template $paramod$0166258e25a172f602a25320a6bb185cfaa3b953$lut for cells of type $lut.
+Using template $paramod$34a7d7df018811f082518cdd165bf90d0af0cf12$lut for cells of type $lut.
+Using template $paramod$5dc745bb48e2cf535179547ba13f0fe5364d6d54$lut for cells of type $lut.
+Using template $paramod$b33d93970f22483a5f9c7de8e357c06241c9728e$lut for cells of type $lut.
+Using template $paramod$0d3ac82cf5b8a192d5ff4c23e3143360366ae882$lut for cells of type $lut.
+Using template $paramod$d8f1f36c9086f9361b88608a8cfa85bce55f7aea$lut for cells of type $lut.
+Using template $paramod$e080c2c24bda64828428d32e73b445053eb1b0de$lut for cells of type $lut.
+Using template $paramod$17ebdc51672ab604215e00f791b42f245209d021$lut for cells of type $lut.
+Using template $paramod$bff23af60fe1c4ee5cb1da21283995dde27574f8$lut for cells of type $lut.
+Using template $paramod$be6dfbe88b31a2229e102c5ee472bba955fce05e$lut for cells of type $lut.
+Using template $paramod$97eb32857a6b2c3bc6338c7b9cc511be62f6462d$lut for cells of type $lut.
+Using template $paramod$fae29dc7a0e2a64e2ef171a92da711844506f750$lut for cells of type $lut.
+Using template $paramod$9f433025cb308ef75c606961ed3a07720c414cbf$lut for cells of type $lut.
+Using template $paramod$fcf51d1b13e92eb5143be8eae942fde2482fce53$lut for cells of type $lut.
+Using template $paramod$91400ec35906cd3f3afe0af3906935ec53de45e5$lut for cells of type $lut.
+Using template $paramod$071d9bd106e71fe2f2783808bbe14dd4c5c98571$lut for cells of type $lut.
+Using template $paramod$8d6488bf3eded5ffc8423c5b07a7c26381708325$lut for cells of type $lut.
+Using template $paramod$eff2fb650689ee612e284598807b6d9d9dbfb192$lut for cells of type $lut.
+Using template $paramod$31434221fca63f1de6122d0b9ac4715979986674$lut for cells of type $lut.
+Using template $paramod$535894650e163be6d7ba33c318478229111914d3$lut for cells of type $lut.
+Using template $paramod$de657bb4a9eb44c575919cc9893c0bd50eeaabfb$lut for cells of type $lut.
+Using template $paramod$eaf6c8bd6ae0bb7b7c7b72aeedfd796f5b3a85d4$lut for cells of type $lut.
+Using template $paramod$bb26aacfcb3ef02888f4e56fc1a21faad3d0bf47$lut for cells of type $lut.
+Using template $paramod$f4f7ba3f77abc2765cbfd508c6f7846a3157d937$lut for cells of type $lut.
+Using template $paramod$92a8fb061223beadfe240e8453109dbdfff2d1e3$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1011 for cells of type $lut.
+Using template $paramod$ea01c267d60de3df2a073e256dd58614b0b52c59$lut for cells of type $lut.
+Using template $paramod$61c4cbf8581170b67138b98e32863cf2de767f72$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11011111 for cells of type $lut.
+Using template $paramod$128f12d414a686cc83f35298b09535014d92396c$lut for cells of type $lut.
+Using template $paramod$2d07b55acd6c8b0377ed0524bca7bf0f1681bbf8$lut for cells of type $lut.
+No more expansions possible.
+<suppressed ~2950 debug messages>
+
+3.48. Executing OPT_LUT_INS pass (discard unused LUT inputs).
+Optimizing LUTs in gpu_card.
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30482.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30482.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30455.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30455.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30455.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30455.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30455.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30455.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30450.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30450.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30447.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30447.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30446.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30446.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 1)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30446.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 1)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30446.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30446.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30446.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 1)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30444.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30444.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30444.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30444.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30444.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30444.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30443.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30443.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30442.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30442.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1105.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1101.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2844.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2402.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2402.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2402.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2402.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2270.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2270.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2270.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2270.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2270.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2171.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2171.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2171.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2171.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2171.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2259.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2259.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2259.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2259.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2259.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2386.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2008.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2008.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2008.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2008.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2008.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2008.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2378.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2371.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2371.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2371.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2371.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2371.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2246.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2246.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2246.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2246.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2246.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2239.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger$o1621.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger$o1621.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1220.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1216.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$1226.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1226.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2079.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2079.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2079.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2079.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1947.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1947.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1947.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1947.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1947.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1947.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1947.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2345.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2334.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2334.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2334.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2334.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2334.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1261.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1257.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1997.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1997.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1986.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1982.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2470.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2470.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2470.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2470.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2470.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2131.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 1)
+  Optimizing lut $abc$30402$lut$aiger30401$1924.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2463.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2213.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2213.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2213.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2213.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1450.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2126.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2126.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2126.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2126.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2458.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2069.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2069.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2451.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2451.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2451.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2451.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2451.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1295.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1291.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$1051.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1972.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger$o1637.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger$o1637.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2060.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 1)
+  Optimizing lut $abc$30402$lut$aiger30401$2042.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2038.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$1678.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2299.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2281.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$1595.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2295.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2295.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2295.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1962.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1962.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1962.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1962.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1962.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$764.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$764.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$764.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$764.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$764.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$748.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2055.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2055.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2055.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2055.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1325.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1321.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2019.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2019.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2019.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2019.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2019.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2019.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$802.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$802.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$802.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$802.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$802.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$802.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$806.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2844.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $abc$30402$lut$aiger30401$1342.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1349.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1829.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2175.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$802.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1349.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2413.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2182.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2402.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2402.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2094.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $abc$30402$lut$aiger30401$2406.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2101.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2270.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2270.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1691.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2171.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2281.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2094.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$829.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $abc$30402$lut$aiger30401$1489.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$829.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2263.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1512.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2171.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2182.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1512.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2857.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $abc$30402$lut$aiger30401$2857.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$764.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2274.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1962.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1829.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$1374.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2413.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1982.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2259.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2259.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2386.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2198.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $abc$30402$lut$aiger30401$2386.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2008.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1524.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$764.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1374.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1711.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1914.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1181.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1384.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1806.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2378.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1524.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1384.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$1091.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2371.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1634.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1181.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2371.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1191.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2055.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1191.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2157.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1101.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$1770.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2246.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2246.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1863.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1533.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2038.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2001.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2239.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1206.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger$o1621.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1806.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$1489.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger$o1621.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1404.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2153.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1770.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1206.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2149.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2285.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $abc$30402$lut$aiger30401$1216.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2088.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1404.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$1691.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2101.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1648.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$1962.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1414.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2145.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1230.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $abc$30402$lut$aiger30401$1414.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$1226.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2213.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2079.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2451.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2079.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1947.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1655.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1311.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger$o1781.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1553.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2345.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2028.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$725.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $abc$30402$lut$aiger30401$1934.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2338.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1247.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger$o1733.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$748.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1429.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1247.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1553.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$1816.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2334.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2334.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1257.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$1731.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$1563.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$1429.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$1782.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1563.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$748.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1439.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1267.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30405.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1914.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$1674.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2135.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1439.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30407.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2131.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $abc$30402$lut$aiger30401$2474.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2111.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2217.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$1731.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2470.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1084.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $abc$30402$lut$aiger30401$2470.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2320.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1281.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2131.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1924.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2463.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1031.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2213.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2028.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2126.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2126.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1281.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2458.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2069.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1578.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2313.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1291.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30408.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $abc$30402$lut$aiger30401$2064.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2451.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1674.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$1460.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30410.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1051.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2115.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1848.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1578.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1055.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $abc$30402$lut$aiger30401$1972.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger$o1637.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1062.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1460.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger$o1637.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1588.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2060.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $abc$30402$lut$aiger30401$1470.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2060.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1062.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30411.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1311.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$1872.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1470.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2194.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1588.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2194.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2295.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1743.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $abc$30402$lut$aiger30401$1938.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$1750.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$2111.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1321.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$30402$lut$aiger30401$1091.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$30402$lut$aiger30401$2055.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$30402$lut$aiger30401$2019.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30483.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30482.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30467.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30466.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30465.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30464.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30463.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30459.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30456.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30455.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30454.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30453.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30452.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30451.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30450.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30449.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30448.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30447.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30446.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30445.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30444.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30443.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$30442.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+Removed 0 unused cells and 1344 unused wires.
+
+3.49. Executing AUTONAME pass.
+Renamed 3016 objects in module gpu_card.
+<suppressed ~3016 debug messages>
+
+3.50. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `gpu_card'. Setting top module to gpu_card.
+
+3.50.1. Analyzing design hierarchy..
+Top module:  \gpu_card
+
+3.50.2. Analyzing design hierarchy..
+Top module:  \gpu_card
+Removed 0 unused modules.
+
+3.51. Printing statistics.
+
+=== gpu_card ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1307 wires
+     2863 wire bits
+     1307 public wires
+     2863 public wire bits
+       19 ports
+      140 port bits
+     1760 submodules
+       62   CCU2C
+       85   L6MUX21
+      919   LUT4
+      255   PFUMX
+      439   TRELLIS_FF
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+        - gpu_card
+
+        +----------Count including submodules.
+        | 
+     1307 wires
+     2863 wire bits
+     1307 public wires
+     2863 public wire bits
+       19 ports
+      140 port bits
+        - memories
+        - memory bits
+        - processes
+        - cells
+     1760 submodules
+       62   CCU2C
+       85   L6MUX21
+      919   LUT4
+      255   PFUMX
+      439   TRELLIS_FF
+
+3.52. Executing CHECK pass (checking for obvious problems).
+Checking module gpu_card...
+Found and reported 0 problems.
+
+4. Printing statistics.
+
+=== gpu_card ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1307 wires
+     2863 wire bits
+     1307 public wires
+     2863 public wire bits
+       19 ports
+      140 port bits
+     1760 cells
+       62   CCU2C
+       85   L6MUX21
+      919   LUT4
+      255   PFUMX
+      439   TRELLIS_FF
+
+End of script. Logfile hash: 1e5aee4472, time: 1.35s, user: 0.84s, system: 0.17s, MEM: 90.29 MB peak
+Yosys 0.72+165 (git sha1 890d93049, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 27% 1x abc9_exe (0 sec), 17% 12x techmap (0 sec), ...

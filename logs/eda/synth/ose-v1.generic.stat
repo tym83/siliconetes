@@ -1,0 +1,28 @@
+
+6. Printing statistics.
+
+=== ose_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    20155 wires
+    21840 wire bits
+     1916 public wires
+     3601 public wire bits
+       55 ports
+     1740 port bits
+    20885 cells
+      428   $_ANDNOT_
+     6929   $_AND_
+      913   $_MUX_
+     3609   $_NAND_
+      936   $_NOR_
+      613   $_NOT_
+      331   $_ORNOT_
+     1902   $_OR_
+     2319   $_SDFFE_PP0P_
+      161   $_SDFFE_PP1P_
+        2   $_SDFF_PP0_
+      753   $_XNOR_
+     1989   $_XOR_
+

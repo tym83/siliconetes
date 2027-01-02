@@ -1,0 +1,1 @@
+gpu top=gpu_card generic_cells=1958 sky130_cells=1902 flops=439 area_um2=19676.371200 worst_slack_ns=3.487 reg2reg_period_ns=6.51 fmax_MHz=153.5

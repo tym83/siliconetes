@@ -1,0 +1,1 @@
+sha256 top=sha256_core generic_cells=6367 sky130_cells=5847 flops=1066 area_um2=60783.296000 worst_slack_ns=-0.605 reg2reg_period_ns=10.60 fmax_MHz=94.3

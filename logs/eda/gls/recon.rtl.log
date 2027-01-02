@@ -1,0 +1,3 @@
+kicks=87 pass_cycles_converged=33 max_kick_to_done_cycles=37
+PASS
+- /work/ks/sim/recon/tb_reconciler.sv:114: Verilog $finish

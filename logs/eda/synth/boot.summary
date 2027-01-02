@@ -1,0 +1,1 @@
+boot top=boot_ctrl generic_cells=9748 sky130_cells=9688 flops=1742 area_um2=91108.630400 worst_slack_ns=-1.817 reg2reg_period_ns=11.82 fmax_MHz=84.6

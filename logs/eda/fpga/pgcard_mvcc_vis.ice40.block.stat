@@ -1,0 +1,18 @@
+
+4. Printing statistics.
+
+=== mvcc_vis ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      740 wires
+     1962 wire bits
+      740 public wires
+     1962 public wire bits
+       21 ports
+      578 port bits
+     1132 cells
+      333   SB_CARRY
+       52   SB_DFFESR
+      747   SB_LUT4
+

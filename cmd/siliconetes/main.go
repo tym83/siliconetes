@@ -29,7 +29,7 @@ func main() {
 	listen := flag.String("listen", "0.0.0.0:2379", "etcd v3 gRPC listen address (host interface)")
 	debug := flag.String("debug-listen", "0.0.0.0:8080", "chip statistics endpoint")
 	journal := flag.String("journal", "/var/lib/siliconetes/nvm.journal", "NVM journal file (empty: volatile)")
-	clockMHz := flag.Float64("clock-mhz", 50, "chip clock for converting cycles to time (ose_top after routing on sky130A: 52.6 MHz typical corner)")
+	clockMHz := flag.Float64("clock-mhz", 50, "chip clock for converting cycles to time (ose_top after routing on sky130A: 52.2 MHz typical corner)")
 	latSRAM := flag.Uint("lat-sram", 1, "SRAM latency in cycles")
 	latDRAM := flag.Uint("lat-dram", 12, "DRAM latency in cycles")
 	verbose := flag.Bool("v", false, "verbose logging")

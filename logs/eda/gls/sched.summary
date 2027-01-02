@@ -1,0 +1,1 @@
+sched rtl_pass=1 icarus_gate_pass=1 verilator_gate_pass=1 trace_lines=1200 icarus_gate_vs_rtl=identical verilator_gate_vs_rtl=identical

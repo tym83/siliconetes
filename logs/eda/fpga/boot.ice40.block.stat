@@ -1,0 +1,23 @@
+
+5. Printing statistics.
+
+=== boot_ctrl ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     2694 wires
+     7827 wire bits
+     2694 public wires
+     7827 public wire bits
+       38 ports
+      790 port bits
+     5224 cells
+        1   $scopeinfo
+      536   SB_CARRY
+       47   SB_DFF
+      768   SB_DFFE
+      768   SB_DFFESR
+      141   SB_DFFESS
+       18   SB_DFFSR
+     2945   SB_LUT4
+

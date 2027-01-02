@@ -1,0 +1,19 @@
+
+4. Printing statistics.
+
+=== evt_fabric ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      538 wires
+     1493 wire bits
+      538 public wires
+     1493 public wire bits
+       13 ports
+      118 port bits
+      942 cells
+       87   SB_CARRY
+      179   SB_DFFESR
+       17   SB_DFFSR
+      659   SB_LUT4
+

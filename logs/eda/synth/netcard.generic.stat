@@ -1,0 +1,30 @@
+
+8. Printing statistics.
+
+=== netcard ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    26203 wires
+    26677 wire bits
+     7337 public wires
+     7811 public wire bits
+       28 ports
+      502 port bits
+    26451 cells
+      267   $_ANDNOT_
+     5497   $_AND_
+     1850   $_DFFE_PP_
+       16   $_DFF_P_
+     3142   $_MUX_
+     2849   $_NAND_
+     1218   $_NOR_
+      583   $_NOT_
+      948   $_ORNOT_
+      868   $_OR_
+     3934   $_SDFFCE_PN0P_
+      648   $_SDFFE_PP0P_
+      936   $_SDFF_PP0_
+     1258   $_XNOR_
+     2437   $_XOR_
+

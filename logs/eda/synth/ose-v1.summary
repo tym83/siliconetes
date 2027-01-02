@@ -1,0 +1,1 @@
+ose-v1 top=ose_top generic_cells=20885 sky130_cells=19317 flops=2482 area_um2=147108.588800 worst_slack_ns=-11.864 reg2reg_period_ns=21.86 fmax_MHz=45.7

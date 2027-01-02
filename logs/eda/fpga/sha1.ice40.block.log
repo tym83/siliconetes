@@ -1,0 +1,1548 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72+165 (git sha1 890d93049, Release, Clang /usr/bin/clang++ 21.1.8)
+
+-- Running command `read_verilog -sv -DSYNTHESIS  /work/ks/rtl/sha1/sha1_core.sv ; hierarchy -check -top sha1_core;  synth_ice40 -top sha1_core; tee -o /work/ks/logs/eda/fpga/sha1.ice40.block.stat stat' --
+
+1. Executing Verilog-2005 frontend: /work/ks/rtl/sha1/sha1_core.sv
+Parsing SystemVerilog input from `/work/ks/rtl/sha1/sha1_core.sv' to AST representation.
+Generating RTLIL representation for module `\sha1_core'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \sha1_core
+
+2.2. Analyzing design hierarchy..
+Top module:  \sha1_core
+Removed 0 unused modules.
+
+3. Executing SYNTH_ICE40 pass.
+
+3.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/ice40/cells_sim.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/ice40/cells_sim.v' to AST representation.
+Generating RTLIL representation for module `\SB_IO'.
+Generating RTLIL representation for module `\SB_GB_IO'.
+Generating RTLIL representation for module `\SB_GB'.
+Generating RTLIL representation for module `\SB_LUT4'.
+Generating RTLIL representation for module `\SB_CARRY'.
+Generating RTLIL representation for module `\SB_DFF'.
+Generating RTLIL representation for module `\SB_DFFE'.
+Generating RTLIL representation for module `\SB_DFFSR'.
+Generating RTLIL representation for module `\SB_DFFR'.
+Generating RTLIL representation for module `\SB_DFFSS'.
+Generating RTLIL representation for module `\SB_DFFS'.
+Generating RTLIL representation for module `\SB_DFFESR'.
+Generating RTLIL representation for module `\SB_DFFER'.
+Generating RTLIL representation for module `\SB_DFFESS'.
+Generating RTLIL representation for module `\SB_DFFES'.
+Generating RTLIL representation for module `\SB_DFFN'.
+Generating RTLIL representation for module `\SB_DFFNE'.
+Generating RTLIL representation for module `\SB_DFFNSR'.
+Generating RTLIL representation for module `\SB_DFFNR'.
+Generating RTLIL representation for module `\SB_DFFNSS'.
+Generating RTLIL representation for module `\SB_DFFNS'.
+Generating RTLIL representation for module `\SB_DFFNESR'.
+Generating RTLIL representation for module `\SB_DFFNER'.
+Generating RTLIL representation for module `\SB_DFFNESS'.
+Generating RTLIL representation for module `\SB_DFFNES'.
+Generating RTLIL representation for module `\SB_RAM40_4K'.
+Generating RTLIL representation for module `\SB_RAM40_4KNR'.
+Generating RTLIL representation for module `\SB_RAM40_4KNW'.
+Generating RTLIL representation for module `\SB_RAM40_4KNRNW'.
+Generating RTLIL representation for module `\ICESTORM_LC'.
+Generating RTLIL representation for module `\SB_PLL40_CORE'.
+Generating RTLIL representation for module `\SB_PLL40_PAD'.
+Generating RTLIL representation for module `\SB_PLL40_2_PAD'.
+Generating RTLIL representation for module `\SB_PLL40_2F_CORE'.
+Generating RTLIL representation for module `\SB_PLL40_2F_PAD'.
+Generating RTLIL representation for module `\SB_WARMBOOT'.
+Generating RTLIL representation for module `\SB_SPRAM256KA'.
+Generating RTLIL representation for module `\SB_HFOSC'.
+Generating RTLIL representation for module `\SB_LFOSC'.
+Generating RTLIL representation for module `\SB_RGBA_DRV'.
+Generating RTLIL representation for module `\SB_LED_DRV_CUR'.
+Generating RTLIL representation for module `\SB_RGB_DRV'.
+Generating RTLIL representation for module `\SB_I2C'.
+Generating RTLIL representation for module `\SB_SPI'.
+Generating RTLIL representation for module `\SB_LEDDA_IP'.
+Generating RTLIL representation for module `\SB_FILTER_50NS'.
+Generating RTLIL representation for module `\SB_IO_I3C'.
+Generating RTLIL representation for module `\SB_IO_OD'.
+Generating RTLIL representation for module `\SB_MAC16'.
+Generating RTLIL representation for module `\ICESTORM_RAM'.
+Successfully finished Verilog frontend.
+
+3.2. Executing HIERARCHY pass (managing design hierarchy).
+
+3.2.1. Analyzing design hierarchy..
+Top module:  \sha1_core
+
+3.2.2. Analyzing design hierarchy..
+Top module:  \sha1_core
+Removed 0 unused modules.
+
+3.3. Executing PROC pass (convert processes to netlists).
+
+3.3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 3 switch rules as full_case in process $/work/ks/rtl/sha1/sha1_core.sv:57$proc$27 in module sha1_core.
+Marked 3 switch rules as full_case in process $/work/ks/rtl/sha1/sha1_core.sv:34$proc$2 in module sha1_core.
+Removed a total of 0 dead cases.
+
+3.3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 4 assignments to connections.
+
+3.3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~8 debug messages>
+
+3.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\sha1_core.$/work/ks/rtl/sha1/sha1_core.sv:57$proc$27'.
+Creating decoders for process `\sha1_core.$/work/ks/rtl/sha1/sha1_core.sv:34$proc$2'.
+<suppressed ~16 debug messages>
+
+3.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\sha1_core.\f' from process `\sha1_core.$/work/ks/rtl/sha1/sha1_core.sv:34$proc$2'.
+No latch inferred for signal `\sha1_core.\k' from process `\sha1_core.$/work/ks/rtl/sha1/sha1_core.sv:34$proc$2'.
+No latch inferred for signal `\sha1_core.\temp' from process `\sha1_core.$/work/ks/rtl/sha1/sha1_core.sv:34$proc$2'.
+No latch inferred for signal `\sha1_core.\w_new' from process `\sha1_core.$/work/ks/rtl/sha1/sha1_core.sv:34$proc$2'.
+
+3.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\sha1_core.\a' using process `\sha1_core.$/work/ks/rtl/sha1/sha1_core.sv:57$proc$27'.
+  created $dff cell `$procdff$881' with positive edge clock.
+Creating register for signal `\sha1_core.\b' using process `\sha1_core.$/work/ks/rtl/sha1/sha1_core.sv:57$proc$27'.
+  created $dff cell `$procdff$882' with positive edge clock.
+Creating register for signal `\sha1_core.\c' using process `\sha1_core.$/work/ks/rtl/sha1/sha1_core.sv:57$proc$27'.
+  created $dff cell `$procdff$883' with positive edge clock.
+Creating register for signal `\sha1_core.\digest_valid' using process `\sha1_core.$/work/ks/rtl/sha1/sha1_core.sv:57$proc$27'.
+  created $dff cell `$procdff$884' with positive edge clock.
+Creating register for signal `\sha1_core.\state' using process `\sha1_core.$/work/ks/rtl/sha1/sha1_core.sv:57$proc$27'.
+  created $dff cell `$procdff$885' with positive edge clock.
+Creating register for signal `\sha1_core.\t' using process `\sha1_core.$/work/ks/rtl/sha1/sha1_core.sv:57$proc$27'.
+  created $dff cell `$procdff$886' with positive edge clock.
+Creating register for signal `\sha1_core.\w' using process `\sha1_core.$/work/ks/rtl/sha1/sha1_core.sv:57$proc$27'.
+  created $dff cell `$procdff$887' with positive edge clock.
+Creating register for signal `\sha1_core.\d' using process `\sha1_core.$/work/ks/rtl/sha1/sha1_core.sv:57$proc$27'.
+  created $dff cell `$procdff$888' with positive edge clock.
+Creating register for signal `\sha1_core.\e' using process `\sha1_core.$/work/ks/rtl/sha1/sha1_core.sv:57$proc$27'.
+  created $dff cell `$procdff$889' with positive edge clock.
+Creating register for signal `\sha1_core.\h' using process `\sha1_core.$/work/ks/rtl/sha1/sha1_core.sv:57$proc$27'.
+  created $dff cell `$procdff$890' with positive edge clock.
+
+3.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 5 empty switches in `\sha1_core.$/work/ks/rtl/sha1/sha1_core.sv:57$proc$27'.
+Removing empty process `sha1_core.$/work/ks/rtl/sha1/sha1_core.sv:57$proc$27'.
+Found and cleaned up 3 empty switches in `\sha1_core.$/work/ks/rtl/sha1/sha1_core.sv:34$proc$2'.
+Removing empty process `sha1_core.$/work/ks/rtl/sha1/sha1_core.sv:34$proc$2'.
+Cleaned up 8 empty switches.
+
+3.3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sha1_core.
+<suppressed ~11 debug messages>
+
+3.4. Executing CHECK pass (checking for obvious problems).
+Checking module sha1_core...
+Found and reported 0 problems.
+
+3.5. Executing FLATTEN pass (flatten design).
+
+3.6. Executing TRIBUF pass.
+
+3.7. Executing DEMINOUT pass (demote inout ports to input or output).
+
+3.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sha1_core.
+
+3.9. Executing CHECK pass (checking for obvious problems).
+Checking module sha1_core...
+Found and reported 0 problems.
+
+3.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sha1_core..
+Removed 0 unused cells and 64 unused wires.
+<suppressed ~1 debug messages>
+
+3.11. Executing OPT pass (performing simple optimizations).
+
+3.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sha1_core.
+
+3.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sha1_core'.
+Computing hashes of 110 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+Computing hashes of 90 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+Computing hashes of 89 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+<suppressed ~63 debug messages>
+Removed a total of 21 cells.
+
+3.11.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sha1_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$873.
+    dead port 1/2 on $mux $procmux$867.
+    dead port 1/2 on $mux $procmux$861.
+    dead port 1/2 on $mux $procmux$858.
+    dead port 1/2 on $mux $procmux$849.
+    dead port 1/2 on $mux $procmux$852.
+Removed 6 multiplexer ports.
+<suppressed ~61 debug messages>
+
+3.11.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sha1_core.
+Performed a total of 0 changes.
+
+3.11.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sha1_core'.
+Computing hashes of 83 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+Removed a total of 0 cells.
+
+3.11.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.11.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sha1_core..
+Removed 0 unused cells and 27 unused wires.
+<suppressed ~1 debug messages>
+
+3.11.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sha1_core.
+
+3.11.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.11.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sha1_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~55 debug messages>
+
+3.11.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sha1_core.
+Performed a total of 0 changes.
+
+3.11.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sha1_core'.
+Computing hashes of 83 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+Removed a total of 0 cells.
+
+3.11.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.11.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sha1_core..
+
+3.11.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sha1_core.
+
+3.11.16. Finished fast OPT passes. (There is nothing left to do.)
+
+3.12. Executing FSM pass (extract and optimize FSM).
+
+3.12.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register sha1_core.state.
+
+3.12.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\state' from module `\sha1_core'.
+  found $dff cell for state register: $procdff$885
+  root of input selection tree: $0\state[1:0]
+  found reset state: 2'00 (guessed from mux tree)
+  found ctrl input: \rst
+  found ctrl input: $procmux$730_CMP
+  found ctrl input: \in_ready
+  found state code: 2'00
+  found ctrl input: $/work/ks/rtl/sha1/sha1_core.sv:85$eq$29_Y
+  found state code: 2'10
+  found ctrl input: \in_valid
+  found state code: 2'01
+  found ctrl output: $procmux$742_CMP
+  found ctrl output: $procmux$730_CMP
+  found ctrl output: \in_ready
+  ctrl inputs: { $/work/ks/rtl/sha1/sha1_core.sv:85$eq$29_Y \in_valid \rst }
+  ctrl outputs: { $procmux$742_CMP $procmux$730_CMP $0\state[1:0] \in_ready }
+  transition:       2'00 3'-00 ->       2'00 5'00001
+  transition:       2'00 3'-10 ->       2'01 5'00011
+  transition:       2'00 3'--1 ->       2'00 5'00001
+  transition:       2'10 3'--0 ->       2'00 5'10000
+  transition:       2'10 3'--1 ->       2'00 5'10000
+  transition:       2'01 3'0-0 ->       2'01 5'01010
+  transition:       2'01 3'1-0 ->       2'10 5'01100
+  transition:       2'01 3'--1 ->       2'00 5'01000
+
+3.12.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$891' from module `\sha1_core'.
+  Merging pattern 3'--0 and 3'--1 from group (1 0 5'10000).
+  Merging pattern 3'--1 and 3'--0 from group (1 0 5'10000).
+
+3.12.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sha1_core..
+Removed 8 unused cells and 8 unused wires.
+<suppressed ~9 debug messages>
+
+3.12.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$891' from module `\sha1_core'.
+  Removing unused output signal $0\state[1:0] [0].
+  Removing unused output signal $0\state[1:0] [1].
+
+3.12.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\state$891' from module `\sha1_core' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> --1
+  10 -> -1-
+  01 -> 1--
+
+3.12.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\state$891' from module `sha1_core':
+-------------------------------------
+
+  Information on FSM $fsm$\state$891 (\state):
+
+  Number of input signals:    3
+  Number of output signals:   3
+  Number of state bits:       3
+
+  Input signals:
+    0: \rst
+    1: \in_valid
+    2: $/work/ks/rtl/sha1/sha1_core.sv:85$eq$29_Y
+
+  Output signals:
+    0: \in_ready
+    1: $procmux$730_CMP
+    2: $procmux$742_CMP
+
+  State encoding:
+    0:      3'--1  <RESET STATE>
+    1:      3'-1-
+    2:      3'1--
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 3'-00   ->     0 3'001
+      1:     0 3'--1   ->     0 3'001
+      2:     0 3'-10   ->     2 3'001
+      3:     1 3'---   ->     0 3'100
+      4:     2 3'--1   ->     0 3'010
+      5:     2 3'1-0   ->     1 3'010
+      6:     2 3'0-0   ->     2 3'010
+
+-------------------------------------
+
+3.12.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\state$891' from module `\sha1_core'.
+
+3.13. Executing OPT pass (performing simple optimizations).
+
+3.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sha1_core.
+<suppressed ~3 debug messages>
+
+3.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sha1_core'.
+Computing hashes of 86 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+Removed a total of 0 cells.
+
+3.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sha1_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~50 debug messages>
+
+3.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sha1_core.
+Performed a total of 0 changes.
+
+3.13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sha1_core'.
+Computing hashes of 86 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+Removed a total of 0 cells.
+
+3.13.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$881 ($dff) from module sha1_core (D = $procmux$729_Y, Q = \a).
+Adding EN signal on $procdff$882 ($dff) from module sha1_core (D = $procmux$754_Y, Q = \b).
+Adding EN signal on $procdff$883 ($dff) from module sha1_core (D = $procmux$834_Y, Q = \c).
+Adding SRST signal on $procdff$884 ($dff) from module sha1_core (D = $procmux$798_Y, Q = \digest_valid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$947 ($sdff) from module sha1_core (D = $procmux$798_Y, Q = \digest_valid).
+Adding EN signal on $procdff$889 ($dff) from module sha1_core (D = $procmux$808_Y, Q = \e).
+Adding SRST signal on $procdff$890 ($dff) from module sha1_core (D = $procmux$741_Y, Q = \h, rval = 160'0110011101000101001000110000000111101111110011011010101110001001100110001011101011011100111111100001000000110010010101000111011011000011110100101110000111110000).
+Adding EN signal on $auto$ff.cc:338:slice$964 ($sdff) from module sha1_core (D = $procmux$741_Y, Q = \h).
+Adding SRST signal on $procdff$886 ($dff) from module sha1_core (D = $procmux$777_Y, Q = \t, rval = 7'0000000).
+Adding EN signal on $auto$ff.cc:338:slice$974 ($sdff) from module sha1_core (D = $procmux$777_Y, Q = \t).
+Adding EN signal on $procdff$887 ($dff) from module sha1_core (D = $procmux$767_Y, Q = \w).
+Adding EN signal on $procdff$888 ($dff) from module sha1_core (D = $procmux$821_Y, Q = \d).
+
+3.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sha1_core..
+Removed 9 unused cells and 15 unused wires.
+<suppressed ~10 debug messages>
+
+3.13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sha1_core.
+<suppressed ~9 debug messages>
+
+3.13.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sha1_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~41 debug messages>
+
+3.13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sha1_core.
+Performed a total of 0 changes.
+
+3.13.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sha1_core'.
+Computing hashes of 111 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+Computing hashes of 91 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+Computing hashes of 86 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+<suppressed ~75 debug messages>
+Removed a total of 25 cells.
+
+3.13.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sha1_core..
+Removed 0 unused cells and 25 unused wires.
+<suppressed ~1 debug messages>
+
+3.13.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sha1_core.
+
+3.13.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.13.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sha1_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~41 debug messages>
+
+3.13.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sha1_core.
+Performed a total of 0 changes.
+
+3.13.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sha1_core'.
+Computing hashes of 86 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+Removed a total of 0 cells.
+
+3.13.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.13.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sha1_core..
+
+3.13.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sha1_core.
+
+3.13.23. Finished fast OPT passes. (There is nothing left to do.)
+
+3.14. Executing WREDUCE pass (reducing word size of cells).
+Removed top 2 bits (of 7) from port B of cell sha1_core.$/work/ks/rtl/sha1/sha1_core.sv:35$lt$3 ($lt).
+Removed top 1 bits (of 7) from port B of cell sha1_core.$/work/ks/rtl/sha1/sha1_core.sv:38$lt$8 ($lt).
+Removed top 1 bits (of 7) from port B of cell sha1_core.$/work/ks/rtl/sha1/sha1_core.sv:41$lt$11 ($lt).
+Removed top 6 bits (of 7) from port B of cell sha1_core.$/work/ks/rtl/sha1/sha1_core.sv:84$add$28 ($add).
+Removed top 1 bits (of 32) from mux cell sha1_core.$procmux$846 ($mux).
+Removed top 1 bits (of 32) from wire sha1_core.$3\k[31:0].
+
+3.15. Executing PEEPOPT pass (run peephole optimizers).
+
+3.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sha1_core..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+3.17. Executing SHARE pass (SAT-based resource sharing).
+
+3.18. Executing TECHMAP pass (map to technology primitives).
+
+3.18.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/cmp2lut.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/cmp2lut.v' to AST representation.
+Generating RTLIL representation for module `\_90_lut_cmp_'.
+Successfully finished Verilog frontend.
+
+3.18.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~84 debug messages>
+
+3.19. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sha1_core.
+
+3.20. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sha1_core..
+
+3.21. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module sha1_core:
+  creating $macc model for $/work/ks/rtl/sha1/sha1_core.sv:88$add$34 ($add).
+  creating $macc model for $/work/ks/rtl/sha1/sha1_core.sv:88$add$33 ($add).
+  creating $macc model for $/work/ks/rtl/sha1/sha1_core.sv:88$add$32 ($add).
+  creating $macc model for $/work/ks/rtl/sha1/sha1_core.sv:89$add$31 ($add).
+  creating $macc model for $/work/ks/rtl/sha1/sha1_core.sv:89$add$30 ($add).
+  creating $macc model for $/work/ks/rtl/sha1/sha1_core.sv:84$add$28 ($add).
+  creating $macc model for $/work/ks/rtl/sha1/sha1_core.sv:48$add$22 ($add).
+  creating $macc model for $/work/ks/rtl/sha1/sha1_core.sv:48$add$21 ($add).
+  creating $macc model for $/work/ks/rtl/sha1/sha1_core.sv:48$add$20 ($add).
+  creating $macc model for $/work/ks/rtl/sha1/sha1_core.sv:48$add$19 ($add).
+  merging $macc model for $/work/ks/rtl/sha1/sha1_core.sv:48$add$19 into $/work/ks/rtl/sha1/sha1_core.sv:48$add$20.
+  merging $macc model for $/work/ks/rtl/sha1/sha1_core.sv:48$add$20 into $/work/ks/rtl/sha1/sha1_core.sv:48$add$21.
+  merging $macc model for $/work/ks/rtl/sha1/sha1_core.sv:48$add$21 into $/work/ks/rtl/sha1/sha1_core.sv:48$add$22.
+  creating $alu model for $macc $/work/ks/rtl/sha1/sha1_core.sv:84$add$28.
+  creating $alu model for $macc $/work/ks/rtl/sha1/sha1_core.sv:89$add$30.
+  creating $alu model for $macc $/work/ks/rtl/sha1/sha1_core.sv:89$add$31.
+  creating $alu model for $macc $/work/ks/rtl/sha1/sha1_core.sv:88$add$32.
+  creating $alu model for $macc $/work/ks/rtl/sha1/sha1_core.sv:88$add$33.
+  creating $alu model for $macc $/work/ks/rtl/sha1/sha1_core.sv:88$add$34.
+  creating $macc cell for $/work/ks/rtl/sha1/sha1_core.sv:48$add$22: $auto$alumacc.cc:424:replace_macc$1001
+  creating $alu model for $/work/ks/rtl/sha1/sha1_core.sv:41$lt$11 ($lt): new $alu
+  creating $alu model for $/work/ks/rtl/sha1/sha1_core.sv:38$lt$8 ($lt): new $alu
+  creating $alu model for $/work/ks/rtl/sha1/sha1_core.sv:35$lt$3 ($lt): new $alu
+  creating $alu cell for $/work/ks/rtl/sha1/sha1_core.sv:35$lt$3: $auto$alumacc.cc:577:replace_alu$1005
+  creating $alu cell for $/work/ks/rtl/sha1/sha1_core.sv:38$lt$8: $auto$alumacc.cc:577:replace_alu$1010
+  creating $alu cell for $/work/ks/rtl/sha1/sha1_core.sv:41$lt$11: $auto$alumacc.cc:577:replace_alu$1015
+  creating $alu cell for $/work/ks/rtl/sha1/sha1_core.sv:88$add$34: $auto$alumacc.cc:577:replace_alu$1020
+  creating $alu cell for $/work/ks/rtl/sha1/sha1_core.sv:88$add$33: $auto$alumacc.cc:577:replace_alu$1023
+  creating $alu cell for $/work/ks/rtl/sha1/sha1_core.sv:88$add$32: $auto$alumacc.cc:577:replace_alu$1026
+  creating $alu cell for $/work/ks/rtl/sha1/sha1_core.sv:89$add$31: $auto$alumacc.cc:577:replace_alu$1029
+  creating $alu cell for $/work/ks/rtl/sha1/sha1_core.sv:89$add$30: $auto$alumacc.cc:577:replace_alu$1032
+  creating $alu cell for $/work/ks/rtl/sha1/sha1_core.sv:84$add$28: $auto$alumacc.cc:577:replace_alu$1035
+  created 9 $alu and 1 $macc cells.
+
+3.22. Executing OPT pass (performing simple optimizations).
+
+3.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sha1_core.
+<suppressed ~6 debug messages>
+
+3.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sha1_core'.
+Computing hashes of 89 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+Removed a total of 0 cells.
+
+3.22.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sha1_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~41 debug messages>
+
+3.22.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sha1_core.
+Performed a total of 0 changes.
+
+3.22.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sha1_core'.
+Computing hashes of 89 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+Removed a total of 0 cells.
+
+3.22.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.22.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sha1_core..
+Removed 6 unused cells and 9 unused wires.
+<suppressed ~7 debug messages>
+
+3.22.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sha1_core.
+
+3.22.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.22.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sha1_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~41 debug messages>
+
+3.22.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sha1_core.
+Performed a total of 0 changes.
+
+3.22.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sha1_core'.
+Computing hashes of 83 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+Removed a total of 0 cells.
+
+3.22.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.22.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sha1_core..
+
+3.22.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sha1_core.
+
+3.22.16. Finished fast OPT passes. (There is nothing left to do.)
+
+3.23. Executing MEMORY pass.
+
+3.23.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+3.23.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+3.23.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+3.23.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+3.23.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+3.23.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sha1_core..
+
+3.23.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+3.23.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+3.23.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sha1_core..
+
+3.23.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sha1_core..
+
+3.25. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+
+3.26. Executing TECHMAP pass (map to technology primitives).
+
+3.26.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/ice40/brams_map.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/ice40/brams_map.v' to AST representation.
+Generating RTLIL representation for module `$__ICE40_RAM4K_'.
+Successfully finished Verilog frontend.
+
+3.26.2. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/ice40/spram_map.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/ice40/spram_map.v' to AST representation.
+Generating RTLIL representation for module `$__ICE40_SPRAM_'.
+Successfully finished Verilog frontend.
+
+3.26.3. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+3.27. Executing ICE40_BRAMINIT pass.
+
+3.28. Executing OPT pass (performing simple optimizations).
+
+3.28.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sha1_core.
+<suppressed ~22 debug messages>
+
+3.28.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sha1_core'.
+Computing hashes of 80 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+Computing hashes of 76 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+3.28.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.28.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sha1_core..
+Removed 3 unused cells and 17 unused wires.
+<suppressed ~4 debug messages>
+
+3.28.5. Finished fast OPT passes.
+
+3.29. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+3.30. Executing OPT pass (performing simple optimizations).
+
+3.30.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sha1_core.
+
+3.30.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sha1_core'.
+Computing hashes of 73 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+Removed a total of 0 cells.
+
+3.30.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sha1_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~31 debug messages>
+
+3.30.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sha1_core.
+    Consolidated identical input bits for $mux cell $procmux$846:
+      Old ports: A=31'0001111000110111011110011011100, B=31'1001010011000101100000111010110, Y=$3\k[31:0]
+      New ports: A=2'10, B=2'01, Y={ $3\k[31:0] [3] $3\k[31:0] [1] }
+      New connections: { $3\k[31:0] [30:4] $3\k[31:0] [2] $3\k[31:0] [0] } = { $3\k[31:0] [1] 3'001 $3\k[31:0] [3] 1'1 $3\k[31:0] [3] 1'0 $3\k[31:0] [1] $3\k[31:0] [1] $3\k[31:0] [3] $3\k[31:0] [3] 2'01 $3\k[31:0] [3] 1'1 $3\k[31:0] [1] $3\k[31:0] [3] $3\k[31:0] [3] $3\k[31:0] [3] $3\k[31:0] [3] 1'0 $3\k[31:0] [1] 6'110110 }
+  Optimizing cells in module \sha1_core.
+    Consolidated identical input bits for $mux cell $procmux$864:
+      Old ports: A=1859775393, B={ 1'1 $3\k[31:0] }, Y=$2\k[31:0]
+      New ports: A=6'110001, B={ $3\k[31:0] [3] $3\k[31:0] [1] $3\k[31:0] [3] 1'1 $3\k[31:0] [1] 1'0 }, Y={ $2\k[31:0] [11] $2\k[31:0] [8] $2\k[31:0] [3:0] }
+      New connections: { $2\k[31:0] [31:12] $2\k[31:0] [10:9] $2\k[31:0] [7:4] } = { $2\k[31:0] [2] $2\k[31:0] [8] $2\k[31:0] [0] 2'01 $2\k[31:0] [11] 1'1 $2\k[31:0] [3] $2\k[31:0] [0] $2\k[31:0] [8] $2\k[31:0] [1] $2\k[31:0] [11] $2\k[31:0] [11] 1'0 $2\k[31:0] [2] $2\k[31:0] [11] 1'1 $2\k[31:0] [8] $2\k[31:0] [11] $2\k[31:0] [3] $2\k[31:0] [3] $2\k[31:0] [0] 1'1 $2\k[31:0] [2] $2\k[31:0] [0] $2\k[31:0] [2] }
+  Optimizing cells in module \sha1_core.
+    Consolidated identical input bits for $mux cell $procmux$876:
+      Old ports: A=1518500249, B=$2\k[31:0], Y=\k
+      New ports: A=13'1000101011001, B={ 1'0 $2\k[31:0] [8] $2\k[31:0] [11] 1'1 $2\k[31:0] [11] $2\k[31:0] [3] $2\k[31:0] [8] $2\k[31:0] [0] $2\k[31:0] [2] $2\k[31:0] [3:0] }, Y={ \k [28] \k [22] \k [16:15] \k [11:10] \k [8] \k [5:0] }
+      New connections: { \k [31:29] \k [27:23] \k [21:17] \k [14:12] \k [9] \k [7:6] } = { \k [2] \k [8] \k [5] 1'1 \k [16] 1'1 \k [10] \k [0] \k [1] \k [16] \k [16] 1'0 \k [4] \k [8] \k [11] \k [3] \k [5] 1'1 \k [2] }
+  Optimizing cells in module \sha1_core.
+Performed a total of 3 changes.
+
+3.30.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sha1_core'.
+Computing hashes of 73 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+Removed a total of 0 cells.
+
+3.30.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.30.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sha1_core..
+
+3.30.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sha1_core.
+
+3.30.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.30.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sha1_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~31 debug messages>
+
+3.30.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sha1_core.
+Performed a total of 0 changes.
+
+3.30.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sha1_core'.
+Computing hashes of 73 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+Removed a total of 0 cells.
+
+3.30.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.30.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sha1_core..
+
+3.30.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sha1_core.
+
+3.30.16. Finished fast OPT passes. (There is nothing left to do.)
+
+3.31. Executing ICE40_WRAPCARRY pass (wrap carries).
+
+3.32. Executing TECHMAP pass (map to technology primitives).
+
+3.32.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/techmap.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+3.32.2. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/ice40/arith_map.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/ice40/arith_map.v' to AST representation.
+Generating RTLIL representation for module `\_80_ice40_alu'.
+Successfully finished Verilog frontend.
+
+3.32.3. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper maccmap for cells of type $macc_v2.
+  add { \a [26:0] \a [31:27] } (32 bits, unsigned)
+  add \f (32 bits, unsigned)
+  add \e (32 bits, unsigned)
+  add { \k [2] \k [8] \k [5] \k [28] 1'1 \k [16] 1'1 \k [10] \k [0] \k [22] \k [1] \k [16] \k [16] 1'0 \k [4] \k [16:15] \k [8] \k [11] \k [3] \k [11:10] \k [5] \k [8] 1'1 \k [2] \k [5:0] } (32 bits, unsigned)
+  add \w [511:480] (32 bits, unsigned)
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod$8b1a36ab2238111d2a0f4cb4ef2e14f2a55fc1f9\_80_ice40_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $eq.
+Using template $paramod$f956edc9fe4df758d9fdb10bfc518a364c99e75e\_80_ice40_alu for cells of type $alu.
+Using template $paramod$dad13a281fa6a9ffd6dd427a87dc9a952e80e9ea\_80_ice40_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_80_ice40_alu for cells of type $alu.
+Using template $paramod$103b4016182df467cceab67bcf3e18e6361ec0fd\_80_ice40_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using extmapper simplemap for cells of type $pos.
+No more expansions possible.
+<suppressed ~313 debug messages>
+
+3.33. Executing OPT pass (performing simple optimizations).
+
+3.33.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sha1_core.
+<suppressed ~285 debug messages>
+
+3.33.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sha1_core'.
+Computing hashes of 3490 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+Computing hashes of 3475 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+<suppressed ~45 debug messages>
+Removed a total of 15 cells.
+
+3.33.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.33.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sha1_core..
+Removed 393 unused cells and 226 unused wires.
+<suppressed ~394 debug messages>
+
+3.33.5. Finished fast OPT passes.
+
+3.34. Executing ICE40_OPT pass (performing simple optimizations).
+
+3.34.1. Running ICE40 specific optimizations.
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) sha1_core.$auto$maccmap.cc:242:synth$1093.slice[0].carry: CO=1'0
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) sha1_core.$auto$alumacc.cc:577:replace_alu$1035.slice[0].carry: CO=\t [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) sha1_core.$auto$alumacc.cc:577:replace_alu$1015.slice[0].carry: CO=\t [2]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) sha1_core.$auto$alumacc.cc:577:replace_alu$1010.slice[0].carry: CO=\t [3]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) sha1_core.$auto$alumacc.cc:577:replace_alu$1005.slice[0].carry: CO=\t [2]
+
+3.34.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sha1_core.
+
+3.34.3. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sha1_core'.
+Computing hashes of 3082 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+Computing hashes of 3081 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+3.34.4. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.34.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sha1_core..
+Removed 2 unused cells and 0 unused wires.
+<suppressed ~2 debug messages>
+
+3.34.6. Rerunning OPT passes. (Removed registers in this run.)
+
+3.34.7. Running ICE40 specific optimizations.
+
+3.34.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sha1_core.
+
+3.34.9. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sha1_core'.
+Computing hashes of 3079 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+Removed a total of 0 cells.
+
+3.34.10. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.34.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sha1_core..
+
+3.34.12. Finished OPT passes. (There is nothing left to do.)
+
+3.35. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+
+3.36. Executing TECHMAP pass (map to technology primitives).
+
+3.36.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/ice40/ff_map.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/ice40/ff_map.v' to AST representation.
+Generating RTLIL representation for module `$_DFF_N_'.
+Generating RTLIL representation for module `$_DFF_P_'.
+Generating RTLIL representation for module `$_DFFE_NP_'.
+Generating RTLIL representation for module `$_DFFE_PP_'.
+Generating RTLIL representation for module `$_DFF_NP0_'.
+Generating RTLIL representation for module `$_DFF_NP1_'.
+Generating RTLIL representation for module `$_DFF_PP0_'.
+Generating RTLIL representation for module `$_DFF_PP1_'.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_SDFF_NP0_'.
+Generating RTLIL representation for module `$_SDFF_NP1_'.
+Generating RTLIL representation for module `$_SDFF_PP0_'.
+Generating RTLIL representation for module `$_SDFF_PP1_'.
+Generating RTLIL representation for module `$_SDFFCE_NP0P_'.
+Generating RTLIL representation for module `$_SDFFCE_NP1P_'.
+Generating RTLIL representation for module `$_SDFFCE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFCE_PP1P_'.
+Successfully finished Verilog frontend.
+
+3.36.2. Continuing TECHMAP pass.
+Using template $_DFFE_PP_ for cells of type $_DFFE_PP_.
+Using template $_DFF_P_ for cells of type $_DFF_P_.
+Using template $_SDFFCE_PP0P_ for cells of type $_SDFFCE_PP0P_.
+Using template $_SDFFCE_PP1P_ for cells of type $_SDFFCE_PP1P_.
+No more expansions possible.
+<suppressed ~865 debug messages>
+
+3.37. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sha1_core.
+
+3.38. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+Mapping sha1_core.$auto$alumacc.cc:577:replace_alu$1035.slice[0].carry ($lut).
+Mapping sha1_core.$auto$maccmap.cc:242:synth$1093.slice[0].carry ($lut).
+
+3.39. Executing ICE40_OPT pass (performing simple optimizations).
+
+3.39.1. Running ICE40 specific optimizations.
+
+3.39.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sha1_core.
+<suppressed ~202 debug messages>
+
+3.39.3. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sha1_core'.
+Computing hashes of 3248 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+Computing hashes of 3081 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+<suppressed ~501 debug messages>
+Removed a total of 167 cells.
+
+3.39.4. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.39.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sha1_core..
+Removed 1 unused cells and 4553 unused wires.
+<suppressed ~2 debug messages>
+
+3.39.6. Rerunning OPT passes. (Removed registers in this run.)
+
+3.39.7. Running ICE40 specific optimizations.
+
+3.39.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sha1_core.
+
+3.39.9. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sha1_core'.
+Computing hashes of 3080 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+Removed a total of 0 cells.
+
+3.39.10. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.39.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sha1_core..
+
+3.39.12. Finished OPT passes. (There is nothing left to do.)
+
+3.40. Executing CHECK pass (checking for obvious problems).
+Checking module sha1_core...
+Found and reported 0 problems.
+
+3.41. Executing TECHMAP pass (map to technology primitives).
+
+3.41.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/ice40/latches_map.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/ice40/latches_map.v' to AST representation.
+Generating RTLIL representation for module `$_DLATCH_N_'.
+Generating RTLIL representation for module `$_DLATCH_P_'.
+Successfully finished Verilog frontend.
+
+3.41.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+3.42. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/ice40/abc9_model.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/ice40/abc9_model.v' to AST representation.
+Generating RTLIL representation for module `$__ICE40_CARRY_WRAPPER'.
+Successfully finished Verilog frontend.
+
+3.43. Executing ABC9 pass.
+
+3.43.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+3.43.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+3.43.3. Executing SCC pass (detecting logic loops).
+Found 0 SCCs in module sha1_core.
+Found 0 SCCs.
+
+3.43.4. Executing ABC9_OPS pass (helper functions for ABC9).
+
+3.43.5. Executing TECHMAP pass (map to technology primitives).
+
+3.43.5.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/techmap.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+3.43.5.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~130 debug messages>
+
+3.43.6. Executing OPT pass (performing simple optimizations).
+
+3.43.6.1. Executing OPT_EXPR pass (perform const folding).
+
+3.43.6.2. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+3.43.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Removed 0 multiplexer ports.
+
+3.43.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+Performed a total of 0 changes.
+
+3.43.6.5. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+3.43.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.43.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+
+3.43.6.8. Executing OPT_EXPR pass (perform const folding).
+
+3.43.6.9. Finished fast OPT passes. (There is nothing left to do.)
+
+3.43.7. Executing TECHMAP pass (map to technology primitives).
+
+3.43.7.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/abc9_map.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/abc9_map.v' to AST representation.
+Lexer warning: The SystemVerilog keyword `bit' (at /work/opt/oss-cad-suite/lib/../share/yosys/abc9_map.v:35) is not recognized unless read_verilog is called with -sv!
+Generating RTLIL representation for module `$__ABC9_BARRIER_MAP'.
+Successfully finished Verilog frontend.
+
+3.43.7.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~3 debug messages>
+
+3.43.8. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/abc9_model.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/abc9_model.v' to AST representation.
+Generating RTLIL representation for module `$__ABC9_DELAY'.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__DFF_N__$abc9_flop'.
+Generating RTLIL representation for module `$__DFF_P__$abc9_flop'.
+Successfully finished Verilog frontend.
+
+3.43.9. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~1013 debug messages>
+
+3.43.10. Executing ABC9_OPS pass (helper functions for ABC9).
+
+3.43.11. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~2 debug messages>
+
+3.43.12. Executing TECHMAP pass (map to technology primitives).
+
+3.43.12.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/techmap.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+3.43.12.2. Continuing TECHMAP pass.
+Using template $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1'1 for cells of type $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1'1.
+Using template $paramod\SB_LUT4\LUT_INIT=16'0110100110010110 for cells of type SB_LUT4.
+Using template SB_CARRY for cells of type SB_CARRY.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_or.
+No more expansions possible.
+<suppressed ~151 debug messages>
+
+3.43.13. Executing OPT pass (performing simple optimizations).
+
+3.43.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sha1_core.
+<suppressed ~4 debug messages>
+
+3.43.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sha1_core'.
+Computing hashes of 30 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+Computing hashes of 20 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+Computing hashes of 18 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+<suppressed ~29 debug messages>
+Removed a total of 12 cells.
+
+3.43.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sha1_core..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.43.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sha1_core.
+Performed a total of 0 changes.
+
+3.43.13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sha1_core'.
+Computing hashes of 18 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+Removed a total of 0 cells.
+
+3.43.13.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.43.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sha1_core..
+Removed 0 unused cells and 24 unused wires.
+<suppressed ~1 debug messages>
+
+3.43.13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sha1_core.
+
+3.43.13.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.43.13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \sha1_core..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.43.13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \sha1_core.
+Performed a total of 0 changes.
+
+3.43.13.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\sha1_core'.
+Computing hashes of 18 cells of `\sha1_core'.
+Finding duplicate cells in `\sha1_core'.
+Removed a total of 0 cells.
+
+3.43.13.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.43.13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \sha1_core..
+
+3.43.13.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module sha1_core.
+
+3.43.13.16. Finished fast OPT passes. (There is nothing left to do.)
+
+3.43.14. Executing AIGMAP pass (map logic to AIG).
+Module sha1_core: replaced 1567 cells with 10111 new cells, skipped 2524 cells.
+  replaced 3 cell types:
+     935 $_MUX_
+     286 $_OR_
+     346 $_XOR_
+  not replaced 9 cell types:
+     411 $_AND_
+      51 $_NOT_
+     208 $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1'1
+       3 SB_DFF
+     672 SB_DFFE
+      88 SB_DFFESR
+      80 SB_DFFESS
+     843 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000000000010101
+     168 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000000011001011
+
+3.43.14.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+3.43.14.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+3.43.14.3. Executing XAIGER2 backend.
+<suppressed ~2073 debug messages>
+Extracted 7080 AND gates and 0 wires from module `sha1_core' to a netlist network with 2786 inputs and 4909 outputs.
+
+3.43.14.4. Executing ABC9_EXE pass (technology mapping using ABC9).
+
+3.43.14.5. Executing ABC9.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_lut <abc-temp-dir>/input.lut 
+ABC: + read_box <abc-temp-dir>/input.box 
+ABC: + &read <abc-temp-dir>/input.xaig 
+ABC: + &ps 
+ABC: <abc-temp-dir>/input : i/o =   1359/   2858  and =    4074  lev =   16 (1.15)  mem = 0.17 MB  box = 1219  bb = 1011
+ABC: + &scorr 
+ABC: Warning: The network is combinational.
+ABC: + &sweep 
+ABC: + &dc2 
+ABC: + &dch -f -r 
+ABC: + &ps 
+ABC: <abc-temp-dir>/input : i/o =   1359/   2858  and =    5851  lev =   13 (1.08)  mem = 0.19 MB  ch =  766  box = 1219  bb = 1011
+ABC: cst =       0  cls =    731  lit =     766  unused =    7140  proof =     0
+ABC: + &if -W 250 -v 
+ABC: K = 4. Memory (bytes): Truth =    0. Cut =   64. Obj =  144. Set =  672. CutMin = no
+ABC: Node =    5851.  Ch =   731.  Total mem =    2.07 MB. Peak cut mem =    0.02 MB.
+ABC: P:  Del = 7717.00.  Ar =    1325.0.  Edge =     4138.  Cut =    23193.  T =     0.00 sec
+ABC: P:  Del = 7717.00.  Ar =    1294.0.  Edge =     4076.  Cut =    22688.  T =     0.00 sec
+ABC: P:  Del = 7717.00.  Ar =    1313.0.  Edge =     4024.  Cut =    23007.  T =     0.00 sec
+ABC: F:  Del = 7717.00.  Ar =    1235.0.  Edge =     3887.  Cut =    23058.  T =     0.00 sec
+ABC: A:  Del = 7717.00.  Ar =    1207.0.  Edge =     3756.  Cut =    23576.  T =     0.00 sec
+ABC: A:  Del = 7717.00.  Ar =    1204.0.  Edge =     3753.  Cut =    23739.  T =     0.00 sec
+ABC: Total time =     0.01 sec
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + &mfs 
+ABC: + &ps -l 
+ABC: <abc-temp-dir>/input : i/o =   1359/   2858  and =    4806  lev =   18 (1.09)  mem = 0.22 MB  box = 1219  bb = 1011
+ABC: Mapping (K=4)  :  lut =   1203  edge =    3747  lev =    5 (0.48)  levB =   41  mem = 0.07 MB
+ABC: LUT = 1203 : 2=193 16.0 %  3=679 56.4 %  4=331 27.5 %  Ave = 3.11
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + &verify -y 
+ABC: Networks are equivalent.  Time =     0.07 sec
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + time 
+ABC: elapse: 0.62 seconds, total: 0.62 seconds
+
+3.43.14.6. Executing AIGER frontend.
+<suppressed ~10 debug messages>
+Removed 8613 unused cells and 14466 unused wires.
+
+3.43.14.7. Executing ABC_OPS_REINTEGRATE pass (reintegrate ABC mapped design into module).
+ABC RESULTS:              $lut cells:     1203
+ABC RESULTS:   $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1'1 cells:      208
+ABC RESULTS:           input signals:       14
+ABC RESULTS:          output signals:        3
+<suppressed ~4217 debug messages>
+Removing temp directory.
+
+3.43.15. Executing TECHMAP pass (map to technology primitives).
+
+3.43.15.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/abc9_unmap.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/abc9_unmap.v' to AST representation.
+Generating RTLIL representation for module `$__DFF_x__$abc9_flop'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Successfully finished Verilog frontend.
+
+3.43.15.2. Continuing TECHMAP pass.
+Using template $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1'1 for cells of type $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1'1.
+No more expansions possible.
+<suppressed ~215 debug messages>
+
+3.44. Executing ICE40_WRAPCARRY pass (wrap carries).
+
+3.45. Executing TECHMAP pass (map to technology primitives).
+
+3.45.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/ice40/ff_map.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/ice40/ff_map.v' to AST representation.
+Generating RTLIL representation for module `$_DFF_N_'.
+Generating RTLIL representation for module `$_DFF_P_'.
+Generating RTLIL representation for module `$_DFFE_NP_'.
+Generating RTLIL representation for module `$_DFFE_PP_'.
+Generating RTLIL representation for module `$_DFF_NP0_'.
+Generating RTLIL representation for module `$_DFF_NP1_'.
+Generating RTLIL representation for module `$_DFF_PP0_'.
+Generating RTLIL representation for module `$_DFF_PP1_'.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_SDFF_NP0_'.
+Generating RTLIL representation for module `$_SDFF_NP1_'.
+Generating RTLIL representation for module `$_SDFF_PP0_'.
+Generating RTLIL representation for module `$_SDFF_PP1_'.
+Generating RTLIL representation for module `$_SDFFCE_NP0P_'.
+Generating RTLIL representation for module `$_SDFFCE_NP1P_'.
+Generating RTLIL representation for module `$_SDFFCE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFCE_PP1P_'.
+Successfully finished Verilog frontend.
+
+3.45.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~22 debug messages>
+Removed 247 unused cells and 8197 unused wires.
+
+3.46. Executing OPT_LUT pass (optimize LUTs).
+Discovering LUTs.
+Number of LUTs:     1400
+  2-LUT              194
+  3-LUT              875
+  4-LUT              331
+  with \SB_CARRY    (#0)  190
+  with \SB_CARRY    (#1)  197
+
+Eliminating LUTs.
+Number of LUTs:     1400
+  2-LUT              194
+  3-LUT              875
+  4-LUT              331
+  with \SB_CARRY    (#0)  190
+  with \SB_CARRY    (#1)  197
+
+Combining LUTs.
+Number of LUTs:     1234
+  2-LUT               27
+  3-LUT              711
+  4-LUT              496
+  with \SB_CARRY    (#0)  190
+  with \SB_CARRY    (#1)  197
+
+Eliminated 0 LUTs.
+Combined 166 LUTs.
+<suppressed ~6807 debug messages>
+
+3.47. Executing TECHMAP pass (map to technology primitives).
+
+3.47.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/ice40/cells_map.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/ice40/cells_map.v' to AST representation.
+Generating RTLIL representation for module `$lut'.
+Successfully finished Verilog frontend.
+
+3.47.2. Continuing TECHMAP pass.
+Using template $paramod$fd904e9e35cfd343a9df248824bd3f1408724879$lut for cells of type $lut.
+Using template $paramod$595b4955041ceff09e28d600fe79275c24ba9878$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0010 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10010110 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00010111 for cells of type $lut.
+Using template $paramod$f0740a6e324805120e00833ac51c0403ce0bac71$lut for cells of type $lut.
+Using template $paramod$bacdb2105cbfbe75cfbcc2fb021fd3aba864526b$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00110110 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11011000 for cells of type $lut.
+Using template $paramod$704cad882e2bedddf5c55ef18de55c67afe1e0ec$lut for cells of type $lut.
+Using template $paramod$da2f95476331ffa2143f8212db8aff730de806a0$lut for cells of type $lut.
+Using template $paramod$28c616faf5f033f157ae11b466e19ab28d454f1e$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11101000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01101001 for cells of type $lut.
+Using template $paramod$f43bf15400946f565ec15cd72d115c6878b68aca$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10110010 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01001101 for cells of type $lut.
+Using template $paramod$6c15da6150ce36eeff7fb8c09f7ef22f5448d679$lut for cells of type $lut.
+Using template $paramod$ed4b624f477a67dbd878e676981471b9a7808c29$lut for cells of type $lut.
+Using template $paramod$4282def8dbd6df3d1248ad282c629bee684502c2$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0110 for cells of type $lut.
+Using template $paramod$ff018f8118c9d0c954d62f1fec3ad144d393db1f$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0100 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10001110 for cells of type $lut.
+Using template $paramod$69f20e0703606f2ffd2ee27cd26f815bd5eeb6e9$lut for cells of type $lut.
+Using template $paramod$e6c2f84b29bee64f450d97e51b4fe307777f0652$lut for cells of type $lut.
+Using template $paramod$4dd5b1d4cb7bc440ba68b0fa6aa973feec2db8d7$lut for cells of type $lut.
+Using template $paramod$1f3b67373a23476b64a6ed61bde9dbe9df1086de$lut for cells of type $lut.
+Using template $paramod$a250ee41ca4d950579588fc5786acaf8527c5e36$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1001 for cells of type $lut.
+Using template $paramod$9d707d218adbd63b6f9a0c79d7ee037306fb6296$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11010100 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10101001 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0001 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000001 for cells of type $lut.
+Using template $paramod$480632dc6f7c037df6062cf8bf88300b5262c395$lut for cells of type $lut.
+Using template $paramod$2f927054f797a5706e69053a974d4b702d1f3194$lut for cells of type $lut.
+Using template $paramod$e1394f544e14de163334238067bf8a804ae8a567$lut for cells of type $lut.
+Using template $paramod$e1a11d118b739d13604b4866aaa2133957f8da18$lut for cells of type $lut.
+Using template $paramod$a8c32efd72d2e5a4f2d5ec49f139b77544f5b0df$lut for cells of type $lut.
+Using template $paramod$9850450c7f2ce6ec6d61697515f47872a7c4eee5$lut for cells of type $lut.
+Using template $paramod$0de052767abdccc3aefc818722bdc3c7850d25d6$lut for cells of type $lut.
+Using template $paramod$50553883f7129e2c40d43536f60abe333980734a$lut for cells of type $lut.
+Using template $paramod$1644affdabe7f65febd25ca1c4d1e050be54e54f$lut for cells of type $lut.
+Using template $paramod$af01034afe1bdbc87587d263805971d96e724ed7$lut for cells of type $lut.
+Using template $paramod$a7d9b4ab0321c8125e5b895183ee6b84cdb4a31b$lut for cells of type $lut.
+Using template $paramod$af0c0e3aea5daa768aac0697b02a2a49301800b1$lut for cells of type $lut.
+Using template $paramod$47a8214374025465e226fa66bee690ff33268a25$lut for cells of type $lut.
+Using template $paramod$571404c0889eaf57f492cb5e37f8acb5df5852f9$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00100000 for cells of type $lut.
+Using template $paramod$daac9b1e7bb2ac018f7132a3fbe0026ddd7b1a71$lut for cells of type $lut.
+Using template $paramod$a7c07944e10969b2e1fd563a5b72f89493cb3705$lut for cells of type $lut.
+Using template $paramod$76186ffed21f9c4f6bd22a6d95b6accb5cd101ae$lut for cells of type $lut.
+Using template $paramod$181733d3e31dcdcea8c52d0a4fc252b3aa453564$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001011 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10001111 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10110000 for cells of type $lut.
+Using template $paramod$2719b0ae78c86214396743dd52bee922fa96f88b$lut for cells of type $lut.
+Using template $paramod$5d2a75dcd2d4c90fca15a1510e937941a10741dd$lut for cells of type $lut.
+Using template $paramod$b419810ab1d51da1962917a1949cecc5f27935eb$lut for cells of type $lut.
+Using template $paramod$d76a082ac65b735f66c3b6bca13712f41180defa$lut for cells of type $lut.
+Using template $paramod$468a70be730014d0c6e821be1fc5e5264e8b9a73$lut for cells of type $lut.
+Using template $paramod$dc3c7d783283425bfedf96d8e76f9cd6ef802faf$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01001110 for cells of type $lut.
+Using template $paramod$b2c7e1eb2b5ed48d21e2b3da2f75f0537bc7b04a$lut for cells of type $lut.
+No more expansions possible.
+<suppressed ~1952 debug messages>
+Removed 0 unused cells and 2822 unused wires.
+
+3.48. Executing AUTONAME pass.
+Renamed 3525 objects in module sha1_core.
+<suppressed ~3525 debug messages>
+
+3.49. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `sha1_core'. Setting top module to sha1_core.
+
+3.49.1. Analyzing design hierarchy..
+Top module:  \sha1_core
+
+3.49.2. Analyzing design hierarchy..
+Top module:  \sha1_core
+Removed 0 unused modules.
+
+3.50. Printing statistics.
+
+=== sha1_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1264 wires
+     3274 wire bits
+     1264 public wires
+     3274 public wire bits
+        8 ports
+      678 port bits
+     2278 submodules
+      201   SB_CARRY
+        3   SB_DFF
+      672   SB_DFFE
+       88   SB_DFFESR
+       80   SB_DFFESS
+     1234   SB_LUT4
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+        - sha1_core
+
+        +----------Count including submodules.
+        | 
+     1264 wires
+     3274 wire bits
+     1264 public wires
+     3274 public wire bits
+        8 ports
+      678 port bits
+        - memories
+        - memory bits
+        - processes
+        - cells
+     2278 submodules
+      201   SB_CARRY
+        3   SB_DFF
+      672   SB_DFFE
+       88   SB_DFFESR
+       80   SB_DFFESS
+     1234   SB_LUT4
+
+3.51. Executing CHECK pass (checking for obvious problems).
+Checking module sha1_core...
+Found and reported 0 problems.
+
+4. Printing statistics.
+
+=== sha1_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1264 wires
+     3274 wire bits
+     1264 public wires
+     3274 public wire bits
+        8 ports
+      678 port bits
+     2278 cells
+      201   SB_CARRY
+        3   SB_DFF
+      672   SB_DFFE
+       88   SB_DFFESR
+       80   SB_DFFESS
+     1234   SB_LUT4
+
+End of script. Logfile hash: c358e883f0, time: 1.38s, user: 0.68s, system: 0.09s, MEM: 52.82 MB peak
+Yosys 0.72+165 (git sha1 890d93049, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 44% 1x abc9_exe (0 sec), 5% 25x opt_clean (0 sec), ...

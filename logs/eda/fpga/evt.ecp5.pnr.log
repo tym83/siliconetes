@@ -1,0 +1,417 @@
+
+
+Info: Logic utilisation before packing:
+Info:     Total LUT4s:       954/83640     1%
+Info:         logic LUTs:    954/83640     1%
+Info:         carry LUTs:      0/83640     0%
+Info:           RAM LUTs:      0/10455     0%
+Info:          RAMW LUTs:      0/20910     0%
+
+Info:      Total DFFs:       313/83640     0%
+
+Info: Packing IOs..
+Info: Packing constants..
+Info: Packing carries...
+Info: Packing LUTs...
+Info: Packing LUT5-7s...
+Info: Packing FFs...
+Info:     67 FFs paired with LUTs.
+Info: Generating derived timing constraints...
+Info: Promoting globals...
+Info:     promoting clock net clk$TRELLIS_IO_IN to global network
+Info: Checksum: 0xa788d7fa
+
+Info: Device utilisation:
+Info: 	          TRELLIS_IO:       4/    205     1%
+Info: 	                DCCA:       1/     56     1%
+Info: 	              DP16KD:       0/    208     0%
+Info: 	          MULT18X18D:       0/    156     0%
+Info: 	              ALU54B:       0/     78     0%
+Info: 	             EHXPLLL:       0/      4     0%
+Info: 	             EXTREFB:       0/      2     0%
+Info: 	           PCSCLKDIV:       0/      2     0%
+Info: 	             IOLOGIC:       0/    224     0%
+Info: 	            SIOLOGIC:       0/    141     0%
+Info: 	                 GSR:       0/      1     0%
+Info: 	               JTAGG:       0/      1     0%
+Info: 	                OSCG:       0/      1     0%
+Info: 	               SEDGA:       0/      1     0%
+Info: 	                 DTR:       0/      1     0%
+Info: 	             USRMCLK:       0/      1     0%
+Info: 	             CLKDIVF:       0/      4     0%
+Info: 	           ECLKSYNCB:       0/     10     0%
+Info: 	             DLLDELD:       0/      8     0%
+Info: 	              DDRDLL:       0/      4     0%
+Info: 	             DQSBUFM:       0/     14     0%
+Info: 	     TRELLIS_ECLKBUF:       0/      8     0%
+Info: 	        ECLKBRIDGECS:       0/      2     0%
+Info: 	                DCSC:       0/      2     0%
+Info: 	                 GND:       1/      1   100%
+Info: 	          TRELLIS_FF:     313/  83640     0%
+Info: 	                 VCC:       1/      1   100%
+Info: 	        TRELLIS_COMB:     954/  83640     1%
+Info: 	        TRELLIS_RAMW:       0/  10455     0%
+
+Info: Placed 2 cells based on constraints.
+Info: Creating initial analytic placement for 882 cells, random placement wirelen = 92467.
+Info:     at initial placer iter 0, wirelen = 304
+Info:     at initial placer iter 1, wirelen = 267
+Info:     at initial placer iter 2, wirelen = 262
+Info:     at initial placer iter 3, wirelen = 262
+Info: Running main analytical placer, max placement attempts per cell = 202884.
+Info:     at iteration #1, type ALL: wirelen solved = 261, spread = 5935, legal = 6138; time = 0.03s
+Info:     at iteration #2, type ALL: wirelen solved = 434, spread = 4821, legal = 4995; time = 0.01s
+Info:     at iteration #3, type ALL: wirelen solved = 844, spread = 4662, legal = 4851; time = 0.01s
+Info:     at iteration #4, type ALL: wirelen solved = 1063, spread = 4660, legal = 4881; time = 0.01s
+Info:     at iteration #5, type ALL: wirelen solved = 1414, spread = 4545, legal = 4746; time = 0.01s
+Info:     at iteration #6, type ALL: wirelen solved = 1824, spread = 4467, legal = 4696; time = 0.01s
+Info:     at iteration #7, type ALL: wirelen solved = 2173, spread = 4414, legal = 4673; time = 0.01s
+Info:     at iteration #8, type ALL: wirelen solved = 2392, spread = 4352, legal = 4573; time = 0.01s
+Info:     at iteration #9, type ALL: wirelen solved = 2522, spread = 4496, legal = 4783; time = 0.01s
+Info:     at iteration #10, type ALL: wirelen solved = 2892, spread = 4250, legal = 4486; time = 0.01s
+Info:     at iteration #11, type ALL: wirelen solved = 2955, spread = 4220, legal = 4465; time = 0.01s
+Info:     at iteration #12, type ALL: wirelen solved = 3073, spread = 4371, legal = 4624; time = 0.01s
+Info:     at iteration #13, type ALL: wirelen solved = 3207, spread = 4177, legal = 4462; time = 0.01s
+Info:     at iteration #14, type ALL: wirelen solved = 3180, spread = 4167, legal = 4458; time = 0.01s
+Info:     at iteration #15, type ALL: wirelen solved = 3272, spread = 4111, legal = 4400; time = 0.01s
+Info:     at iteration #16, type ALL: wirelen solved = 3315, spread = 4128, legal = 4395; time = 0.01s
+Info:     at iteration #17, type ALL: wirelen solved = 3303, spread = 4116, legal = 4368; time = 0.01s
+Info:     at iteration #18, type ALL: wirelen solved = 3356, spread = 4163, legal = 4401; time = 0.01s
+Info:     at iteration #19, type ALL: wirelen solved = 3363, spread = 4276, legal = 4465; time = 0.01s
+Info:     at iteration #20, type ALL: wirelen solved = 3544, spread = 4250, legal = 4535; time = 0.01s
+Info:     at iteration #21, type ALL: wirelen solved = 3576, spread = 4163, legal = 4593; time = 0.01s
+Info:     at iteration #22, type ALL: wirelen solved = 3512, spread = 4431, legal = 4607; time = 0.01s
+Info: HeAP Placer Time: 0.46s
+Info:   of which solving equations: 0.23s
+Info:   of which spreading cells: 0.05s
+Info:   of which strict legalisation: 0.03s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 368, wirelen = 4368
+Info:   at iteration #5: temp = 0.000000, timing cost = 335, wirelen = 3861
+Info:   at iteration #10: temp = 0.000000, timing cost = 313, wirelen = 3720
+Info:   at iteration #15: temp = 0.000000, timing cost = 315, wirelen = 3621
+Info:   at iteration #20: temp = 0.000000, timing cost = 330, wirelen = 3592
+Info:   at iteration #22: temp = 0.000000, timing cost = 320, wirelen = 3588 
+Info: SA placement time 0.58s
+
+Info: Estimated post-place max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 34.49 MHz (FAIL at 50.00 MHz)
+
+Info: Estimated post-place max delay <async>                           -> posedge $glbnet$clk$TRELLIS_IO_IN: 5.68 ns
+Info: Estimated post-place max delay posedge $glbnet$clk$TRELLIS_IO_IN -> <async>                          : 4.76 ns
+
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 3 endpoint(s)
+Info:          + represents [1,3) endpoint(s)
+Info: [ -8995,  -7595) |*******+
+Info: [ -7595,  -6195) |***+
+Info: [ -6195,  -4795) | 
+Info: [ -4795,  -3395) | 
+Info: [ -3395,  -1995) | 
+Info: [ -1995,   -595) | 
+Info: [  -595,    805) | 
+Info: [   805,   2205) | 
+Info: [  2205,   3605) | 
+Info: [  3605,   5005) | 
+Info: [  5005,   6405) | 
+Info: [  6405,   7805) | 
+Info: [  7805,   9205) | 
+Info: [  9205,  10605) |+
+Info: [ 10605,  12005) |***+
+Info: [ 12005,  13405) |***************************************************+
+Info: [ 13405,  14805) |****************************************+
+Info: [ 14805,  16205) |**************+
+Info: [ 16205,  17605) |*****************+
+Info: [ 17605,  19005) |************************************************************ 
+Info: Checksum: 0x74f284e6
+Info: Routing globals...
+Info:     routing clock net $glbnet$clk$TRELLIS_IO_IN using global 8
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 4210 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |      300        699 |  300   699 |      3547|       0.20       0.20|
+Info:       2000 |      641       1326 |  341   627 |      2929|       0.15       0.35|
+Info:       3000 |     1018       1909 |  377   583 |      2335|       0.13       0.48|
+Info:       4000 |     1216       2672 |  198   763 |      1559|       0.19       0.67|
+Info:       5000 |     1369       3487 |  153   815 |       734|       0.21       0.88|
+Info:       5959 |     1544       4181 |  175   694 |         0|       0.33       1.20|
+Info: Routing complete.
+Info: Router1 time 1.20s
+Info: Checksum: 0xb774ada4
+
+Info: Critical path report for clock '$glbnet$clk$TRELLIS_IO_IN' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.52  0.52 Source dut.pending_TRELLIS_FF_Q.Q
+Info:    routing  0.95  1.48 Net o[53] (6,7) -> (5,8)
+Info:                          Sink osh_TRELLIS_FF_Q_45_DI_LUT4_Z_D_LUT4_Z_1_D_LUT4_Z_D_LUT4_Z.C
+Info:                          Defined in:
+Info:                               /work/fpga/evt.ecp5/fpga_top.v:5.15-5.16
+Info:      logic  0.24  1.71 Source osh_TRELLIS_FF_Q_45_DI_LUT4_Z_D_LUT4_Z_1_D_LUT4_Z_D_LUT4_Z.F
+Info:    routing  0.22  1.94 Net osh_TRELLIS_FF_Q_45_DI_LUT4_Z_D_LUT4_Z_1_D_LUT4_Z_D[3] (5,8) -> (5,8)
+Info:                          Sink osh_TRELLIS_FF_Q_45_DI_LUT4_Z_D_LUT4_Z_1_D_LUT4_Z_D_LUT4_D.D
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  2.17 Source osh_TRELLIS_FF_Q_45_DI_LUT4_Z_D_LUT4_Z_1_D_LUT4_Z_D_LUT4_D.F
+Info:    routing  1.12  3.30 Net osh_TRELLIS_FF_Q_45_DI_LUT4_Z_D_LUT4_Z_1_D_LUT4_Z_D_LUT4_D_Z[0] (5,8) -> (7,7)
+Info:                          Sink osh_TRELLIS_FF_Q_45_DI_LUT4_Z_D_LUT4_Z_1_D_LUT4_Z_D_LUT4_D_Z_LUT4_A_Z_PFUMX_ALUT_Z_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.A
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  3.53 Source osh_TRELLIS_FF_Q_45_DI_LUT4_Z_D_LUT4_Z_1_D_LUT4_Z_D_LUT4_D_Z_LUT4_A_Z_PFUMX_ALUT_Z_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.F
+Info:    routing  0.00  3.53 Net osh_TRELLIS_FF_Q_45_DI_LUT4_Z_D_LUT4_Z_1_D_LUT4_Z_D_LUT4_D_Z_LUT4_A_Z_PFUMX_ALUT_Z_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_ALUT (7,7) -> (7,7)
+Info:                          Sink osh_TRELLIS_FF_Q_45_DI_LUT4_Z_D_LUT4_Z_1_D_LUT4_Z_D_LUT4_D_Z_LUT4_A_Z_PFUMX_ALUT_Z_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z.F1
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:157.22-157.24
+Info:      logic  0.17  3.70 Source osh_TRELLIS_FF_Q_45_DI_LUT4_Z_D_LUT4_Z_1_D_LUT4_Z_D_LUT4_D_Z_LUT4_A_Z_PFUMX_ALUT_Z_L6MUX21_Z_D0_L6MUX21_Z_D0_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  3.70 Net osh_TRELLIS_FF_Q_45_DI_LUT4_Z_D_LUT4_Z_1_D_LUT4_Z_D_LUT4_D_Z_LUT4_A_Z_PFUMX_ALUT_Z_L6MUX21_Z_D0_L6MUX21_Z_D0 (7,7) -> (7,7)
+Info:                          Sink osh_TRELLIS_FF_Q_45_DI_LUT4_Z_D_LUT4_Z_1_D_LUT4_Z_D_LUT4_D_Z_LUT4_A_Z_PFUMX_ALUT_Z_L6MUX21_Z_D0_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXA
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:157.50-157.52
+Info:      logic  0.24  3.94 Source osh_TRELLIS_FF_Q_45_DI_LUT4_Z_D_LUT4_Z_1_D_LUT4_Z_D_LUT4_D_Z_LUT4_A_Z_PFUMX_ALUT_Z_L6MUX21_Z_D0_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.00  3.94 Net osh_TRELLIS_FF_Q_45_DI_LUT4_Z_D_LUT4_Z_1_D_LUT4_Z_D_LUT4_D_Z_LUT4_A_Z_PFUMX_ALUT_Z_L6MUX21_Z_D0 (7,7) -> (7,7)
+Info:                          Sink osh_TRELLIS_FF_Q_45_DI_LUT4_Z_D_LUT4_Z_1_D_LUT4_Z_D_LUT4_D_Z_LUT4_A_Z_PFUMX_ALUT_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXA
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:157.66-157.68
+Info:      logic  0.24  4.18 Source osh_TRELLIS_FF_Q_45_DI_LUT4_Z_D_LUT4_Z_1_D_LUT4_Z_D_LUT4_D_Z_LUT4_A_Z_PFUMX_ALUT_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.64  4.81 Net osh_TRELLIS_FF_Q_45_DI_LUT4_Z_D_LUT4_Z_1_D_LUT4_Z_D_LUT4_D_Z_LUT4_A_Z_PFUMX_ALUT_Z[4] (7,7) -> (7,8)
+Info:                          Sink dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_B_LUT4_Z_1_C_L6MUX21_SD_D1_PFUMX_Z_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  5.07 Source dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_B_LUT4_Z_1_C_L6MUX21_SD_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  5.07 Net dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_B_LUT4_Z_1_C_L6MUX21_SD_D1 (7,8) -> (7,8)
+Info:                          Sink dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_B_LUT4_Z_1_C_L6MUX21_SD_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:141.38-141.40
+Info:      logic  0.24  5.31 Source dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_B_LUT4_Z_1_C_L6MUX21_SD_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.97  6.28 Net dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_B_LUT4_Z_1_C_L6MUX21_SD_Z[4] (7,8) -> (6,11)
+Info:                          Sink dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_D_LUT4_Z_D_LUT4_Z_C_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  6.53 Source dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_D_LUT4_Z_D_LUT4_Z_C_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  6.53 Net dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_D_LUT4_Z_D_LUT4_Z_C_L6MUX21_Z_D1_L6MUX21_Z_D1 (6,11) -> (6,11)
+Info:                          Sink dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_D_LUT4_Z_D_LUT4_Z_C_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:157.62-157.64
+Info:      logic  0.24  6.78 Source dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_D_LUT4_Z_D_LUT4_Z_C_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.00  6.78 Net dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_D_LUT4_Z_D_LUT4_Z_C_L6MUX21_Z_D1 (6,11) -> (6,11)
+Info:                          Sink dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_D_LUT4_Z_D_LUT4_Z_C_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:157.70-157.72
+Info:      logic  0.24  7.02 Source dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_D_LUT4_Z_D_LUT4_Z_C_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.63  7.64 Net dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_D_LUT4_Z_D_LUT4_Z_C[4] (6,11) -> (7,11)
+Info:                          Sink dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_D_LUT4_Z_D_LUT4_Z_C_PFUMX_C0_Z_L6MUX21_D1_Z_L6MUX21_D1_D0_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  7.90 Source dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_D_LUT4_Z_D_LUT4_Z_C_PFUMX_C0_Z_L6MUX21_D1_Z_L6MUX21_D1_D0_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  7.90 Net dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_D_LUT4_Z_D_LUT4_Z_C_PFUMX_C0_Z_L6MUX21_D1_Z_L6MUX21_D1_D0_L6MUX21_Z_D1 (7,11) -> (7,11)
+Info:                          Sink dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_D_LUT4_Z_D_LUT4_Z_C_PFUMX_C0_Z_L6MUX21_D1_Z_L6MUX21_D1_D0_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:157.54-157.56
+Info:      logic  0.24  8.14 Source dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_D_LUT4_Z_D_LUT4_Z_C_PFUMX_C0_Z_L6MUX21_D1_Z_L6MUX21_D1_D0_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.00  8.14 Net dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_D_LUT4_Z_D_LUT4_Z_C_PFUMX_C0_Z_L6MUX21_D1_Z_L6MUX21_D1_D0 (7,11) -> (7,11)
+Info:                          Sink dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_D_LUT4_Z_D_LUT4_Z_C_PFUMX_C0_Z_L6MUX21_D1_D0_PFUMX_Z_ALUT_LUT4_Z.FXA
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:157.66-157.68
+Info:      logic  0.24  8.38 Source dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_D_LUT4_Z_D_LUT4_Z_C_PFUMX_C0_Z_L6MUX21_D1_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.64  9.02 Net dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_D_LUT4_Z_D_LUT4_Z_C_PFUMX_C0_Z_L6MUX21_D1_Z_L6MUX21_D1_Z[5] (7,11) -> (7,12)
+Info:                          Sink dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_D_LUT4_Z_D_LUT4_Z_C_PFUMX_C0_Z_L6MUX21_D1_Z_L6MUX21_D1_Z_PFUMX_C0_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  9.28 Source dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_D_LUT4_Z_D_LUT4_Z_C_PFUMX_C0_Z_L6MUX21_D1_Z_L6MUX21_D1_Z_PFUMX_C0_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  9.28 Net dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_D_LUT4_Z_D_LUT4_Z_C_PFUMX_C0_Z_L6MUX21_D1_Z_L6MUX21_D1_Z_PFUMX_C0_Z (7,12) -> (7,12)
+Info:                          Sink dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_D_LUT4_Z_D_LUT4_Z_C_PFUMX_C0_Z_L6MUX21_D1_Z_L6MUX21_D1_Z_PFUMX_C0_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:141.38-141.40
+Info:      logic  0.24  9.52 Source dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_D_LUT4_Z_D_LUT4_Z_C_PFUMX_C0_Z_L6MUX21_D1_Z_L6MUX21_D1_Z_PFUMX_C0_ALUT_LUT4_Z.OFX
+Info:    routing  0.75  10.26 Net dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0_LUT4_Z_B_LUT4_Z_A_LUT4_Z_B_LUT4_Z_D_LUT4_Z_D_LUT4_Z_C_PFUMX_C0_Z_L6MUX21_D1_Z_L6MUX21_D1_Z_PFUMX_C0_Z_L6MUX21_D1_Z[5] (7,12) -> (9,11)
+Info:                          Sink dut.pending_TRELLIS_FF_Q_10_DI_LUT4_Z_D_LUT4_Z_D_LUT4_Z_1_D_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_LUT4_Z_C_LUT4_C_Z_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  10.52 Source dut.pending_TRELLIS_FF_Q_10_DI_LUT4_Z_D_LUT4_Z_D_LUT4_Z_1_D_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_LUT4_Z_C_LUT4_C_Z_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.00  10.52 Net dut.pending_TRELLIS_FF_Q_10_DI_LUT4_Z_D_LUT4_Z_D_LUT4_Z_1_D_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_LUT4_Z_C_LUT4_C_Z_L6MUX21_Z_D1 (9,11) -> (9,11)
+Info:                          Sink dut.pending_TRELLIS_FF_Q_10_DI_LUT4_Z_D_LUT4_Z_D_LUT4_Z_1_D_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_LUT4_Z_C_LUT4_C_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:157.70-157.72
+Info:      logic  0.24  10.76 Source dut.pending_TRELLIS_FF_Q_10_DI_LUT4_Z_D_LUT4_Z_D_LUT4_Z_1_D_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_LUT4_Z_C_LUT4_C_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.72  11.48 Net dut.pending_TRELLIS_FF_Q_10_DI_LUT4_Z_D_LUT4_Z_D_LUT4_Z_1_D_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z[6] (9,11) -> (10,12)
+Info:                          Sink dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_SD_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  11.73 Source dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_SD_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.67  12.41 Net dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_SD[5] (10,12) -> (11,11)
+Info:                          Sink dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_L6MUX21_D0_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  12.66 Source dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_L6MUX21_D0_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.00  12.66 Net dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_L6MUX21_D0_D1 (11,11) -> (11,11)
+Info:                          Sink dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_L6MUX21_D0_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:157.70-157.72
+Info:      logic  0.24  12.91 Source dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_L6MUX21_D0_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.72  13.63 Net dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_L6MUX21_D0_Z[6] (11,11) -> (13,12)
+Info:                          Sink dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_L6MUX21_D0_Z_L6MUX21_SD_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  13.89 Source dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_L6MUX21_D0_Z_L6MUX21_SD_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.69  14.58 Net dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_L6MUX21_D0_Z_L6MUX21_SD_Z[3] (13,12) -> (14,11)
+Info:                          Sink dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_L6MUX21_D0_Z_L6MUX21_SD_Z_LUT4_Z_D_L6MUX21_SD_D1_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  14.83 Source dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_L6MUX21_D0_Z_L6MUX21_SD_Z_LUT4_Z_D_L6MUX21_SD_D1_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  14.83 Net dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_L6MUX21_D0_Z_L6MUX21_SD_Z_LUT4_Z_D_L6MUX21_SD_D1_L6MUX21_Z_D1 (14,11) -> (14,11)
+Info:                          Sink dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_L6MUX21_D0_Z_L6MUX21_SD_Z_LUT4_Z_D_L6MUX21_SD_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:157.62-157.64
+Info:      logic  0.24  15.08 Source dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_L6MUX21_D0_Z_L6MUX21_SD_Z_LUT4_Z_D_L6MUX21_SD_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.00  15.08 Net dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_L6MUX21_D0_Z_L6MUX21_SD_Z_LUT4_Z_D_L6MUX21_SD_D1 (14,11) -> (14,11)
+Info:                          Sink dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_L6MUX21_D0_Z_L6MUX21_SD_Z_LUT4_Z_D_L6MUX21_SD_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:157.70-157.72
+Info:      logic  0.24  15.32 Source dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_L6MUX21_D0_Z_L6MUX21_SD_Z_LUT4_Z_D_L6MUX21_SD_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.68  16.00 Net dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_L6MUX21_D0_Z_L6MUX21_SD_Z_LUT4_Z_D_L6MUX21_SD_Z[4] (14,11) -> (14,9)
+Info:                          Sink dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_L6MUX21_D0_Z_L6MUX21_SD_Z_LUT4_Z_D_L6MUX21_SD_Z_PFUMX_C0_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  16.26 Source dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_L6MUX21_D0_Z_L6MUX21_SD_Z_LUT4_Z_D_L6MUX21_SD_Z_PFUMX_C0_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  16.26 Net dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_L6MUX21_D0_Z_L6MUX21_SD_Z_LUT4_Z_D_L6MUX21_SD_Z_PFUMX_C0_Z (14,9) -> (14,9)
+Info:                          Sink dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_L6MUX21_D0_Z_L6MUX21_SD_Z_LUT4_Z_D_L6MUX21_SD_Z_PFUMX_C0_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:157.62-157.64
+Info:      logic  0.24  16.50 Source dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_L6MUX21_D0_Z_L6MUX21_SD_Z_LUT4_Z_D_L6MUX21_SD_Z_PFUMX_C0_ALUT_LUT4_Z.OFX
+Info:    routing  0.00  16.50 Net dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_L6MUX21_D0_Z_L6MUX21_SD_Z_LUT4_Z_D_L6MUX21_SD_Z_PFUMX_C0_Z_L6MUX21_D1_Z (14,9) -> (14,9)
+Info:                          Sink dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_L6MUX21_D0_Z_L6MUX21_SD_Z_LUT4_Z_D_L6MUX21_SD_Z_PFUMX_C0_Z_L6MUX21_D1_D0_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:157.70-157.72
+Info:      logic  0.24  16.74 Source dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_L6MUX21_D0_Z_L6MUX21_SD_Z_LUT4_Z_D_L6MUX21_SD_Z_PFUMX_C0_Z_L6MUX21_D1_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.67  17.41 Net dut.pending_TRELLIS_FF_Q_9_DI_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_LUT4_D_Z_PFUMX_BLUT_Z_L6MUX21_D0_Z_L6MUX21_D0_Z_L6MUX21_SD_Z_LUT4_Z_D_L6MUX21_SD_Z_PFUMX_C0_Z_L6MUX21_D1_Z_L6MUX21_D1_Z[5] (14,9) -> (14,8)
+Info:                          Sink dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_SD_L6MUX21_Z_D1_L6MUX21_Z_SD_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  17.66 Source dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_SD_L6MUX21_Z_D1_L6MUX21_Z_SD_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_C0_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.63  18.29 Net dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_SD_L6MUX21_Z_D1_L6MUX21_Z_SD_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_C0[4] (14,8) -> (13,8)
+Info:                          Sink dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_SD_L6MUX21_Z_D1_L6MUX21_Z_SD_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  18.55 Source dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_SD_L6MUX21_Z_D1_L6MUX21_Z_SD_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  18.55 Net dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_SD_L6MUX21_Z_D1_L6MUX21_Z_SD_L6MUX21_Z_D1_L6MUX21_Z_D1 (13,8) -> (13,8)
+Info:                          Sink dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_SD_L6MUX21_Z_D1_L6MUX21_Z_SD_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:157.62-157.64
+Info:      logic  0.24  18.79 Source dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_SD_L6MUX21_Z_D1_L6MUX21_Z_SD_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.00  18.79 Net dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_SD_L6MUX21_Z_D1_L6MUX21_Z_SD_L6MUX21_Z_D1 (13,8) -> (13,8)
+Info:                          Sink dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_SD_L6MUX21_Z_D1_L6MUX21_Z_SD_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:157.70-157.72
+Info:      logic  0.24  19.03 Source dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_SD_L6MUX21_Z_D1_L6MUX21_Z_SD_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.68  19.72 Net dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_SD_L6MUX21_Z_D1_L6MUX21_Z_SD[5] (13,8) -> (11,9)
+Info:                          Sink dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_SD_L6MUX21_Z_D1_L6MUX21_Z_SD_LUT4_C.C
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  19.95 Source dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_SD_L6MUX21_Z_D1_L6MUX21_Z_SD_LUT4_C.F
+Info:    routing  0.64  20.59 Net dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_SD_L6MUX21_Z_D1_PFUMX_Z_C0[3] (11,9) -> (10,8)
+Info:                          Sink dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_SD_PFUMX_Z_ALUT_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  20.83 Source dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_SD_PFUMX_Z_ALUT_LUT4_Z.F
+Info:    routing  0.00  20.83 Net dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_SD_PFUMX_Z_ALUT (10,8) -> (10,8)
+Info:                          Sink dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_SD_PFUMX_Z_BLUT_LUT4_Z.F1
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:133.22-133.24
+Info:      logic  0.17  21.00 Source dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_SD_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.50  21.49 Net dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_C_LUT4_D_Z_LUT4_Z_B[2] (10,8) -> (10,6)
+Info:                          Sink dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_C_LUT4_D_Z_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  21.73 Source dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_C_LUT4_D_Z_LUT4_Z.F
+Info:    routing  1.17  22.90 Net dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_C_LUT4_D_Z[2] (10,6) -> (12,4)
+Info:                          Sink dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_LUT4_Z_1.D
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  23.14 Source dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z_LUT4_Z_1.F
+Info:    routing  0.54  23.67 Net dut.inservice_TRELLIS_FF_Q_3_CE_LUT4_Z_D_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z_C_LUT4_D_Z[4] (12,4) -> (13,6)
+Info:                          Sink dut.inservice_TRELLIS_FF_Q_5_CE_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.M
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.26  23.93 Source dut.inservice_TRELLIS_FF_Q_5_CE_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  23.93 Net dut.inservice_TRELLIS_FF_Q_5_CE_L6MUX21_Z_D1 (13,6) -> (13,6)
+Info:                          Sink dut.inservice_TRELLIS_FF_Q_5_CE_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:141.38-141.40
+Info:      logic  0.24  24.17 Source dut.inservice_TRELLIS_FF_Q_5_CE_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.60  24.77 Net dut.inservice_TRELLIS_FF_Q_5_CE[1] (13,6) -> (14,6)
+Info:                          Sink dut.pending_TRELLIS_FF_Q_5_LSR_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  25.00 Source dut.pending_TRELLIS_FF_Q_5_LSR_LUT4_Z.F
+Info:    routing  0.63  25.63 Net dut.pending_TRELLIS_FF_Q_5_LSR (14,6) -> (14,5)
+Info:                          Sink dut.pending_TRELLIS_FF_Q_5.LSR
+Info:      setup  0.42  26.06 Source dut.pending_TRELLIS_FF_Q_5.LSR
+Info: 10.60 ns logic, 15.45 ns routing
+
+Info: Critical path report for cross-domain path '<async>' -> 'posedge $glbnet$clk$TRELLIS_IO_IN':
+Info:       type curr  total name
+Info:     source  0.00  0.00 Source load$tr_io.O
+Info:    routing  1.74  1.74 Net load$TRELLIS_IO_IN (0,17) -> (3,5)
+Info:                          Sink dut.pending_TRELLIS_FF_Q_10_DI_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_D_Z_LUT4_Z_1.B
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  1.97 Source dut.pending_TRELLIS_FF_Q_10_DI_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_D_Z_LUT4_Z_1.F
+Info:    routing  0.89  2.86 Net dut.pending_TRELLIS_FF_Q_10_DI_LUT4_Z_D_LUT4_Z_D_LUT4_Z_D_LUT4_D_Z[3] (3,5) -> (3,5)
+Info:                          Sink osh_TRELLIS_FF_Q_45_DI_LUT4_Z_D_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  3.10 Source osh_TRELLIS_FF_Q_45_DI_LUT4_Z_D_LUT4_Z.F
+Info:    routing  1.17  4.27 Net osh_TRELLIS_FF_Q_45_DI_LUT4_Z_D[3] (3,5) -> (3,8)
+Info:                          Sink osh_TRELLIS_FF_Q_45_DI_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  4.50 Source osh_TRELLIS_FF_Q_45_DI_LUT4_Z.F
+Info:    routing  0.13  4.63 Net osh_TRELLIS_FF_Q_45_DI (3,8) -> (3,8)
+Info:                          Sink osh_TRELLIS_FF_Q_45.DI
+Info:      setup  0.00  4.63 Source osh_TRELLIS_FF_Q_45.DI
+Info: 0.71 ns logic, 3.92 ns routing
+
+Info: Critical path report for cross-domain path 'posedge $glbnet$clk$TRELLIS_IO_IN' -> '<async>':
+Info:       type curr  total name
+Info:   clk-to-q  0.52  0.52 Source sout_TRELLIS_FF_Q.Q
+Info:    routing  2.96  3.48 Net sout$TRELLIS_IO_OUT (2,9) -> (0,47)
+Info:                          Sink sout$tr_io.I
+Info:                          Defined in:
+Info:                               /work/fpga/evt.ecp5/fpga_top.v:2.59-2.63
+Info: 0.52 ns logic, 2.96 ns routing
+
+ERROR: Max frequency for clock '$glbnet$clk$TRELLIS_IO_IN': 38.38 MHz (FAIL at 50.00 MHz)
+
+Info: Max delay <async>                           -> posedge $glbnet$clk$TRELLIS_IO_IN: 4.63 ns
+Info: Max delay posedge $glbnet$clk$TRELLIS_IO_IN -> <async>                          : 3.48 ns
+
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 3 endpoint(s)
+Info:          + represents [1,3) endpoint(s)
+Info: [ -6055,  -4799) |****+
+Info: [ -4799,  -3543) |*****+
+Info: [ -3543,  -2287) |+
+Info: [ -2287,  -1031) | 
+Info: [ -1031,    225) | 
+Info: [   225,   1481) | 
+Info: [  1481,   2737) | 
+Info: [  2737,   3993) | 
+Info: [  3993,   5249) | 
+Info: [  5249,   6505) | 
+Info: [  6505,   7761) | 
+Info: [  7761,   9017) | 
+Info: [  9017,  10273) | 
+Info: [ 10273,  11529) |+
+Info: [ 11529,  12785) |**+
+Info: [ 12785,  14041) |*****************************+
+Info: [ 14041,  15297) |*******************************************+
+Info: [ 15297,  16553) |*************************+
+Info: [ 16553,  17809) |********** 
+Info: [ 17809,  19065) |************************************************************ 
+0 warnings, 1 error
+
+Info: Program finished normally.

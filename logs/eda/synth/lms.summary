@@ -1,0 +1,1 @@
+lms top=lms_verify generic_cells=24392 sky130_cells=26179 flops=4812 area_um2=237491.523200 worst_slack_ns=-0.660 reg2reg_period_ns=10.66 fmax_MHz=93.8

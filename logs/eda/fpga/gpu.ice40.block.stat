@@ -1,0 +1,21 @@
+
+4. Printing statistics.
+
+=== gpu_card ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      707 wires
+     2181 wire bits
+      707 public wires
+     2181 public wire bits
+       19 ports
+      140 port bits
+     1316 cells
+      106   SB_CARRY
+      342   SB_DFFESR
+       13   SB_DFFESS
+       83   SB_DFFSR
+        1   SB_DFFSS
+      771   SB_LUT4
+

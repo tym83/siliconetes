@@ -1,0 +1,5 @@
+burst of 400 packets: sent in 400 cycles, verdict latency 3 cycles
+burst of 400 packets: sent in 400 cycles, verdict latency 3 cycles
+packets=800 verdicts=800 errors=0
+PASS
+- /work/ks/sim/netpol/tb_netpol_card.sv:132: Verilog $finish

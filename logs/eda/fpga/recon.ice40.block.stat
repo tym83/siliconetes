@@ -1,0 +1,19 @@
+
+4. Printing statistics.
+
+=== reconciler ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1957 wires
+     8794 wire bits
+     1957 public wires
+     8794 public wire bits
+       21 ports
+      226 port bits
+     6688 cells
+       46   SB_CARRY
+     2731   SB_DFFESR
+       23   SB_DFFSR
+     3888   SB_LUT4
+

@@ -1,0 +1,1 @@
+// inputs 28 bits, outputs 14 bits

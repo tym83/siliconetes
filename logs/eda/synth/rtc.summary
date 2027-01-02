@@ -1,0 +1,1 @@
+rtc top=rtc generic_cells=1409 sky130_cells=1358 flops=307 area_um2=14074.748800 worst_slack_ns=3.108 reg2reg_period_ns=6.89 fmax_MHz=145.1

@@ -1,0 +1,2 @@
+PASS
+- /work/ks/sim/uart/tb_uart.sv:145: Verilog $finish

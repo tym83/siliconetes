@@ -1,0 +1,1 @@
+netcard ice40 block_lut4=7968 block_ff=5789 block_bram=11 block_lutram=0 pnr=FAILED

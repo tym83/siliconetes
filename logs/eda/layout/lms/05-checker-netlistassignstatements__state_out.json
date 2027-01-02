@@ -1,0 +1,10 @@
+{
+    "json_h": "/work/runs/lms/runs/r1/01-yosys-jsonheader/lms_verify.h.json",
+    "nl": "/work/runs/lms/runs/r1/02-yosys-synthesis/lms_verify.nl.v",
+    "metrics": {
+        "design__instance__count": 31563,
+        "design__instance__area": 269487.2096,
+        "design__instance_unmapped__count": 0,
+        "synthesis__check_error__count": 0
+    }
+}

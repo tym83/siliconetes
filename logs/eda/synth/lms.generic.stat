@@ -1,0 +1,30 @@
+
+8. Printing statistics.
+
+=== lms_verify ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    24375 wires
+    25069 wire bits
+     5345 public wires
+     6039 public wire bits
+       16 ports
+      710 port bits
+    24392 cells
+      850   $_ANDNOT_
+     5260   $_AND_
+     1536   $_DFFE_PP_
+       95   $_DFF_P_
+     3175   $_MUX_
+     2993   $_NAND_
+      840   $_NOR_
+      401   $_NOT_
+      365   $_ORNOT_
+     2069   $_OR_
+     2882   $_SDFFE_PP0P_
+      274   $_SDFFE_PP1P_
+       25   $_SDFF_PP0_
+     1343   $_XNOR_
+     2284   $_XOR_
+

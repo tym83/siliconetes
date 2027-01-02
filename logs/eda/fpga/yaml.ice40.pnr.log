@@ -1,0 +1,273 @@
+Warning: No PCF file specified; IO pins will be placed automatically
+
+Info: Packing constants..
+Info: Packing IOs..
+Info: Packing LUT-FFs..
+Info:      598 LCs used as LUT4 only
+Info:      181 LCs used as LUT4 and DFF
+Info: Packing non-LUT FFs..
+Info:      199 LCs used as DFF only
+Info: Packing carries..
+Info:       11 LCs used as CARRY only
+Info: Packing indirect carry+LUT pairs...
+Info:        1 LUTs merged into carry LCs
+Info: Packing RAMs..
+Info: Placing PLLs..
+Info: Packing special functions..
+Info: Packing PLLs..
+Info: Promoting globals..
+Info: promoting clk$SB_IO_IN (fanout 380)
+Info: promoting ish[0] [reset] (fanout 145)
+Info: promoting osh_SB_DFFSR_Q_D_SB_LUT4_O_I3_SB_LUT4_I3_I2[1] [reset] (fanout 47)
+Info: promoting dut.out_valid_SB_DFFESR_Q_D_SB_LUT4_I3_O [cen] (fanout 46)
+Info: Constraining chains...
+Info:        9 LCs used to legalise carry chains.
+Info: Checksum: 0x5dcb128e
+
+Info: Device utilisation:
+Info: 	         ICESTORM_LC:     999/   5280    18%
+Info: 	        ICESTORM_RAM:       0/     30     0%
+Info: 	               SB_IO:       4/     39    10%
+Info: 	               SB_GB:       4/      8    50%
+Info: 	        ICESTORM_PLL:       0/      1     0%
+Info: 	         SB_WARMBOOT:       0/      1     0%
+Info: 	        ICESTORM_DSP:       0/      8     0%
+Info: 	      ICESTORM_HFOSC:       0/      1     0%
+Info: 	      ICESTORM_LFOSC:       0/      1     0%
+Info: 	              SB_I2C:       0/      2     0%
+Info: 	              SB_SPI:       0/      2     0%
+Info: 	              IO_I3C:       0/      2     0%
+Info: 	         SB_LEDDA_IP:       0/      1     0%
+Info: 	         SB_RGBA_DRV:       0/      1     0%
+Info: 	      ICESTORM_SPRAM:       0/      4     0%
+Info: 	      SB_FILTER_50NS:       0/      2     0%
+
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 868 cells, random placement wirelen = 23158.
+Info:     at initial placer iter 0, wirelen = 180
+Info:     at initial placer iter 1, wirelen = 140
+Info:     at initial placer iter 2, wirelen = 133
+Info:     at initial placer iter 3, wirelen = 116
+Info: Running main analytical placer, max placement attempts per cell = 126756.
+Info:     at iteration #1, type ALL: wirelen solved = 120, spread = 4099, legal = 4788; time = 0.01s
+Info:     at iteration #2, type ALL: wirelen solved = 260, spread = 3939, legal = 4554; time = 0.01s
+Info:     at iteration #3, type ALL: wirelen solved = 307, spread = 3746, legal = 4548; time = 0.01s
+Info:     at iteration #4, type ALL: wirelen solved = 468, spread = 3558, legal = 4275; time = 0.01s
+Info:     at iteration #5, type ALL: wirelen solved = 631, spread = 3155, legal = 4082; time = 0.01s
+Info:     at iteration #6, type ALL: wirelen solved = 664, spread = 3218, legal = 3892; time = 0.01s
+Info:     at iteration #7, type ALL: wirelen solved = 854, spread = 3157, legal = 3887; time = 0.01s
+Info:     at iteration #8, type ALL: wirelen solved = 883, spread = 3061, legal = 3933; time = 0.01s
+Info:     at iteration #9, type ALL: wirelen solved = 1010, spread = 3017, legal = 3832; time = 0.01s
+Info:     at iteration #10, type ALL: wirelen solved = 1182, spread = 2913, legal = 3767; time = 0.01s
+Info:     at iteration #11, type ALL: wirelen solved = 1147, spread = 2920, legal = 3676; time = 0.01s
+Info:     at iteration #12, type ALL: wirelen solved = 1148, spread = 2835, legal = 3712; time = 0.01s
+Info:     at iteration #13, type ALL: wirelen solved = 1259, spread = 2780, legal = 3618; time = 0.01s
+Info:     at iteration #14, type ALL: wirelen solved = 1325, spread = 2648, legal = 3562; time = 0.01s
+Info:     at iteration #15, type ALL: wirelen solved = 1372, spread = 2619, legal = 3445; time = 0.01s
+Info:     at iteration #16, type ALL: wirelen solved = 1409, spread = 2646, legal = 3493; time = 0.01s
+Info:     at iteration #17, type ALL: wirelen solved = 1483, spread = 2811, legal = 3503; time = 0.01s
+Info:     at iteration #18, type ALL: wirelen solved = 1627, spread = 2849, legal = 3548; time = 0.01s
+Info:     at iteration #19, type ALL: wirelen solved = 1656, spread = 2720, legal = 3503; time = 0.01s
+Info:     at iteration #20, type ALL: wirelen solved = 1630, spread = 2717, legal = 3470; time = 0.01s
+Info: HeAP Placer Time: 0.29s
+Info:   of which solving equations: 0.16s
+Info:   of which spreading cells: 0.02s
+Info:   of which strict legalisation: 0.05s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 1005, wirelen = 3445
+Info:   at iteration #5: temp = 0.000000, timing cost = 911, wirelen = 2896
+Info:   at iteration #10: temp = 0.000000, timing cost = 862, wirelen = 2763
+Info:   at iteration #15: temp = 0.000000, timing cost = 875, wirelen = 2667
+Info:   at iteration #19: temp = 0.000000, timing cost = 895, wirelen = 2602 
+Info: SA placement time 0.36s
+
+Info: Estimated post-place max frequency for clock 'clk$SB_IO_IN_$glb_clk': 24.22 MHz (FAIL at 50.00 MHz)
+
+Info: Estimated post-place max delay <async>                       -> posedge clk$SB_IO_IN_$glb_clk: 6.34 ns
+Info: Estimated post-place max delay posedge clk$SB_IO_IN_$glb_clk -> <async>                      : 5.87 ns
+
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 3 endpoint(s)
+Info:          + represents [1,3) endpoint(s)
+Info: [-21295, -19428) |*********+
+Info: [-19428, -17561) |***+
+Info: [-17561, -15694) | 
+Info: [-15694, -13827) |******************+
+Info: [-13827, -11960) |*********************+
+Info: [-11960, -10093) |*******************+
+Info: [-10093,  -8226) |********+
+Info: [ -8226,  -6359) |*********+
+Info: [ -6359,  -4492) |**+
+Info: [ -4492,  -2625) |***********+
+Info: [ -2625,   -758) |************+
+Info: [  -758,   1109) |******+
+Info: [  1109,   2976) |**************+
+Info: [  2976,   4843) |*******************+
+Info: [  4843,   6710) |**********************************+
+Info: [  6710,   8577) |***********************+
+Info: [  8577,  10444) |*********+
+Info: [ 10444,  12311) |**************+
+Info: [ 12311,  14178) |**********************************************+
+Info: [ 14178,  16045) |************************************************************ 
+Info: Checksum: 0xf850cc39
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 3056 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |      222        776 |  222   776 |      2323|       0.13       0.13|
+Info:       2000 |      766       1224 |  544   448 |      1928|       0.12       0.25|
+Info:       3000 |     1029       1948 |  263   724 |      1245|       0.10       0.35|
+Info:       4000 |     1333       2574 |  304   626 |       635|       0.09       0.43|
+Info:       4872 |     1501       3257 |  168   683 |         0|       0.13       0.56|
+Info: Routing complete.
+Info: Router1 time 0.56s
+Info: Checksum: 0xac25ec65
+
+Info: Critical path report for clock 'clk$SB_IO_IN_$glb_clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  1.39  1.39 Source dut.sp_SB_DFFESR_Q_3_D_SB_LUT4_O_LC.O
+Info:    routing  1.76  3.15 Net dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_CARRY_I1_CO_SB_LUT4_I2_O_SB_LUT4_I3_O[1] (2,17) -> (3,16)
+Info:                          Sink dut.stk[3]_SB_LUT4_I3_O_SB_LUT4_O_LC.I1
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  1.23  4.38 Source dut.stk[3]_SB_LUT4_I3_O_SB_LUT4_O_LC.O
+Info:    routing  3.49  7.88 Net dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_LUT4_O_1_I1_SB_LUT4_O_2_I3[0] (3,16) -> (8,18)
+Info:                          Sink dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_LUT4_O_I3_SB_LUT4_O_1_I3_SB_LUT4_O_1_LC.I3
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.87  8.75 Source dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_LUT4_O_I3_SB_LUT4_O_1_I3_SB_LUT4_O_1_LC.O
+Info:    routing  1.76  10.51 Net dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_LUT4_O_I3_SB_LUT4_O_1_I3[1] (8,18) -> (8,17)
+Info:                          Sink dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_LUT4_O_I3_SB_LUT4_O_1_LC.I1
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  1.23  11.74 Source dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_LUT4_O_I3_SB_LUT4_O_1_LC.O
+Info:    routing  3.60  15.34 Net dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_LUT4_O_I3[2] (8,17) -> (3,18)
+Info:                          Sink dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_LUT4_O_LC.I2
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  1.21  16.55 Source dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_LUT4_O_LC.O
+Info:    routing  2.30  18.85 Net dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3[3] (3,18) -> (5,18)
+Info:                          Sink dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_CARRY_I1_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY.I2
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.61  19.46 Source dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_CARRY_I1_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY.COUT
+Info:    routing  0.00  19.46 Net dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_CARRY_I1_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI (5,18) -> (5,18)
+Info:                          Sink dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_CARRY_I1_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY.CIN
+Info:                          Defined in:
+Info:                               /work/ks/rtl/yaml/yaml_lexer.sv:125.38-125.47
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:      logic  0.28  19.74 Source dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_CARRY_I1_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY.COUT
+Info:    routing  0.00  19.74 Net dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_CARRY_I1_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI (5,18) -> (5,18)
+Info:                          Sink dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_CARRY_I1_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY.CIN
+Info:                          Defined in:
+Info:                               /work/ks/rtl/yaml/yaml_lexer.sv:125.38-125.47
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:      logic  0.28  20.02 Source dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_CARRY_I1_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY.COUT
+Info:    routing  0.00  20.02 Net dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_CARRY_I1_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI (5,18) -> (5,18)
+Info:                          Sink dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_CARRY_I1_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY.CIN
+Info:                          Defined in:
+Info:                               /work/ks/rtl/yaml/yaml_lexer.sv:125.38-125.47
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:      logic  0.28  20.30 Source dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_CARRY_I1_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY.COUT
+Info:    routing  0.00  20.30 Net dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_CARRY_I1_CI_SB_CARRY_CO_CI_SB_CARRY_CO_CI (5,18) -> (5,18)
+Info:                          Sink dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_CARRY_I1_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY.CIN
+Info:                          Defined in:
+Info:                               /work/ks/rtl/yaml/yaml_lexer.sv:125.38-125.47
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:      logic  0.28  20.57 Source dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_CARRY_I1_CI_SB_CARRY_CO_CI_SB_CARRY_CO$CARRY.COUT
+Info:    routing  0.00  20.57 Net dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_CARRY_I1_CI_SB_CARRY_CO_CI (5,18) -> (5,18)
+Info:                          Sink dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_CARRY_I1_CI_SB_CARRY_CO$CARRY.CIN
+Info:                          Defined in:
+Info:                               /work/ks/rtl/yaml/yaml_lexer.sv:125.38-125.47
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:      logic  0.28  20.85 Source dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_CARRY_I1_CI_SB_CARRY_CO$CARRY.COUT
+Info:    routing  0.00  20.85 Net dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_CARRY_I1_CI (5,18) -> (5,18)
+Info:                          Sink dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_CARRY_I1$CARRY.CIN
+Info:                          Defined in:
+Info:                               /work/ks/rtl/yaml/yaml_lexer.sv:125.38-125.47
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/ice40/abc9_model.v:4.9-4.11
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:      logic  0.28  21.13 Source dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_CARRY_I1$CARRY.COUT
+Info:    routing  1.22  22.35 Net $nextpnr_ICESTORM_LC_5$I3 (5,18) -> (5,19)
+Info:                          Sink $nextpnr_ICESTORM_LC_5.I3
+Info:      logic  0.87  23.22 Source $nextpnr_ICESTORM_LC_5.O
+Info:    routing  1.76  24.98 Net dut.dedenting_SB_LUT4_I2_O[2] (5,19) -> (4,19)
+Info:                          Sink dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_CARRY_I1_CO_SB_LUT4_I2_LC.I2
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  1.21  26.19 Source dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_CARRY_I1_CO_SB_LUT4_I2_LC.O
+Info:    routing  1.76  27.95 Net dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_CARRY_I1_CO_SB_LUT4_I2_O[2] (4,19) -> (5,19)
+Info:                          Sink dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_CARRY_I1_CO_SB_LUT4_I2_O_SB_LUT4_I3_LC.I3
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.87  28.82 Source dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_CARRY_I1_CO_SB_LUT4_I2_O_SB_LUT4_I3_LC.O
+Info:    routing  3.60  32.42 Net dut.out_type_SB_DFFESS_Q_2_D_SB_LUT4_O_I3_SB_LUT4_I3_I2_SB_LUT4_I1_I3_SB_LUT4_O_1_I3_SB_LUT4_O_I3_SB_CARRY_I1_CO_SB_LUT4_I2_O_SB_LUT4_I3_O[3] (5,19) -> (2,14)
+Info:                          Sink dut.stk[7]_SB_DFFE_Q_E_SB_LUT4_O_I2_SB_LUT4_I2_1_LC.I3
+Info:                          Defined in:
+Info:                               /work/opt/oss-cad-suite/lib/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:      logic  0.87  33.30 Source dut.stk[7]_SB_DFFE_Q_E_SB_LUT4_O_I2_SB_LUT4_I2_1_LC.O
+Info:    routing  3.03  36.33 Net dut.stk[7]_SB_DFFE_Q_E_SB_LUT4_O_I2_SB_LUT4_I2_1_O (2,14) -> (2,13)
+Info:                          Sink dut.stk[6]_SB_DFFE_Q_DFFLC.CEN
+Info:      setup  0.10  36.43 Source dut.stk[6]_SB_DFFE_Q_DFFLC.CEN
+Info: 12.14 ns logic, 24.29 ns routing
+
+Info: Critical path report for cross-domain path '<async>' -> 'posedge clk$SB_IO_IN_$glb_clk':
+Info:       type curr  total name
+Info:     source  0.00  0.00 Source load$sb_io.D_IN_0
+Info:    routing  6.37  6.37 Net load$SB_IO_IN (5,31) -> (15,14)
+Info:                          Sink osh_SB_DFF_Q_32_D_SB_LUT4_O_LC.I3
+Info:                          Defined in:
+Info:                               /work/fpga/yaml.ice40/fpga_top.v:2.46-2.50
+Info:      setup  0.82  7.19 Source osh_SB_DFF_Q_32_D_SB_LUT4_O_LC.I3
+Info: 0.82 ns logic, 6.37 ns routing
+
+Info: Critical path report for cross-domain path 'posedge clk$SB_IO_IN_$glb_clk' -> '<async>':
+Info:       type curr  total name
+Info:   clk-to-q  1.39  1.39 Source sout_SB_DFF_Q_D_SB_LUT4_O_LC.O
+Info:    routing  5.00  6.39 Net sout$SB_IO_OUT (11,14) -> (9,0)
+Info:                          Sink sout$sb_io.D_OUT_0
+Info:                          Defined in:
+Info:                               /work/fpga/yaml.ice40/fpga_top.v:2.59-2.63
+Info: 1.39 ns logic, 5.00 ns routing
+
+ERROR: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 27.45 MHz (FAIL at 50.00 MHz)
+
+Info: Max delay <async>                       -> posedge clk$SB_IO_IN_$glb_clk: 7.19 ns
+Info: Max delay posedge clk$SB_IO_IN_$glb_clk -> <async>                      : 6.39 ns
+
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 3 endpoint(s)
+Info:          + represents [1,3) endpoint(s)
+Info: [-16427, -14804) |******************************************+
+Info: [-14804, -13181) |********+
+Info: [-13181, -11558) |*******+
+Info: [-11558,  -9935) |*******+
+Info: [ -9935,  -8312) |*********+
+Info: [ -8312,  -6689) |*****+
+Info: [ -6689,  -5066) |********+
+Info: [ -5066,  -3443) |****+
+Info: [ -3443,  -1820) |***+
+Info: [ -1820,   -197) |*+
+Info: [  -197,   1426) |***********+
+Info: [  1426,   3049) |********************+
+Info: [  3049,   4672) |***********+
+Info: [  4672,   6295) |*****************+
+Info: [  6295,   7918) |*********+
+Info: [  7918,   9541) |**+
+Info: [  9541,  11164) |***********+
+Info: [ 11164,  12787) |*******************************************+
+Info: [ 12787,  14410) |*******************************************+
+Info: [ 14410,  16033) |************************************************************ 
+1 warning, 1 error
+
+Info: Program finished normally.

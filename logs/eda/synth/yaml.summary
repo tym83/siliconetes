@@ -1,0 +1,1 @@
+yaml top=yaml_lexer generic_cells=2157 sky130_cells=1804 flops=320 area_um2=16209.296000 worst_slack_ns=1.550 reg2reg_period_ns=8.45 fmax_MHz=118.3

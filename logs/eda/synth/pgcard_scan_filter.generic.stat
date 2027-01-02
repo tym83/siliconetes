@@ -1,0 +1,28 @@
+
+7. Printing statistics.
+
+=== scan_filter ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     5448 wires
+     6337 wire bits
+      424 public wires
+     1313 public wire bits
+       30 ports
+      919 port bits
+     5517 cells
+      137   $_ANDNOT_
+     1865   $_AND_
+       11   $_DFF_P_
+      262   $_MUX_
+      914   $_NAND_
+      149   $_NOR_
+      112   $_NOT_
+      725   $_ORNOT_
+      327   $_OR_
+      343   $_SDFFE_PP0P_
+        9   $_SDFF_PP0_
+      468   $_XNOR_
+      195   $_XOR_
+

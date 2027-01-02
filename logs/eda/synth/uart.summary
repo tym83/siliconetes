@@ -1,0 +1,1 @@
+uart top=uart generic_cells=825 sky130_cells=717 flops=215 area_um2=9012.393600 worst_slack_ns=5.321 reg2reg_period_ns=4.68 fmax_MHz=213.7

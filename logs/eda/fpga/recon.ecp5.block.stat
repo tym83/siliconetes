@@ -1,0 +1,20 @@
+
+4. Printing statistics.
+
+=== reconciler ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     7650 wires
+    15640 wire bits
+     7650 public wires
+    15640 public wire bits
+       21 ports
+      226 port bits
+    11960 cells
+       25   CCU2C
+      906   L6MUX21
+     6258   LUT4
+     2017   PFUMX
+     2754   TRELLIS_FF
+

@@ -1,0 +1,1 @@
+pgcard_scan_filter rtl_pass=1 icarus_gate_pass=1 verilator_gate_pass=0 trace_lines=517 icarus_gate_vs_rtl=identical verilator_gate_vs_rtl=DIFFERENT

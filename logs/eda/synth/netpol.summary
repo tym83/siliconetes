@@ -1,0 +1,1 @@
+netpol top=netpol_card generic_cells=5669 sky130_cells=4864 flops=1634 area_um2=70762.867200 worst_slack_ns=-0.455 reg2reg_period_ns=10.46 fmax_MHz=95.6

@@ -1,0 +1,1 @@
+sha1 top=sha1_core generic_cells=3887 sky130_cells=3567 flops=843 area_um2=43126.361600 worst_slack_ns=-1.875 reg2reg_period_ns=11.88 fmax_MHz=84.2

@@ -1,0 +1,1 @@
+boot ice40 block_lut4=2945 block_ff=1742 block_bram=0 block_lutram=0 placed_icestorm_lc=4318/5280 fmax_MHz=23.9

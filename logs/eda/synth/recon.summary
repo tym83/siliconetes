@@ -1,0 +1,1 @@
+recon top=reconciler generic_cells=10207 sky130_cells=11171 flops=2754 area_um2=138624.201600 worst_slack_ns=-10.078 reg2reg_period_ns=20.08 fmax_MHz=49.8

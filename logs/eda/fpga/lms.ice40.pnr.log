@@ -1,0 +1,49 @@
+Warning: No PCF file specified; IO pins will be placed automatically
+
+Info: Packing constants..
+Info: Packing IOs..
+Info: Packing LUT-FFs..
+Info:     4632 LCs used as LUT4 only
+Info:     2674 LCs used as LUT4 and DFF
+Info: Packing non-LUT FFs..
+Info:     2847 LCs used as DFF only
+Info: Packing carries..
+Info:       33 LCs used as CARRY only
+Info: Packing indirect carry+LUT pairs...
+Info:        2 LUTs merged into carry LCs
+Info: Packing RAMs..
+Info: Placing PLLs..
+Info: Packing special functions..
+Info: Packing PLLs..
+Info: Promoting globals..
+Info: promoting clk$SB_IO_IN (fanout 5521)
+Info: promoting ish[0] [reset] (fanout 2976)
+Info: promoting dut.a_start_SB_LUT4_I2_I3_SB_LUT4_I3_O[2] [reset] (fanout 74)
+Info: promoting dut.b_start_SB_LUT4_I2_1_O[2] [reset] (fanout 74)
+Info: promoting dut.mt_SB_DFF_Q_1_D_SB_LUT4_O_I1[0] [reset] (fanout 55)
+Info: promoting dut.u_a.c_ready_SB_LUT4_I1_O [cen] (fanout 768)
+Info: promoting dut.u_b.u_core.t_SB_DFFESR_Q_1_D[1] [cen] (fanout 768)
+Info: promoting dut.a_start_SB_LUT4_I2_O_SB_LUT4_I3_O [cen] (fanout 512)
+Info: Constraining chains...
+Info:       54 LCs used to legalise carry chains.
+Info: Checksum: 0xda45c892
+
+Info: Device utilisation:
+Info: 	         ICESTORM_LC:   10272/   5280   194%
+Info: 	        ICESTORM_RAM:       0/     30     0%
+Info: 	               SB_IO:       4/     39    10%
+Info: 	               SB_GB:       8/      8   100%
+Info: 	        ICESTORM_PLL:       0/      1     0%
+Info: 	         SB_WARMBOOT:       0/      1     0%
+Info: 	        ICESTORM_DSP:       0/      8     0%
+Info: 	      ICESTORM_HFOSC:       0/      1     0%
+Info: 	      ICESTORM_LFOSC:       0/      1     0%
+Info: 	              SB_I2C:       0/      2     0%
+Info: 	              SB_SPI:       0/      2     0%
+Info: 	              IO_I3C:       0/      2     0%
+Info: 	         SB_LEDDA_IP:       0/      1     0%
+Info: 	         SB_RGBA_DRV:       0/      1     0%
+Info: 	      ICESTORM_SPRAM:       0/      4     0%
+Info: 	      SB_FILTER_50NS:       0/      2     0%
+ERROR: Attempting to place 10272 cells of category 'ICESTORM_LC', but only 5280 available in device.
+1 warning, 1 error
