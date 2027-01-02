@@ -5,7 +5,7 @@ set -euo pipefail
 ver="${1:-v1.38.0}"
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$root"
-make -C emu/chip >/dev/null
+make -C emu/chip >/dev/null && make -C emu/boot >/dev/null
 export GOFLAGS=-mod=mod PATH=$PATH:/usr/local/go/bin
 go build -o bin/siliconetes ./cmd/siliconetes
 docker network inspect kind >/dev/null 2>&1 || docker network create kind >/dev/null

@@ -1,0 +1,74 @@
+Fri Jan  1 11:59:21 PM UTC 2027
+== 1. first power-on: fuse the reference digest, empty object log
+### siliconetes --journal ./nvm.journal --bundle bundle.yaml
+time="2027-01-02T00:59:21+01:00" level=info msg="boot: first power-on, fused reference digest dbb62c12343741b8171853f3a387e0a3dc36cf98c748d353b224e7dfdb7e8e48 into ./nvm.journal.otp"
+time="2027-01-02T00:59:21+01:00" level=info msg="store: replayed 0 journal records, revision 0"
+console: KS BOOT
+console: BIST OK
+console: HASH OK
+console: REPLAY OK
+console: SERVING
+time="2027-01-02T00:59:21+01:00" level=info msg="boot: steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@46467 CPU@47522 SERVING@47538"
+time="2027-01-02T00:59:21+01:00" level=info msg="boot: measured digest dbb62c12343741b8171853f3a387e0a3dc36cf98c748d353b224e7dfdb7e8e48, object log replay 1039 cycles"
+siliconetes: object store engine online, etcd v3 host interface on 127.0.0.1:23791
+time="2027-01-02T00:59:25+01:00" level=info msg="store: compacted to 10, freed 3 versions"
+time="2027-01-02T00:59:25+01:00" level=error msg="error while range on /registry/pods/default/nginx : rpc error: code = OutOfRange desc = etcdserver: mvcc: required revision has been compacted"
+SMOKE PASS
+
+== 2. power cycle: measured boot, object log replayed inside REPLAY
+### siliconetes --journal ./nvm.journal --bundle bundle.yaml
+time="2027-01-02T00:59:25+01:00" level=info msg="store: compacted to 10, freed 3 versions"
+time="2027-01-02T00:59:25+01:00" level=info msg="store: replayed 11 journal records, revision 10"
+console: KS BOOT
+console: BIST OK
+console: HASH OK
+console: REPLAY OK
+console: SERVING
+time="2027-01-02T00:59:25+01:00" level=info msg="boot: steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@46467 CPU@58097 SERVING@58113"
+time="2027-01-02T00:59:25+01:00" level=info msg="boot: measured digest dbb62c12343741b8171853f3a387e0a3dc36cf98c748d353b224e7dfdb7e8e48, object log replay 11614 cycles"
+siliconetes: object store engine online, etcd v3 host interface on 127.0.0.1:23791
+FAIL: watch delivered 3 events: [PUT /registry/pods/default/nginx PUT /registry/pods/default/nginx DELETE /registry/pods/default/nginx prev=v2]
+
+== 3. the desired-state bundle was modified: measurement fails
+### siliconetes --journal ./nvm.journal --bundle bundle.yaml
+console: KS BOOT
+console: BIST OK
+console: HASH BAD
+console: HALT E5
+time="2027-01-02T00:59:31+01:00" level=info msg="boot: steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 HALTED@46495"
+time="2027-01-02T00:59:31+01:00" level=info msg="boot: measured digest 1b810900286be45f1ff68f8d00498d11704fcab80b31766d370031d12dda5f94, object log replay 0 cycles"
+time="2027-01-02T00:59:31+01:00" level=error msg="boot: machine halted with E5 (HASH BAD) at cycle 46495; the CPU complex stays in reset"
+
+== 4. machine without storage, blank boot allowed by fuse
+### siliconetes --no-nvm
+console: KS BOOT
+console: BIST OK
+console: NVM NONE BLANK
+console: REPLAY OK
+console: SERVING
+time="2027-01-02T00:59:34+01:00" level=info msg="boot: steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@45099 CPU@46161 SERVING@46177"
+time="2027-01-02T00:59:34+01:00" level=info msg="boot: measured digest 6a09e667bb67ae853c6ef372a54ff53a510e527f9b05688c1f83d9ab5be0cd19, object log replay 1039 cycles"
+siliconetes: object store engine online, etcd v3 host interface on 127.0.0.1:23791
+time="2027-01-02T00:59:37+01:00" level=info msg="store: compacted to 10, freed 3 versions"
+time="2027-01-02T00:59:37+01:00" level=error msg="error while range on /registry/pods/default/nginx : rpc error: code = OutOfRange desc = etcdserver: mvcc: required revision has been compacted"
+SMOKE PASS
+
+== 5. machine without storage, blank boot fused off
+### siliconetes --no-nvm --otp-blank-ok=false
+console: KS BOOT
+console: BIST OK
+console: NVM NONE
+console: HALT E2
+time="2027-01-02T00:59:38+01:00" level=info msg="boot: steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 HALTED@45120"
+time="2027-01-02T00:59:38+01:00" level=info msg="boot: measured digest 6a09e667bb67ae853c6ef372a54ff53a510e527f9b05688c1f83d9ab5be0cd19, object log replay 0 cycles"
+time="2027-01-02T00:59:38+01:00" level=error msg="boot: machine halted with E2 (NVM NONE) at cycle 45120; the CPU complex stays in reset"
+
+== 6. object memory with a stuck word
+### siliconetes --journal ./nvm.journal --sram-fault 17
+console: KS BOOT
+console: BIST FAIL
+console: HALT E1
+time="2027-01-02T00:59:41+01:00" level=info msg="boot: steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 HALTED@12378"
+time="2027-01-02T00:59:41+01:00" level=info msg="boot: measured digest 6a09e667bb67ae853c6ef372a54ff53a510e527f9b05688c1f83d9ab5be0cd19, object log replay 0 cycles"
+time="2027-01-02T00:59:41+01:00" level=error msg="boot: machine halted with E1 (BIST FAIL) at cycle 12378; the CPU complex stays in reset"
+

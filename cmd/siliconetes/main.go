@@ -41,7 +41,7 @@ func main() {
 	ch := chip.New(chip.Config{Log2Buckets: 20, Log2Dirs: 19, Log2Slots: 22, Log2Ring: 22,
 		LatSRAM: uint32(*latSRAM), LatDRAM: uint32(*latDRAM)})
 	var j *store.Journal
-	if *journal != "" {
+	if *journal != "" && !*noNVM {
 		var err error
 		if j, err = store.OpenJournal(*journal); err != nil {
 			logrus.Fatalf("journal: %v", err)
@@ -50,9 +50,11 @@ func main() {
 	st := store.New(ch, j)
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
-	if err := st.Start(ctx); err != nil {
-		logrus.Fatalf("start: %v", err)
+	jpath := *journal
+	if *noNVM {
+		jpath = ""
 	}
+	powerOn(ctx, ch, st, jpath)
 
 	gs := grpc.NewServer(
 		grpc.KeepaliveEnforcementPolicy(keepalive.EnforcementPolicy{MinTime: 5 * time.Second}),

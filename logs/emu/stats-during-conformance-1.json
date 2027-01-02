@@ -1,0 +1,77 @@
+Sat Jan  2 00:00:11 UTC 2027
+{
+  "chip": {
+    "Cycles": 24597410,
+    "SRAMReads": 3637159,
+    "SRAMWrites": 10966,
+    "DRAMReads": 1146796,
+    "DRAMWrites": 42370,
+    "DMAWords": 219527,
+    "Commands": 13826,
+    "CurRev": 4823,
+    "CompactRev": 3083,
+    "SlotsUsed": 2592,
+    "KeysUsed": 666
+  },
+  "chip_seconds": 0.12298705,
+  "clock_mhz": 200,
+  "ops": {
+    "compact": {
+      "n": 3,
+      "avg_cycles": 1417597.3333333333,
+      "MinCycles": 1357193,
+      "MaxCycles": 1461732,
+      "avg_us": 7087.986666666667
+    },
+    "create": {
+      "n": 1136,
+      "avg_cycles": 1520.8010563380283,
+      "MinCycles": 164,
+      "MaxCycles": 2277,
+      "avg_us": 7.604005281690141
+    },
+    "delete": {
+      "n": 1005,
+      "avg_cycles": 1194.8119402985074,
+      "MinCycles": 182,
+      "MaxCycles": 2357,
+      "avg_us": 5.9740597014925365
+    },
+    "get": {
+      "n": 8091,
+      "avg_cycles": 37.968607094302314,
+      "MinCycles": 15,
+      "MaxCycles": 344,
+      "avg_us": 0.18984303547151157
+    },
+    "hist": {
+      "n": 1,
+      "avg_cycles": 99,
+      "MinCycles": 99,
+      "MaxCycles": 99,
+      "avg_us": 0.495
+    },
+    "scan": {
+      "n": 524,
+      "avg_cycles": 23792.34351145038,
+      "MinCycles": 8,
+      "MaxCycles": 68390,
+      "avg_us": 118.9617175572519
+    },
+    "sub": {
+      "n": 62,
+      "avg_cycles": 21.677419354838708,
+      "MinCycles": 14,
+      "MaxCycles": 38,
+      "avg_us": 0.10838709677419354
+    },
+    "update": {
+      "n": 3004,
+      "avg_cycles": 1544.7276964047935,
+      "MinCycles": 164,
+      "MaxCycles": 1698,
+      "avg_us": 7.723638482023968
+    }
+  },
+  "watch_slow_path": 0
+}

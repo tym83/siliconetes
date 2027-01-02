@@ -24,7 +24,8 @@ module boot_ctrl #(
   parameter SRAM_DW   = 8,      // BIST data width
   parameter NVM_AW    = 16,     // NVM word address width
   parameter TO_NVM    = 64,     // NVM response timeout, cycles
-  parameter TO_REPLAY = 1024    // object log replay timeout, cycles
+  parameter TO_REPLAY = 1024,   // object log replay timeout, cycles
+  parameter TMR_W     = 16      // step timer width; must hold TO_REPLAY
 ) (
   input  logic               clk,
   input  logic               rst,          // power-on reset from the always-on domain
@@ -88,7 +89,7 @@ module boot_ctrl #(
 
   bstate_t     st, ret_st;
   logic [1:0]  pg_sync;
-  logic [15:0] tmr;
+  logic [TMR_W-1:0] tmr;
   logic        brownout;      // power-good lost after it was seen: back to POWER, all resets on
 
   always_ff @(posedge clk) begin
@@ -184,7 +185,7 @@ module boot_ctrl #(
   // ---------------- main sequencer ----------------
   always_ff @(posedge clk) begin
     if (rst || brownout) begin
-      st <= B_PG; ret_st <= B_PG; tmr <= 16'd0;
+      st <= B_PG; ret_st <= B_PG; tmr <= '0;
       rst_io <= 1'b1; rst_mem <= 1'b1; rst_ose <= 1'b1; rst_cpu <= 1'b1;
       boot_step <= ST_POWER; boot_err <= E_NONE; serving <= 1'b0; halted <= 1'b0;
       msg <= M_HELLO; msg_idx <= 5'd0; halt_after <= 1'b0;
@@ -193,17 +194,17 @@ module boot_ctrl #(
       blk_full <= 1'b0; first_blk <= 1'b1; req_out <= 1'b0; nvm_req_addr <= '0;
       ose_replay_req <= 1'b0; ose_replay_blank <= 1'b0; ose_replay_base <= '0;
     end else begin
-      tmr <= tmr + 16'd1;
+      tmr <= tmr + TMR_W'(1);
       case (st)
         // ---- power good, then reset releases ----
         B_PG: begin
-          if (!pg_sync[1]) tmr <= 16'd0;
-          else if (tmr == 16'(PG_STABLE - 1)) begin
-            boot_step <= ST_IO; rst_io <= 1'b0; tmr <= 16'd0; st <= B_GAP;
+          if (!pg_sync[1]) tmr <= '0;
+          else if (tmr == TMR_W'(PG_STABLE - 1)) begin
+            boot_step <= ST_IO; rst_io <= 1'b0; tmr <= '0; st <= B_GAP;
           end
         end
-        B_GAP: if (tmr == 16'(RST_GAP - 1)) begin
-          tmr <= 16'd0;
+        B_GAP: if (tmr == TMR_W'(RST_GAP - 1)) begin
+          tmr <= '0;
           if (boot_step == ST_IO) begin
             boot_step <= ST_MEM; rst_mem <= 1'b0;
             msg <= M_HELLO; msg_idx <= 5'd0; ret_st <= B_GAP; st <= B_SAY;
@@ -229,7 +230,7 @@ module boot_ctrl #(
             if (m_last_addr) begin
               if (m_el == 3'd5) begin
                 boot_step <= ST_MEASURE; msg <= M_BIST_OK; msg_idx <= 5'd0;
-                ret_st <= B_HDR0; st <= B_SAY; tmr <= 16'd0;
+                ret_st <= B_HDR0; st <= B_SAY; tmr <= '0;
               end else begin
                 m_el   <= m_el + 3'd1;
                 m_addr <= (m_el == 3'd2 || m_el == 3'd3) ? '1 : '0;
@@ -246,15 +247,15 @@ module boot_ctrl #(
             if (otp_blank_ok) begin
               ose_replay_blank <= 1'b1; ose_replay_base <= '0;
               boot_step <= ST_REPLAY; rst_ose <= 1'b0;
-              msg <= M_BLANK; msg_idx <= 5'd0; ret_st <= B_GAP; st <= B_SAY; tmr <= 16'd0;
+              msg <= M_BLANK; msg_idx <= 5'd0; ret_st <= B_GAP; st <= B_SAY; tmr <= '0;
             end else begin
               boot_err <= E_NO_NVM; halt_after <= 1'b1; msg <= M_NO_NVM; msg_idx <= 5'd0; st <= B_SAY;
             end
           end else begin
-            if (!req_out && tmr == 16'd0) begin req_out <= 1'b1; nvm_req_addr <= '0; end
+            if (!req_out && tmr == '0) begin req_out <= 1'b1; nvm_req_addr <= '0; end
             if (req_out && nvm_req_ready) req_out <= 1'b0;
             if (nvm_rsp_valid) begin
-              tmr <= 16'd0;
+              tmr <= '0;
               if (nvm_req_addr == '0) begin
                 if (nvm_rsp_data != 32'h4B534231) begin
                   boot_err <= E_IMAGE; halt_after <= 1'b1; msg <= M_IMAGE; msg_idx <= 5'd0; st <= B_SAY;
@@ -265,7 +266,7 @@ module boot_ctrl #(
                 fw_words <= nvm_rsp_data[31:16]; bd_words <= nvm_rsp_data[15:0];
                 widx <= 18'd0; bfill <= 4'd0; first_blk <= 1'b1; st <= B_HDR1;
               end
-            end else if (tmr == 16'(TO_NVM)) begin
+            end else if (tmr == TMR_W'(TO_NVM)) begin
               boot_err <= E_NVM_TO; halt_after <= 1'b1; msg <= M_NVM_TO; msg_idx <= 5'd0; st <= B_SAY;
             end
           end
@@ -273,7 +274,7 @@ module boot_ctrl #(
         // issue the first data read, if any
         B_HDR1: begin
           ose_replay_base <= NVM_AW'(32'd2 + {15'd0, n_words});
-          tmr <= 16'd0;
+          tmr <= '0;
           if (n_words != 17'd0) begin req_out <= 1'b1; nvm_req_addr <= NVM_AW'(2); end
           st <= B_HASH;
         end
@@ -287,12 +288,12 @@ module boot_ctrl #(
               first_blk <= 1'b0;
               if (widx == p_words) st <= B_DIGEST;
               else if (widx < {1'b0, n_words}) begin
-                req_out <= 1'b1; nvm_req_addr <= NVM_AW'(widx + 18'd2); tmr <= 16'd0;
+                req_out <= 1'b1; nvm_req_addr <= NVM_AW'(widx + 18'd2); tmr <= '0;
               end
             end
           end else if (widx < {1'b0, n_words}) begin
             if (nvm_rsp_valid) begin
-              tmr   <= 16'd0;
+              tmr   <= '0;
               blk   <= {blk[479:0], nvm_rsp_data};
               bfill <= bfill + 4'd1;
               widx  <= widx + 18'd1;
@@ -300,7 +301,7 @@ module boot_ctrl #(
               else if (widx + 18'd1 < {1'b0, n_words}) begin
                 req_out <= 1'b1; nvm_req_addr <= NVM_AW'(widx + 18'd3);
               end
-            end else if (tmr == 16'(TO_NVM)) begin
+            end else if (tmr == TMR_W'(TO_NVM)) begin
               boot_err <= E_NVM_TO; halt_after <= 1'b1; msg <= M_NVM_TO; msg_idx <= 5'd0; st <= B_SAY;
             end
           end else begin
@@ -312,7 +313,7 @@ module boot_ctrl #(
         end
         B_DIGEST: if (sha_ready && sha_dvalid) begin
           if (sha_digest == otp_ref) begin
-            boot_step <= ST_REPLAY; rst_ose <= 1'b0; tmr <= 16'd0;
+            boot_step <= ST_REPLAY; rst_ose <= 1'b0; tmr <= '0;
             msg <= M_HASH_OK; msg_idx <= 5'd0; ret_st <= B_GAP; st <= B_SAY;
           end else begin
             boot_err <= E_HASH; halt_after <= 1'b1; msg <= M_HASH_BAD; msg_idx <= 5'd0; st <= B_SAY;
@@ -321,13 +322,13 @@ module boot_ctrl #(
 
         // ---- object log replay ----
         B_REPLAY: begin
-          if (ose_replay_done || ose_replay_err || tmr == 16'(TO_REPLAY)) ose_replay_req <= 1'b0;
+          if (ose_replay_done || ose_replay_err || tmr == TMR_W'(TO_REPLAY)) ose_replay_req <= 1'b0;
           if (ose_replay_err) begin
             boot_err <= E_REPLAY; halt_after <= 1'b1; msg <= M_REPLAY_BAD; msg_idx <= 5'd0; st <= B_SAY;
           end else if (ose_replay_done) begin
-            boot_step <= ST_CPU; rst_cpu <= 1'b0; tmr <= 16'd0;
+            boot_step <= ST_CPU; rst_cpu <= 1'b0; tmr <= '0;
             msg <= M_REPLAY_OK; msg_idx <= 5'd0; ret_st <= B_GAP; st <= B_SAY;
-          end else if (tmr == 16'(TO_REPLAY)) begin
+          end else if (tmr == TMR_W'(TO_REPLAY)) begin
             boot_err <= E_REPLAY_TO; halt_after <= 1'b1; msg <= M_REPLAY_BAD; msg_idx <= 5'd0; st <= B_SAY;
           end
         end
@@ -336,7 +337,7 @@ module boot_ctrl #(
         B_SAY: begin
           if (msg_ch == 8'h00 || msg_idx == 5'd16) begin
             msg_idx <= 5'd0;
-            tmr     <= 16'd0;
+            tmr     <= '0;
             if (halt_after && msg != M_HALT) begin
               msg <= M_HALT;
             end else if (halt_after) begin
