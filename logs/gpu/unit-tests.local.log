@@ -1,0 +1,55 @@
+# go test ./pkg/devcard -v
+=== RUN   TestHotPlugFaultUnplug
+    firmware_test.go:30: +   0 fault-injection op 6 (0 cycles)
+    firmware_test.go:30: +   1 PRSNT# asserted
+    firmware_test.go:30: +  11 presence debounced
+    firmware_test.go:30: +  12 LTSSM Polling
+    firmware_test.go:30: +  21 LTSSM Configuration
+    firmware_test.go:30: +  30 LTSSM L0
+    firmware_test.go:30: +  30 link up
+    firmware_test.go:30: +  33 first configuration request (of 18 in discovery)
+    firmware_test.go:30: + 118 last discovery configuration request
+    firmware_test.go:30: + 121 descriptor offered (desc_valid)
+    firmware_test.go:30: + 122 CPU interrupt (evt_fabric irq_cpu)
+    firmware_test.go:30: + 124 descriptor first beat taken
+    firmware_test.go:30: + 186 firmware enumeration done (BARs, windows, MSI-X, BAR0 reads)
+    firmware_test.go:33: card {Desc:{Type:1 Slot:0 NCaps:3 Class:7 NGroups:2 Vendor:4318 Device:9008 ClassCode:197120 Revision:161 BARSize:[16777216 268435456] CapIDs:[16 17 9] FWVersion:258 Groups:[resource.k8s.io v1beta1..v1 metrics.k8s.io v1beta1..v1beta1] Raw:[272048128 590352606 50462881 16777216 268435456 594192 0 16908807 1144091680 0]} Slot:0 Product:NVIDIA H100 SXM5 80GB UUID:GPU-b4aa7dae-b139-2677-fed0-67c43c693d7c BARBase:[3758096384 2147483648] ArchID:402653345 MemoryMiB:81920 MIGSlices:7 MIGProfile:0 LinkSpeed:5 LinkWidth:16 EnumCycles:52 AttachCycle:248}
+    firmware_test.go:47: MIG 1g.10gb: 7 instances in 30 cycles
+    firmware_test.go:52: health {Cycle:630 TempC:89 SBE:0 DBE:0 Xid:0 Status:1 Lost:false} conds [{Key:gpu.siliconetes.io/thermal-slowdown Value:89 Effect:NoSchedule}]
+    firmware_test.go:76: ECC: {Cycle:5818 TempC:35 SBE:3 DBE:1 Xid:48 Status:24 Lost:false} [{Key:gpu.siliconetes.io/ecc-uncorrectable Value:1 Effect:NoExecute}]
+    firmware_test.go:82: skip health fault interrupt
+    firmware_test.go:82: skip health telemetry poll
+    firmware_test.go:82: skip health fault interrupt
+    firmware_test.go:84: +   0 fault-injection op 5 (0 cycles)
+    firmware_test.go:84: +   1 PRSNT# released
+    firmware_test.go:84: +   3 LTSSM Recovery
+    firmware_test.go:84: +  11 presence lost (debounced)
+    firmware_test.go:84: +  12 LTSSM Detect
+    firmware_test.go:84: +  12 link down
+    firmware_test.go:84: +  13 descriptor offered (desc_valid)
+    firmware_test.go:84: +  14 CPU interrupt (evt_fabric irq_cpu)
+    firmware_test.go:84: +  16 descriptor first beat taken
+    firmware_test.go:90: off bus: [{Key:gpu.siliconetes.io/fallen-off-bus Value:79 Effect:NoExecute}]
+    firmware_test.go:93: +   0 fault-injection op 4 (0 cycles)
+    firmware_test.go:93: +   2 CPU interrupt (evt_fabric irq_cpu)
+    firmware_test.go:93: +   3 LTSSM Recovery
+    firmware_test.go:93: +  67 LTSSM Detect
+    firmware_test.go:93: +  67 link down
+    firmware_test.go:93: +  68 LTSSM Polling
+    firmware_test.go:93: +  68 descriptor offered (desc_valid)
+    firmware_test.go:93: +  87 descriptor first beat taken
+--- PASS: TestHotPlugFaultUnplug (0.01s)
+PASS
+ok  	github.com/tym83/siliconetes/pkg/devcard	0.022s
+# (cd cmd/siliconetes-devd && go vet . && go test -v)
+=== RUN   TestPublishLifecycle
+2027-01-02T01:56:56.460715Z test slice-published reason=card-added generation=1 devices=13 taints=
+2027-01-02T01:56:56.461378Z test slice-published reason=health generation=2 devices=13 taints=gpu.siliconetes.io/ecc-uncorrectable=1:NoExecute
+2027-01-02T01:56:56.462639Z test slice-published reason=card-removed generation=3 devices=0 taints=
+2027-01-02T01:56:56.464232Z test slice-published reason=health generation=4 devices=13 taints=gpu.siliconetes.io/ecc-uncorrectable=1:NoExecute
+2027-01-02T01:56:56.464293Z test taint-rule-applied name=worker-gpu-siliconetes-io-ecc-uncorrectable key=gpu.siliconetes.io/ecc-uncorrectable effect=NoExecute
+2027-01-02T01:56:56.464815Z test slice-published reason=health generation=5 devices=13 taints=
+2027-01-02T01:56:56.464839Z test taint-rule-deleted name=worker-gpu-siliconetes-io-ecc-uncorrectable
+--- PASS: TestPublishLifecycle (0.01s)
+PASS
+ok  	github.com/tym83/siliconetes/cmd/siliconetes-devd	0.040s

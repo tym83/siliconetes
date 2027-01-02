@@ -1,0 +1,73 @@
+# stand guest: ~/siliconetes-devd selftest (static binary built by hack/gpu-demo/build.sh, 2027-01-02T00:07:25Z)
+== plug: insertion of the H100 into empty slot 0
+  +0     cycle 112    fault-injection op 6 (0 cycles)
+  +1     cycle 113    PRSNT# asserted
+  +11    cycle 123    presence debounced
+  +12    cycle 124    LTSSM Polling
+  +21    cycle 133    LTSSM Configuration
+  +30    cycle 142    LTSSM L0
+  +30    cycle 142    link up
+  +33    cycle 145    first configuration request (of 18 in discovery)
+  +118   cycle 230    last discovery configuration request
+  +121   cycle 233    descriptor offered (desc_valid)
+  +122   cycle 234    CPU interrupt (evt_fabric irq_cpu)
+  +124   cycle 236    descriptor first beat taken
+  +186   cycle 298    firmware enumeration done (BARs, windows, MSI-X, BAR0 reads)
+  descriptor beats: [ 10372000  233010de  30200a1  1000000  10000000  0091110  0000000  1020207  44317420  0000000]
+  vendor 0x10de device 0x2330 class 0x030200 rev 0xa1, BAR0 16 MiB, BAR1 256 MiB, capabilities [ 10  11  9]
+  card contract: function class device, firmware 1.2, API groups [resource.k8s.io v1beta1..v1 metrics.k8s.io v1beta1..v1beta1]
+  firmware: BAR0 at 0xe0000000, BAR1 at 0x80000000, link speed code 5 width x16, ARCH_ID 0x180000a1, 81920 MiB, 7 MIG slices, 52 cycles
+  telemetry: {Cycle:300 TempC:35 SBE:0 DBE:0 Xid:0 Status:0 Lost:false}
+  DRA devices (13), counter set gpu0-counters:
+    gpu0                     type=gpu consumes slices=7 memory=80Gi
+    gpu0-mig-1g-10gb-0       type=mig consumes slices=1 memory=10Gi
+    gpu0-mig-1g-10gb-1       type=mig consumes slices=1 memory=10Gi
+    gpu0-mig-1g-10gb-2       type=mig consumes slices=1 memory=10Gi
+    gpu0-mig-1g-10gb-3       type=mig consumes slices=1 memory=10Gi
+    gpu0-mig-1g-10gb-4       type=mig consumes slices=1 memory=10Gi
+    gpu0-mig-1g-10gb-5       type=mig consumes slices=1 memory=10Gi
+    gpu0-mig-1g-10gb-6       type=mig consumes slices=1 memory=10Gi
+    gpu0-mig-2g-20gb-0       type=mig consumes slices=2 memory=20Gi
+    gpu0-mig-2g-20gb-1       type=mig consumes slices=2 memory=20Gi
+    gpu0-mig-2g-20gb-2       type=mig consumes slices=2 memory=20Gi
+    gpu0-mig-3g-40gb-0       type=mig consumes slices=3 memory=40Gi
+    gpu0-mig-3g-40gb-1       type=mig consumes slices=3 memory=40Gi
+== MIG repartition through BAR0 (as PrepareResourceClaims does for a MIG device)
+  profile 1: 7 instances, 30 cycles, err=<nil>
+  profile 2: 3 instances, 30 cycles, err=<nil>
+  profile 3: 2 instances, 30 cycles, err=<nil>
+  profile 0: 1 instances, 30 cycles, err=<nil>
+== fault: thermal ramp to 93 C
+  fault interrupt at +212 cycles: temp=89 sbe=0 dbe=0 xid=0 status=0x01
+  conditions after settling: [{Key:gpu.siliconetes.io/thermal-shutdown Value:93 Effect:NoExecute}]
+  after repair: []
+== fault: ECC: 8 corrected errors then an uncorrectable one
+  fault interrupt at +13 cycles: temp=35 sbe=8 dbe=1 xid=48 status=0x18
+  conditions after settling: [{Key:gpu.siliconetes.io/ecc-uncorrectable Value:1 Effect:NoExecute}]
+  after repair: []
+== fault: Xid 31 (memory page fault)
+  fault interrupt at +4 cycles: temp=35 sbe=0 dbe=0 xid=31 status=0x10
+  conditions after settling: [{Key:gpu.siliconetes.io/xid Value:31 Effect:NoExecute}]
+  after repair: []
+== unplug: surprise removal (PRSNT# released)
+  +0     cycle 5536   fault-injection op 5 (0 cycles)
+  +1     cycle 5537   PRSNT# released
+  +3     cycle 5539   LTSSM Recovery
+  +11    cycle 5547   presence lost (debounced)
+  +12    cycle 5548   LTSSM Detect
+  +12    cycle 5548   link down
+  +13    cycle 5549   descriptor offered (desc_valid)
+  +14    cycle 5550   CPU interrupt (evt_fabric irq_cpu)
+  +16    cycle 5552   descriptor first beat taken
+== plug again, then the card falls off the bus (electrical idle, presence kept)
+  re-added at +186 cycles
+  fault interrupt at +4 cycles: conditions [{Key:gpu.siliconetes.io/fallen-off-bus Value:79 Effect:NoExecute}]
+  +0     cycle 5840   fault-injection op 4 (0 cycles)
+  +2     cycle 5842   CPU interrupt (evt_fabric irq_cpu)
+  +3     cycle 5843   LTSSM Recovery
+  +67    cycle 5907   LTSSM Detect
+  +67    cycle 5907   link down
+  +68    cycle 5908   LTSSM Polling
+  +68    cycle 5908   descriptor offered (desc_valid)
+  +87    cycle 5927   descriptor first beat taken
+PASS

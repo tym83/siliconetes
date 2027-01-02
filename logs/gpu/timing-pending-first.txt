@@ -1,0 +1,31 @@
+GPU hot-plug timing trace (siliconetes-devd timing logs/gpu/devd-pending-first.log logs/gpu/trace-pending-first.log; hack/gpu-demo/pending-first.sh)
+Wall times are UTC receive times on the stand guest; cycle counts come from the Verilated RTL.
+
+1. Hot-plug in RTL (xbus + gpu_card + evt_fabric), cycles from the insertion pulse
+  +0      fault-injection op 6 (0 cycles)
+  +1      PRSNT# asserted
+  +11     presence debounced
+  +12     LTSSM Polling
+  +21     LTSSM Configuration
+  +30     LTSSM L0
+  +30     link up
+  +33     first configuration request (of 18 in discovery)
+  +118    last discovery configuration request
+  +121    descriptor offered (desc_valid)
+  +122    CPU interrupt (evt_fabric irq_cpu)
+  +124    descriptor first beat taken
+  +186    firmware enumeration done (BARs, windows, MSI-X, BAR0 reads)
+  card: NVIDIA H100 SXM5 80GB GPU-93c11681-4acd-256b-6792-a4be99792f50, 81920 MiB, 7 MIG slices, enumeration by firmware 52 cycles
+
+2. Plug to ResourceSlice (wall time)
+  ctl plug (fault-injection pulse)                           01:55:41.993987  +0.0 ms
+  firmware: ADDED descriptor handled, card enumerated        01:55:41.996846  +2.9 ms
+  both ResourceSlices written (devices, counters)            01:55:42.012294  +18.3 ms
+  ResourceSlice with devices seen by a watch                 01:55:42.008344  +14.4 ms
+
+3a. Pod created before the plug (Pending, no device): from the ResourceSlice to the pod
+  ResourceSlice with devices seen by a watch                 01:55:42.008344  +0.0 ms
+  ResourceClaim allocated by the scheduler                   01:55:42.024948  +16.6 ms
+  pod bound to a node (spec.nodeName set)                    01:55:42.029843  +21.5 ms
+  kubelet plugin: claim prepared (CDI spec written)          01:55:42.362307  +354.0 ms
+  pod Running                                                01:55:42.739228  +730.9 ms
