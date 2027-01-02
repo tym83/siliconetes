@@ -20,9 +20,10 @@
 //                                        [33:18] peer identity (0 any) [41:34] proto (0 any)
 //                                        [57:42] port low [73:58] port high
 //   5 AFFINITY flush (clears the ClientIP affinity table)
-// Counter read port (one-cycle latency), cnt_addr:
-//   0x00 + r rule r hits, 0x40 + s service s packets, 0x80 forwarded,
-//   0x81 dropped by policy, 0x82 dropped without backend, 0x83 flow-log records lost
+// Counter read port (one-cycle latency), cnt_addr = {class[1:0], index[CAW-3:0]}; with the
+// default CAW = 8: 0x00 + r rule r hits, 0x40 + s service s packets, 0x80 forwarded,
+//   0x81 dropped by policy, 0x82 dropped without backend, 0x83 flow-log records lost.
+// PAW and CAW default to the sky130 sizes; the emulator widens them with bigger tables.
 module netcard #(
     parameter int S  = 4,     // services
     parameter int E  = 4,     // endpoints per service
@@ -31,6 +32,8 @@ module netcard #(
     parameter int I  = 16,    // identity entries
     parameter int R  = 16,    // policy rules
     parameter int FL = 8,     // flow-log FIFO depth (power of two)
+    parameter int PAW = 10,   // programming address width: >= log2(S*M), log2(S*E), log2(I), log2(R)
+    parameter int CAW = 8,    // counter address width: 2 class bits + index (>= log2(R), log2(S))
     localparam int SW = (S > 1) ? $clog2(S) : 1,
     localparam int EW = (E > 1) ? $clog2(E) : 1,
     localparam int RW = (R > 1) ? $clog2(R) : 1,
@@ -41,7 +44,7 @@ module netcard #(
     // Programming port.
     input  logic          prog_valid,
     input  logic [2:0]    prog_tbl,
-    input  logic [9:0]    prog_addr,
+    input  logic [PAW-1:0] prog_addr,
     input  logic [79:0]   prog_data,
     // Parsed header in.
     input  logic          hdr_valid,
@@ -67,7 +70,7 @@ module netcard #(
     input  logic          fl_ready,
     output logic [153:0]  fl_data,
     // Counters.
-    input  logic [7:0]    cnt_addr,
+    input  logic [CAW-1:0] cnt_addr,
     output logic [31:0]   cnt_data
 );
   // ---- cycle 0: input register ----
@@ -90,7 +93,7 @@ module netcard #(
   logic [EW-1:0] lb_ep;
   logic [31:0]   lb_dst;
   logic [15:0]   lb_dport;
-  netcard_lb #(.S(S), .E(E), .M(M), .A(A)) u_lb (
+  netcard_lb #(.S(S), .E(E), .M(M), .A(A), .PAW(PAW)) u_lb (
     .clk(clk), .rst(rst), .prog_valid(prog_valid), .prog_tbl(prog_tbl), .prog_addr(prog_addr),
     .prog_data(prog_data), .in_valid(r0_vld), .in_src(r0_src), .in_dst(r0_dst), .in_proto(r0_proto),
     .in_sport(r0_sport), .in_dport(r0_dport), .in_now(r0_now), .out_valid(lb_vld),
@@ -114,7 +117,7 @@ module netcard #(
   logic          pl_vld, pl_allow, pl_ing_hit, pl_egr_hit;
   logic [15:0]   pl_sid, pl_did;
   logic [RW-1:0] pl_ing, pl_egr;
-  netcard_policy #(.I(I), .R(R)) u_pol (
+  netcard_policy #(.I(I), .R(R), .PAW(PAW)) u_pol (
     .clk(clk), .rst(rst), .prog_valid(prog_valid), .prog_tbl(prog_tbl), .prog_addr(prog_addr),
     .prog_data(prog_data), .in_valid(lb_vld), .in_src(tup[1][103:72]), .in_dst(lb_dst),
     .in_proto(tup[1][39:32]), .in_dport(lb_dport), .out_valid(pl_vld), .out_src_id(pl_sid),
@@ -145,6 +148,12 @@ module netcard #(
   logic [31:0] c_rule [R];
   logic [31:0] c_svc  [S];
   logic [31:0] c_fwd, c_dpol, c_dnobe, c_fllost;
+
+  localparam int CIW = CAW - 1;   // index plus one spare bit, so the compare with R or S cannot overflow
+  logic [1:0]     c_cls;
+  logic [CIW-1:0] c_idx;
+  assign c_cls = cnt_addr[CAW-1:CAW-2];
+  assign c_idx = {1'b0, cnt_addr[CAW-3:0]};
 
   logic [153:0] fifo [FL];
   logic [FW:0]  wp, rp;
@@ -183,16 +192,17 @@ module netcard #(
         wp <= wp + 1'b1;
       end
       if (pop) rp <= rp + 1'b1;
-      // Counter read port.
-      if (cnt_addr[7:6] == 2'b00)      cnt_data <= ({1'b0, cnt_addr[5:0]} < 7'(R)) ? c_rule[cnt_addr[RW-1:0]] : 32'd0;
-      else if (cnt_addr[7:6] == 2'b01) cnt_data <= ({1'b0, cnt_addr[5:0]} < 7'(S)) ? c_svc[cnt_addr[SW-1:0]] : 32'd0;
-      else case (cnt_addr)
-        8'h80:   cnt_data <= c_fwd;
-        8'h81:   cnt_data <= c_dpol;
-        8'h82:   cnt_data <= c_dnobe;
-        8'h83:   cnt_data <= c_fllost;
+      // Counter read port: class cnt_addr[CAW-1:CAW-2], index below it.
+      if (c_cls == 2'b00)      cnt_data <= (c_idx < CIW'(R)) ? c_rule[c_idx[RW-1:0]] : 32'd0;
+      else if (c_cls == 2'b01) cnt_data <= (c_idx < CIW'(S)) ? c_svc[c_idx[SW-1:0]] : 32'd0;
+      else if (c_cls == 2'b10) case (c_idx)
+        CIW'(0): cnt_data <= c_fwd;
+        CIW'(1): cnt_data <= c_dpol;
+        CIW'(2): cnt_data <= c_dnobe;
+        CIW'(3): cnt_data <= c_fllost;
         default: cnt_data <= 32'd0;
       endcase
+      else cnt_data <= 32'd0;
     end
   end
 

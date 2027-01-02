@@ -1,0 +1,108 @@
+
+5. Printing statistics.
+
+=== $paramod$8c8ea95d65b2271ca03c31f2713f2930ebdbd488\netcard_lb ===
+
+   Number of wires:               5450
+   Number of wire bits:           7845
+   Number of public wires:         443
+   Number of public wire bits:    2831
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               7622
+     $_ANDNOT_                     456
+     $_AND_                          8
+     $_DFFE_PP_                    586
+     $_DFF_P_                       16
+     $_MUX_                       2156
+     $_NAND_                        18
+     $_NOR_                         31
+     $_NOT_                         83
+     $_ORNOT_                       70
+     $_OR_                         615
+     $_SDFFCE_PN0P_               1838
+     $_SDFF_PP0_                   166
+     $_XNOR_                       114
+     $_XOR_                       1465
+
+=== $paramod$cdd7fef31f12cc1ce79d258759708387c679357d\netcard_policy ===
+
+   Number of wires:               8431
+   Number of wire bits:          10537
+   Number of public wires:         224
+   Number of public wire bits:    2330
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              10352
+     $_ANDNOT_                    1646
+     $_AND_                         82
+     $_MUX_                        642
+     $_NAND_                        99
+     $_NOR_                        101
+     $_NOT_                          3
+     $_ORNOT_                      429
+     $_OR_                        2559
+     $_SDFFCE_PN0P_               2000
+     $_SDFF_PP0_                   103
+     $_XNOR_                       200
+     $_XOR_                       2488
+
+=== netcard ===
+
+   Number of wires:               4044
+   Number of wire bits:           8519
+   Number of public wires:         103
+   Number of public wire bits:    3324
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               7483
+     $_ANDNOT_                    1139
+     $_AND_                        333
+     $_DFFE_PP_                   1264
+     $_MUX_                       1368
+     $_NAND_                       312
+     $_NOR_                          7
+     $_NOT_                         34
+     $_ORNOT_                      164
+     $_OR_                         677
+     $_SDFFCE_PN0P_                 96
+     $_SDFFE_PP0P_                 648
+     $_SDFF_PP0_                   771
+     $_XNOR_                        87
+     $_XOR_                        581
+     $paramod$8c8ea95d65b2271ca03c31f2713f2930ebdbd488\netcard_lb      1
+     $paramod$cdd7fef31f12cc1ce79d258759708387c679357d\netcard_policy      1
+
+=== design hierarchy ===
+
+   netcard                           1
+     $paramod$8c8ea95d65b2271ca03c31f2713f2930ebdbd488\netcard_lb      1
+     $paramod$cdd7fef31f12cc1ce79d258759708387c679357d\netcard_policy      1
+
+   Number of wires:              17925
+   Number of wire bits:          26901
+   Number of public wires:         770
+   Number of public wire bits:    8485
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              25455
+     $_ANDNOT_                    3241
+     $_AND_                        423
+     $_DFFE_PP_                   1850
+     $_DFF_P_                       16
+     $_MUX_                       4166
+     $_NAND_                       429
+     $_NOR_                        139
+     $_NOT_                        120
+     $_ORNOT_                      663
+     $_OR_                        3851
+     $_SDFFCE_PN0P_               3934
+     $_SDFFE_PP0P_                 648
+     $_SDFF_PP0_                  1040
+     $_XNOR_                       401
+     $_XOR_                       4534
+

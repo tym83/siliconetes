@@ -1,0 +1,210 @@
+{
+ "PodCIDR": "10.244.0.0/16",
+ "Nodes": [
+  {
+   "Name": "local",
+   "IP": "172.31.255.1"
+  }
+ ],
+ "Namespaces": [
+  {
+   "Name": "demo",
+   "Labels": {
+    "kubernetes.io/metadata.name": "demo"
+   }
+  },
+  {
+   "Name": "other",
+   "Labels": {
+    "kubernetes.io/metadata.name": "other"
+   }
+  }
+ ],
+ "Pods": [
+  {
+   "Namespace": "demo",
+   "Name": "server",
+   "IP": "10.244.1.5",
+   "Node": "local",
+   "Labels": {
+    "app": "server"
+   },
+   "Ports": [
+    {
+     "Name": "http",
+     "Port": 8080,
+     "Protocol": "TCP"
+    }
+   ]
+  },
+  {
+   "Namespace": "demo",
+   "Name": "server2",
+   "IP": "10.244.1.8",
+   "Node": "local",
+   "Labels": {
+    "app": "server"
+   },
+   "Ports": [
+    {
+     "Name": "http",
+     "Port": 8080,
+     "Protocol": "TCP"
+    }
+   ]
+  },
+  {
+   "Namespace": "demo",
+   "Name": "client",
+   "IP": "10.244.1.6",
+   "Node": "local",
+   "Labels": {
+    "app": "client"
+   }
+  },
+  {
+   "Namespace": "other",
+   "Name": "intruder",
+   "IP": "10.244.2.7",
+   "Node": "local",
+   "Labels": {
+    "app": "client"
+   }
+  }
+ ],
+ "Services": [
+  {
+   "Namespace": "demo",
+   "Name": "server",
+   "ClusterIP": "10.96.5.5",
+   "Ports": [
+    {
+     "Name": "http",
+     "Port": 80,
+     "Protocol": "TCP"
+    }
+   ]
+  },
+  {
+   "Namespace": "demo",
+   "Name": "solo",
+   "ClusterIP": "10.96.5.9",
+   "Ports": [
+    {
+     "Name": "http",
+     "Port": 80,
+     "Protocol": "TCP"
+    }
+   ]
+  }
+ ],
+ "Slices": [
+  {
+   "Namespace": "demo",
+   "Service": "server",
+   "Ports": [
+    {
+     "Name": "http",
+     "Port": 8080,
+     "Protocol": "TCP"
+    }
+   ],
+   "Endpoints": [
+    {
+     "IP": "10.244.1.5",
+     "Node": "local",
+     "Ready": true
+    },
+    {
+     "IP": "10.244.1.8",
+     "Node": "local",
+     "Ready": true
+    }
+   ]
+  },
+  {
+   "Namespace": "demo",
+   "Service": "solo",
+   "Ports": [
+    {
+     "Name": "http",
+     "Port": 8080,
+     "Protocol": "TCP"
+    }
+   ],
+   "Endpoints": [
+    {
+     "IP": "10.244.1.5",
+     "Node": "local",
+     "Ready": true
+    }
+   ]
+  }
+ ],
+ "Policies": [
+  {
+   "Namespace": "demo",
+   "Name": "default-deny",
+   "PodSelector": {},
+   "Ingress": true
+  },
+  {
+   "Namespace": "demo",
+   "Name": "allow-client",
+   "PodSelector": {
+    "MatchLabels": {
+     "app": "server"
+    }
+   },
+   "Ingress": true,
+   "IngressRules": [
+    {
+     "Peers": [
+      {
+       "PodSelector": {
+        "MatchLabels": {
+         "app": "client"
+        }
+       }
+      }
+     ],
+     "Ports": [
+      {
+       "Protocol": "TCP",
+       "Port": "http"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Namespace": "demo",
+   "Name": "allow-servers",
+   "PodSelector": {
+    "MatchLabels": {
+     "app": "server"
+    }
+   },
+   "Ingress": true,
+   "IngressRules": [
+    {
+     "Peers": [
+      {
+       "PodSelector": {
+        "MatchLabels": {
+         "app": "server"
+        }
+       }
+      }
+     ],
+     "Ports": [
+      {
+       "Protocol": "TCP",
+       "Port": "8080"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

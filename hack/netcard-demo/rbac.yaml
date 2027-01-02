@@ -1,0 +1,34 @@
+# Read access the card firmware needs: the objects it compiles into card tables.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: siliconetes-netcard
+  namespace: kube-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: siliconetes-netcard
+rules:
+- apiGroups: [""]
+  resources: [pods, namespaces, nodes, services]
+  verbs: [get, list, watch]
+- apiGroups: [discovery.k8s.io]
+  resources: [endpointslices]
+  verbs: [get, list, watch]
+- apiGroups: [networking.k8s.io]
+  resources: [networkpolicies]
+  verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: siliconetes-netcard
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: siliconetes-netcard
+subjects:
+- kind: ServiceAccount
+  name: siliconetes-netcard
+  namespace: kube-system

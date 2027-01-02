@@ -11,3 +11,4 @@ bin/
 emu/gitops/sha1/
 emu/gitops/yaml/
 emu/gitops/recon/
+__pycache__/

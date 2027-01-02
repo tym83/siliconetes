@@ -1,0 +1,33 @@
+# 2027-01-02T00:44:32Z go test -count=1 -v -bench Judge -benchtime 5000x ./pkg/netcard (Verilated rtl/netcard with the emu/netcard/Makefile parameters)
+=== RUN   TestMaglevMatchesPythonReference
+    maglev_test.go:28: Maglev build (64 slots, 3 backends) and removal of one backend: identical to sim/netcard/netcard_ref.py
+--- PASS: TestMaglevMatchesPythonReference (0.02s)
+=== RUN   TestLoadBalancer
+    netcard_test.go:17: params {S:128 E:8 M:64 A:64 I:512 R:1024 FL:64 PAW:13 CAW:12}
+    netcard_test.go:25: initial programming: 8196 entries written
+    netcard_test.go:48: 1000 headers back to back: 1005 clocks from first header in to last result out, latency 6 clocks each
+    netcard_test.go:52: distribution over backends: map[0:348 1:312 2:340]
+    netcard_test.go:70: after removing 10.244.1.13 (22 entries rewritten): 340 of 340 of its flows moved, 0 other flows moved
+    netcard_test.go:75: counters: forwarded 3000, policy drops 0, no-backend drops 0, flow records lost 0; service 0 packets 3000
+    netcard_test.go:83: flow log: 3000 records, first 10.244.2.0:30000 -> 10.96.0.10:80 backend 10.244.1.12:8080 verdict 0
+--- PASS: TestLoadBalancer (0.08s)
+=== RUN   TestPolicyAgainstReference
+    netcard_test.go:281: 300 random clusters, one card programmed incrementally (38531 table writes): 119805 of 119805 verdicts match the reference (85833 forward, 33972 drop); up to 386 rules and 22 identity entries per cluster
+    netcard_test.go:283: 195 further verdicts involve 10.244.9.9, an address inside the pod CIDR that no pod holds: the card gives it the WORLD identity, so an ipBlock that reaches outside the cluster allows it, while the reference applies the except clause
+--- PASS: TestPolicyAgainstReference (1.21s)
+=== RUN   TestServicePolicy
+    netcard_test.go:318: header 0: verdict 0 dst 10.244.1.5:8080 svc_hit true ids 5734->46370
+    netcard_test.go:318: header 1: verdict 1 dst 10.244.1.5:8080 svc_hit true ids 52392->46370
+    netcard_test.go:318: header 2: verdict 0 dst 10.244.1.5:8080 svc_hit false ids 5734->46370
+    netcard_test.go:318: header 3: verdict 1 dst 10.244.1.5:9090 svc_hit false ids 5734->46370
+    netcard_test.go:318: header 4: verdict 2 dst 0.0.0.0:0 svc_hit true ids 5734->2
+    netcard_test.go:324: counters: forwarded 2, policy drops 2, no-backend drops 1; rule 0 hits 2
+--- PASS: TestServicePolicy (0.04s)
+goos: linux
+goarch: amd64
+pkg: github.com/tym83/siliconetes/pkg/netcard
+cpu: AMD EPYC 9454P 48-Core Processor               
+BenchmarkJudge
+BenchmarkJudge-8   	    5000	     40257 ns/op	         7.000 clocks/op
+PASS
+ok  	github.com/tym83/siliconetes/pkg/netcard	1.573s

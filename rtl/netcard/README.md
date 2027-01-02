@@ -86,7 +86,7 @@ full, records are counted as lost, like a full perf ring in Cilium.
 |---|---|---|---|
 | `prog_valid` | in | 1 | table write, always accepted |
 | `prog_tbl` | in | 3 | 0 SVC, 1 EP, 2 MAGLEV, 3 IDENT, 4 RULE, 5 AFFINITY flush |
-| `prog_addr` | in | 10 | SVC: service; EP: `svc*E + ep`; MAGLEV: `svc*M + slot`; IDENT, RULE: entry |
+| `prog_addr` | in | `PAW` (10) | SVC: service; EP: `svc*E + ep`; MAGLEV: `svc*M + slot`; IDENT, RULE: entry |
 | `prog_data` | in | 80 | entry, layouts in the header comment of `netcard.sv` |
 | `hdr_valid`, `hdr_src`, `hdr_dst`, `hdr_proto`, `hdr_sport`, `hdr_dport` | in | 1, 32, 32, 8, 16, 16 | parsed header |
 | `now` | in | 16 | seconds |
@@ -95,10 +95,12 @@ full, records are counted as lost, like a full perf ring in Cilium.
 | `out_svc_hit`, `out_svc`, `out_ep`, `out_aff_hit` | out | 1, log2 S, log2 E, 1 | service, endpoint, affinity used |
 | `out_src_id`, `out_dst_id` | out | 16, 16 | security identities |
 | `fl_valid` / `fl_ready`, `fl_data` | out / in, out | 1, 154 | flow-log stream |
-| `cnt_addr`, `cnt_data` | in, out | 8, 32 | counters: `0x00+r` rule, `0x40+s` service, `0x80` forwarded, `0x81` policy drops, `0x82` no-backend drops, `0x83` lost records; one-cycle latency |
+| `cnt_addr`, `cnt_data` | in, out | `CAW` (8), 32 | counters, `cnt_addr = {class, index}`: class 0 rule, 1 service, 2 globals (forwarded, policy drops, no-backend drops, lost records); with `CAW = 8` that is `0x00+r`, `0x40+s`, `0x80`..`0x83`; one-cycle latency |
 
 Parameters: `S` services (4), `E` endpoints per service (4), `M` Maglev slots (64),
-`A` affinity entries (16), `I` identities (16), `R` rules (16), `FL` flow-log depth (8).
+`A` affinity entries (16), `I` identities (16), `R` rules (16), `FL` flow-log depth (8),
+`PAW` programming address width (10), `CAW` counter address width (8). The emulator's card
+(`emu/netcard/Makefile`) uses S=128, E=8, M=64, A=64, I=512, R=1024, FL=64, PAW=13, CAW=12.
 
 ## Measured
 

@@ -1,0 +1,75 @@
+# 2027-01-02T00:44:41Z hack/netcard-demo/localtest.sh (privileged container with the kind node image tools, 4 pod netns, card firmware offline mode)
+== without the card (no nftables hooks): everything connects
+PASS  intruder  -> http://10.244.1.5:8080/ expected ok   got ok   server (client 10.244.2.7:59528)
+== card on (offline state: default-deny in demo, allow app=client -> app=server on port http)
+PASS  client    -> http://10.244.1.5:8080/ expected ok   got ok   server (client 10.244.1.6:38892)
+PASS  client    -> http://10.96.5.5/      expected ok   got ok   server2 (client 10.244.1.6:39148)
+PASS  client    -> http://10.96.5.5/      expected ok   got ok   server (client 10.244.1.6:58472)
+PASS  intruder  -> http://10.244.1.5:8080/ expected fail got fail 
+PASS  intruder  -> http://10.96.5.5/      expected fail got fail 
+PASS  server    -> http://10.244.1.6:8080/ expected fail got fail 
+PASS  server    -> http://10.96.5.5/      expected ok   got ok   server (client 172.17.0.3:43324)
+== hairpin: server reaches itself through Service demo/solo (only backend: server)
+PASS  server    -> http://10.96.5.9/      expected ok   got ok   server (client 172.17.0.3:52918)
+== conntrack: the DNAT of the Service connections was done by the card's choice
+tcp      6 112 TIME_WAIT src=10.244.1.6 dst=10.96.5.5 sport=58472 dport=80 src=10.244.1.5 dst=10.244.1.6 sport=8080 dport=58472 [ASSURED] mark=0 use=1
+tcp      6 112 TIME_WAIT src=10.244.1.6 dst=10.96.5.5 sport=39148 dport=80 src=10.244.1.8 dst=10.244.1.6 sport=8080 dport=39148 [ASSURED] mark=0 use=1
+tcp      6 119 TIME_WAIT src=10.244.1.5 dst=10.96.5.5 sport=43324 dport=80 src=10.244.1.5 dst=172.17.0.3 sport=8080 dport=43324 [ASSURED] mark=1543504042 use=1
+card on local: 8308 clocks since power-on, 8204 table writes, tables generation 1, LB mode card
+RTL counters: forwarded 7, dropped by policy 6, dropped without backend 0, flow records lost 0
+datapath: 13 headers judged, pipeline latency 6..6 clocks, 155.6 us per card call
+rules:
+  #0   demo/allow-client            ingress 46370 k8s:ns=demo app=server <- 5734 k8s:ns=demo app=client TCP 8080-8080: 5 hits
+  #1   demo/allow-servers           ingress 46370 k8s:ns=demo app=server <- 46370 k8s:ns=demo app=server TCP 8080-8080: 2 hits
+recent flows:
+  00:44:47.475 local: demo/client:38892 (ID:5734) -> demo/server:8080 (ID:46370) TCP FORWARDED [pre, cycle 8222, 6 clocks]
+  00:44:48.436 local: demo/client:39148 (ID:5734) -> demo/server2:8080 (ID:46370) TCP via 10.96.5.5:80 (demo/server:80/6) FORWARDED [pre, cycle 8229, 6 clocks]
+  00:44:48.628 local: demo/client:39148 (ID:5734) -> demo/server2:8080 (ID:46370) TCP via 10.96.5.5:80 (demo/server:80/6) FORWARDED [pre, cycle 8236, 6 clocks]
+  00:44:49.034 local: demo/client:58472 (ID:5734) -> demo/server:8080 (ID:46370) TCP via 10.96.5.5:80 (demo/server:80/6) FORWARDED [pre, cycle 8243, 6 clocks]
+  00:44:49.056 local: other/intruder:53686 (ID:52392) -> demo/server:8080 (ID:46370) TCP DROPPED (POLICY_DENIED) [pre, cycle 8250, 6 clocks]
+  00:44:50.100 local: other/intruder:53686 (ID:52392) -> demo/server:8080 (ID:46370) TCP DROPPED (POLICY_DENIED) [pre, cycle 8257, 6 clocks]
+  00:44:51.636 local: other/intruder:56412 (ID:52392) -> demo/server:8080 (ID:46370) TCP via 10.96.5.5:80 (demo/server:80/6) DROPPED (POLICY_DENIED) [pre, cycle 8264, 6 clocks]
+  00:44:52.084 local: other/intruder:56412 (ID:52392) -> demo/server:8080 (ID:46370) TCP via 10.96.5.5:80 (demo/server:80/6) DROPPED (POLICY_DENIED) [pre, cycle 8271, 6 clocks]
+  00:44:53.105 local: demo/server:48780 (ID:46370) -> demo/client:8080 (ID:5734) TCP DROPPED (POLICY_DENIED) [pre, cycle 8278, 6 clocks]
+  00:44:54.132 local: demo/server:48780 (ID:46370) -> demo/client:8080 (ID:5734) TCP DROPPED (POLICY_DENIED) [pre, cycle 8285, 6 clocks]
+  00:44:55.732 local: demo/server:43324 (ID:46370) -> demo/server:8080 (ID:46370) TCP via 10.96.5.5:80 (demo/server:80/6) FORWARDED [pre, cycle 8292, 6 clocks]
+  00:44:56.500 local: demo/server:52918 (ID:46370) -> demo/server:8080 (ID:46370) TCP via 10.96.5.9:80 (demo/solo:80/6) FORWARDED [pre, cycle 8299, 6 clocks]
+== firmware stopped: hooks stay, new connections are dropped (fail-closed)
+PASS  client    -> http://10.244.1.5:8080/ expected fail got fail 
+== firmware restarted
+PASS  client    -> http://10.96.5.5/      expected ok   got ok   server (client 10.244.1.6:37012)
+PASS  intruder  -> http://10.96.5.5/      expected fail got fail 
+== validate mode: a kube-proxy-like DNAT rule picks the backend at random; the card's choice is logged next to it
+PASS  client    -> http://10.96.5.5/      expected ok   got ok   server (client 10.244.1.6:37022)
+PASS  client    -> http://10.96.5.5/      expected ok   got ok   server2 (client 10.244.1.6:37026)
+PASS  client    -> http://10.96.5.5/      expected ok   got ok   server (client 10.244.1.6:37032)
+PASS  client    -> http://10.96.5.5/      expected ok   got ok   server2 (client 10.244.1.6:37044)
+PASS  client    -> http://10.96.5.5/      expected ok   got ok   server (client 10.244.1.6:37058)
+PASS  client    -> http://10.96.5.5/      expected ok   got ok   server2 (client 10.244.1.6:37066)
+PASS  client    -> http://10.96.5.5/      expected ok   got ok   server (client 10.244.1.6:37078)
+PASS  client    -> http://10.96.5.5/      expected ok   got ok   server (client 10.244.1.6:37086)
+PASS  intruder  -> http://10.96.5.5/      expected fail got fail 
+card on local: 8357 clocks since power-on, 8204 table writes, tables generation 1, LB mode validate
+RTL counters: forwarded 16, dropped by policy 4, dropped without backend 0, flow records lost 0
+datapath: 20 headers judged, pipeline latency 6..6 clocks, 164.9 us per card call
+backend choice: card agreed with kube-proxy on 8 connections, differed on 2
+rules:
+  #0   demo/allow-client            ingress 46370 k8s:ns=demo app=server <- 5734 k8s:ns=demo app=client TCP 8080-8080: 16 hits
+recent flows:
+  00:45:06.848 local: other/intruder:39714 (ID:52392) -> demo/server:8080 (ID:46370) TCP via 10.96.5.5:80 (demo/server:80/6) DROPPED (POLICY_DENIED) [pre, cycle 8327, 6 clocks]
+  00:45:06.849 local: other/intruder:39714 (ID:52392) -> demo/server2:8080 (ID:46370) TCP via 10.96.5.5:80 card=10.244.1.5:8080 kube-proxy=10.244.1.8:8080 DROPPED (POLICY_DENIED) [post-dnat, cycle 8334, 6 clocks]
+  00:45:07.892 local: other/intruder:39714 (ID:52392) -> demo/server:8080 (ID:46370) TCP via 10.96.5.5:80 (demo/server:80/6) DROPPED (POLICY_DENIED) [pre, cycle 8341, 6 clocks]
+  00:45:07.892 local: other/intruder:39714 (ID:52392) -> demo/server:8080 (ID:46370) TCP via 10.96.5.5:80 card=10.244.1.5:8080 kube-proxy=10.244.1.5:8080 DROPPED (POLICY_DENIED) [post-dnat, cycle 8348, 6 clocks]
+== firmware log
+2027/01/02 00:44:44 card powered on: S=128 services, E=8 endpoints each, M=64 Maglev slots, I=512 identity entries, R=1024 rules, flow-log FIFO 64
+2027/01/02 00:44:44 tables gen 1: 2 services, 5 identity entries, 2 rules; 8204 entries written (8204 clocks of table writes) in 52.036ms
+2027/01/02 00:44:44 nftables hooks installed: new connections of 10.244.0.0/16 and 10.96.0.0/16 go through the card (queues 110, 111), LB mode card
+2027/01/02 00:44:56 card firmware stopping; nftables hooks stay in place (new pod connections are dropped until the card is back)
+2027/01/02 00:44:59 card powered on: S=128 services, E=8 endpoints each, M=64 Maglev slots, I=512 identity entries, R=1024 rules, flow-log FIFO 64
+2027/01/02 00:44:59 tables gen 1: 2 services, 5 identity entries, 2 rules; 8204 entries written (8204 clocks of table writes) in 68.226ms
+2027/01/02 00:44:59 nftables hooks installed: new connections of 10.244.0.0/16 and 10.96.0.0/16 go through the card (queues 110, 111), LB mode card
+2027/01/02 00:45:03 card firmware stopping; nftables hooks stay in place (new pod connections are dropped until the card is back)
+2027/01/02 00:45:04 card powered on: S=128 services, E=8 endpoints each, M=64 Maglev slots, I=512 identity entries, R=1024 rules, flow-log FIFO 64
+2027/01/02 00:45:04 tables gen 1: 2 services, 5 identity entries, 2 rules; 8204 entries written (8204 clocks of table writes) in 48.152ms
+2027/01/02 00:45:04 nftables hooks installed: new connections of 10.244.0.0/16 and 10.96.0.0/16 go through the card (queues 110, 111), LB mode validate
+RESULT: PASS
