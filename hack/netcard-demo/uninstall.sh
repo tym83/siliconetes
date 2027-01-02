@@ -12,6 +12,7 @@ done
 if [ -f "$WORK/kindnet-clusterrole.orig.json" ]; then
   jq 'del(.metadata.resourceVersion, .metadata.uid, .metadata.creationTimestamp, .metadata.managedFields)' \
     "$WORK/kindnet-clusterrole.orig.json" | k replace -f -
+  rm -f "$WORK/kindnet-clusterrole.orig.json"
   k -n kube-system rollout restart ds kindnet
   k -n kube-system rollout status ds kindnet --timeout=180s
 fi

@@ -1,0 +1,6 @@
+card on silicon-worker: 8306 clocks since power-on, 8215 table writes, tables generation 1, LB mode card
+RTL counters: forwarded 5, dropped by policy 3, dropped without backend 0, flow records lost 0
+datapath: 8 headers judged, pipeline latency 6..6 clocks, 93.8 us per card call
+rules:
+  #0   shop/allow-frontend          ingress 20315 k8s:ns=shop app=web <- 15721 k8s:ns=shop app=frontend TCP 8080-8080: 1 hits
+recent flows:

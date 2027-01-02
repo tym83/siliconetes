@@ -12,7 +12,8 @@ here="$(cd "$(dirname "$0")" && pwd)"
 . "$here/env.sh"
 mkdir -p "$WORK"
 echo "== disable kindnet's NetworkPolicy enforcement"
-k get clusterrole kindnet -o json > "$WORK/kindnet-clusterrole.orig.json"
+# keep the first saved copy: a second install must not save the already reduced role
+[ -f "$WORK/kindnet-clusterrole.orig.json" ] || k get clusterrole kindnet -o json > "$WORK/kindnet-clusterrole.orig.json"
 jq 'del(.metadata.resourceVersion, .metadata.uid, .metadata.creationTimestamp, .metadata.managedFields)
     | .rules |= map(select((.resources // []) | index("networkpolicies") | not))' \
   "$WORK/kindnet-clusterrole.orig.json" | k replace -f -

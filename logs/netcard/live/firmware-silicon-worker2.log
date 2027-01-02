@@ -1,0 +1,12 @@
+2027/01/02 02:18:58 card powered on: S=128 services, E=8 endpoints each, M=64 Maglev slots, I=512 identity entries, R=1024 rules, flow-log FIFO 64
+2027/01/02 02:18:58 informer caches synced
+2027/01/02 02:18:58 tables gen 1: 5 services, 9 identity entries, 0 rules; 8214 entries written (8214 clocks of table writes) in 33.087ms
+2027/01/02 02:18:58 nftables hooks installed: new connections of 10.244.0.0/16 and 10.96.0.0/16 go through the card (queues 110, 111), LB mode card
+2027/01/02 02:19:03 tables gen 2: 5 services, 9 identity entries, 0 rules; 0 entries written (0 clocks of table writes) in 20.042ms
+2027/01/02 02:19:15 tables gen 3: 5 services, 9 identity entries, 0 rules; 2 entries written (2 clocks of table writes) in 21.687ms
+2027/01/02 02:19:27 tables gen 4: 5 services, 9 identity entries, 1 rules; 1 entries written (1 clocks of table writes) in 19.682ms
+2027/01/02 02:19:41 card firmware stopping; nftables hooks stay in place (new pod connections are dropped until the card is back)
+2027/01/02 02:20:07 card powered on: S=128 services, E=8 endpoints each, M=64 Maglev slots, I=512 identity entries, R=1024 rules, flow-log FIFO 64
+2027/01/02 02:20:07 informer caches synced
+2027/01/02 02:20:07 tables gen 1: 5 services, 9 identity entries, 1 rules; 8215 entries written (8215 clocks of table writes) in 36.01ms
+2027/01/02 02:20:07 nftables hooks installed: new connections of 10.244.0.0/16 and 10.96.0.0/16 go through the card (queues 110, 111), LB mode card
