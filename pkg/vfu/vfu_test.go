@@ -4,6 +4,7 @@ import (
 	"net"
 	"path/filepath"
 	"strings"
+	"syscall"
 	"testing"
 	"time"
 )
@@ -148,5 +149,110 @@ func TestUnitOverVfioUser(t *testing.T) {
 	conn.Close()
 	if <-attached {
 		t.Fatal("detach not reported")
+	}
+}
+
+func TestMSIAndCardOverVfioUser(t *testing.T) {
+	sock := filepath.Join(t.TempDir(), "c.sock")
+	disabled := make(chan bool, 1)
+	u := &Unit{ID: DevBoot, Version: 1, Ops: UnitOps{
+		Command: func(cmd uint32, args [4]uint32, cfg [32]uint32) Result { return Result{Res: [3]uint32{cmd}} },
+		Disable: func() { disabled <- true },
+	}}
+	s := &Server{Path: sock, Dev: u}
+	if err := s.Listen(); err != nil {
+		t.Fatal(err)
+	}
+	go s.Serve()
+	defer s.Close()
+	conn, err := net.DialUnix("unix", nil, &net.UnixAddr{Name: sock, Net: "unix"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer conn.Close()
+	c := &client{t: t, c: conn}
+	c.call(cmdVersion, 0, append(make([]byte, 4), 0))
+
+	// the PCIe capability links to an MSI capability with one vector
+	if next := (c.rd32(RegionConfig, capPCIe) >> 8) & 0xff; next != capMSI {
+		t.Fatalf("PCIe capability next %02x", next)
+	}
+	if id := c.rd32(RegionConfig, capMSI) & 0xff; id != 0x05 {
+		t.Fatalf("MSI capability id %02x", id)
+	}
+	ii := make([]byte, 16)
+	le.PutUint32(ii[0:], 16)
+	le.PutUint32(ii[8:], irqMSI)
+	if _, body := c.call(cmdDevIRQInfo, 0, ii); le.Uint32(body[12:]) != 1 {
+		t.Fatalf("MSI vectors %d", le.Uint32(body[12:]))
+	}
+	if u.Interrupt() {
+		t.Fatal("MSI signalled before the guest enabled it")
+	}
+
+	// the guest enables MSI: QEMU passes an eventfd for vector 0 (a pipe stands in for it here)
+	var p [2]int
+	if err := syscall.Pipe(p[:]); err != nil {
+		t.Fatal(err)
+	}
+	defer syscall.Close(p[0])
+	si := make([]byte, 20)
+	le.PutUint32(si[0:], 20)
+	le.PutUint32(si[4:], irqSetDataEventfd|irqSetActionTrig)
+	le.PutUint32(si[8:], irqMSI)
+	le.PutUint32(si[16:], 1)
+	c.id++
+	b := make([]byte, hdrSize+len(si))
+	header{ID: c.id, Command: cmdDevSetIRQs, Size: uint32(len(b))}.put(b)
+	copy(b[hdrSize:], si)
+	if _, _, err := conn.WriteMsgUnix(b, syscall.UnixRights(p[1]), nil); err != nil {
+		t.Fatal(err)
+	}
+	syscall.Close(p[1])
+	if _, _, _, err := readMsg(conn); err != nil {
+		t.Fatal(err)
+	}
+
+	// a command completes with one MSI
+	c.wr32(RegionBAR0, RegCmd, 5, true)
+	var ev [8]byte
+	if n, err := syscall.Read(p[0], ev[:]); err != nil || n != 8 || le.Uint64(ev[:]) != 1 {
+		t.Fatalf("MSI eventfd write: n %d err %v", n, err)
+	}
+	if c.rd32(RegionBAR0, RegRes0) != 5 || u.MSIs() != 1 {
+		t.Fatal("completion")
+	}
+	// enabling and disabling the unit
+	c.wr32(RegionBAR0, RegCtrl, CtrlEnable, false)
+	c.wr32(RegionBAR0, RegCtrl, 0, false)
+	select {
+	case <-disabled:
+	case <-time.After(time.Second):
+		t.Fatal("disable not reported")
+	}
+}
+
+func TestCardWindow(t *testing.T) {
+	c := &Card{Vendor: VendorKS, Device: DevPGCard, Class: 0x018000, Kind: 3, Text: "PostgreSQL on 127.0.0.1:5432",
+		SelfTest: func() ([]Phase, error) { return []Phase{{Name: "crc32c block", Cycle: 42, Delta: 42}}, nil }}
+	c.Attach()
+	if c.state != CardEmpty {
+		t.Fatal("the card started before the slot was powered")
+	}
+	c.MemoryEnabled(true) // the firmware enumerated the card; no firmware command: ready at once
+	rd := func(off uint64) uint32 {
+		var b [4]byte
+		c.Read(0, off, b[:])
+		return le.Uint32(b[:])
+	}
+	if rd(cardWin) != cardMagic || rd(cardWin+4) != 3 || rd(cardWin+8) != 1 || rd(cardWin+0xc) != CardReady {
+		t.Fatal("contract window")
+	}
+	if rd(cardWin+0x40) != le.Uint32([]byte("Post")) || rd(cardWin+0x100) != le.Uint32([]byte("crc3")) || rd(cardWin+0x130) != 42 {
+		t.Fatal("card text or phases")
+	}
+	c.Detach()
+	if rd(cardWin+0xc) != CardStopped {
+		t.Fatal("state after removal")
 	}
 }

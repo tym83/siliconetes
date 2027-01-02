@@ -36,13 +36,25 @@ type Attacher interface {
 // Resetter is notified of a device reset (VFIO_USER_DEVICE_RESET).
 type Resetter interface{ Reset() }
 
+// MemoryEnabler is told when the guest sets or clears Memory Space Enable in the command register:
+// for a card, the moment the machine's firmware has powered the slot and enumerated the card.
+type MemoryEnabler interface{ MemoryEnabled(on bool) }
+
+// Notifier receives, on every connection, the function that signals the device's MSI vector 0.
+// The function returns an error while the guest has not enabled MSI.
+type Notifier interface{ SetNotify(func() error) }
+
 const (
 	configSize = 4096
 	capPCIe    = 0x40
+	capMSI     = 0x80
 )
 
 // configSpace is the emulated PCI configuration space: a type-0 header with the IDs, memory BARs
-// that size themselves, and a PCI Express capability (version 2, endpoint). QEMU's vfio-pci turns
+// that size themselves, a PCI Express capability (version 2, endpoint) and an MSI capability
+// (one vector, 32-bit address). QEMU emulates the MSI capability on its side: when the guest
+// enables MSI, QEMU hands the server an eventfd for the vector (VFIO_USER_DEVICE_SET_IRQS), and a
+// write to that eventfd becomes the MSI write to the machine's doorbell. QEMU's vfio-pci turns
 // an endpoint on the root bus into a root-complex integrated endpoint, which is how the units of
 // the chip appear; cards behind root ports stay endpoints.
 type configSpace struct {
@@ -76,10 +88,14 @@ func newConfigSpace(info Info) *configSpace {
 	le.PutUint16(b[0x2c:], info.SubVendor)
 	le.PutUint16(b[0x2e:], info.SubDevice)
 	b[0x34] = capPCIe
-	b[0x3d] = 0 // no INTx pin: the firmware polls the units
+	b[0x3d] = 0 // no INTx pin: the device signals with MSI
 	// PCI Express capability, version 2, device/port type 0 (endpoint)
 	b[capPCIe] = 0x10
-	b[capPCIe+1] = 0
+	b[capPCIe+1] = capMSI
+	// MSI capability: one vector, 32-bit message address, no per-vector masking
+	b[capMSI] = 0x05
+	b[capMSI+1] = 0
+	le.PutUint16(b[capMSI+0x02:], 0x0000)
 	le.PutUint16(b[capPCIe+0x02:], 0x0002)
 	le.PutUint32(b[capPCIe+0x04:], 0x00008000) // device capabilities: role-based error reporting
 	speed, width := info.LinkSpeed, info.LinkWidth
@@ -117,6 +133,13 @@ func (c *configSpace) read(off uint64, p []byte) {
 
 // write applies the writable bits: command, BAR addresses (aligned to the BAR size), the
 // interrupt line and the PCIe device and link control registers.
+// memEnabled reports Memory Space Enable of the command register.
+func (c *configSpace) memEnabled() bool {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.b[0x04]&0x02 != 0
+}
+
 func (c *configSpace) write(off uint64, p []byte) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
@@ -144,6 +167,15 @@ func (c *configSpace) write(off uint64, p []byte) {
 		case o == 0x3c:
 			c.b[o] = v
 		case o >= capPCIe+0x08 && o < capPCIe+0x0a, o >= capPCIe+0x10 && o < capPCIe+0x12:
+			c.b[o] = v
+		case o == capMSI+0x02:
+			c.b[o] = v & 0x71 // MSI enable, multiple message enable
+		case o >= capMSI+0x04 && o < capMSI+0x08:
+			if o == capMSI+0x04 {
+				v &= 0xfc // message address is dword aligned
+			}
+			c.b[o] = v
+		case o >= capMSI+0x08 && o < capMSI+0x0a:
 			c.b[o] = v
 		}
 	}

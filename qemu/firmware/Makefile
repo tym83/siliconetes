@@ -4,7 +4,7 @@ CC := $(CROSS)gcc
 OBJCOPY := $(CROSS)objcopy
 CFLAGS := -march=rv32imac_zicsr -mabi=ilp32 -Os -g -ffreestanding -fno-builtin -nostdlib -Wall -Wextra \
           -mcmodel=medlow -fno-pic
-OBJS := start.o main.o io.o pcie.o
+OBJS := start.o main.o io.o pcie.o irq.o
 
 all: firmware.bin
 

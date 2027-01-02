@@ -52,7 +52,11 @@ type Store struct {
 	Metrics  *Metrics
 
 	traceMatch, tracePath string
-	traceDone           chan string
+	traceDone             chan string
+
+	// NoLeaseExpiry leaves keys with a lease in place forever: the machine has no real-time clock,
+	// so the lease-expiry comparator has no time source. Set it before Start.
+	NoLeaseExpiry bool
 }
 
 func New(ch *chip.Chip, j *Journal) *Store {
@@ -76,6 +80,10 @@ func (s *Store) Start(ctx context.Context) error {
 		if _, err := s.Create(ctx, bootKey, []byte("siliconetes"), 0); err != nil {
 			return err
 		}
+	}
+	if s.NoLeaseExpiry {
+		logrus.Warnf("store: no real-time clock, keys with a lease will not expire")
+		return nil
 	}
 	go s.leases.run(ctx)
 	s.leases.rescan()

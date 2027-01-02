@@ -1,0 +1,173 @@
+Sat Jan  2 04:00:16 UTC 2027
+== power-on, then kube-apiserver on the VM's object store unit
+result: serving
+kube-apiserver ready (storage: the VM's object store unit)
+customresourcedefinition.apiextensions.k8s.io/postgreses.siliconetes.dev created
+customresourcedefinition.apiextensions.k8s.io/postgreses.siliconetes.dev condition met
+
+== QMP device_add: PostgreSQL card into slot 2
+-> {"execute": "device_add", "arguments": {"driver": "vfio-user-pci", "id": "pg0", "bus": "ks-slot2", "socket": {"path": "/tmp/ks-run/q7-pg/pg0.sock", "type": "unix"}}}
+[fw] [vm time 4177421 us] MSI-X vector 18 from the root port of slot 2
+[fw] [vm time 4178267 us] slot 2: hot-plug event, slot status 0059
+[fw] slot 2: card inserted, powering the slot on
+[fw] slot 2: card enumerated
+[fw]   03:00.0 4b53:0103 class 018000 BAR0 68000000 (64 KiB)
+[fw]   siliconetes PostgreSQL card
+[fw]   card contract: class 3, 2 hot-plug phases [rtl cycles]
+[fw]     [rtl cycles] +2      cycle 2        crc32c block: check value e3069283
+[fw]     [rtl cycles] +1026   cycle 1026     scan filter: empty heap page loaded
+[fw] slot 2: card interrupts: MSI vector 26
+[fw] slot 2: after enumeration: card starting: PostgreSQL wire protocol on 127.0.0.1:15432
+[fw] [vm time 4285094 us] MSI vector 26 from the card in slot 2
+[fw] slot 2: card event: card ready: PostgreSQL wire protocol on 127.0.0.1:15432
+== card server: RTL self-test at insertion
+ks-vfu-pg: 2027/01/02 04:00:21.254655 [rtl cycles] insertion: +2      cycle 2        crc32c block: check value e3069283
+ks-vfu-pg: 2027/01/02 04:00:21.254729 [rtl cycles] insertion: +1026   cycle 1026     scan filter: empty heap page loaded
+ks-vfu-pg: 2027/01/02 04:00:21.255150 card firmware started: pid 730299: /home/tim/qks/bin/siliconetes-pgcard serve --listen 127.0.0.1:15432 --first-port 15433 --data-dir /tmp/ks-run/q7-pg/pg/data --kubeconfig /tmp/ks-run/q7-pg/kubeconfig --instance-host 127.0.0.1
+ks-vfu-pg: 2027/01/02 04:00:21.356220 card state ready (MSI sent: true)
+
+== the existing PostgreSQL card demo (hack/pg-demo/run.sh) through the VM
+
+# Kubernetes computer: a PostgreSQL expansion card whose scans run on Verilated RTL
+$ k get crd postgreses.siliconetes.dev
+NAME                         SCOPE        VERSIONS            CREATED AT
+postgreses.siliconetes.dev   Namespaced   v1alpha1(storage)   2027-01-02T04:00:20Z
+
+# A Postgres object with the fields of Cozystack's Postgres application
+$ cat /home/tim/qks/hack/pg-demo/manifests/example-postgres.yaml
+apiVersion: siliconetes.dev/v1alpha1
+kind: Postgres
+metadata:
+  name: shop
+  namespace: default
+spec:
+  replicas: 1
+  size: 1Gi
+  users:
+    app: {}
+    analyst: {}
+  databases:
+    orders:
+      roles:
+        admin: [app]
+        readonly: [analyst]
+$ k apply -f /home/tim/qks/hack/pg-demo/manifests/example-postgres.yaml
+postgres.siliconetes.dev/shop created
+
+# The card created an instance with database orders and users app and analyst
+$ k get postgres shop
+NAME   PHASE   CARD      HOST        PORT    DATABASES    AGE
+shop   Ready   pgcard0   127.0.0.1   15433   ["orders"]   1s
+$ k get postgres shop -o jsonpath='{.status.message}{"\n"}'
+instance on card pgcard0, 1 database(s)
+$ grep 'default/shop' /tmp/ks-run/q7-pg/pg/pgcard.log | tail -2
+2027/01/02 04:00:25 instance default/shop: listening on 127.0.0.1:15433
+2027/01/02 04:00:25 instance default/shop: created databases [orders] users [analyst app postgres]
+
+# psql connects as app with the password from Secret shop-credentials
+$ export PGPASSWORD=$(k get secret shop-credentials -o jsonpath='{.data.app}' | base64 -d)
+$ psql -h 127.0.0.1 -p 15433 -U app -d orders -c 'SELECT version()'
+                                        version                                         
+----------------------------------------------------------------------------------------
+ PostgreSQL 19.0 (siliconetes PostgreSQL card: Verilated scan_filter, mvcc_vis, crc32c)
+(1 row)
+
+$ psql -h 127.0.0.1 -p 15433 -U app -d orders -c 'CREATE TABLE orders (id serial, amount int8, customer text)' -c "INSERT INTO orders (amount, customer) SELECT g * 7 % 1000, 'c' || g FROM generate_series(1, 2000) g" -c '\dt'
+CREATE TABLE
+INSERT 0 2000
+        List of relations
+ Schema |  Name  | Type  | Owner 
+--------+--------+-------+-------
+ public | orders | table | app
+(1 row)
+
+
+# A scan with a predicate: the card checks visibility and id/amount in hardware, one page at a time
+$ psql -h 127.0.0.1 -p 15433 -U app -d orders -c 'SET siliconetes.scan_notice = on' -c 'SELECT count(*), sum(amount) FROM orders WHERE amount >= 500 AND id > 100'
+SET
+NOTICE:  orders: card scan: pages=13 tuples=2000 terms=2 match=971 clog=2000 slow=0 recheck=0 cycles: dma=13312 filter=41010
+ count |  sum   
+-------+--------
+   971 | 732042
+(1 row)
+
+
+# The read-only user analyst may read but not write
+$ psql -h 127.0.0.1 -p 15433 -U analyst -d orders -c 'SELECT count(*) FROM orders' -c 'DELETE FROM orders'
+ count 
+-------
+  2000
+(1 row)
+
+ERROR:  cannot execute this statement in a read-only transaction
+
+# MVCC with two sessions: B keeps seeing the old row until A commits
+[A] DROP TABLE IF EXISTS accounts;
+[A] NOTICE:  table "accounts" does not exist, skipping
+[A] CREATE TABLE accounts (id int4, balance int8, owner text);
+[A] INSERT INTO accounts VALUES (1, 100, 'alice'), (2, 50, 'bob');
+[A] SET siliconetes.scan_notice = on;
+                                        [B] SET siliconetes.scan_notice = on;
+                                        [B] SELECT * FROM accounts WHERE id = 1;
+                                        [B] NOTICE:  accounts: card scan: pages=1 tuples=2 terms=1 match=1 clog=2 slow=0 recheck=0 cycles: dma=1024 filter=40
+                                        [B]  id | balance | owner 
+                                        [B] ----+---------+-------
+                                        [B]   1 |     100 | alice
+                                        [B] (1 row)
+                                        [B] 
+[A] BEGIN;
+[A] UPDATE accounts SET balance = balance + 900 WHERE id = 1;
+[A] NOTICE:  accounts: card scan: pages=1 tuples=2 terms=1 match=1 clog=0 slow=0 recheck=0 cycles: dma=1024 filter=18
+[A] SELECT * FROM accounts WHERE id = 1;
+[A] NOTICE:  accounts: card scan: pages=1 tuples=3 terms=1 match=1 clog=0 slow=0 recheck=0 cycles: dma=1024 filter=25
+[A]  id | balance | owner 
+[A] ----+---------+-------
+[A]   1 |    1000 | alice
+[A] (1 row)
+[A] 
+                                        [B] SELECT * FROM accounts WHERE id = 1;
+                                        [B] NOTICE:  accounts: card scan: pages=1 tuples=3 terms=1 match=1 clog=0 slow=0 recheck=0 cycles: dma=1024 filter=25
+                                        [B]  id | balance | owner 
+                                        [B] ----+---------+-------
+                                        [B]   1 |     100 | alice
+                                        [B] (1 row)
+                                        [B] 
+[A] COMMIT;
+                                        [B] SELECT * FROM accounts WHERE id = 1;
+                                        [B] NOTICE:  accounts: card scan: pages=1 tuples=3 terms=1 match=1 clog=2 slow=0 recheck=0 cycles: dma=1024 filter=47
+                                        [B]  id | balance | owner 
+                                        [B] ----+---------+-------
+                                        [B]   1 |    1000 | alice
+                                        [B] (1 row)
+                                        [B] 
+                                        [B] SHOW siliconetes.card_stats;
+                                        [B]                                                siliconetes.card_stats                                               
+                                        [B] --------------------------------------------------------------------------------------------------------------------
+                                        [B]  cycles=108995 dma=33748 scan=55204 crc=20043 pages=31 scans=2035 tuples=6017 wal_records=2007 wal_crc_cycles=20043
+                                        [B] (1 row)
+                                        [B] 
+
+# Every xl_crc of the WAL came from the card's crc32c block
+$ /home/tim/qks/bin/siliconetes-pgcard walverify /tmp/ks-run/q7-pg/pg/data/default_shop/pg_wal/000000010000000000000001
+records=2007 crc_mismatches=0
+-- the Postgres object and its Secret are stored in the VM's object store unit
+header rev 216, 1 keys
+  /registry/siliconetes.dev/postgreses/default/shop mod=207 create=205
+header rev 216, 1 keys
+  /registry/secrets/default/shop-credentials mod=206 create=206
+
+== QMP device_del: the card leaves slot 2
+-> {"execute": "device_del", "arguments": {"id": "pg0"}}
+<- {"timestamp": {"seconds": 1798862456, "microseconds": 206745}, "event": "DEVICE_DELETED", "data": {"device": "pg0", "path": "/machine/peripheral/pg0"}}
+[fw] [vm time 39122289 us] MSI-X vector 18 from the root port of slot 2
+[fw] [vm time 39122977 us] slot 2: hot-plug event, slot status 0051
+[fw] slot 2: attention button, removal requested; powering the slot off
+[fw] [vm time 39125827 us] MSI-X vector 18 from the root port of slot 2
+[fw] [vm time 39126495 us] slot 2: hot-plug event, slot status 0018
+[fw] slot 2: card removed
+ks-vfu-pg: 2027/01/02 04:00:56.212001 card firmware stopped: pid 730299
+ks-vfu-pg: 2027/01/02 04:00:56.212029 card removed
+== without the card the instance port 15433 is closed
+PASS  psql cannot connect: the card is gone
+kube-apiserver stopped
+stopped

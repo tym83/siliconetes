@@ -1,0 +1,82 @@
+Sat Jan  2 03:58:29 UTC 2027
+== power-on
+result: serving
+== console
+
+siliconetes kube-silicon boot ROM 0.2.0
+[fw] RV32 boot core, no MMU, no operating system; timing: [rtl cycles] from Verilated RTL, [vm time] is functional
+[fw] RTC: 2027-01-02 03:58:30 UTC; the object store takes lease expiry from this clock
+[fw] PCIe: 7 functions on the root complex
+[fw]   00:00.0 1b36:0008 class 060000
+[fw]   00:01.0 4b53:0001 unit: boot controller, BAR0 40000000, RTL-backed, MSI vector 0
+[fw]   00:02.0 4b53:0002 unit: object store engine, BAR0 40080000, RTL-backed, MSI vector 1
+[fw]   00:10.0 1b36:000c expansion slot 0 (root port)
+[fw]   00:11.0 1b36:000c expansion slot 1 (root port)
+[fw]   00:12.0 1b36:000c expansion slot 2 (root port)
+[fw]   00:13.0 1b36:000c expansion slot 3 (root port)
+[fw] boot controller: power-on (BIST, MEASURE with LMS signature check, REPLAY), NVM bank A
+KS BOOT
+BIST OK
+SIG OK
+[fw] boot controller requests the object log replay
+[fw] manifest: 800 bytes of signed bundle at NVM word 4184
+[fw] manifest: release version 1.0.0
+[fw] manifest: kubernetes v1.38.0
+[fw] manifest: object store engine cfg0 = 18
+[fw] manifest: object store engine cfg1 = 17
+[fw] manifest: object store engine cfg2 = 20
+[fw] manifest: object store engine cfg3 = 20
+[fw] manifest: object store engine cfg4 = 1
+[fw] manifest: object store engine cfg5 = 12
+[fw] [rtl cycles] object store replay: 271 cycles, 2 OSE commands, revision 1
+REPLAY OK
+SERVING
+[fw] [rtl cycles] boot steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@192154 CPU@192440 SERVING@192456
+[fw] [rtl cycles] LMS signature check: 537 SHA-256 blocks, sig_err 0; measured digest 29ecebff7d547c3a09ed80e7fee5d979481cdd3e75c29475c305fa1cae490d65
+[fw] [rtl cycles] sequencer total: 192465 cycles
+[fw] [vm time, functional] boot sequence: 91.664 ms
+[fw] interrupts during boot: 3 MSI received, 3 wfi wakeups, 0 watchdog wakeups; doorbell count 3
+[fw] unit boot controller: enabled
+[fw] unit object store engine: enabled
+[fw] slot 0 (00:10.0, bus 1, window 60000000): hot-plug armed, MSI-X vector 16, empty
+[fw] slot 1 (00:11.0, bus 2, window 64000000): hot-plug armed, MSI-X vector 17, empty
+[fw] slot 2 (00:12.0, bus 3, window 68000000): hot-plug armed, MSI-X vector 18, empty
+[fw] slot 3 (00:13.0, bus 4, window 6c000000): hot-plug armed, MSI-X vector 19, empty
+[fw] [vm time, functional] power-on to units enabled: 107.763 ms
+[fw] boot core idle; sleeping in wfi until an interrupt
+
+== unit servers: QEMU bound an eventfd to MSI vector 0 (irq index 1) when the firmware enabled MSI
+ks-vfu-boot: 2027/01/02 03:58:30.074960 vfio-user: irq index 1 vectors 0..0 bound to eventfds
+ks-vfu-ose: 2027/01/02 03:58:30.076307 vfio-user: irq index 1 vectors 0..0 bound to eventfds
+
+== MSI capability of the units in configuration space (ECAM), read over QMP
+00:01.0: MSI header 0x00010005 (id 05, control bit 16 = enabled), address 0x0c400000, data 0x0000
+00:02.0: MSI header 0x00010005 (id 05, control bit 16 = enabled), address 0x0c400000, data 0x0001
+== MSI doorbell registers
+PENDING  0c400004: 0x00000000
+ENABLE   0c40000c: 0xffffffff
+COUNT    0c400010: 0x00000003
+
+== GPU hot-plug: the root port of slot 0 signals with MSI-X vector 16
+-> {"execute": "device_add", "arguments": {"driver": "vfio-user-pci", "id": "gpu0", "bus": "ks-slot0", "socket": {"path": "/tmp/ks-run/q6/gpu0.sock", "type": "unix"}}}
+[fw] [vm time 1804996 us] MSI-X vector 16 from the root port of slot 0
+[fw] [vm time 1805557 us] slot 0: hot-plug event, slot status 0059
+[fw] slot 0: card inserted, powering the slot on
+[fw] slot 0: card enumerated
+[fw]   01:00.0 10de:2330 class 030200 BAR0 60000000 (16384 KiB) BAR1 61000000 (16384 KiB)
+[fw]   GPU registers: ARCH_ID 180000a1, memory 81920 MiB, MIG slices 7
+[fw]   card contract: class 7, 13 hot-plug phases [rtl cycles]
+[fw] slot 0: card interrupts: MSI vector 24
+-> {"execute": "device_del", "arguments": {"id": "gpu0"}}
+<- {"timestamp": {"seconds": 1798862313, "microseconds": 980145}, "event": "DEVICE_DELETED", "data": {"device": "gpu0", "path": "/machine/peripheral/gpu0"}}
+[fw] [vm time 3896866 us] MSI-X vector 16 from the root port of slot 0
+[fw] [vm time 3897490 us] slot 0: hot-plug event, slot status 0051
+[fw] slot 0: attention button, removal requested; powering the slot off
+[fw] [vm time 3900659 us] MSI-X vector 16 from the root port of slot 0
+[fw] [vm time 3901279 us] slot 0: hot-plug event, slot status 0018
+[fw] slot 0: card removed
+== MSI-X table of the root port of slot 0 (BAR0), read over QMP
+40081000: 0x0c400000 0x00000000 0x00000010 0x00000000   (address lo, address hi, data, vector control)
+== doorbell message counter after the hot-plug
+COUNT    0c400010: 0x00000006
+stopped

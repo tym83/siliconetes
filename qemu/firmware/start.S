@@ -52,6 +52,7 @@ trap_entry:
     csrr a0, mcause
     csrr a1, mepc
     call trap
+    csrw mepc, a0
     lw ra, 0(sp)
     lw t0, 4(sp)
     lw t1, 8(sp)
@@ -70,3 +71,12 @@ trap_entry:
     lw t6, 60(sp)
     addi sp, sp, 64
     mret
+
+    /* probe_lw(addr): a load that may fault; trap() skips it (4 bytes, no compressed form) */
+    .globl probe_lw
+probe_lw:
+    .option push
+    .option norvc
+    lw a0, 0(a0)
+    .option pop
+    ret

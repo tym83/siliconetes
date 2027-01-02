@@ -1,5 +1,5 @@
 == QEMU fork
-c8b5a6f359b0bc67959a2e6e10b22ac9d13ea214 hw/riscv: add the kube-silicon board of the siliconetes machine
+f466920ca36fb98ab5e5e1c137082cfcb01fbac3 hw/riscv/kube-silicon: MSI doorbell and an optional RTC
 https://github.com/tym83/qemu-siliconetes.git
 QEMU emulator version 11.2.0
 == machine types
@@ -7,7 +7,7 @@ kube-silicon         siliconetes Kubernetes computer (boot ROM only, no OS)
 == -kernel is refused
 qemu-system-riscv32: kube-silicon has no operating system: it boots only the firmware in its boot ROM (-bios), -kernel is not supported
 == firmware
--rwxrwxr-x 1 tim tim 12452 Jan  2 02:49 /home/tim/qks/qemu/firmware/firmware.bin
+-rwxrwxr-x 1 tim tim 16728 Jan  2 03:50 /home/tim/qks/qemu/firmware/firmware.bin
   Class:                             ELF32
   Machine:                           RISC-V
   Entry point address:               0x10000
@@ -15,22 +15,24 @@ qemu-system-riscv32: kube-silicon has no operating system: it boots only the fir
 result: serving
 == console (serial)
 
-siliconetes kube-silicon boot ROM 0.1.0
+siliconetes kube-silicon boot ROM 0.2.0
 [fw] RV32 boot core, no MMU, no operating system; timing: [rtl cycles] from Verilated RTL, [vm time] is functional
+[fw] RTC: 2027-01-02 03:51:20 UTC; the object store takes lease expiry from this clock
 [fw] PCIe: 7 functions on the root complex
 [fw]   00:00.0 1b36:0008 class 060000
-[fw]   00:01.0 4b53:0001 unit: boot controller, BAR0 40000000, RTL-backed
-[fw]   00:02.0 4b53:0002 unit: object store engine, BAR0 40080000, RTL-backed
+[fw]   00:01.0 4b53:0001 unit: boot controller, BAR0 40000000, RTL-backed, MSI vector 0
+[fw]   00:02.0 4b53:0002 unit: object store engine, BAR0 40080000, RTL-backed, MSI vector 1
 [fw]   00:10.0 1b36:000c expansion slot 0 (root port)
 [fw]   00:11.0 1b36:000c expansion slot 1 (root port)
 [fw]   00:12.0 1b36:000c expansion slot 2 (root port)
 [fw]   00:13.0 1b36:000c expansion slot 3 (root port)
-[fw] boot controller: power-on (BIST, MEASURE with LMS signature check, REPLAY)
+[fw] boot controller: power-on (BIST, MEASURE with LMS signature check, REPLAY), NVM bank A
 KS BOOT
 BIST OK
 SIG OK
 [fw] boot controller requests the object log replay
-[fw] manifest: 696 bytes of signed bundle at NVM word 3115
+[fw] manifest: 800 bytes of signed bundle at NVM word 4184
+[fw] manifest: release version 1.0.0
 [fw] manifest: kubernetes v1.38.0
 [fw] manifest: object store engine cfg0 = 18
 [fw] manifest: object store engine cfg1 = 17
@@ -41,18 +43,19 @@ SIG OK
 [fw] [rtl cycles] object store replay: 271 cycles, 2 OSE commands, revision 1
 REPLAY OK
 SERVING
-[fw] [rtl cycles] boot steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@179592 CPU@179878 SERVING@179894
-[fw] [rtl cycles] LMS signature check: 567 SHA-256 blocks, sig_err 0; measured digest 1bf925d1e9a75c36040b05bd7c864cfa2011717fd9ade7388eb272f9f197bbd6
-[fw] [rtl cycles] sequencer total: 179903 cycles
-[fw] [vm time, functional] boot sequence: 119.617 ms
+[fw] [rtl cycles] boot steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@208114 CPU@208400 SERVING@208416
+[fw] [rtl cycles] LMS signature check: 657 SHA-256 blocks, sig_err 0; measured digest 29ecebff7d547c3a09ed80e7fee5d979481cdd3e75c29475c305fa1cae490d65
+[fw] [rtl cycles] sequencer total: 208425 cycles
+[fw] [vm time, functional] boot sequence: 156.674 ms
+[fw] interrupts during boot: 3 MSI received, 3 wfi wakeups, 0 watchdog wakeups; doorbell count 3
 [fw] unit boot controller: enabled
 [fw] unit object store engine: enabled
-[fw] slot 0 (00:10.0, bus 1, window 60000000): hot-plug armed, empty
-[fw] slot 1 (00:11.0, bus 2, window 64000000): hot-plug armed, empty
-[fw] slot 2 (00:12.0, bus 3, window 68000000): hot-plug armed, empty
-[fw] slot 3 (00:13.0, bus 4, window 6c000000): hot-plug armed, empty
-[fw] [vm time, functional] power-on to units enabled: 145.445 ms
-[fw] boot core idle; waiting for interrupts
+[fw] slot 0 (00:10.0, bus 1, window 60000000): hot-plug armed, MSI-X vector 16, empty
+[fw] slot 1 (00:11.0, bus 2, window 64000000): hot-plug armed, MSI-X vector 17, empty
+[fw] slot 2 (00:12.0, bus 3, window 68000000): hot-plug armed, MSI-X vector 18, empty
+[fw] slot 3 (00:13.0, bus 4, window 6c000000): hot-plug armed, MSI-X vector 19, empty
+[fw] [vm time, functional] power-on to units enabled: 197.744 ms
+[fw] boot core idle; sleeping in wfi until an interrupt
 == info qtree
 bus: main-system-bus
   type System
@@ -157,7 +160,7 @@ bus: main-system-bus
         x-pcie-ext-tag = true
         busnr = 0 (0x0)
         class PCI bridge, addr 00:13.0, pci id 1b36:000c (sub 0000:0000)
-        bar 0: mem at 0x0 [0xfff]
+        bar 0: mem at 0x40084000 [0x40084fff]
         bus: ks-slot3
           type PCIE
       dev: pcie-root-port, id "ks-slot2"
@@ -191,7 +194,7 @@ bus: main-system-bus
         x-pcie-ext-tag = true
         busnr = 0 (0x0)
         class PCI bridge, addr 00:12.0, pci id 1b36:000c (sub 0000:0000)
-        bar 0: mem at 0x0 [0xfff]
+        bar 0: mem at 0x40083000 [0x40083fff]
         bus: ks-slot2
           type PCIE
       dev: pcie-root-port, id "ks-slot1"
@@ -225,7 +228,7 @@ bus: main-system-bus
         x-pcie-ext-tag = true
         busnr = 0 (0x0)
         class PCI bridge, addr 00:11.0, pci id 1b36:000c (sub 0000:0000)
-        bar 0: mem at 0x0 [0xfff]
+        bar 0: mem at 0x40082000 [0x40082fff]
         bus: ks-slot1
           type PCIE
       dev: pcie-root-port, id "ks-slot0"
@@ -259,7 +262,7 @@ bus: main-system-bus
         x-pcie-ext-tag = true
         busnr = 0 (0x0)
         class PCI bridge, addr 00:10.0, pci id 1b36:000c (sub 0000:0000)
-        bar 0: mem at 0x0 [0xfff]
+        bar 0: mem at 0x40081000 [0x40081fff]
         bus: ks-slot0
           type PCIE
       dev: gpex-root, id ""
@@ -350,7 +353,7 @@ bus: main-system-bus
       IO range [0xf000, 0x0fff]
       memory range [0x60000000, 0x63ffffff]
       prefetchable memory range [0xfff00000, 0x000fffff]
-      BAR0: 32 bit memory at 0x00000000 [0x00000fff]
+      BAR0: 32 bit memory at 0x40081000 [0x40081fff]
       id "ks-slot0"
   Bus  0, device  17, function 0:
     PCI bridge: PCI device 1b36:000c
@@ -361,7 +364,7 @@ bus: main-system-bus
       IO range [0xf000, 0x0fff]
       memory range [0x64000000, 0x67ffffff]
       prefetchable memory range [0xfff00000, 0x000fffff]
-      BAR0: 32 bit memory at 0x00000000 [0x00000fff]
+      BAR0: 32 bit memory at 0x40082000 [0x40082fff]
       id "ks-slot1"
   Bus  0, device  18, function 0:
     PCI bridge: PCI device 1b36:000c
@@ -372,7 +375,7 @@ bus: main-system-bus
       IO range [0xf000, 0x0fff]
       memory range [0x68000000, 0x6bffffff]
       prefetchable memory range [0xfff00000, 0x000fffff]
-      BAR0: 32 bit memory at 0x00000000 [0x00000fff]
+      BAR0: 32 bit memory at 0x40083000 [0x40083fff]
       id "ks-slot2"
   Bus  0, device  19, function 0:
     PCI bridge: PCI device 1b36:000c
@@ -383,7 +386,7 @@ bus: main-system-bus
       IO range [0xf000, 0x0fff]
       memory range [0x6c000000, 0x6fffffff]
       prefetchable memory range [0xfff00000, 0x000fffff]
-      BAR0: 32 bit memory at 0x00000000 [0x00000fff]
+      BAR0: 32 bit memory at 0x40084000 [0x40084fff]
       id "ks-slot3"
 == PCIe capability register of each unit (bits 7:4 = device/port type; 9 = root-complex integrated endpoint)
 00:01.0 @ 0x30008042: 30008042: 0x0092

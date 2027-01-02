@@ -1,23 +1,25 @@
-Sat Jan  2 02:51:52 UTC 2027
+Sat Jan  2 03:51:32 UTC 2027
 == power-on, fresh NVM object log
 result: serving
 
-siliconetes kube-silicon boot ROM 0.1.0
+siliconetes kube-silicon boot ROM 0.2.0
 [fw] RV32 boot core, no MMU, no operating system; timing: [rtl cycles] from Verilated RTL, [vm time] is functional
+[fw] RTC: 2027-01-02 03:51:33 UTC; the object store takes lease expiry from this clock
 [fw] PCIe: 7 functions on the root complex
 [fw]   00:00.0 1b36:0008 class 060000
-[fw]   00:01.0 4b53:0001 unit: boot controller, BAR0 40000000, RTL-backed
-[fw]   00:02.0 4b53:0002 unit: object store engine, BAR0 40080000, RTL-backed
+[fw]   00:01.0 4b53:0001 unit: boot controller, BAR0 40000000, RTL-backed, MSI vector 0
+[fw]   00:02.0 4b53:0002 unit: object store engine, BAR0 40080000, RTL-backed, MSI vector 1
 [fw]   00:10.0 1b36:000c expansion slot 0 (root port)
 [fw]   00:11.0 1b36:000c expansion slot 1 (root port)
 [fw]   00:12.0 1b36:000c expansion slot 2 (root port)
 [fw]   00:13.0 1b36:000c expansion slot 3 (root port)
-[fw] boot controller: power-on (BIST, MEASURE with LMS signature check, REPLAY)
+[fw] boot controller: power-on (BIST, MEASURE with LMS signature check, REPLAY), NVM bank A
 KS BOOT
 BIST OK
 SIG OK
 [fw] boot controller requests the object log replay
-[fw] manifest: 696 bytes of signed bundle at NVM word 3115
+[fw] manifest: 800 bytes of signed bundle at NVM word 4184
+[fw] manifest: release version 1.0.0
 [fw] manifest: kubernetes v1.38.0
 [fw] manifest: object store engine cfg0 = 18
 [fw] manifest: object store engine cfg1 = 17
@@ -28,18 +30,19 @@ SIG OK
 [fw] [rtl cycles] object store replay: 271 cycles, 2 OSE commands, revision 1
 REPLAY OK
 SERVING
-[fw] [rtl cycles] boot steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@175602 CPU@175888 SERVING@175904
-[fw] [rtl cycles] LMS signature check: 537 SHA-256 blocks, sig_err 0; measured digest 1bf925d1e9a75c36040b05bd7c864cfa2011717fd9ade7388eb272f9f197bbd6
-[fw] [rtl cycles] sequencer total: 175913 cycles
-[fw] [vm time, functional] boot sequence: 86.808 ms
+[fw] [rtl cycles] boot steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@196144 CPU@196430 SERVING@196446
+[fw] [rtl cycles] LMS signature check: 567 SHA-256 blocks, sig_err 0; measured digest 29ecebff7d547c3a09ed80e7fee5d979481cdd3e75c29475c305fa1cae490d65
+[fw] [rtl cycles] sequencer total: 196455 cycles
+[fw] [vm time, functional] boot sequence: 153.588 ms
+[fw] interrupts during boot: 3 MSI received, 3 wfi wakeups, 0 watchdog wakeups; doorbell count 3
 [fw] unit boot controller: enabled
 [fw] unit object store engine: enabled
-[fw] slot 0 (00:10.0, bus 1, window 60000000): hot-plug armed, empty
-[fw] slot 1 (00:11.0, bus 2, window 64000000): hot-plug armed, empty
-[fw] slot 2 (00:12.0, bus 3, window 68000000): hot-plug armed, empty
-[fw] slot 3 (00:13.0, bus 4, window 6c000000): hot-plug armed, empty
-[fw] [vm time, functional] power-on to units enabled: 101.365 ms
-[fw] boot core idle; waiting for interrupts
+[fw] slot 0 (00:10.0, bus 1, window 60000000): hot-plug armed, MSI-X vector 16, empty
+[fw] slot 1 (00:11.0, bus 2, window 64000000): hot-plug armed, MSI-X vector 17, empty
+[fw] slot 2 (00:12.0, bus 3, window 68000000): hot-plug armed, MSI-X vector 18, empty
+[fw] slot 3 (00:13.0, bus 4, window 6c000000): hot-plug armed, MSI-X vector 19, empty
+[fw] [vm time, functional] power-on to units enabled: 186.978 ms
+[fw] boot core idle; sleeping in wfi until an interrupt
 == QEMU sees the object store unit as a PCI device of the VM
   Bus  0, device   2, function 0:
     Class 2176: PCI device 4b53:0002
@@ -63,7 +66,7 @@ ok:   deleted key is gone
 ok:   watch delivered 8 events: [PUT /registry/pods/default/nginx PUT /registry/pods/default/nginx PUT /registry/pods/kube-system/p0 PUT /registry/pods/kube-system/p1 PUT /registry/pods/kube-system/p2 PUT /registry/pods/kube-system/p3 PUT /registry/pods/kube-system/p4 DELETE /registry/pods/default/nginx prev=v2]
 ok:   watch from revision 2 replays 3 events for the key
 ok:   compact to 10
-{"level":"warn","ts":"2027-01-02T02:51:54.817539Z","logger":"etcd-client","caller":"v3@v3.6.4/retry_interceptor.go:65","msg":"retrying of unary invoker failed","target":"etcd-endpoints://0x30a0b5596f00/127.0.0.1:23790","method":"/etcdserverpb.KV/Range","attempt":0,"error":"rpc error: code = OutOfRange desc = etcdserver: mvcc: required revision has been compacted"}
+{"level":"warn","ts":"2027-01-02T03:51:35.257243Z","logger":"etcd-client","caller":"v3@v3.6.4/retry_interceptor.go:65","msg":"retrying of unary invoker failed","target":"etcd-endpoints://0x30ca2d58d680/127.0.0.1:23790","method":"/etcdserverpb.KV/Range","attempt":0,"error":"rpc error: code = OutOfRange desc = etcdserver: mvcc: required revision has been compacted"}
 ok:   read below compaction fails: etcdserver: mvcc: required revision has been compacted
 ok:   live data survives compaction (5 pods)
 SMOKE PASS
@@ -137,41 +140,46 @@ smoke exit code 0
     "timing": "rtl cycles of the Verilated object store engine"
 }
 == object store server log
-ks-vfu-ose: 2027/01/02 02:51:53.188319 object store engine unit 4b53:0002 on /tmp/ks-run/q3/ose.sock (pkg/store over Verilated ose_top)
-ks-vfu-ose: 2027/01/02 02:51:53.302428 attached: the object store engine is on the bus
-ks-vfu-ose: 2027/01/02 02:51:53.302508 vfio-user: client connected on /tmp/ks-run/q3/ose.sock
-ks-vfu-ose: 2027/01/02 02:51:53.393022 geometry log2Buckets = 18 (manifest)
-ks-vfu-ose: 2027/01/02 02:51:53.393112 geometry log2Dirs = 17 (manifest)
-ks-vfu-ose: 2027/01/02 02:51:53.393120 geometry log2Slots = 20 (manifest)
-ks-vfu-ose: 2027/01/02 02:51:53.393125 geometry log2Ring = 20 (manifest)
-ks-vfu-ose: 2027/01/02 02:51:53.393130 geometry latSRAM = 1 (manifest)
-ks-vfu-ose: 2027/01/02 02:51:53.393135 geometry latDRAM = 12 (manifest)
-time="2027-01-02T02:51:53Z" level=info msg="store: replayed 0 journal records, revision 0"
-ks-vfu-ose: 2027/01/02 02:51:53.397661 REPLAY (blank false): 271 cycles [rtl cycles], 2 OSE commands, revision 1, err <nil>
-ks-vfu-ose: 2027/01/02 02:51:53.405324 enabled: etcd v3 test port on 127.0.0.1:23790, RTL statistics on 127.0.0.1:23791/stats
-time="2027-01-02T02:51:54Z" level=info msg="store: compacted to 10, freed 3 versions"
-time="2027-01-02T02:51:54Z" level=error msg="error while range on /registry/pods/default/nginx : rpc error: code = OutOfRange desc = etcdserver: mvcc: required revision has been compacted"
+ks-vfu-ose: 2027/01/02 03:51:33.409431 object store engine unit 4b53:0002 on /tmp/ks-run/q3/ose.sock (pkg/store over Verilated ose_top)
+ks-vfu-ose: 2027/01/02 03:51:33.547841 attached: the object store engine is on the bus
+ks-vfu-ose: 2027/01/02 03:51:33.547903 vfio-user: client connected on /tmp/ks-run/q3/ose.sock
+ks-vfu-ose: 2027/01/02 03:51:33.549795 vfio-user: irq index 3 vectors 0..0 bound to eventfds
+ks-vfu-ose: 2027/01/02 03:51:33.565832 vfio-user: irq index 1 vectors 0..0 bound to eventfds
+ks-vfu-ose: 2027/01/02 03:51:33.715511 geometry log2Buckets = 18 (manifest)
+ks-vfu-ose: 2027/01/02 03:51:33.715526 geometry log2Dirs = 17 (manifest)
+ks-vfu-ose: 2027/01/02 03:51:33.715528 geometry log2Slots = 20 (manifest)
+ks-vfu-ose: 2027/01/02 03:51:33.715531 geometry log2Ring = 20 (manifest)
+ks-vfu-ose: 2027/01/02 03:51:33.715533 geometry latSRAM = 1 (manifest)
+ks-vfu-ose: 2027/01/02 03:51:33.715535 geometry latDRAM = 12 (manifest)
+ks-vfu-ose: 2027/01/02 03:51:33.717006 CLOCK 2027-01-02T03:51:33Z: lease expiry runs
+time="2027-01-02T03:51:33Z" level=info msg="store: replayed 0 journal records, revision 0"
+ks-vfu-ose: 2027/01/02 03:51:33.720774 REPLAY (blank false): 271 cycles [rtl cycles], 2 OSE commands, revision 1, err <nil>
+ks-vfu-ose: 2027/01/02 03:51:33.737172 enabled: etcd v3 test port on 127.0.0.1:23790, RTL statistics on 127.0.0.1:23791/stats
+time="2027-01-02T03:51:35Z" level=info msg="store: compacted to 10, freed 3 versions"
+time="2027-01-02T03:51:35Z" level=error msg="error while range on /registry/pods/default/nginx : rpc error: code = OutOfRange desc = etcdserver: mvcc: required revision has been compacted"
 stopped
 
 == power cycle: the same NVM object log replays during boot
 result: serving
 
-siliconetes kube-silicon boot ROM 0.1.0
+siliconetes kube-silicon boot ROM 0.2.0
 [fw] RV32 boot core, no MMU, no operating system; timing: [rtl cycles] from Verilated RTL, [vm time] is functional
+[fw] RTC: 2027-01-02 03:51:36 UTC; the object store takes lease expiry from this clock
 [fw] PCIe: 7 functions on the root complex
 [fw]   00:00.0 1b36:0008 class 060000
-[fw]   00:01.0 4b53:0001 unit: boot controller, BAR0 40000000, RTL-backed
-[fw]   00:02.0 4b53:0002 unit: object store engine, BAR0 40080000, RTL-backed
+[fw]   00:01.0 4b53:0001 unit: boot controller, BAR0 40000000, RTL-backed, MSI vector 0
+[fw]   00:02.0 4b53:0002 unit: object store engine, BAR0 40080000, RTL-backed, MSI vector 1
 [fw]   00:10.0 1b36:000c expansion slot 0 (root port)
 [fw]   00:11.0 1b36:000c expansion slot 1 (root port)
 [fw]   00:12.0 1b36:000c expansion slot 2 (root port)
 [fw]   00:13.0 1b36:000c expansion slot 3 (root port)
-[fw] boot controller: power-on (BIST, MEASURE with LMS signature check, REPLAY)
+[fw] boot controller: power-on (BIST, MEASURE with LMS signature check, REPLAY), NVM bank A
 KS BOOT
 BIST OK
 SIG OK
 [fw] boot controller requests the object log replay
-[fw] manifest: 696 bytes of signed bundle at NVM word 3115
+[fw] manifest: 800 bytes of signed bundle at NVM word 4184
+[fw] manifest: release version 1.0.0
 [fw] manifest: kubernetes v1.38.0
 [fw] manifest: object store engine cfg0 = 18
 [fw] manifest: object store engine cfg1 = 17
@@ -182,20 +190,21 @@ SIG OK
 [fw] [rtl cycles] object store replay: 3934 cycles, 13 OSE commands, revision 10
 REPLAY OK
 SERVING
-[fw] [rtl cycles] boot steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@175602 CPU@179551 SERVING@179567
-[fw] [rtl cycles] LMS signature check: 537 SHA-256 blocks, sig_err 0; measured digest 1bf925d1e9a75c36040b05bd7c864cfa2011717fd9ade7388eb272f9f197bbd6
-[fw] [rtl cycles] sequencer total: 179576 cycles
-[fw] [vm time, functional] boot sequence: 124.916 ms
+[fw] [rtl cycles] boot steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@196144 CPU@200093 SERVING@200109
+[fw] [rtl cycles] LMS signature check: 567 SHA-256 blocks, sig_err 0; measured digest 29ecebff7d547c3a09ed80e7fee5d979481cdd3e75c29475c305fa1cae490d65
+[fw] [rtl cycles] sequencer total: 200118 cycles
+[fw] [vm time, functional] boot sequence: 187.881 ms
+[fw] interrupts during boot: 3 MSI received, 3 wfi wakeups, 0 watchdog wakeups; doorbell count 3
 [fw] unit boot controller: enabled
 [fw] unit object store engine: enabled
-[fw] slot 0 (00:10.0, bus 1, window 60000000): hot-plug armed, empty
-[fw] slot 1 (00:11.0, bus 2, window 64000000): hot-plug armed, empty
-[fw] slot 2 (00:12.0, bus 3, window 68000000): hot-plug armed, empty
-[fw] slot 3 (00:13.0, bus 4, window 6c000000): hot-plug armed, empty
-[fw] [vm time, functional] power-on to units enabled: 151.432 ms
-[fw] boot core idle; waiting for interrupts
-time="2027-01-02T02:51:56Z" level=info msg="store: replayed 11 journal records, revision 10"
-ks-vfu-ose: 2027/01/02 02:51:56.191378 REPLAY (blank false): 3934 cycles [rtl cycles], 13 OSE commands, revision 10, err <nil>
+[fw] slot 0 (00:10.0, bus 1, window 60000000): hot-plug armed, MSI-X vector 16, empty
+[fw] slot 1 (00:11.0, bus 2, window 64000000): hot-plug armed, MSI-X vector 17, empty
+[fw] slot 2 (00:12.0, bus 3, window 68000000): hot-plug armed, MSI-X vector 18, empty
+[fw] slot 3 (00:13.0, bus 4, window 6c000000): hot-plug armed, MSI-X vector 19, empty
+[fw] [vm time, functional] power-on to units enabled: 226.056 ms
+[fw] boot core idle; sleeping in wfi until an interrupt
+time="2027-01-02T03:51:36Z" level=info msg="store: replayed 11 journal records, revision 10"
+ks-vfu-ose: 2027/01/02 03:51:36.720913 REPLAY (blank false): 3934 cycles [rtl cycles], 13 OSE commands, revision 10, err <nil>
 == keys after the power cycle (hack/ectl)
 header rev 10, 5 keys
   /registry/pods/kube-system/p0 mod=4 create=4

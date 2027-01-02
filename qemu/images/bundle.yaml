@@ -6,6 +6,7 @@ kind: DesiredState
 metadata:
   name: machine
 spec:
+  version: 1.0.0      # release of this bundle; the firmware logs it and reports it after a bank switch
   kubernetes: v1.38.0
   sources: []
   units:
