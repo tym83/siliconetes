@@ -15,8 +15,8 @@ import (
 	"time"
 
 	"github.com/k3s-io/kine/pkg/server"
-	"github.com/soheilhy/cmux"
 	"github.com/sirupsen/logrus"
+	"github.com/soheilhy/cmux"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/keepalive"
 
@@ -89,10 +89,10 @@ func main() {
 		s := ch.Stats()
 		ops := st.Metrics.Snapshot()
 		type opOut struct {
-			N                   uint64  `json:"n"`
-			AvgCycles           float64 `json:"avg_cycles"`
+			N                    uint64  `json:"n"`
+			AvgCycles            float64 `json:"avg_cycles"`
 			MinCycles, MaxCycles uint64
-			AvgMicros           float64 `json:"avg_us"`
+			AvgMicros            float64 `json:"avg_us"`
 		}
 		out := map[string]opOut{}
 		for k, v := range ops {
@@ -104,6 +104,21 @@ func main() {
 			"chip": s, "ops": out, "clock_mhz": *clockMHz, "watch_slow_path": st.Metrics.SlowPath(),
 			"chip_seconds": float64(s.Cycles) / (*clockMHz * 1e6),
 		})
+	})
+	// /trace?match=<key part>&path=<file.vcd>: trace the next write command on that key, signal by signal
+	http.HandleFunc("/trace", func(w http.ResponseWriter, r *http.Request) {
+		match, path := r.URL.Query().Get("match"), r.URL.Query().Get("path")
+		if match == "" || path == "" {
+			http.Error(w, "match and path are required", http.StatusBadRequest)
+			return
+		}
+		done := st.TraceNext(match, path)
+		select {
+		case p := <-done:
+			fmt.Fprintf(w, "%s\n", p)
+		case <-time.After(120 * time.Second):
+			http.Error(w, "no matching command within 120s", http.StatusGatewayTimeout)
+		}
 	})
 	go func() { _ = http.ListenAndServe(*debug, nil) }()
 

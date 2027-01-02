@@ -51,7 +51,7 @@ const NullSlot = 0xFFFFFFFF
 
 type Config struct {
 	Log2Buckets, Log2Dirs, Log2Slots, Log2Ring uint32
-	LatSRAM, LatDRAM                          uint32
+	LatSRAM, LatDRAM                           uint32
 }
 
 type Resp struct {
@@ -82,8 +82,8 @@ type Slot struct {
 
 type Stats struct {
 	Cycles, SRAMReads, SRAMWrites, DRAMReads, DRAMWrites, DMAWords, Commands uint64
-	CurRev, CompactRev                                                    uint64
-	SlotsUsed, KeysUsed                                                   uint32
+	CurRev, CompactRev                                                       uint64
+	SlotsUsed, KeysUsed                                                      uint32
 }
 
 type Chip struct{ c *C.chip_t }

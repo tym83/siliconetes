@@ -3,10 +3,11 @@
 // etcd v3 backend (the kine server bridge speaks the gRPC protocol).
 //
 // Division of labour, as in the silicon design:
-//   hardware (RTL): key hashing and lookup, the version chain, the revision counter, the
-//     resourceVersion comparator, the history ring, prefix scans, watch fan-out, compaction;
-//   firmware (this package): the value heap allocator in DRAM, sorting and paging of scan
-//     results, delivery of matched events to gRPC streams, lease expiry, the NVM journal.
+//
+//	hardware (RTL): key hashing and lookup, the version chain, the revision counter, the
+//	  resourceVersion comparator, the history ring, prefix scans, watch fan-out, compaction;
+//	firmware (this package): the value heap allocator in DRAM, sorting and paging of scan
+//	  results, delivery of matched events to gRPC streams, lease expiry, the NVM journal.
 package store
 
 import (
@@ -49,6 +50,9 @@ type Store struct {
 	journal  *Journal
 	leases   *leaseSweeper
 	Metrics  *Metrics
+
+	traceMatch, tracePath string
+	traceDone           chan string
 }
 
 func New(ch *chip.Chip, j *Journal) *Store {
@@ -85,8 +89,17 @@ func isPrefix(k string) bool { return strings.HasSuffix(k, "/") }
 
 // cmd runs a chip command with the key or prefix k; the caller holds s.mu.
 func (s *Store) cmd(op uint8, k string, rev, vptr uint64, vlen uint32, lease uint64, arg uint32, rev2 uint64) []chip.Resp {
+	tracing := s.traceMatch != "" && op != chip.OpGet && strings.Contains(k, s.traceMatch)
+	if tracing {
+		s.ch.TraceOpen(s.tracePath)
+	}
 	s.ch.WriteKey([]byte(k))
 	r, err := s.ch.Cmd(op, len(k), rev, vptr, vlen, lease, arg, rev2)
+	if tracing {
+		s.ch.TraceClose()
+		s.traceMatch = ""
+		s.traceDone <- s.tracePath
+	}
 	if err != nil {
 		logrus.Errorf("chip: %v", err)
 		return []chip.Resp{{Status: chip.StBadCmd, Last: 1}}
@@ -500,3 +513,13 @@ var _ server.Backend = (*Store)(nil)
 
 // unused guard for time import in builds without leases
 var _ = time.Second
+
+// TraceNext arms a VCD trace of the next write command whose key contains match; the returned
+// channel receives the trace path once that command has finished.
+func (s *Store) TraceNext(match, path string) <-chan string {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.traceMatch, s.tracePath = match, path
+	s.traceDone = make(chan string, 1)
+	return s.traceDone
+}

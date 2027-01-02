@@ -6,7 +6,7 @@ OBJ := obj_dir
 SRAM_AW := 12
 CXXFLAGS := -O2 -fPIC -std=c++17 -I$(OBJ) -I$(VROOT)/include -I$(VROOT)/include/vltstd -faligned-new -w -DBOOT_SRAM_AW=$(SRAM_AW)
 
-all: libboot.a
+all: libboot.a ../../pkg/boot/zz_libhash.go
 
 $(OBJ)/Vboot_ctrl__ALL.a: $(RTL)
 	$(VERILATOR) --cc --trace -O3 --x-assign fast --x-initial fast -Wno-fatal -Wno-lint -Wno-style \
@@ -23,3 +23,8 @@ libboot.a: boot.o $(OBJ)/Vboot_ctrl__ALL.a
 	ar rcs $@ boot.o
 
 .PHONY: all
+
+# Go's build cache does not track static libraries named in cgo LDFLAGS; a generated constant
+# with their digest makes the package hash change whenever the Verilated model changes.
+../../pkg/boot/zz_libhash.go: libboot.a
+	sh ../libhash.sh boot $@ libboot.a
