@@ -1,0 +1,63 @@
+# A small Linux VM on the workshop cluster that hosts the kube-silicon VM. KubeVirt runs its own
+# QEMU and cannot run our fork directly, so the fork runs inside this guest (TCG; a RISC-V guest
+# on x86 is translated in any case). Disks are a containerDisk and an emptyDisk only: no LINSTOR.
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  name: ks-host
+  namespace: tenant-silicon
+  labels:
+    app: ks-host
+spec:
+  runStrategy: Always
+  template:
+    metadata:
+      labels:
+        app: ks-host
+    spec:
+      domain:
+        cpu:
+          cores: 4
+        memory:
+          guest: 6Gi
+        resources:
+          requests:
+            memory: 6Gi
+            cpu: "2"
+          limits:
+            memory: 6656Mi
+            cpu: "4"
+        devices:
+          disks:
+            - name: root
+              disk: {bus: virtio}
+            - name: work
+              disk: {bus: virtio}
+            - name: cloudinit
+              disk: {bus: virtio}
+          interfaces:
+            - name: default
+              masquerade: {}
+      networks:
+        - name: default
+          pod: {}
+      volumes:
+        - name: root
+          containerDisk:
+            image: quay.io/containerdisks/ubuntu:24.04
+        - name: work
+          emptyDisk:
+            capacity: 8Gi
+        - name: cloudinit
+          cloudInitNoCloud:
+            userData: |
+              #cloud-config
+              users:
+                - name: ks
+                  shell: /bin/bash
+                  sudo: ALL=(ALL) NOPASSWD:ALL
+                  ssh_authorized_keys: ["SSH_PUBLIC_KEY"]
+              packages: [libglib2.0-0t64, libpixman-1-0, libslirp0, python3, curl]
+              runcmd:
+                - mkfs.ext4 -q -L work /dev/vdb && mkdir -p /work && mount /dev/vdb /work && chown ks:ks /work
+                - touch /var/lib/ks-ready

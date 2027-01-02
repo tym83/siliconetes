@@ -1,0 +1,811 @@
+== the stand pod (workstation view)
+NAME            READY   STATUS    RESTARTS   AGE     IP             NODE   NOMINATED NODE   READINESS GATES
+silicon-stand   1/1     Running   0          3h33m   10.244.28.99   ws4    <none>           <none>
+privileged: 
+resources: {"limits":{"cpu":"16","devices.kubevirt.io/kvm":"1","memory":"26Gi"},"requests":{"cpu":"2","devices.kubevirt.io/kvm":"1","memory":"3Gi"}}
+== inside the pod: the QEMU/KVM Linux guest that hosts the kube-silicon VM
+silicon-stand
+7685 qemu-system-x86_64 -enable-kvm -cpu host -smp 12 -m 14G -nographic -drive file=disk.qcow2,if=virtio -drive file=seed.img,if=virtio,format=raw -netdev user,
+
+== host of the kube-silicon VM
+Sat Jan  2 02:50:58 UTC 2027
+Linux silicon-stand 6.8.0-155-generic #155-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 12:32:28 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+CPUs: 12
+               total        used        free      shared  buff/cache   available
+Mem:           13973        1314        4994           1        7996       12658
+DMI product: Standard PC (i440FX + PIIX, 1996) / QEMU
+QEMU: /home/tim/qemu-ks/src/build/qemu-system-riscv32 (QEMU emulator version 11.2.0)
+
+################################ q2
+Sat Jan  2 02:50:58 UTC 2027
+QEMU: QEMU emulator version 11.2.0, fork commit c8b5a6f359b0bc67959a2e6e10b22ac9d13ea214
+signed digest 1bf925d1e9a75c36040b05bd7c864cfa2011717fd9ade7388eb272f9f197bbd6 with one-time key q=6 (1017 left); image /tmp/ks-run/keys/image.nvm: 3916 words (firmware 12452 B, bundle 696 B, signature 2508 B)
+flipping bit 0 of byte 12808 (bundle byte 348): ':' -> ';'
+
+================================================================
+== 1. valid signed image, first power-on (object log empty)
+== vm.sh q2-valid --journal /tmp/ks-run/q2-journal
+result: serving
+-- QEMU command line
+/home/tim/qemu-ks/src/build/qemu-system-riscv32 -M kube-silicon -bios /home/tim/qks/qemu/firmware/firmware.bin -display none -monitor none -serial file:/tmp/ks-run/q2-valid/serial.log -qmp unix:/tmp/ks-run/q2-valid/qmp.sock\,server=on\,wait=off -device \{\"driver\":\"vfio-user-pci\"\,\"id\":\"boot\"\,\"bus\":\"pcie.0\"\,\"addr\":\"0x1\"\,\"socket\":\{\"path\":\"/tmp/ks-run/q2-valid/boot.sock\"\,\"type\":\"unix\"\}\} -device \{\"driver\":\"vfio-user-pci\"\,\"id\":\"ose\"\,\"bus\":\"pcie.0\"\,\"addr\":\"0x2\"\,\"socket\":\{\"path\":\"/tmp/ks-run/q2-valid/ose.sock\"\,\"type\":\"unix\"\}\} 
+-- console (UART of the VM)
+
+siliconetes kube-silicon boot ROM 0.1.0
+[fw] RV32 boot core, no MMU, no operating system; timing: [rtl cycles] from Verilated RTL, [vm time] is functional
+[fw] PCIe: 7 functions on the root complex
+[fw]   00:00.0 1b36:0008 class 060000
+[fw]   00:01.0 4b53:0001 unit: boot controller, BAR0 40000000, RTL-backed
+[fw]   00:02.0 4b53:0002 unit: object store engine, BAR0 40080000, RTL-backed
+[fw]   00:10.0 1b36:000c expansion slot 0 (root port)
+[fw]   00:11.0 1b36:000c expansion slot 1 (root port)
+[fw]   00:12.0 1b36:000c expansion slot 2 (root port)
+[fw]   00:13.0 1b36:000c expansion slot 3 (root port)
+[fw] boot controller: power-on (BIST, MEASURE with LMS signature check, REPLAY)
+KS BOOT
+BIST OK
+SIG OK
+[fw] boot controller requests the object log replay
+[fw] manifest: 696 bytes of signed bundle at NVM word 3115
+[fw] manifest: kubernetes v1.38.0
+[fw] manifest: object store engine cfg0 = 18
+[fw] manifest: object store engine cfg1 = 17
+[fw] manifest: object store engine cfg2 = 20
+[fw] manifest: object store engine cfg3 = 20
+[fw] manifest: object store engine cfg4 = 1
+[fw] manifest: object store engine cfg5 = 12
+[fw] [rtl cycles] object store replay: 271 cycles, 2 OSE commands, revision 1
+REPLAY OK
+SERVING
+[fw] [rtl cycles] boot steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@189567 CPU@189853 SERVING@189869
+[fw] [rtl cycles] LMS signature check: 642 SHA-256 blocks, sig_err 0; measured digest 1bf925d1e9a75c36040b05bd7c864cfa2011717fd9ade7388eb272f9f197bbd6
+[fw] [rtl cycles] sequencer total: 189878 cycles
+[fw] [vm time, functional] boot sequence: 131.101 ms
+[fw] unit boot controller: enabled
+[fw] unit object store engine: enabled
+[fw] slot 0 (00:10.0, bus 1, window 60000000): hot-plug armed, empty
+[fw] slot 1 (00:11.0, bus 2, window 64000000): hot-plug armed, empty
+[fw] slot 2 (00:12.0, bus 3, window 68000000): hot-plug armed, empty
+[fw] slot 3 (00:13.0, bus 4, window 6c000000): hot-plug armed, empty
+[fw] [vm time, functional] power-on to units enabled: 153.594 ms
+[fw] boot core idle; waiting for interrupts
+-- boot controller server (Verilated boot_ctrl)
+ks-vfu-boot: 2027/01/02 02:50:58.610839 boot controller unit 4b53:0001 on /tmp/ks-run/q2-valid/boot.sock (Verilated boot_ctrl, SIG=1)
+ks-vfu-boot: 2027/01/02 02:50:58.745304 attached: the boot controller is on the bus
+ks-vfu-boot: 2027/01/02 02:50:58.745386 vfio-user: client connected on /tmp/ks-run/q2-valid/boot.sock
+ks-vfu-boot: 2027/01/02 02:50:58.776663 POWER_ON: nvm present true, 3916 image words, blank boot fuse true, sram fault -1
+ks-vfu-boot: 2027/01/02 02:50:58.838399 rtl console: KS BOOT
+ks-vfu-boot: 2027/01/02 02:50:58.838426 rtl console: BIST OK
+ks-vfu-boot: 2027/01/02 02:50:58.838429 rtl console: SIG OK
+ks-vfu-boot: 2027/01/02 02:50:58.838444 [rtl cycles] boot_ctrl at cycle 189580, steps: POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@189567
+ks-vfu-boot: 2027/01/02 02:50:58.900167 REPLAY_DONE: object store replay took 271 cycles [rtl cycles], error 0
+ks-vfu-boot: 2027/01/02 02:50:58.900367 rtl console: REPLAY OK
+ks-vfu-boot: 2027/01/02 02:50:58.900373 rtl console: SERVING
+ks-vfu-boot: 2027/01/02 02:50:58.900384 [rtl cycles] boot_ctrl at cycle 189878, steps: POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@189567 CPU@189853 SERVING@189869
+ks-vfu-boot: 2027/01/02 02:50:59.939762 vfio-user: client disconnected from /tmp/ks-run/q2-valid/boot.sock
+ks-vfu-boot: 2027/01/02 02:50:59.939785 detached
+ks-vfu-boot: 2027/01/02 02:50:59.940288 accept unix /tmp/ks-run/q2-valid/boot.sock: use of closed network connection
+-- object store server (Verilated ose_top)
+ks-vfu-ose: 2027/01/02 02:50:58.611307 object store engine unit 4b53:0002 on /tmp/ks-run/q2-valid/ose.sock (pkg/store over Verilated ose_top)
+ks-vfu-ose: 2027/01/02 02:50:58.748225 attached: the object store engine is on the bus
+ks-vfu-ose: 2027/01/02 02:50:58.748440 vfio-user: client connected on /tmp/ks-run/q2-valid/ose.sock
+ks-vfu-ose: 2027/01/02 02:50:58.892421 geometry log2Buckets = 18 (manifest)
+ks-vfu-ose: 2027/01/02 02:50:58.892484 geometry log2Dirs = 17 (manifest)
+ks-vfu-ose: 2027/01/02 02:50:58.892495 geometry log2Slots = 20 (manifest)
+ks-vfu-ose: 2027/01/02 02:50:58.892500 geometry log2Ring = 20 (manifest)
+ks-vfu-ose: 2027/01/02 02:50:58.892505 geometry latSRAM = 1 (manifest)
+ks-vfu-ose: 2027/01/02 02:50:58.892511 geometry latDRAM = 12 (manifest)
+time="2027-01-02T02:50:58Z" level=info msg="store: replayed 0 journal records, revision 0"
+ks-vfu-ose: 2027/01/02 02:50:58.899147 REPLAY (blank false): 271 cycles [rtl cycles], 2 OSE commands, revision 1, err <nil>
+ks-vfu-ose: 2027/01/02 02:50:58.907890 enabled: etcd v3 test port on 127.0.0.1:23790, RTL statistics on 127.0.0.1:23791/stats
+ks-vfu-ose: 2027/01/02 02:50:59.939765 vfio-user: client disconnected from /tmp/ks-run/q2-valid/ose.sock
+ks-vfu-ose: 2027/01/02 02:50:59.939844 detached
+
+================================================================
+== 2. power cycle: same image, the object log written by run 1 replays
+== vm.sh q2-cycle --journal /tmp/ks-run/q2-journal
+result: serving
+-- QEMU command line
+/home/tim/qemu-ks/src/build/qemu-system-riscv32 -M kube-silicon -bios /home/tim/qks/qemu/firmware/firmware.bin -display none -monitor none -serial file:/tmp/ks-run/q2-cycle/serial.log -qmp unix:/tmp/ks-run/q2-cycle/qmp.sock\,server=on\,wait=off -device \{\"driver\":\"vfio-user-pci\"\,\"id\":\"boot\"\,\"bus\":\"pcie.0\"\,\"addr\":\"0x1\"\,\"socket\":\{\"path\":\"/tmp/ks-run/q2-cycle/boot.sock\"\,\"type\":\"unix\"\}\} -device \{\"driver\":\"vfio-user-pci\"\,\"id\":\"ose\"\,\"bus\":\"pcie.0\"\,\"addr\":\"0x2\"\,\"socket\":\{\"path\":\"/tmp/ks-run/q2-cycle/ose.sock\"\,\"type\":\"unix\"\}\} 
+-- console (UART of the VM)
+
+siliconetes kube-silicon boot ROM 0.1.0
+[fw] RV32 boot core, no MMU, no operating system; timing: [rtl cycles] from Verilated RTL, [vm time] is functional
+[fw] PCIe: 7 functions on the root complex
+[fw]   00:00.0 1b36:0008 class 060000
+[fw]   00:01.0 4b53:0001 unit: boot controller, BAR0 40000000, RTL-backed
+[fw]   00:02.0 4b53:0002 unit: object store engine, BAR0 40080000, RTL-backed
+[fw]   00:10.0 1b36:000c expansion slot 0 (root port)
+[fw]   00:11.0 1b36:000c expansion slot 1 (root port)
+[fw]   00:12.0 1b36:000c expansion slot 2 (root port)
+[fw]   00:13.0 1b36:000c expansion slot 3 (root port)
+[fw] boot controller: power-on (BIST, MEASURE with LMS signature check, REPLAY)
+KS BOOT
+BIST OK
+SIG OK
+[fw] boot controller requests the object log replay
+[fw] manifest: 696 bytes of signed bundle at NVM word 3115
+[fw] manifest: kubernetes v1.38.0
+[fw] manifest: object store engine cfg0 = 18
+[fw] manifest: object store engine cfg1 = 17
+[fw] manifest: object store engine cfg2 = 20
+[fw] manifest: object store engine cfg3 = 20
+[fw] manifest: object store engine cfg4 = 1
+[fw] manifest: object store engine cfg5 = 12
+[fw] [rtl cycles] object store replay: 271 cycles, 2 OSE commands, revision 1
+REPLAY OK
+SERVING
+[fw] [rtl cycles] boot steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@189567 CPU@189853 SERVING@189869
+[fw] [rtl cycles] LMS signature check: 642 SHA-256 blocks, sig_err 0; measured digest 1bf925d1e9a75c36040b05bd7c864cfa2011717fd9ade7388eb272f9f197bbd6
+[fw] [rtl cycles] sequencer total: 189878 cycles
+[fw] [vm time, functional] boot sequence: 110.213 ms
+[fw] unit boot controller: enabled
+[fw] unit object store engine: enabled
+[fw] slot 0 (00:10.0, bus 1, window 60000000): hot-plug armed, empty
+[fw] slot 1 (00:11.0, bus 2, window 64000000): hot-plug armed, empty
+[fw] slot 2 (00:12.0, bus 3, window 68000000): hot-plug armed, empty
+[fw] slot 3 (00:13.0, bus 4, window 6c000000): hot-plug armed, empty
+[fw] [vm time, functional] power-on to units enabled: 121.890 ms
+[fw] boot core idle; waiting for interrupts
+-- boot controller server (Verilated boot_ctrl)
+ks-vfu-boot: 2027/01/02 02:51:00.019834 boot controller unit 4b53:0001 on /tmp/ks-run/q2-cycle/boot.sock (Verilated boot_ctrl, SIG=1)
+ks-vfu-boot: 2027/01/02 02:51:00.136284 attached: the boot controller is on the bus
+ks-vfu-boot: 2027/01/02 02:51:00.136360 vfio-user: client connected on /tmp/ks-run/q2-cycle/boot.sock
+ks-vfu-boot: 2027/01/02 02:51:00.153098 POWER_ON: nvm present true, 3916 image words, blank boot fuse true, sram fault -1
+ks-vfu-boot: 2027/01/02 02:51:00.208586 rtl console: KS BOOT
+ks-vfu-boot: 2027/01/02 02:51:00.208613 rtl console: BIST OK
+ks-vfu-boot: 2027/01/02 02:51:00.208615 rtl console: SIG OK
+ks-vfu-boot: 2027/01/02 02:51:00.208629 [rtl cycles] boot_ctrl at cycle 189580, steps: POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@189567
+ks-vfu-boot: 2027/01/02 02:51:00.256728 REPLAY_DONE: object store replay took 271 cycles [rtl cycles], error 0
+ks-vfu-boot: 2027/01/02 02:51:00.256866 rtl console: REPLAY OK
+ks-vfu-boot: 2027/01/02 02:51:00.256869 rtl console: SERVING
+ks-vfu-boot: 2027/01/02 02:51:00.256875 [rtl cycles] boot_ctrl at cycle 189878, steps: POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@189567 CPU@189853 SERVING@189869
+ks-vfu-boot: 2027/01/02 02:51:01.347198 vfio-user: client disconnected from /tmp/ks-run/q2-cycle/boot.sock
+ks-vfu-boot: 2027/01/02 02:51:01.347230 detached
+ks-vfu-boot: 2027/01/02 02:51:01.347786 accept unix /tmp/ks-run/q2-cycle/boot.sock: use of closed network connection
+-- object store server (Verilated ose_top)
+ks-vfu-ose: 2027/01/02 02:51:00.022576 object store engine unit 4b53:0002 on /tmp/ks-run/q2-cycle/ose.sock (pkg/store over Verilated ose_top)
+ks-vfu-ose: 2027/01/02 02:51:00.138304 attached: the object store engine is on the bus
+ks-vfu-ose: 2027/01/02 02:51:00.138357 vfio-user: client connected on /tmp/ks-run/q2-cycle/ose.sock
+ks-vfu-ose: 2027/01/02 02:51:00.252364 geometry log2Buckets = 18 (manifest)
+ks-vfu-ose: 2027/01/02 02:51:00.252387 geometry log2Dirs = 17 (manifest)
+ks-vfu-ose: 2027/01/02 02:51:00.252391 geometry log2Slots = 20 (manifest)
+ks-vfu-ose: 2027/01/02 02:51:00.252394 geometry log2Ring = 20 (manifest)
+ks-vfu-ose: 2027/01/02 02:51:00.252396 geometry latSRAM = 1 (manifest)
+ks-vfu-ose: 2027/01/02 02:51:00.252399 geometry latDRAM = 12 (manifest)
+time="2027-01-02T02:51:00Z" level=info msg="store: replayed 1 journal records, revision 1"
+ks-vfu-ose: 2027/01/02 02:51:00.254536 REPLAY (blank false): 271 cycles [rtl cycles], 2 OSE commands, revision 1, err <nil>
+ks-vfu-ose: 2027/01/02 02:51:00.263752 enabled: etcd v3 test port on 127.0.0.1:23790, RTL statistics on 127.0.0.1:23791/stats
+ks-vfu-ose: 2027/01/02 02:51:01.347049 vfio-user: client disconnected from /tmp/ks-run/q2-cycle/ose.sock
+ks-vfu-ose: 2027/01/02 02:51:01.347104 detached
+ks-vfu-ose: 2027/01/02 02:51:01.349116 accept unix /tmp/ks-run/q2-cycle/ose.sock: use of closed network connection
+
+================================================================
+== 3. tampered bundle (one flipped bit, old signature): halt E8
+== vm.sh q2-tampered --image /tmp/ks-run/keys/tampered.nvm
+result: halted
+-- QEMU command line
+/home/tim/qemu-ks/src/build/qemu-system-riscv32 -M kube-silicon -bios /home/tim/qks/qemu/firmware/firmware.bin -display none -monitor none -serial file:/tmp/ks-run/q2-tampered/serial.log -qmp unix:/tmp/ks-run/q2-tampered/qmp.sock\,server=on\,wait=off -device \{\"driver\":\"vfio-user-pci\"\,\"id\":\"boot\"\,\"bus\":\"pcie.0\"\,\"addr\":\"0x1\"\,\"socket\":\{\"path\":\"/tmp/ks-run/q2-tampered/boot.sock\"\,\"type\":\"unix\"\}\} -device \{\"driver\":\"vfio-user-pci\"\,\"id\":\"ose\"\,\"bus\":\"pcie.0\"\,\"addr\":\"0x2\"\,\"socket\":\{\"path\":\"/tmp/ks-run/q2-tampered/ose.sock\"\,\"type\":\"unix\"\}\} 
+-- console (UART of the VM)
+
+siliconetes kube-silicon boot ROM 0.1.0
+[fw] RV32 boot core, no MMU, no operating system; timing: [rtl cycles] from Verilated RTL, [vm time] is functional
+[fw] PCIe: 7 functions on the root complex
+[fw]   00:00.0 1b36:0008 class 060000
+[fw]   00:01.0 4b53:0001 unit: boot controller, BAR0 40000000, RTL-backed
+[fw]   00:02.0 4b53:0002 unit: object store engine, BAR0 40080000, RTL-backed
+[fw]   00:10.0 1b36:000c expansion slot 0 (root port)
+[fw]   00:11.0 1b36:000c expansion slot 1 (root port)
+[fw]   00:12.0 1b36:000c expansion slot 2 (root port)
+[fw]   00:13.0 1b36:000c expansion slot 3 (root port)
+[fw] boot controller: power-on (BIST, MEASURE with LMS signature check, REPLAY)
+KS BOOT
+BIST OK
+SIG BAD
+HALT E8
+[fw] [rtl cycles] boot steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 HALTED@181607
+[fw] [rtl cycles] LMS signature check: 582 SHA-256 blocks, sig_err 4; measured digest 32a0f8f0158cd5f9c4e2a5e7f6b6d26e7f4e19608b69c8d996dc0121a4f785c3
+[fw] [rtl cycles] sequencer total: 181607 cycles
+[fw] [vm time, functional] boot sequence: 70.423 ms
+[fw] machine halted with E8 (SIG BAD) in step HALTED
+[fw] the machine stays halted; no unit is enabled
+-- boot controller server (Verilated boot_ctrl)
+ks-vfu-boot: 2027/01/02 02:51:01.379410 boot controller unit 4b53:0001 on /tmp/ks-run/q2-tampered/boot.sock (Verilated boot_ctrl, SIG=1)
+ks-vfu-boot: 2027/01/02 02:51:01.501617 attached: the boot controller is on the bus
+ks-vfu-boot: 2027/01/02 02:51:01.501702 vfio-user: client connected on /tmp/ks-run/q2-tampered/boot.sock
+ks-vfu-boot: 2027/01/02 02:51:01.521095 POWER_ON: nvm present true, 3916 image words, blank boot fuse true, sram fault -1
+ks-vfu-boot: 2027/01/02 02:51:01.584699 rtl console: KS BOOT
+ks-vfu-boot: 2027/01/02 02:51:01.584720 rtl console: BIST OK
+ks-vfu-boot: 2027/01/02 02:51:01.584723 rtl console: SIG BAD
+ks-vfu-boot: 2027/01/02 02:51:01.584725 rtl console: HALT E8
+ks-vfu-boot: 2027/01/02 02:51:01.584750 [rtl cycles] boot_ctrl at cycle 181607, steps: POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 HALTED@181607
+ks-vfu-boot: 2027/01/02 02:51:01.584812 [rtl cycles] halted with E8 (SIG BAD) at cycle 181607, LMS sig_err 4
+ks-vfu-boot: 2027/01/02 02:51:02.712094 vfio-user: client disconnected from /tmp/ks-run/q2-tampered/boot.sock
+ks-vfu-boot: 2027/01/02 02:51:02.712141 detached
+ks-vfu-boot: 2027/01/02 02:51:02.712714 accept unix /tmp/ks-run/q2-tampered/boot.sock: use of closed network connection
+-- object store server (Verilated ose_top)
+ks-vfu-ose: 2027/01/02 02:51:01.392539 object store engine unit 4b53:0002 on /tmp/ks-run/q2-tampered/ose.sock (pkg/store over Verilated ose_top)
+ks-vfu-ose: 2027/01/02 02:51:01.503893 attached: the object store engine is on the bus
+ks-vfu-ose: 2027/01/02 02:51:01.503962 vfio-user: client connected on /tmp/ks-run/q2-tampered/ose.sock
+ks-vfu-ose: 2027/01/02 02:51:02.712002 vfio-user: client disconnected from /tmp/ks-run/q2-tampered/ose.sock
+ks-vfu-ose: 2027/01/02 02:51:02.712043 detached
+
+================================================================
+== 4. computer without the object store unit: the replay cannot run, halt E6
+== vm.sh q2-no-ose --no-ose
+result: halted
+-- QEMU command line
+/home/tim/qemu-ks/src/build/qemu-system-riscv32 -M kube-silicon -bios /home/tim/qks/qemu/firmware/firmware.bin -display none -monitor none -serial file:/tmp/ks-run/q2-no-ose/serial.log -qmp unix:/tmp/ks-run/q2-no-ose/qmp.sock\,server=on\,wait=off -device \{\"driver\":\"vfio-user-pci\"\,\"id\":\"boot\"\,\"bus\":\"pcie.0\"\,\"addr\":\"0x1\"\,\"socket\":\{\"path\":\"/tmp/ks-run/q2-no-ose/boot.sock\"\,\"type\":\"unix\"\}\} 
+-- console (UART of the VM)
+
+siliconetes kube-silicon boot ROM 0.1.0
+[fw] RV32 boot core, no MMU, no operating system; timing: [rtl cycles] from Verilated RTL, [vm time] is functional
+[fw] PCIe: 6 functions on the root complex
+[fw]   00:00.0 1b36:0008 class 060000
+[fw]   00:01.0 4b53:0001 unit: boot controller, BAR0 40000000, RTL-backed
+[fw]   00:10.0 1b36:000c expansion slot 0 (root port)
+[fw]   00:11.0 1b36:000c expansion slot 1 (root port)
+[fw]   00:12.0 1b36:000c expansion slot 2 (root port)
+[fw]   00:13.0 1b36:000c expansion slot 3 (root port)
+[fw] boot controller: power-on (BIST, MEASURE with LMS signature check, REPLAY)
+KS BOOT
+BIST OK
+SIG OK
+[fw] boot controller requests the object log replay
+[fw] manifest: 696 bytes of signed bundle at NVM word 3115
+[fw] manifest: kubernetes v1.38.0
+[fw] manifest: unit ose: is not on the bus, its configuration is skipped
+[fw] no object store engine on the bus: the replay cannot run
+REPLAY FAIL
+HALT E6
+[fw] [rtl cycles] boot steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@189567 HALTED@189606
+[fw] [rtl cycles] LMS signature check: 642 SHA-256 blocks, sig_err 0; measured digest 1bf925d1e9a75c36040b05bd7c864cfa2011717fd9ade7388eb272f9f197bbd6
+[fw] [rtl cycles] sequencer total: 189606 cycles
+[fw] [vm time, functional] boot sequence: 128.021 ms
+[fw] machine halted with E6 (REPLAY FAIL) in step HALTED
+[fw] the machine stays halted; no unit is enabled
+-- boot controller server (Verilated boot_ctrl)
+ks-vfu-boot: 2027/01/02 02:51:02.752114 boot controller unit 4b53:0001 on /tmp/ks-run/q2-no-ose/boot.sock (Verilated boot_ctrl, SIG=1)
+ks-vfu-boot: 2027/01/02 02:51:02.887342 attached: the boot controller is on the bus
+ks-vfu-boot: 2027/01/02 02:51:02.887515 vfio-user: client connected on /tmp/ks-run/q2-no-ose/boot.sock
+ks-vfu-boot: 2027/01/02 02:51:02.913123 POWER_ON: nvm present true, 3916 image words, blank boot fuse true, sram fault -1
+ks-vfu-boot: 2027/01/02 02:51:02.977303 rtl console: KS BOOT
+ks-vfu-boot: 2027/01/02 02:51:02.977321 rtl console: BIST OK
+ks-vfu-boot: 2027/01/02 02:51:02.977323 rtl console: SIG OK
+ks-vfu-boot: 2027/01/02 02:51:02.977336 [rtl cycles] boot_ctrl at cycle 189580, steps: POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@189567
+ks-vfu-boot: 2027/01/02 02:51:03.035048 REPLAY_DONE: object store replay took 0 cycles [rtl cycles], error 1
+ks-vfu-boot: 2027/01/02 02:51:03.035115 rtl console: REPLAY FAIL
+ks-vfu-boot: 2027/01/02 02:51:03.035120 rtl console: HALT E6
+ks-vfu-boot: 2027/01/02 02:51:03.035130 [rtl cycles] boot_ctrl at cycle 189606, steps: POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@189567 HALTED@189606
+ks-vfu-boot: 2027/01/02 02:51:03.035135 [rtl cycles] halted with E6 (REPLAY FAIL) at cycle 189606, LMS sig_err 0
+ks-vfu-boot: 2027/01/02 02:51:04.083212 vfio-user: client disconnected from /tmp/ks-run/q2-no-ose/boot.sock
+ks-vfu-boot: 2027/01/02 02:51:04.083319 detached
+ks-vfu-boot: 2027/01/02 02:51:04.083712 accept unix /tmp/ks-run/q2-no-ose/boot.sock: use of closed network connection
+-- object store server (Verilated ose_top)
+(not attached)
+
+================================================================
+== 5. computer without NVM, blank boot fused off: halt E2
+== vm.sh q2-no-nvm --no-nvm --blank-fused-off
+result: halted
+-- QEMU command line
+/home/tim/qemu-ks/src/build/qemu-system-riscv32 -M kube-silicon -bios /home/tim/qks/qemu/firmware/firmware.bin -display none -monitor none -serial file:/tmp/ks-run/q2-no-nvm/serial.log -qmp unix:/tmp/ks-run/q2-no-nvm/qmp.sock\,server=on\,wait=off -device \{\"driver\":\"vfio-user-pci\"\,\"id\":\"boot\"\,\"bus\":\"pcie.0\"\,\"addr\":\"0x1\"\,\"socket\":\{\"path\":\"/tmp/ks-run/q2-no-nvm/boot.sock\"\,\"type\":\"unix\"\}\} -device \{\"driver\":\"vfio-user-pci\"\,\"id\":\"ose\"\,\"bus\":\"pcie.0\"\,\"addr\":\"0x2\"\,\"socket\":\{\"path\":\"/tmp/ks-run/q2-no-nvm/ose.sock\"\,\"type\":\"unix\"\}\} 
+-- console (UART of the VM)
+
+siliconetes kube-silicon boot ROM 0.1.0
+[fw] RV32 boot core, no MMU, no operating system; timing: [rtl cycles] from Verilated RTL, [vm time] is functional
+[fw] PCIe: 7 functions on the root complex
+[fw]   00:00.0 1b36:0008 class 060000
+[fw]   00:01.0 4b53:0001 unit: boot controller, BAR0 40000000, RTL-backed
+[fw]   00:02.0 4b53:0002 unit: object store engine, BAR0 40080000, RTL-backed
+[fw]   00:10.0 1b36:000c expansion slot 0 (root port)
+[fw]   00:11.0 1b36:000c expansion slot 1 (root port)
+[fw]   00:12.0 1b36:000c expansion slot 2 (root port)
+[fw]   00:13.0 1b36:000c expansion slot 3 (root port)
+[fw] boot controller: power-on (BIST, MEASURE with LMS signature check, REPLAY)
+KS BOOT
+BIST OK
+NVM NONE
+HALT E2
+[fw] [rtl cycles] boot steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 HALTED@45120
+[fw] [rtl cycles] LMS signature check: 0 SHA-256 blocks, sig_err 0; measured digest 6a09e667bb67ae853c6ef372a54ff53a510e527f9b05688c1f83d9ab5be0cd19
+[fw] [rtl cycles] sequencer total: 45120 cycles
+[fw] [vm time, functional] boot sequence: 33.878 ms
+[fw] machine halted with E2 (NVM NONE) in step HALTED
+[fw] the machine stays halted; no unit is enabled
+-- boot controller server (Verilated boot_ctrl)
+ks-vfu-boot: 2027/01/02 02:51:04.113827 boot controller unit 4b53:0001 on /tmp/ks-run/q2-no-nvm/boot.sock (Verilated boot_ctrl, SIG=1)
+ks-vfu-boot: 2027/01/02 02:51:04.253933 attached: the boot controller is on the bus
+ks-vfu-boot: 2027/01/02 02:51:04.254091 vfio-user: client connected on /tmp/ks-run/q2-no-nvm/boot.sock
+ks-vfu-boot: 2027/01/02 02:51:04.286649 POWER_ON: nvm present false, 0 image words, blank boot fuse false, sram fault -1
+ks-vfu-boot: 2027/01/02 02:51:04.309178 rtl console: KS BOOT
+ks-vfu-boot: 2027/01/02 02:51:04.309208 rtl console: BIST OK
+ks-vfu-boot: 2027/01/02 02:51:04.309213 rtl console: NVM NONE
+ks-vfu-boot: 2027/01/02 02:51:04.309218 rtl console: HALT E2
+ks-vfu-boot: 2027/01/02 02:51:04.309233 [rtl cycles] boot_ctrl at cycle 45120, steps: POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 HALTED@45120
+ks-vfu-boot: 2027/01/02 02:51:04.309316 [rtl cycles] halted with E2 (NVM NONE) at cycle 45120, LMS sig_err 0
+ks-vfu-boot: 2027/01/02 02:51:05.450610 vfio-user: client disconnected from /tmp/ks-run/q2-no-nvm/boot.sock
+ks-vfu-boot: 2027/01/02 02:51:05.450661 detached
+ks-vfu-boot: 2027/01/02 02:51:05.451084 accept unix /tmp/ks-run/q2-no-nvm/boot.sock: use of closed network connection
+-- object store server (Verilated ose_top)
+ks-vfu-ose: 2027/01/02 02:51:04.125966 object store engine unit 4b53:0002 on /tmp/ks-run/q2-no-nvm/ose.sock (pkg/store over Verilated ose_top)
+ks-vfu-ose: 2027/01/02 02:51:04.257318 attached: the object store engine is on the bus
+ks-vfu-ose: 2027/01/02 02:51:04.257401 vfio-user: client connected on /tmp/ks-run/q2-no-nvm/ose.sock
+ks-vfu-ose: 2027/01/02 02:51:05.450498 vfio-user: client disconnected from /tmp/ks-run/q2-no-nvm/ose.sock
+ks-vfu-ose: 2027/01/02 02:51:05.450536 detached
+
+================================================================
+== 6. computer without NVM, blank boot allowed: serves an empty object store
+== vm.sh q2-no-nvm-blank --no-nvm
+result: serving
+-- QEMU command line
+/home/tim/qemu-ks/src/build/qemu-system-riscv32 -M kube-silicon -bios /home/tim/qks/qemu/firmware/firmware.bin -display none -monitor none -serial file:/tmp/ks-run/q2-no-nvm-blank/serial.log -qmp unix:/tmp/ks-run/q2-no-nvm-blank/qmp.sock\,server=on\,wait=off -device \{\"driver\":\"vfio-user-pci\"\,\"id\":\"boot\"\,\"bus\":\"pcie.0\"\,\"addr\":\"0x1\"\,\"socket\":\{\"path\":\"/tmp/ks-run/q2-no-nvm-blank/boot.sock\"\,\"type\":\"unix\"\}\} -device \{\"driver\":\"vfio-user-pci\"\,\"id\":\"ose\"\,\"bus\":\"pcie.0\"\,\"addr\":\"0x2\"\,\"socket\":\{\"path\":\"/tmp/ks-run/q2-no-nvm-blank/ose.sock\"\,\"type\":\"unix\"\}\} 
+-- console (UART of the VM)
+
+siliconetes kube-silicon boot ROM 0.1.0
+[fw] RV32 boot core, no MMU, no operating system; timing: [rtl cycles] from Verilated RTL, [vm time] is functional
+[fw] PCIe: 7 functions on the root complex
+[fw]   00:00.0 1b36:0008 class 060000
+[fw]   00:01.0 4b53:0001 unit: boot controller, BAR0 40000000, RTL-backed
+[fw]   00:02.0 4b53:0002 unit: object store engine, BAR0 40080000, RTL-backed
+[fw]   00:10.0 1b36:000c expansion slot 0 (root port)
+[fw]   00:11.0 1b36:000c expansion slot 1 (root port)
+[fw]   00:12.0 1b36:000c expansion slot 2 (root port)
+[fw]   00:13.0 1b36:000c expansion slot 3 (root port)
+[fw] boot controller: power-on (BIST, MEASURE with LMS signature check, REPLAY)
+KS BOOT
+BIST OK
+NVM NONE BLANK
+[fw] boot controller requests the object log replay (blank machine)
+[fw] manifest: no bundle in NVM (blank machine), units keep their reset configuration
+[fw] [rtl cycles] object store replay: 271 cycles, 2 OSE commands, revision 1
+REPLAY OK
+SERVING
+[fw] [rtl cycles] boot steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@45099 CPU@45393 SERVING@45409
+[fw] [rtl cycles] LMS signature check: 0 SHA-256 blocks, sig_err 0; measured digest 6a09e667bb67ae853c6ef372a54ff53a510e527f9b05688c1f83d9ab5be0cd19
+[fw] [rtl cycles] sequencer total: 45418 cycles
+[fw] [vm time, functional] boot sequence: 40.014 ms
+[fw] unit boot controller: enabled
+[fw] unit object store engine: enabled
+[fw] slot 0 (00:10.0, bus 1, window 60000000): hot-plug armed, empty
+[fw] slot 1 (00:11.0, bus 2, window 64000000): hot-plug armed, empty
+[fw] slot 2 (00:12.0, bus 3, window 68000000): hot-plug armed, empty
+[fw] slot 3 (00:13.0, bus 4, window 6c000000): hot-plug armed, empty
+[fw] [vm time, functional] power-on to units enabled: 54.027 ms
+[fw] boot core idle; waiting for interrupts
+-- boot controller server (Verilated boot_ctrl)
+ks-vfu-boot: 2027/01/02 02:51:05.489707 boot controller unit 4b53:0001 on /tmp/ks-run/q2-no-nvm-blank/boot.sock (Verilated boot_ctrl, SIG=1)
+ks-vfu-boot: 2027/01/02 02:51:05.624631 attached: the boot controller is on the bus
+ks-vfu-boot: 2027/01/02 02:51:05.624766 vfio-user: client connected on /tmp/ks-run/q2-no-nvm-blank/boot.sock
+ks-vfu-boot: 2027/01/02 02:51:05.645869 POWER_ON: nvm present false, 0 image words, blank boot fuse true, sram fault -1
+ks-vfu-boot: 2027/01/02 02:51:05.668208 rtl console: KS BOOT
+ks-vfu-boot: 2027/01/02 02:51:05.668237 rtl console: BIST OK
+ks-vfu-boot: 2027/01/02 02:51:05.668243 rtl console: NVM NONE BLANK
+ks-vfu-boot: 2027/01/02 02:51:05.668271 [rtl cycles] boot_ctrl at cycle 45120, steps: POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@45099
+ks-vfu-boot: 2027/01/02 02:51:05.678406 REPLAY_DONE: object store replay took 271 cycles [rtl cycles], error 0
+ks-vfu-boot: 2027/01/02 02:51:05.678631 rtl console: REPLAY OK
+ks-vfu-boot: 2027/01/02 02:51:05.678642 rtl console: SERVING
+ks-vfu-boot: 2027/01/02 02:51:05.678656 [rtl cycles] boot_ctrl at cycle 45418, steps: POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@45099 CPU@45393 SERVING@45409
+ks-vfu-boot: 2027/01/02 02:51:06.818176 vfio-user: client disconnected from /tmp/ks-run/q2-no-nvm-blank/boot.sock
+ks-vfu-boot: 2027/01/02 02:51:06.818240 detached
+ks-vfu-boot: 2027/01/02 02:51:06.818862 accept unix /tmp/ks-run/q2-no-nvm-blank/boot.sock: use of closed network connection
+-- object store server (Verilated ose_top)
+ks-vfu-ose: 2027/01/02 02:51:05.498099 object store engine unit 4b53:0002 on /tmp/ks-run/q2-no-nvm-blank/ose.sock (pkg/store over Verilated ose_top)
+ks-vfu-ose: 2027/01/02 02:51:05.627874 attached: the object store engine is on the bus
+ks-vfu-ose: 2027/01/02 02:51:05.628066 vfio-user: client connected on /tmp/ks-run/q2-no-nvm-blank/ose.sock
+ks-vfu-ose: 2027/01/02 02:51:05.674630 geometry log2Buckets = 20 (default)
+ks-vfu-ose: 2027/01/02 02:51:05.674654 geometry log2Dirs = 19 (default)
+ks-vfu-ose: 2027/01/02 02:51:05.674660 geometry log2Slots = 22 (default)
+ks-vfu-ose: 2027/01/02 02:51:05.674666 geometry log2Ring = 22 (default)
+ks-vfu-ose: 2027/01/02 02:51:05.674671 geometry latSRAM = 1 (default)
+ks-vfu-ose: 2027/01/02 02:51:05.674676 geometry latDRAM = 12 (default)
+ks-vfu-ose: 2027/01/02 02:51:05.677140 REPLAY (blank true): 271 cycles [rtl cycles], 2 OSE commands, revision 1, err <nil>
+ks-vfu-ose: 2027/01/02 02:51:05.686980 enabled: etcd v3 test port on 127.0.0.1:23790, RTL statistics on 127.0.0.1:23791/stats
+ks-vfu-ose: 2027/01/02 02:51:06.818193 vfio-user: client disconnected from /tmp/ks-run/q2-no-nvm-blank/ose.sock
+ks-vfu-ose: 2027/01/02 02:51:06.818323 detached
+ks-vfu-ose: 2027/01/02 02:51:06.820015 accept unix /tmp/ks-run/q2-no-nvm-blank/ose.sock: use of closed network connection
+
+================================================================
+== 7. computer without the boot controller: nothing can be verified
+== vm.sh q2-no-boot --no-boot
+result: halted
+-- QEMU command line
+/home/tim/qemu-ks/src/build/qemu-system-riscv32 -M kube-silicon -bios /home/tim/qks/qemu/firmware/firmware.bin -display none -monitor none -serial file:/tmp/ks-run/q2-no-boot/serial.log -qmp unix:/tmp/ks-run/q2-no-boot/qmp.sock\,server=on\,wait=off -device \{\"driver\":\"vfio-user-pci\"\,\"id\":\"ose\"\,\"bus\":\"pcie.0\"\,\"addr\":\"0x2\"\,\"socket\":\{\"path\":\"/tmp/ks-run/q2-no-boot/ose.sock\"\,\"type\":\"unix\"\}\} 
+-- console (UART of the VM)
+
+siliconetes kube-silicon boot ROM 0.1.0
+[fw] RV32 boot core, no MMU, no operating system; timing: [rtl cycles] from Verilated RTL, [vm time] is functional
+[fw] PCIe: 6 functions on the root complex
+[fw]   00:00.0 1b36:0008 class 060000
+[fw]   00:02.0 4b53:0002 unit: object store engine, BAR0 40000000, RTL-backed
+[fw]   00:10.0 1b36:000c expansion slot 0 (root port)
+[fw]   00:11.0 1b36:000c expansion slot 1 (root port)
+[fw]   00:12.0 1b36:000c expansion slot 2 (root port)
+[fw]   00:13.0 1b36:000c expansion slot 3 (root port)
+[fw] no boot controller on the bus: nothing can be measured or verified
+HALT E0
+[fw] the machine stays halted; no unit is enabled
+-- boot controller server (Verilated boot_ctrl)
+(not attached)
+-- object store server (Verilated ose_top)
+ks-vfu-ose: 2027/01/02 02:51:06.867257 object store engine unit 4b53:0002 on /tmp/ks-run/q2-no-boot/ose.sock (pkg/store over Verilated ose_top)
+ks-vfu-ose: 2027/01/02 02:51:06.993878 attached: the object store engine is on the bus
+ks-vfu-ose: 2027/01/02 02:51:06.994034 vfio-user: client connected on /tmp/ks-run/q2-no-boot/ose.sock
+ks-vfu-ose: 2027/01/02 02:51:08.191866 vfio-user: client disconnected from /tmp/ks-run/q2-no-boot/ose.sock
+ks-vfu-ose: 2027/01/02 02:51:08.191902 detached
+ks-vfu-ose: 2027/01/02 02:51:08.192452 accept unix /tmp/ks-run/q2-no-boot/ose.sock: use of closed network connection
+
+################################ q3
+Sat Jan  2 02:51:08 UTC 2027
+== power-on, fresh NVM object log
+result: serving
+
+siliconetes kube-silicon boot ROM 0.1.0
+[fw] RV32 boot core, no MMU, no operating system; timing: [rtl cycles] from Verilated RTL, [vm time] is functional
+[fw] PCIe: 7 functions on the root complex
+[fw]   00:00.0 1b36:0008 class 060000
+[fw]   00:01.0 4b53:0001 unit: boot controller, BAR0 40000000, RTL-backed
+[fw]   00:02.0 4b53:0002 unit: object store engine, BAR0 40080000, RTL-backed
+[fw]   00:10.0 1b36:000c expansion slot 0 (root port)
+[fw]   00:11.0 1b36:000c expansion slot 1 (root port)
+[fw]   00:12.0 1b36:000c expansion slot 2 (root port)
+[fw]   00:13.0 1b36:000c expansion slot 3 (root port)
+[fw] boot controller: power-on (BIST, MEASURE with LMS signature check, REPLAY)
+KS BOOT
+BIST OK
+SIG OK
+[fw] boot controller requests the object log replay
+[fw] manifest: 696 bytes of signed bundle at NVM word 3115
+[fw] manifest: kubernetes v1.38.0
+[fw] manifest: object store engine cfg0 = 18
+[fw] manifest: object store engine cfg1 = 17
+[fw] manifest: object store engine cfg2 = 20
+[fw] manifest: object store engine cfg3 = 20
+[fw] manifest: object store engine cfg4 = 1
+[fw] manifest: object store engine cfg5 = 12
+[fw] [rtl cycles] object store replay: 271 cycles, 2 OSE commands, revision 1
+REPLAY OK
+SERVING
+[fw] [rtl cycles] boot steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@179592 CPU@179878 SERVING@179894
+[fw] [rtl cycles] LMS signature check: 567 SHA-256 blocks, sig_err 0; measured digest 1bf925d1e9a75c36040b05bd7c864cfa2011717fd9ade7388eb272f9f197bbd6
+[fw] [rtl cycles] sequencer total: 179903 cycles
+[fw] [vm time, functional] boot sequence: 114.530 ms
+[fw] unit boot controller: enabled
+[fw] unit object store engine: enabled
+[fw] slot 0 (00:10.0, bus 1, window 60000000): hot-plug armed, empty
+[fw] slot 1 (00:11.0, bus 2, window 64000000): hot-plug armed, empty
+[fw] slot 2 (00:12.0, bus 3, window 68000000): hot-plug armed, empty
+[fw] slot 3 (00:13.0, bus 4, window 6c000000): hot-plug armed, empty
+[fw] [vm time, functional] power-on to units enabled: 138.405 ms
+[fw] boot core idle; waiting for interrupts
+== QEMU sees the object store unit as a PCI device of the VM
+  Bus  0, device   2, function 0:
+    Class 2176: PCI device 4b53:0002
+      PCI subsystem 4b53:0002
+      BAR0: 32 bit memory at 0x40080000 [0x40080fff]
+      id "ose"
+  Bus  0, device  16, function 0:
+== storage smoke test through the unit's etcd v3 test port (hack/smoke)
+ok:   create /registry/pods/default/nginx rev=2
+ok:   second create fails (key exists)
+ok:   update with matching resourceVersion 2
+ok:   update with stale resourceVersion 2 is rejected
+ok:   get returns v2 mod=3 create=2
+ok:   historical get at rev 2 returns v1
+ok:   prefix list returns 6 pods (got 6)
+ok:   list is sorted by key
+ok:   paged list: 2 items, more=true, count=6
+ok:   count only = 6
+ok:   delete with matching revision
+ok:   deleted key is gone
+ok:   watch delivered 8 events: [PUT /registry/pods/default/nginx PUT /registry/pods/default/nginx PUT /registry/pods/kube-system/p0 PUT /registry/pods/kube-system/p1 PUT /registry/pods/kube-system/p2 PUT /registry/pods/kube-system/p3 PUT /registry/pods/kube-system/p4 DELETE /registry/pods/default/nginx prev=v2]
+ok:   watch from revision 2 replays 3 events for the key
+ok:   compact to 10
+{"level":"warn","ts":"2027-01-02T02:51:10.036719Z","logger":"etcd-client","caller":"v3@v3.6.4/retry_interceptor.go:65","msg":"retrying of unary invoker failed","target":"etcd-endpoints://0x8c874fcb680/127.0.0.1:23790","method":"/etcdserverpb.KV/Range","attempt":0,"error":"rpc error: code = OutOfRange desc = etcdserver: mvcc: required revision has been compacted"}
+ok:   read below compaction fails: etcdserver: mvcc: required revision has been compacted
+ok:   live data survives compaction (5 pods)
+SMOKE PASS
+smoke exit code 0
+== RTL statistics of the object store engine after the smoke test
+{
+    "chip": {
+        "Cycles": 9232,
+        "SRAMReads": 393,
+        "SRAMWrites": 42,
+        "DRAMReads": 504,
+        "DRAMWrites": 100,
+        "DMAWords": 383,
+        "Commands": 29,
+        "CurRev": 10,
+        "CompactRev": 10,
+        "SlotsUsed": 7,
+        "KeysUsed": 7
+    },
+    "clock_mhz_assumed": 50,
+    "ops": {
+        "compact": {
+            "avg_rtl_cycles": 1108,
+            "max_rtl_cycles": 1108,
+            "min_rtl_cycles": 1108,
+            "n": 1
+        },
+        "create": {
+            "avg_rtl_cycles": 184.55555555555554,
+            "max_rtl_cycles": 193,
+            "min_rtl_cycles": 164,
+            "n": 9
+        },
+        "delete": {
+            "avg_rtl_cycles": 271,
+            "max_rtl_cycles": 271,
+            "min_rtl_cycles": 271,
+            "n": 1
+        },
+        "get": {
+            "avg_rtl_cycles": 176.2,
+            "max_rtl_cycles": 243,
+            "min_rtl_cycles": 146,
+            "n": 5
+        },
+        "hist": {
+            "avg_rtl_cycles": 1040,
+            "max_rtl_cycles": 1040,
+            "min_rtl_cycles": 1040,
+            "n": 1
+        },
+        "scan": {
+            "avg_rtl_cycles": 630.5,
+            "max_rtl_cycles": 758,
+            "min_rtl_cycles": 107,
+            "n": 6
+        },
+        "sub": {
+            "avg_rtl_cycles": 12,
+            "max_rtl_cycles": 22,
+            "min_rtl_cycles": 6,
+            "n": 4
+        },
+        "update": {
+            "avg_rtl_cycles": 217.5,
+            "max_rtl_cycles": 271,
+            "min_rtl_cycles": 164,
+            "n": 2
+        }
+    },
+    "timing": "rtl cycles of the Verilated object store engine"
+}
+== object store server log
+ks-vfu-ose: 2027/01/02 02:51:08.416669 object store engine unit 4b53:0002 on /tmp/ks-run/q3/ose.sock (pkg/store over Verilated ose_top)
+ks-vfu-ose: 2027/01/02 02:51:08.530160 attached: the object store engine is on the bus
+ks-vfu-ose: 2027/01/02 02:51:08.530244 vfio-user: client connected on /tmp/ks-run/q3/ose.sock
+ks-vfu-ose: 2027/01/02 02:51:08.660143 geometry log2Buckets = 18 (manifest)
+ks-vfu-ose: 2027/01/02 02:51:08.660184 geometry log2Dirs = 17 (manifest)
+ks-vfu-ose: 2027/01/02 02:51:08.660191 geometry log2Slots = 20 (manifest)
+ks-vfu-ose: 2027/01/02 02:51:08.660197 geometry log2Ring = 20 (manifest)
+ks-vfu-ose: 2027/01/02 02:51:08.660202 geometry latSRAM = 1 (manifest)
+ks-vfu-ose: 2027/01/02 02:51:08.660207 geometry latDRAM = 12 (manifest)
+time="2027-01-02T02:51:08Z" level=info msg="store: replayed 0 journal records, revision 0"
+ks-vfu-ose: 2027/01/02 02:51:08.664633 REPLAY (blank false): 271 cycles [rtl cycles], 2 OSE commands, revision 1, err <nil>
+ks-vfu-ose: 2027/01/02 02:51:08.673061 enabled: etcd v3 test port on 127.0.0.1:23790, RTL statistics on 127.0.0.1:23791/stats
+time="2027-01-02T02:51:10Z" level=info msg="store: compacted to 10, freed 3 versions"
+time="2027-01-02T02:51:10Z" level=error msg="error while range on /registry/pods/default/nginx : rpc error: code = OutOfRange desc = etcdserver: mvcc: required revision has been compacted"
+stopped
+
+== power cycle: the same NVM object log replays during boot
+result: serving
+
+siliconetes kube-silicon boot ROM 0.1.0
+[fw] RV32 boot core, no MMU, no operating system; timing: [rtl cycles] from Verilated RTL, [vm time] is functional
+[fw] PCIe: 7 functions on the root complex
+[fw]   00:00.0 1b36:0008 class 060000
+[fw]   00:01.0 4b53:0001 unit: boot controller, BAR0 40000000, RTL-backed
+[fw]   00:02.0 4b53:0002 unit: object store engine, BAR0 40080000, RTL-backed
+[fw]   00:10.0 1b36:000c expansion slot 0 (root port)
+[fw]   00:11.0 1b36:000c expansion slot 1 (root port)
+[fw]   00:12.0 1b36:000c expansion slot 2 (root port)
+[fw]   00:13.0 1b36:000c expansion slot 3 (root port)
+[fw] boot controller: power-on (BIST, MEASURE with LMS signature check, REPLAY)
+KS BOOT
+BIST OK
+SIG OK
+[fw] boot controller requests the object log replay
+[fw] manifest: 696 bytes of signed bundle at NVM word 3115
+[fw] manifest: kubernetes v1.38.0
+[fw] manifest: object store engine cfg0 = 18
+[fw] manifest: object store engine cfg1 = 17
+[fw] manifest: object store engine cfg2 = 20
+[fw] manifest: object store engine cfg3 = 20
+[fw] manifest: object store engine cfg4 = 1
+[fw] manifest: object store engine cfg5 = 12
+[fw] [rtl cycles] object store replay: 3934 cycles, 13 OSE commands, revision 10
+REPLAY OK
+SERVING
+[fw] [rtl cycles] boot steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@179592 CPU@183541 SERVING@183557
+[fw] [rtl cycles] LMS signature check: 567 SHA-256 blocks, sig_err 0; measured digest 1bf925d1e9a75c36040b05bd7c864cfa2011717fd9ade7388eb272f9f197bbd6
+[fw] [rtl cycles] sequencer total: 183566 cycles
+[fw] [vm time, functional] boot sequence: 119.912 ms
+[fw] unit boot controller: enabled
+[fw] unit object store engine: enabled
+[fw] slot 0 (00:10.0, bus 1, window 60000000): hot-plug armed, empty
+[fw] slot 1 (00:11.0, bus 2, window 64000000): hot-plug armed, empty
+[fw] slot 2 (00:12.0, bus 3, window 68000000): hot-plug armed, empty
+[fw] slot 3 (00:13.0, bus 4, window 6c000000): hot-plug armed, empty
+[fw] [vm time, functional] power-on to units enabled: 144.699 ms
+[fw] boot core idle; waiting for interrupts
+time="2027-01-02T02:51:11Z" level=info msg="store: replayed 11 journal records, revision 10"
+ks-vfu-ose: 2027/01/02 02:51:11.366452 REPLAY (blank false): 3934 cycles [rtl cycles], 13 OSE commands, revision 10, err <nil>
+== keys after the power cycle (hack/ectl)
+header rev 10, 5 keys
+  /registry/pods/kube-system/p0 mod=4 create=4
+  /registry/pods/kube-system/p1 mod=5 create=5
+  /registry/pods/kube-system/p2 mod=6 create=6
+  /registry/pods/kube-system/p3 mod=7 create=7
+  /registry/pods/kube-system/p4 mod=8 create=8
+stopped
+
+################################ q4
+Sat Jan  2 02:51:13 UTC 2027
+== power-on
+result: serving
+
+siliconetes kube-silicon boot ROM 0.1.0
+[fw] RV32 boot core, no MMU, no operating system; timing: [rtl cycles] from Verilated RTL, [vm time] is functional
+[fw] PCIe: 7 functions on the root complex
+[fw]   00:00.0 1b36:0008 class 060000
+[fw]   00:01.0 4b53:0001 unit: boot controller, BAR0 40000000, RTL-backed
+[fw]   00:02.0 4b53:0002 unit: object store engine, BAR0 40080000, RTL-backed
+[fw]   00:10.0 1b36:000c expansion slot 0 (root port)
+[fw]   00:11.0 1b36:000c expansion slot 1 (root port)
+[fw]   00:12.0 1b36:000c expansion slot 2 (root port)
+[fw]   00:13.0 1b36:000c expansion slot 3 (root port)
+[fw] boot controller: power-on (BIST, MEASURE with LMS signature check, REPLAY)
+KS BOOT
+BIST OK
+SIG OK
+[fw] boot controller requests the object log replay
+[fw] manifest: 696 bytes of signed bundle at NVM word 3115
+[fw] manifest: kubernetes v1.38.0
+[fw] manifest: object store engine cfg0 = 18
+[fw] manifest: object store engine cfg1 = 17
+[fw] manifest: object store engine cfg2 = 20
+[fw] manifest: object store engine cfg3 = 20
+[fw] manifest: object store engine cfg4 = 1
+[fw] manifest: object store engine cfg5 = 12
+[fw] [rtl cycles] object store replay: 271 cycles, 2 OSE commands, revision 1
+REPLAY OK
+SERVING
+[fw] [rtl cycles] boot steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@175602 CPU@175888 SERVING@175904
+[fw] [rtl cycles] LMS signature check: 537 SHA-256 blocks, sig_err 0; measured digest 1bf925d1e9a75c36040b05bd7c864cfa2011717fd9ade7388eb272f9f197bbd6
+[fw] [rtl cycles] sequencer total: 175913 cycles
+[fw] [vm time, functional] boot sequence: 120.375 ms
+[fw] unit boot controller: enabled
+[fw] unit object store engine: enabled
+[fw] slot 0 (00:10.0, bus 1, window 60000000): hot-plug armed, empty
+[fw] slot 1 (00:11.0, bus 2, window 64000000): hot-plug armed, empty
+[fw] slot 2 (00:12.0, bus 3, window 68000000): hot-plug armed, empty
+[fw] slot 3 (00:13.0, bus 4, window 6c000000): hot-plug armed, empty
+[fw] [vm time, functional] power-on to units enabled: 147.312 ms
+[fw] boot core idle; waiting for interrupts
+
+== QMP transcript: device_add (card into slot ks-slot0)
+<- {"QMP": {"version": {"qemu": {"micro": 0, "minor": 2, "major": 11}, "package": ""}, "capabilities": ["oob"]}}
+-> {"execute": "qmp_capabilities"}
+<- {"return": {}}
+-> {"execute": "device_add", "arguments": {"driver": "vfio-user-pci", "id": "gpu0", "bus": "ks-slot0", "socket": {"path": "/tmp/ks-run/q4/gpu0.sock", "type": "unix"}}}
+<- {"return": {}}
+== console after device_add
+[fw] [vm time 1351411 us] slot 0: hot-plug event, slot status 0059
+[fw] slot 0: card inserted, powering the slot on
+[fw] slot 0: card enumerated
+[fw]   01:00.0 10de:2330 class 030200 BAR0 60000000 (16384 KiB) BAR1 61000000 (16384 KiB)
+[fw]   GPU registers: ARCH_ID 180000a1, memory 81920 MiB, MIG slices 7
+[fw]   card contract: class 7, 13 hot-plug phases [rtl cycles]
+[fw]     [rtl cycles] +0      cycle 112      fault-injection op 6 (0 cycles)
+[fw]     [rtl cycles] +1      cycle 113      PRSNT# asserted
+[fw]     [rtl cycles] +11     cycle 123      presence debounced
+[fw]     [rtl cycles] +12     cycle 124      LTSSM Polling
+[fw]     [rtl cycles] +21     cycle 133      LTSSM Configuration
+[fw]     [rtl cycles] +30     cycle 142      LTSSM L0
+[fw]     [rtl cycles] +30     cycle 142      link up
+[fw]     [rtl cycles] +33     cycle 145      first configuration request (of 18 in discovery)
+[fw]     [rtl cycles] +118    cycle 230      last discovery configuration request
+[fw]     [rtl cycles] +121    cycle 233      descriptor offered (desc_valid)
+[fw]     [rtl cycles] +122    cycle 234      CPU interrupt (evt_fabric irq_cpu)
+[fw]     [rtl cycles] +124    cycle 236      descriptor first beat taken
+[fw]     [rtl cycles] +186    cycle 298      firmware enumeration done (BARs, windows, MSI-X,
+== info pci with the card
+  Bus  0, device  16, function 0:
+    PCI bridge: PCI device 1b36:000c
+      IRQ 0, pin A
+      BUS 0.
+      secondary bus 1.
+      subordinate bus 1.
+      IO range [0xf000, 0x0fff]
+      memory range [0x60000000, 0x63ffffff]
+      prefetchable memory range [0xfff00000, 0x000fffff]
+      BAR0: 32 bit memory at 0x00000000 [0x00000fff]
+      id "ks-slot0"
+  Bus  1, device   0, function 0:
+    3D controller: PCI device 10de:2330
+      PCI subsystem 10de:2330
+      BAR0: 32 bit memory at 0x60000000 [0x60ffffff]
+      BAR1: 32 bit prefetchable memory at 0x61000000 [0x61ffffff]
+      id "gpu0"
+  Bus  0, device  17, function 0:
+
+== QMP transcript: device_del (attention button, firmware powers the slot off)
+<- {"QMP": {"version": {"qemu": {"micro": 0, "minor": 2, "major": 11}, "package": ""}, "capabilities": ["oob"]}}
+-> {"execute": "qmp_capabilities"}
+<- {"return": {}}
+-> {"execute": "device_del", "arguments": {"id": "gpu0"}}
+<- {"return": {}}
+<- {"timestamp": {"seconds": 1798858280, "microseconds": 344934}, "event": "DEVICE_DELETED", "data": {"device": "gpu0", "path": "/machine/peripheral/gpu0"}}
+== console after device_del
+[fw] [vm time 6452127 us] slot 0: hot-plug event, slot status 0051
+[fw] slot 0: attention button, removal requested; powering the slot off
+[fw] [vm time 6455233 us] slot 0: hot-plug event, slot status 0018
+[fw] slot 0: card removed
+== QMP: the device is gone
+  Bus  0, device  16, function 0:
+    PCI bridge: PCI device 1b36:000c
+      IRQ 0, pin A
+      BUS 0.
+      secondary bus 1.
+      subordinate bus 1.
+      IO range [0xf000, 0x0fff]
+      memory range [0x60000000, 0x63ffffff]
+      prefetchable memory range [0xfff00000, 0x000fffff]
+      BAR0: 32 bit memory at 0x00000000 [0x00000fff]
+      id "ks-slot0"
+  Bus  0, device  17, function 0:
+
+== GPU card server (Verilated slot, RTL cycle counts)
+ks-vfu-gpu: 2027/01/02 02:51:15.072187 GPU card (Verilated xbus + gpu_card + evt_fabric) waiting for a slot on /tmp/ks-run/q4/gpu0.sock
+ks-vfu-gpu: 2027/01/02 02:51:15.225674 card inserted into the RTL slot at cycle 112 [rtl cycles]
+ks-vfu-gpu: 2027/01/02 02:51:15.226347 card added: NVIDIA H100 SXM5 80GB 10de:2330 class 030200, 81920 MiB, 7 MIG slices, enumeration 52 cycles [rtl cycles]
+ks-vfu-gpu: 2027/01/02 02:51:15.226372 [rtl cycles] hot-plug: +0      cycle 112      fault-injection op 6 (0 cycles)
+ks-vfu-gpu: 2027/01/02 02:51:15.226378 [rtl cycles] hot-plug: +1      cycle 113      PRSNT# asserted
+ks-vfu-gpu: 2027/01/02 02:51:15.226384 [rtl cycles] hot-plug: +11     cycle 123      presence debounced
+ks-vfu-gpu: 2027/01/02 02:51:15.226389 [rtl cycles] hot-plug: +12     cycle 124      LTSSM Polling
+ks-vfu-gpu: 2027/01/02 02:51:15.226394 [rtl cycles] hot-plug: +21     cycle 133      LTSSM Configuration
+ks-vfu-gpu: 2027/01/02 02:51:15.226400 [rtl cycles] hot-plug: +30     cycle 142      LTSSM L0
+ks-vfu-gpu: 2027/01/02 02:51:15.226405 [rtl cycles] hot-plug: +30     cycle 142      link up
+ks-vfu-gpu: 2027/01/02 02:51:15.226410 [rtl cycles] hot-plug: +33     cycle 145      first configuration request (of 18 in discovery)
+ks-vfu-gpu: 2027/01/02 02:51:15.226415 [rtl cycles] hot-plug: +118    cycle 230      last discovery configuration request
+ks-vfu-gpu: 2027/01/02 02:51:15.226420 [rtl cycles] hot-plug: +121    cycle 233      descriptor offered (desc_valid)
+ks-vfu-gpu: 2027/01/02 02:51:15.226426 [rtl cycles] hot-plug: +122    cycle 234      CPU interrupt (evt_fabric irq_cpu)
+ks-vfu-gpu: 2027/01/02 02:51:15.226431 [rtl cycles] hot-plug: +124    cycle 236      descriptor first beat taken
+ks-vfu-gpu: 2027/01/02 02:51:15.226436 [rtl cycles] hot-plug: +186    cycle 298      firmware enumeration done (BARs, windows, MSI-X, BAR0 reads)
+ks-vfu-gpu: 2027/01/02 02:51:15.226525 vfio-user: client connected on /tmp/ks-run/q4/gpu0.sock
+ks-vfu-gpu: 2027/01/02 02:51:20.344886 vfio-user: client disconnected from /tmp/ks-run/q4/gpu0.sock
+ks-vfu-gpu: 2027/01/02 02:51:20.344931 card pulled from the RTL slot at cycle 358 [rtl cycles]
+ks-vfu-gpu: 2027/01/02 02:51:20.344973 card removed: slot 0 REMOVED
+ks-vfu-gpu: 2027/01/02 02:51:20.344976 [rtl cycles] removal: +0      cycle 358      fault-injection op 5 (0 cycles)
+ks-vfu-gpu: 2027/01/02 02:51:20.344979 [rtl cycles] removal: +1      cycle 359      PRSNT# released
+ks-vfu-gpu: 2027/01/02 02:51:20.344981 [rtl cycles] removal: +3      cycle 361      LTSSM Recovery
+ks-vfu-gpu: 2027/01/02 02:51:20.344983 [rtl cycles] removal: +11     cycle 369      presence lost (debounced)
+ks-vfu-gpu: 2027/01/02 02:51:20.344985 [rtl cycles] removal: +12     cycle 370      LTSSM Detect
+ks-vfu-gpu: 2027/01/02 02:51:20.344987 [rtl cycles] removal: +12     cycle 370      link down
+ks-vfu-gpu: 2027/01/02 02:51:20.344989 [rtl cycles] removal: +13     cycle 371      descriptor offered (desc_valid)
+ks-vfu-gpu: 2027/01/02 02:51:20.344991 [rtl cycles] removal: +14     cycle 372      CPU interrupt (evt_fabric irq_cpu)
+ks-vfu-gpu: 2027/01/02 02:51:20.344993 [rtl cycles] removal: +16     cycle 374      descriptor first beat taken
+== second insertion into slot 1
+<- {"QMP": {"version": {"qemu": {"micro": 0, "minor": 2, "major": 11}, "package": ""}, "capabilities": ["oob"]}}
+-> {"execute": "qmp_capabilities"}
+<- {"return": {}}
+-> {"execute": "device_add", "arguments": {"driver": "vfio-user-pci", "id": "gpu1", "bus": "ks-slot1", "socket": {"path": "/tmp/ks-run/q4/gpu0.sock", "type": "unix"}}}
+<- {"return": {}}
+[fw]   card contract: class 7, 13 hot-plug phases [rtl cycles]
+[fw]     [rtl cycles] +0      cycle 112      fault-injection op 6 (0 cycles)
+[fw]     [rtl cycles] +1      cycle 113      PRSNT# asserted
+[fw]     [rtl cycles] +11     cycle 123      presence debounced
+[fw]     [rtl cycles] +12     cycle 124      LTSSM Polling
+[fw]     [rtl cycles] +21     cycle 133      LTSSM Configuration
+[fw]     [rtl cycles] +30     cycle 142      LTSSM L0
+[fw]     [rtl cycles] +30     cycle 142      link up
+[fw]     [rtl cycles] +33     cycle 145      first configuration request (of 18 in discovery)
+[fw]     [rtl cycles] +118    cycle 230      last discovery configuration request
+[fw]     [rtl cycles] +121    cycle 233      descriptor offered (desc_valid)
+[fw]     [rtl cycles] +122    cycle 234      CPU interrupt (evt_fabric irq_cpu)
+[fw]     [rtl cycles] +124    cycle 236      descriptor first beat taken
+[fw]     [rtl cycles] +186    cycle 298      firmware enumeration done (BARs, windows, MSI-X,
+stopped

@@ -1,0 +1,18 @@
+# Signed desired-state bundle of the kube-silicon machine. The boot controller verifies its LMS
+# signature together with the boot ROM firmware; the firmware then reads spec.units and writes
+# each cfgN value into configuration register N of that unit (docs/qemu-machine.md).
+apiVersion: siliconetes.dev/v1alpha1
+kind: DesiredState
+metadata:
+  name: machine
+spec:
+  kubernetes: v1.38.0
+  sources: []
+  units:
+    ose:
+      cfg0: 18   # log2Buckets of the key hash table
+      cfg1: 17   # log2Dirs (key directory entries)
+      cfg2: 20   # log2Slots (revision slots)
+      cfg3: 20   # log2Ring (watch event ring)
+      cfg4: 1    # SRAM latency, cycles
+      cfg5: 12   # DRAM latency, cycles
