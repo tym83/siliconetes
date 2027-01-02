@@ -6,8 +6,7 @@
 set -u
 cd "$(dirname "$0")/../.."
 ROOT=$PWD
-FROM=${FROM:-v1.37.0}
-TO=${TO:-v1.38.0}
+. hack/upgrade-demo/env.sh
 LOG=$ROOT/logs/upgrade
 mkdir -p "$LOG" /tmp/upgrade-bin
 K="kubectl --context kind-upgrade"
@@ -33,7 +32,7 @@ $K get pods -w --output-watch-events > "$LOG/pods-watch.log" 2>&1 &
 WATCH=$!
 
 say "Bank A: a consistent image of the chip's NVM before the upgrade"
-run "curl -s 'localhost:8080/snapshot?path=/var/lib/siliconetes/bank-a.journal'"
+run "curl -s \"localhost:$CHIP_DBG/snapshot?path=$JDIR/bank-a.journal\""
 
 say "Upgrade the first control-plane node: kubeadm upgrade apply $TO"
 docker cp /tmp/upgrade-bin/kubeadm upgrade-control-plane:/usr/bin/kubeadm
