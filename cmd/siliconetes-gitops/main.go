@@ -269,25 +269,32 @@ func pass(card *gitops.Card, last *string) error {
 		logrus.Infof("commit %s: verified %d git objects (%d bytes) in %d SHA-1 core cycles; lexed %d manifests (%d bytes) in %d cycles, %d by firmware; reconcile pass %d cycles, %d actions",
 			commit[:12], v.objects, v.bytes, v.cycles, len(paths), lexBytes, lexCycles, fallback, rcyc, len(acts))
 	}
+	// The engine reports actions in table order; the API needs dependencies first: namespaces and
+	// CRDs before the objects inside them, and deletions after everything else in reverse order.
+	sort.SliceStable(acts, func(i, j int) bool { return actRank(acts[i], byKey, obsByKey) < actRank(acts[j], byKey, obsByKey) })
+	var errs []error
 	for _, a := range acts {
 		switch a.Op {
 		case gitops.ActCreate, gitops.ActUpdate:
 			o := byKey[a.Key]
 			logrus.Infof("  %s %s (%s)", opNames[a.Op], o.id, o.file)
 			if err := apply(o, commit); err != nil {
-				return err
+				logrus.Errorf("    %v", err)
+				errs = append(errs, err)
 			}
 		case gitops.ActScale:
 			o := byKey[a.Key]
 			logrus.Infof("  SCALE %s to %d (delta %d)", o.id, o.rep, int32(a.Arg))
 			if err := scale(o); err != nil {
-				return err
+				logrus.Errorf("    %v", err)
+				errs = append(errs, err)
 			}
 		case gitops.ActDelete:
 			o := obsByKey[a.Key]
 			logrus.Infof("  DELETE %s (pruned: no longer in git)", o.id)
 			if err := remove(o.id); err != nil {
-				return err
+				logrus.Errorf("    %v", err)
+				errs = append(errs, err)
 			}
 		}
 	}
@@ -299,10 +306,42 @@ func pass(card *gitops.Card, last *string) error {
 		return err
 	}
 	if commit != *last || len(acts) > 0 {
-		logrus.Infof("pass done in %s wall time", time.Since(t0).Round(time.Millisecond))
+		logrus.Infof("pass done in %s wall time, %d of %d actions failed", time.Since(t0).Round(time.Millisecond), len(errs), len(acts))
+	}
+	if len(errs) > 0 {
+		return fmt.Errorf("%d actions failed; they are retried on the next pass", len(errs))
 	}
 	*last = commit
 	return nil
+}
+
+// kindRank orders kinds the way they depend on each other when applied.
+func kindRank(id string) int {
+	parts := strings.Split(id, "|")
+	switch parts[1] {
+	case "Namespace":
+		return 0
+	case "CustomResourceDefinition":
+		return 1
+	case "ServiceAccount", "ClusterRole", "Role", "ConfigMap", "Secret", "PersistentVolumeClaim":
+		return 2
+	case "ClusterRoleBinding", "RoleBinding", "Service":
+		return 3
+	}
+	return 4
+}
+
+func actRank(a gitops.Action, byKey, obsByKey map[uint32]*object) int {
+	if a.Op == gitops.ActDelete {
+		if o := obsByKey[a.Key]; o != nil {
+			return 20 - kindRank(o.id)
+		}
+		return 20
+	}
+	if o := byKey[a.Key]; o != nil {
+		return kindRank(o.id)
+	}
+	return 4
 }
 
 func str(m map[string]interface{}, k string) string {
