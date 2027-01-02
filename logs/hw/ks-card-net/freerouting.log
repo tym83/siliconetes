@@ -1,0 +1,78 @@
+2027-01-02 00:08:49.877 INFO   Freerouting CLI v2.6.0 (build-date: 2026-11-25)
+2027-01-02 00:08:49.879 INFO   Hardware: 8 CPU cores, 9830 MB RAM
+2027-01-02 00:08:49.880 WARN   The '-mp' command-line flag is deprecated and will be removed in a future release; use '--router.autorouter.max_passes' instead.
+2027-01-02 00:08:49.880 WARN   The '-mt' command-line flag is deprecated and will be removed in a future release; use '--router.max_threads=<n>' instead.
+2027-01-02 00:08:49.952 WARN   Analytics tracking: first delivery failure in this window - /v1/analytics/track - IOException: Server returned HTTP response code: 403 for URL: https://api.freerouting.app/v1/analytics/track | Server response: <!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="…. Further failures will be aggregated and reported every 60 minutes.
+2027-01-02 00:08:50.136 INFO   [80FCA4\6B7C0E] Loading board file 'ks-card-net.dsn'...
+2027-01-02 00:08:50.202 INFO   Auto-detected differential pair: /ETH_MDI_A (/ETH_MDI_AP, /ETH_MDI_AN)
+2027-01-02 00:08:50.202 INFO   Auto-detected differential pair: /ETH_MDI_B (/ETH_MDI_BP, /ETH_MDI_BN)
+2027-01-02 00:08:50.202 INFO   Auto-detected differential pair: /ETH_MDI_C (/ETH_MDI_CP, /ETH_MDI_CN)
+2027-01-02 00:08:50.202 INFO   [80FCA4\6B7C0E] Job '80FCA4\6B7C0E' started at 2027-01-02T00:08:50.202539305Z.
+2027-01-02 00:08:50.217 WARN   Failed to parse and read KiCad JSON board: Stack trace is imprecise, the top frames are missing and/or have wrong line numbers. To get precise stack traces, build the image with option -H:-ReduceImplicitExceptionStackTraceInformation
+2027-01-02 00:08:50.230 INFO   [80FCA4\6B7C0E] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=1.
+2027-01-02 00:08:50.251 INFO   [80FCA4\6B7C0E] Fanout stage started on board '41e3c108804bb48d7d1f96df826fb825' with 630 of 783 SMD pins needing fanout (153 already connected, 0 netless, 0 ignored).
+2027-01-02 00:08:50.254 INFO   BGA detector: identified component 'U2' (381 pins, pitch=800.00 um, lattice=ORTHOGONAL_GRID, rings=10)
+2027-01-02 00:08:50.254 INFO   [80FCA4\6B7C0E] BGA detector: identified component 'U2' (381 pins, pitch=800.00 um, lattice=ORTHOGONAL_GRID, rings=10)
+2027-01-02 00:08:50.254 INFO   BGA escape solver: generated 381/381 CPU escape proposal(s) for U2.
+2027-01-02 00:08:50.254 INFO   [80FCA4\6B7C0E] BGA escape solver: generated 381/381 CPU escape proposal(s) for U2.
+2027-01-02 00:08:50.307 INFO   BGA escape committer: committed 341/381 escapes (40 rejected by DRC)
+2027-01-02 00:08:50.307 INFO   BGA escape committer: committed 341/381 escape routes for U2 (40 rejected by DRC).
+2027-01-02 00:08:50.307 INFO   [80FCA4\6B7C0E] BGA escape committer: committed 341/381 escape routes for U2 (40 rejected by DRC).
+2027-01-02 00:08:50.359 INFO   [80FCA4\6B7C0E] Fanout pass #0 on board '20b9312d96471be1e87592a154b11cf9' completed in 0.00 seconds with 341 SMD pins fanouted, 0 not routed, 40 insert errors, +238 extra vias (0 SMD pins still to check in pass, ripup costs=0).
+2027-01-02 00:08:50.359 INFO   CPU fanout: bypassing 341 already-escaped BGA pin(s) to prevent redundant passes and stubs.
+2027-01-02 00:09:02.947 INFO   [80FCA4\6B7C0E] Fanout pass #1 on board '6f03aa3efe7e9989d7f5e3cce4e5cc65' completed in 12.55 seconds with 387 SMD pins fanouted, 9 not routed, 0 insert errors, +274 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+2027-01-02 00:09:06.604 INFO   [80FCA4\6B7C0E] Fanout pass #2 on board '714b9254ad9b0e44ac17fca6f4d6063d' completed in 3.63 seconds with 62 SMD pins fanouted, 9 not routed, 0 insert errors, +22 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+2027-01-02 00:09:09.338 INFO   [80FCA4\6B7C0E] Fanout pass #3 on board 'cec584bb1e800016bc7acf8d0c073226' completed in 2.71 seconds with 37 SMD pins fanouted, 6 not routed, 0 insert errors, +2 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+2027-01-02 00:09:11.450 INFO   [80FCA4\6B7C0E] Fanout pass #4 on board '50aae85eebf808f7307b8283e6af3fc3' completed in 2.09 seconds with 33 SMD pins fanouted, 2 not routed, 0 insert errors, +2 extra vias (0 SMD pins still to check in pass, ripup costs=400).
+2027-01-02 00:09:13.245 INFO   [80FCA4\6B7C0E] Fanout pass #5 on board '65eac66b3150b6820a108b89a8917595' completed in 1.77 seconds with 27 SMD pins fanouted, 0 not routed, 0 insert errors, +6 extra vias (0 SMD pins still to check in pass, ripup costs=500).
+2027-01-02 00:09:14.968 INFO   [80FCA4\6B7C0E] Fanout pass #6 on board 'b6b893b65d9f63ddc601b8689d05293d' completed in 1.70 seconds with 26 SMD pins fanouted, 1 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=600).
+2027-01-02 00:09:16.624 INFO   [80FCA4\6B7C0E] Fanout pass #7 on board 'c5751c0dad988d0ba9201a10e5b72664' completed in 1.64 seconds with 25 SMD pins fanouted, 2 not routed, 0 insert errors, +3 extra vias (0 SMD pins still to check in pass, ripup costs=700).
+2027-01-02 00:09:18.216 INFO   [80FCA4\6B7C0E] Fanout pass #8 on board '5778cae519386fdfe93a35452732659a' completed in 1.57 seconds with 22 SMD pins fanouted, 1 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=800).
+2027-01-02 00:09:19.862 INFO   [80FCA4\6B7C0E] Fanout pass #9 on board '302b5f3d0e4d575d1697b4d8d4d9853c' completed in 1.62 seconds with 20 SMD pins fanouted, 1 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=900).
+2027-01-02 00:09:21.393 INFO   [80FCA4\6B7C0E] Fanout pass #10 on board '29a147ae8c68eac73a47a6690b12eb87' completed in 1.51 seconds with 21 SMD pins fanouted, 1 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=1000).
+2027-01-02 00:09:22.892 INFO   [80FCA4\6B7C0E] Fanout pass #11 on board '30c237d9858bd9c704c0092cc3e91abb' completed in 1.48 seconds with 19 SMD pins fanouted, 1 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=1100).
+2027-01-02 00:09:24.354 INFO   [80FCA4\6B7C0E] Fanout pass #12 on board '0c382fae99cbd13d11058050c414e4c7' completed in 1.44 seconds with 19 SMD pins fanouted, 1 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=1200).
+2027-01-02 00:09:25.869 INFO   [80FCA4\6B7C0E] Fanout pass #13 on board '951f573e5666ea7c5d18e150ae627006' completed in 1.49 seconds with 19 SMD pins fanouted, 1 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=1300).
+2027-01-02 00:09:27.326 INFO   [80FCA4\6B7C0E] Fanout pass #14 on board '39a45486cce1cf5735a3d959b3de58fe' completed in 1.44 seconds with 19 SMD pins fanouted, 1 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=1400).
+2027-01-02 00:09:28.839 INFO   [80FCA4\6B7C0E] Fanout pass #15 on board '18b1e3d7dd05e7296ab0f803a27893cd' completed in 1.49 seconds with 19 SMD pins fanouted, 1 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=1500).
+2027-01-02 00:09:30.336 INFO   [80FCA4\6B7C0E] Fanout pass #16 on board '7c63aa9b70deab15cd2b74679cac2277' completed in 1.48 seconds with 19 SMD pins fanouted, 1 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=1600).
+2027-01-02 00:09:31.839 INFO   [80FCA4\6B7C0E] Fanout pass #17 on board '0de2e5ebc5e25db466558f39f2c8332b' completed in 1.48 seconds with 19 SMD pins fanouted, 1 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=1700).
+2027-01-02 00:09:33.342 INFO   [80FCA4\6B7C0E] Fanout pass #18 on board 'b7fddd8ce50fa3dd95bdfab4a22cb266' completed in 1.48 seconds with 19 SMD pins fanouted, 1 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=1800).
+2027-01-02 00:09:34.856 INFO   [80FCA4\6B7C0E] Fanout pass #19 on board 'd70c02809ceb29b9f1bb03b588fed2fa' completed in 1.49 seconds with 19 SMD pins fanouted, 1 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=1900).
+2027-01-02 00:09:36.307 INFO   [80FCA4\6B7C0E] Fanout pass #20 on board '3b9494d28e16387b7fd8ac6b65ba4442' completed in 1.43 seconds with 19 SMD pins fanouted, 1 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=2000).
+2027-01-02 00:09:36.360 INFO   [80FCA4\6B7C0E] Fanout stage completed: started with 783 total SMD pins, completed in 45.99 seconds, escaped pins: 716/783 (91.4%), using 46.07 total CPU seconds, 17.15 GB total allocated, and 74.2 MB peak heap usage.
+2027-01-02 00:09:36.603 INFO   [80FCA4\6B7C0E] Auto-routing stage started on board '3b9494d28e16387b7fd8ac6b65ba4442' with baseline score 591.68 for 162 unrouted items.
+2027-01-02 00:10:47.503 INFO   [80FCA4\6B7C0E] Auto-routing pass #1 on board '3b9494d28e16387b7fd8ac6b65ba4442' was completed in 70.80 seconds with score 783.24 (86 unrouted and 0 violations).
+2027-01-02 00:11:34.680 INFO   [80FCA4\6B7C0E] Auto-routing pass #2 on board '80301044665fca5598002a3983fecb97' was completed in 47.03 seconds with score 881.54 (47 unrouted and 0 violations).
+2027-01-02 00:11:56.816 INFO   [80FCA4\6B7C0E] Auto-routing pass #3 on board 'c3d1330a0ef3be8eae74767bef4bc256' was completed in 21.97 seconds with score 901.70 (39 unrouted and 0 violations).
+2027-01-02 00:12:31.928 INFO   [80FCA4\6B7C0E] Auto-routing pass #4 on board '1e19d5787e7fa07e2fc71bca8fabfeab' was completed in 34.95 seconds with score 942.03 (23 unrouted and 0 violations).
+2027-01-02 00:13:05.218 INFO   [80FCA4\6B7C0E] Auto-routing pass #5 on board 'adb7c0b170cde16c14dc9bbc2686b65d' was completed in 33.11 seconds with score 972.27 (11 unrouted and 0 violations).
+2027-01-02 00:13:20.070 INFO   [80FCA4\6B7C0E] Auto-routing pass #6 on board '7d94ae337dacf93dd8d866e7d9a8c0b6' was completed in 14.67 seconds with score 974.80 (10 unrouted and 0 violations).
+2027-01-02 00:13:37.807 INFO   [80FCA4\6B7C0E] Auto-routing pass #7 on board 'cc300200fec703af188de79fa8486f41' was completed in 17.57 seconds with score 969.75 (12 unrouted and 0 violations).
+2027-01-02 00:13:56.875 INFO   [80FCA4\6B7C0E] Auto-routing pass #8 on board 'cc300200fec703af188de79fa8486f41' was completed in 18.90 seconds with score 974.80 (10 unrouted and 0 violations).
+2027-01-02 00:14:21.262 INFO   [80FCA4\6B7C0E] Auto-routing pass #9 on board 'cc300200fec703af188de79fa8486f41' was completed in 24.35 seconds with score 979.84 (8 unrouted and 0 violations).
+2027-01-02 00:14:46.662 INFO   [80FCA4\6B7C0E] Auto-routing pass #10 on board '4870eaea94b384596065652f55771c5d' was completed in 25.25 seconds with score 972.27 (11 unrouted and 0 violations).
+2027-01-02 00:15:24.910 INFO   [80FCA4\6B7C0E] Auto-routing pass #11 on board 'c7d7f3ec3e6bbfb4d98a5c2de330a323' was completed in 38.11 seconds with score 972.27 (11 unrouted and 0 violations).
+2027-01-02 00:15:43.575 INFO   [80FCA4\6B7C0E] Auto-routing pass #12 on board '396e72d4df98482e048307c4da1adc62' was completed in 18.47 seconds with score 989.92 (4 unrouted and 0 violations).
+2027-01-02 00:16:04.054 INFO   [80FCA4\6B7C0E] Auto-routing pass #13 on board '737382aac39b0f144e8796d28705eafd' was completed in 20.33 seconds with score 987.40 (5 unrouted and 0 violations).
+2027-01-02 00:16:13.800 INFO   [80FCA4\6B7C0E] Auto-routing pass #14 on board '086ca4123144890f4c6ca0fd62172f4b' was completed in 9.57 seconds with score 987.40 (5 unrouted and 0 violations).
+2027-01-02 00:16:26.213 INFO   [80FCA4\6B7C0E] Auto-routing pass #15 on board 'ed26190b5b740f9ed2bc54146261ffd9' was completed in 12.27 seconds with score 987.40 (5 unrouted and 0 violations).
+2027-01-02 00:16:45.531 INFO   [80FCA4\6B7C0E] Auto-routing pass #16 on board '737382aac39b0f144e8796d28705eafd' was completed in 18.98 seconds with score 989.92 (4 unrouted and 0 violations).
+2027-01-02 00:17:04.995 INFO   [80FCA4\6B7C0E] Auto-routing pass #17 on board '737382aac39b0f144e8796d28705eafd' was completed in 19.43 seconds with score 989.92 (4 unrouted and 0 violations).
+2027-01-02 00:17:18.208 INFO   [80FCA4\6B7C0E] Auto-routing pass #18 on board 'd4909649c9bae163d54cb583bddd10ca' was completed in 13.04 seconds with score 992.44 (3 unrouted and 0 violations).
+2027-01-02 00:17:28.640 INFO   [80FCA4\6B7C0E] Auto-routing pass #19 on board '57a06d69619a94c0d3dc8eafbb95bc50' was completed in 10.29 seconds with score 994.96 (2 unrouted and 0 violations).
+2027-01-02 00:17:44.186 INFO   [80FCA4\6B7C0E] Auto-routing pass #20 on board '61d6e78ad671796fd917afa073deef48' was completed in 15.39 seconds with score 994.96 (2 unrouted and 0 violations).
+2027-01-02 00:17:57.359 INFO   [80FCA4\6B7C0E] Auto-routing pass #21 on board '61d6e78ad671796fd917afa073deef48' was completed in 13.12 seconds with score 989.92 (4 unrouted and 0 violations).
+2027-01-02 00:18:01.723 INFO   [80FCA4\6B7C0E] Auto-routing pass #22 on board '3c0d5b87f894b3c453c5fa802f88672c' was completed in 4.23 seconds with score 997.48 (1 unrouted and 0 violations).
+2027-01-02 00:18:03.130 INFO   [80FCA4\6B7C0E] Auto-routing pass #23 on board 'af80045aada681ac0cb57b35ca3722cb' was completed in 1.24 seconds with score 1000.00 (0 unrouted and 0 violations).
+2027-01-02 00:18:03.404 INFO   [80FCA4\6B7C0E] Auto-routing pass #24 on board '0ee768a127e198b63d6a0de587afab61' was completed in 0.09 seconds with score 1000.00 (0 unrouted and 0 violations).
+2027-01-02 00:18:03.944 INFO   [80FCA4\6B7C0E] Auto-routing stage completed: started with 524 unrouted nets, completed in 553.60 seconds, final score: 1000.00 (0 unrouted and 0 violations), using 0.00 total CPU seconds, 0.00 GB total allocated, and 314.5 MB peak heap usage.
+2027-01-02 00:18:04.092 INFO   [80FCA4\6B7C0E] Optimization stage started on board '4167e4041c17dce3b88eff9af3f422c1'. Baseline router score: 1000.00, optimizer score: 150.62, incomplete connections: 0, clearance violations: 0.
+2027-01-02 00:32:33.121 INFO   [80FCA4\6B7C0E] Optimizer pass #1 on board '0e4f7d5240b241d51a3d76a57ca2a820' was completed in 868.64 seconds with the score of 151.81 (0 unrouted and 0 violations).
+2027-01-02 00:32:33.234 INFO   [80FCA4\6B7C0E] Optimizer pass #1: optimizer score 150.62 -> 151.81 (IMPROVED, 0.7946%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+2027-01-02 00:32:33.234 INFO   [80FCA4\6B7C0E] Stopping optimizer because the improvement in this pass (0.7946%) is below the threshold (2.50%).
+2027-01-02 00:32:42.931 INFO   [80FCA4\6B7C0E] Step slide: 26 of 3872 tried moves kept in 3 passes, trace length 6064.03 -> 6062.18 mm, bends 1463 -> 1444, vias 609 -> 609, incomplete connections 0 -> 0, clearance violations 0 -> 0, in 9.61 seconds using 5.56 CPU seconds.
+2027-01-02 00:32:43.120 INFO   [80FCA4\6B7C0E] Optimization stage completed:. Baseline router score: 1000.00, baseline optimizer score: 150.62, final router score: 1000.00, final optimizer score: 156.08, completed in 878.94 seconds, using 824.57 total CPU seconds, 453.37 GB total allocated, and 194.9 MB peak heap usage.
+2027-01-02 00:32:43.139 INFO   [80FCA4\6B7C0E] Job '80FCA4\6B7C0E' finished with state: COMPLETED (elapsed: 23 minutes 52.94 seconds, finished at UTC: 2027-01-02T00:32:43.139673351Z).
+2027-01-02 00:32:43.159 INFO   Saving output file '/work/hw/ks-card-net/ks-card-net.ses' (SES)...
+2027-01-02 00:32:43.160 INFO   Successfully saved output file '/work/hw/ks-card-net/ks-card-net.ses' (242699 bytes).

@@ -1,0 +1,42 @@
+2027-01-02 02:08:06.168 INFO   Freerouting CLI v2.6.0 (build-date: 2026-11-25)
+2027-01-02 02:08:06.169 INFO   Hardware: 8 CPU cores, 9830 MB RAM
+2027-01-02 02:08:06.170 WARN   The '-mp' command-line flag is deprecated and will be removed in a future release; use '--router.autorouter.max_passes' instead.
+2027-01-02 02:08:06.247 WARN   Analytics tracking: first delivery failure in this window - /v1/analytics/identify - IOException: Server returned HTTP response code: 403 for URL: https://api.freerouting.app/v1/analytics/identify | Server response: <!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="…. Further failures will be aggregated and reported every 60 minutes.
+2027-01-02 02:08:06.430 INFO   [7C647A\4A1D39] Loading board file 'ks-main.dsn'...
+2027-01-02 02:08:07.280 WARN   DSN file 'ks-main.dsn' was loaded with 1 warning(s).
+2027-01-02 02:08:07.294 INFO   The board's own vias decide: router.autorouter.via_touching_pad = true.
+2027-01-02 02:08:07.312 INFO   4 multi-pin net-tie cluster(s) identified and indexed.
+2027-01-02 02:08:07.312 INFO   Auto-detected differential pair: /ETH_MDI_A (/ETH_MDI_AP, /ETH_MDI_AN)
+2027-01-02 02:08:07.312 INFO   Auto-detected differential pair: /ETH_MDI_B (/ETH_MDI_BP, /ETH_MDI_BN)
+2027-01-02 02:08:07.312 INFO   Auto-detected differential pair: /ETH_MDI_C (/ETH_MDI_CP, /ETH_MDI_CN)
+2027-01-02 02:08:07.313 INFO   [7C647A\4A1D39] Job '7C647A\4A1D39' started at 2027-01-02T02:08:07.313261599Z.
+2027-01-02 02:08:07.556 WARN   Failed to parse and read KiCad JSON board: Stack trace is imprecise, the top frames are missing and/or have wrong line numbers. To get precise stack traces, build the image with option -H:-ReduceImplicitExceptionStackTraceInformation
+2027-01-02 02:08:07.613 WARN   Design Warning: Board has 1 pre-existing clearance violation(s) in the loaded design (before routing):
+  - 1 unfixable violation(s) (cannot be resolved by Freerouting):
+      * 1 fixed trace/via clearance violations:
+          - FixedVia#5661 [net /GND] <-> FixedTrace#5174 [net /SD_DQ29]
+  - 0 potentially fixable violations
+Notice: Freerouting does not modify component placement, board outlines, or fixed items.
+Resolving these 1 unfixable violation(s) is the responsibility of the board author in their EDA tool (e.g. KiCad).
+2027-01-02 02:08:07.625 WARN   [7C647A\4A1D39] Unknown routing fallback strategy 'false' ignored; known strategies: no-neck, continue-auto-neck, continue-fine-neck, fanout-retry, short-escape, open-escape, direct-first, no-fanout, continue, continue-no-neck.
+2027-01-02 02:08:07.645 INFO   [7C647A\4A1D39] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=7.
+2027-01-02 02:08:09.479 INFO   [7C647A\4A1D39] Fanout stage started on board 'b4541b09a348a8334ead5ad6a3943b20' with 2 of 1039 SMD pins needing fanout (1037 already connected, 0 netless, 0 ignored).
+2027-01-02 02:08:09.484 INFO   BGA detector: identified component 'U1' (381 pins, pitch=800.00 um, lattice=ORTHOGONAL_GRID, rings=10)
+2027-01-02 02:08:09.484 INFO   [7C647A\4A1D39] BGA detector: identified component 'U1' (381 pins, pitch=800.00 um, lattice=ORTHOGONAL_GRID, rings=10)
+2027-01-02 02:08:09.486 INFO   BGA escape solver: generated 381/381 CPU escape proposal(s) for U1.
+2027-01-02 02:08:09.486 INFO   [7C647A\4A1D39] BGA escape solver: generated 381/381 CPU escape proposal(s) for U1.
+2027-01-02 02:08:09.507 INFO   BGA escape committer: committed 61/86 escapes (25 rejected by DRC)
+2027-01-02 02:08:09.508 INFO   BGA escape committer: committed 61/381 escape routes for U1 (25 rejected by DRC).
+2027-01-02 02:08:09.508 INFO   [7C647A\4A1D39] BGA escape committer: committed 61/381 escape routes for U1 (25 rejected by DRC).
+2027-01-02 02:08:09.777 INFO   [7C647A\4A1D39] Fanout pass #0 on board '1ff9a175724d5c391087b51c57080bf2' completed in 0.00 seconds with 61 SMD pins fanouted, 0 not routed, 25 insert errors, +38 extra vias (0 SMD pins still to check in pass, ripup costs=0).
+2027-01-02 02:08:09.777 INFO   CPU fanout: bypassing 61 already-escaped BGA pin(s) to prevent redundant passes and stubs.
+2027-01-02 02:08:15.566 INFO   [7C647A\4A1D39] Fanout pass #1 on board '031c2165b857f2d7e4b1c38a30ef9a21' completed in 3.95 seconds with 1 SMD pin fanouted, 0 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=100).
+2027-01-02 02:08:19.400 INFO   [7C647A\4A1D39] Fanout pass #2 on board '031c2165b857f2d7e4b1c38a30ef9a21' completed in 3.76 seconds with 0 SMD pins fanouted, 0 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+2027-01-02 02:08:19.550 INFO   [7C647A\4A1D39] Fanout stage completed: started with 1039 total SMD pins, completed in 8.00 seconds, escaped pins: 969/1039 (93.3%), using 11.56 total CPU seconds, 2.46 GB total allocated, and 112.6 MB peak heap usage.
+2027-01-02 02:08:20.229 INFO   [7C647A\4A1D39] Auto-routing stage started on board '031c2165b857f2d7e4b1c38a30ef9a21' with baseline score 998.22 for 1 unrouted item.
+2027-01-02 02:08:22.120 INFO   [7C647A\4A1D39] Auto-routing pass #1 on board '031c2165b857f2d7e4b1c38a30ef9a21' was completed in 1.60 seconds with score 1000.00 (0 unrouted and 1 violation).
+2027-01-02 02:08:22.729 INFO   [7C647A\4A1D39] Auto-routing pass #2 on board 'ea3a5890db7d3f65ce8b1358f1bae789' was completed in 0.23 seconds with score 1000.00 (0 unrouted and 1 violation).
+2027-01-02 02:08:23.543 INFO   [7C647A\4A1D39] Auto-routing stage completed: started with 1 unrouted nets, completed in 15.66 seconds, final score: 1000.00 (0 unrouted and 1 violation), using 0.00 total CPU seconds, 0.00 GB total allocated, and 112.6 MB peak heap usage.
+2027-01-02 02:08:23.590 INFO   [7C647A\4A1D39] Job '7C647A\4A1D39' finished with state: COMPLETED (elapsed: 16.28 seconds, finished at UTC: 2027-01-02T02:08:23.590676842Z).
+2027-01-02 02:08:23.624 INFO   Saving output file '/work/hw/ks-main/ks-main.ses' (SES)...
+2027-01-02 02:08:23.626 INFO   Successfully saved output file '/work/hw/ks-main/ks-main.ses' (601764 bytes).

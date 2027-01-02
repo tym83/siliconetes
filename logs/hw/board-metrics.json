@@ -1,0 +1,47 @@
+{
+ "ks-card": {
+  "layers": 6,
+  "width_mm": 70.1,
+  "height_mm": 80.11,
+  "tracks": 1667,
+  "track_length_m": 3.57,
+  "vias": 451,
+  "footprints": 83
+ },
+ "ks-card-net": {
+  "layers": 6,
+  "width_mm": 70.1,
+  "height_mm": 116.11,
+  "tracks": 2322,
+  "track_length_m": 5.75,
+  "vias": 556,
+  "footprints": 118
+ },
+ "ks-card-nvm": {
+  "layers": 6,
+  "width_mm": 70.1,
+  "height_mm": 98.11,
+  "tracks": 1919,
+  "track_length_m": 4.68,
+  "vias": 514,
+  "footprints": 96
+ },
+ "ks-card-pcie": {
+  "layers": 6,
+  "width_mm": 70.1,
+  "height_mm": 102.11,
+  "tracks": 2232,
+  "track_length_m": 5.13,
+  "vias": 524,
+  "footprints": 112
+ },
+ "ks-main": {
+  "layers": 6,
+  "width_mm": 150.1,
+  "height_mm": 115.1,
+  "tracks": 3708,
+  "track_length_m": 10.15,
+  "vias": 767,
+  "footprints": 172
+ }
+}

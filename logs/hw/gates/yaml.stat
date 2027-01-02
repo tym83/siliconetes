@@ -1,0 +1,28 @@
+
+5. Printing statistics.
+
+=== yaml_lexer ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1649 wires
+     2456 wire bits
+       60 public wires
+      431 public wire bits
+       12 ports
+       61 port bits
+     2275 cells
+       80   $_ANDNOT_
+      584   $_AND_
+      128   $_DFFE_PP_
+      253   $_MUX_
+      448   $_NAND_
+       77   $_NOR_
+       67   $_NOT_
+      101   $_ORNOT_
+      176   $_OR_
+      188   $_SDFFE_PP0P_
+        4   $_SDFFE_PP1P_
+       43   $_XNOR_
+      126   $_XOR_
+

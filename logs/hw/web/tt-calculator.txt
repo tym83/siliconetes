@@ -1,0 +1,9 @@
+Fetched 2027-01-02T00:29Z with a headless browser from https://app.tinytapeout.com/calculator?shuttle=ihp
+(page revision ecf8ad5 built at 2027-01-01T10:32:07Z). Rendered text:
+
+Shuttle: SKY130 (CHIPFOUNDRY) / IHP / GLOBALFOUNDRIES; Who are you? ACADEMIC/INDUSTRY / INDIVIDUAL; Design type: DIGITAL / ANALOG
+Pricing  Item / Qty / Total
+Tile Cost            1   80 €
+DevKits (PCBs)       1   300 €
+Worldwide Economy Shipping  15 €
+Total to pay             395 €

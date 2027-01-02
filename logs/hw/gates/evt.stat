@@ -1,0 +1,27 @@
+
+5. Printing statistics.
+
+=== evt_fabric ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1312 wires
+     2056 wire bits
+       54 public wires
+      320 public wire bits
+       13 ports
+      118 port bits
+     1624 cells
+      103   $_ANDNOT_
+      340   $_AND_
+      165   $_MUX_
+      259   $_NAND_
+       99   $_NOR_
+       81   $_NOT_
+      159   $_ORNOT_
+      213   $_OR_
+      179   $_SDFFE_PP0P_
+       17   $_SDFF_PP0_
+        3   $_XNOR_
+        6   $_XOR_
+

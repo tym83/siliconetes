@@ -1,0 +1,19 @@
+Yosys 0.72+165 (git sha1 890d93049, Release, Clang /usr/bin/clang++ 21.1.8)
+boot top=boot_ctrl rc=0 cells=9546 flipflops=1742 logic=7804
+evt top=evt_fabric rc=0 cells=1624 flipflops=196 logic=1428
+gpu top=gpu_card rc=0 cells=1939 flipflops=439 logic=1500
+lms top=lms_verify rc=0 cells=24577 flipflops=4812 logic=19765
+netcard top=netcard rc=0 cells=27083 flipflops=7384 logic=19699
+netpol top=netpol_card rc=0 cells=5918 flipflops=1634 logic=4284
+ose top=ose_top rc=0 cells=20271 flipflops=2462 logic=17809
+pgcard/crc32c top=crc32c rc=0 cells=1231 flipflops=65 logic=1166
+pgcard/mvcc_vis top=mvcc_vis rc=0 cells=2950 flipflops=52 logic=2898
+pgcard/scan_filter top=scan_filter rc=0 cells=5444 flipflops=363 logic=5081
+recon top=reconciler rc=0 cells=9797 flipflops=2754 logic=7043
+rtc top=rtc rc=0 cells=1403 flipflops=307 logic=1096
+sched top=sched_core rc=0 cells=12214 flipflops=2387 logic=9827
+sha1 top=sha1_core rc=0 cells=3879 flipflops=843 logic=3036
+sha256 top=sha256_core rc=0 cells=6377 flipflops=1066 logic=5311
+uart top=uart rc=0 cells=792 flipflops=215 logic=577
+xbus top=xbus rc=0 cells=4377 flipflops=820 logic=3557
+yaml top=yaml_lexer rc=0 cells=2275 flipflops=320 logic=1955

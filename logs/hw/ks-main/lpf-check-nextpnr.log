@@ -1,0 +1,424 @@
+Info: constraining clock net 'CLK25' to 25.00 MHz
+Info: constraining clock net 'o[5]' to 125.00 MHz
+Info: constraining clock net 'o[24]' to 100.00 MHz
+Info: constraining clock net 'o[44]' to 100.00 MHz
+
+Info: Logic utilisation before packing:
+Info:     Total LUT4s:       107/43848     0%
+Info:         logic LUTs:     81/43848     0%
+Info:         carry LUTs:     26/43848     0%
+Info:           RAM LUTs:      0/ 5481     0%
+Info:          RAMW LUTs:      0/10962     0%
+
+Info:      Total DFFs:        26/43848     0%
+
+Info: Packing IOs..
+Info: pin 'o[123]$tr_io' constrained to Bel 'X0/Y23/PIOA'.
+Info: pin 'o[122]$tr_io' constrained to Bel 'X0/Y14/PIOC'.
+Info: pin 'o[121]$tr_io' constrained to Bel 'X90/Y26/PIOC'.
+Info: pin 'o[120]$tr_io' constrained to Bel 'X90/Y17/PIOB'.
+Info: pin 'o[119]$tr_io' constrained to Bel 'X90/Y20/PIOC'.
+Info: pin 'o[118]$tr_io' constrained to Bel 'X90/Y62/PIOC'.
+Info: pin 'o[117]$tr_io' constrained to Bel 'X90/Y29/PIOB'.
+Info: pin 'o[116]$tr_io' constrained to Bel 'X90/Y20/PIOA'.
+Info: pin 'o[115]$tr_io' constrained to Bel 'X90/Y35/PIOC'.
+Info: pin 'o[114]$tr_io' constrained to Bel 'X90/Y38/PIOC'.
+Info: pin 'o[113]$tr_io' constrained to Bel 'X90/Y38/PIOB'.
+Info: pin 'o[112]$tr_io' constrained to Bel 'X90/Y38/PIOA'.
+Info: pin 'o[111]$tr_io' constrained to Bel 'X90/Y32/PIOD'.
+Info: pin 'o[110]$tr_io' constrained to Bel 'X90/Y32/PIOB'.
+Info: pin 'o[109]$tr_io' constrained to Bel 'X90/Y65/PIOA'.
+Info: pin 'o[108]$tr_io' constrained to Bel 'X90/Y65/PIOD'.
+Info: pin 'o[107]$tr_io' constrained to Bel 'X90/Y29/PIOD'.
+Info: pin 'o[106]$tr_io' constrained to Bel 'X90/Y68/PIOD'.
+Info: pin 'o[105]$tr_io' constrained to Bel 'X90/Y62/PIOB'.
+Info: pin 'o[104]$tr_io' constrained to Bel 'X90/Y65/PIOB'.
+Info: pin 'o[103]$tr_io' constrained to Bel 'X90/Y44/PIOD'.
+Info: pin 'o[102]$tr_io' constrained to Bel 'X90/Y44/PIOC'.
+Info: pin 'o[101]$tr_io' constrained to Bel 'X90/Y62/PIOA'.
+Info: pin 'o[100]$tr_io' constrained to Bel 'X90/Y59/PIOC'.
+Info: pin 'o[99]$tr_io' constrained to Bel 'X90/Y59/PIOD'.
+Info: pin 'o[98]$tr_io' constrained to Bel 'X90/Y41/PIOD'.
+Info: pin 'o[97]$tr_io' constrained to Bel 'X90/Y44/PIOB'.
+Info: pin 'o[96]$tr_io' constrained to Bel 'X90/Y32/PIOC'.
+Info: pin 'o[95]$tr_io' constrained to Bel 'X90/Y59/PIOB'.
+Info: pin 'o[94]$tr_io' constrained to Bel 'X90/Y59/PIOA'.
+Info: pin 'o[93]$tr_io' constrained to Bel 'X90/Y41/PIOC'.
+Info: pin 'o[92]$tr_io' constrained to Bel 'X90/Y44/PIOA'.
+Info: pin 'o[91]$tr_io' constrained to Bel 'X90/Y65/PIOC'.
+Info: pin 'o[90]$tr_io' constrained to Bel 'X90/Y35/PIOB'.
+Info: pin 'o[89]$tr_io' constrained to Bel 'X90/Y35/PIOD'.
+Info: pin 'o[88]$tr_io' constrained to Bel 'X90/Y38/PIOD'.
+Info: pin 'o[87]$tr_io' constrained to Bel 'X90/Y41/PIOB'.
+Info: pin 'o[86]$tr_io' constrained to Bel 'X90/Y35/PIOA'.
+Info: pin 'o[85]$tr_io' constrained to Bel 'X90/Y32/PIOA'.
+Info: pin 'o[84]$tr_io' constrained to Bel 'X90/Y29/PIOC'.
+Info: pin 'o[83]$tr_io' constrained to Bel 'X90/Y29/PIOA'.
+Info: pin 'o[82]$tr_io' constrained to Bel 'X90/Y20/PIOB'.
+Info: pin 'o[81]$tr_io' constrained to Bel 'X90/Y62/PIOD'.
+Info: pin 'o[80]$tr_io' constrained to Bel 'X90/Y26/PIOD'.
+Info: pin 'o[79]$tr_io' constrained to Bel 'X90/Y17/PIOC'.
+Info: pin 'o[78]$tr_io' constrained to Bel 'X90/Y26/PIOB'.
+Info: pin 'o[77]$tr_io' constrained to Bel 'X90/Y14/PIOD'.
+Info: pin 'o[76]$tr_io' constrained to Bel 'X90/Y23/PIOD'.
+Info: pin 'o[75]$tr_io' constrained to Bel 'X90/Y14/PIOC'.
+Info: pin 'o[74]$tr_io' constrained to Bel 'X90/Y14/PIOB'.
+Info: pin 'o[73]$tr_io' constrained to Bel 'X90/Y11/PIOC'.
+Info: pin 'o[72]$tr_io' constrained to Bel 'X90/Y23/PIOC'.
+Info: pin 'o[71]$tr_io' constrained to Bel 'X90/Y23/PIOB'.
+Info: pin 'o[70]$tr_io' constrained to Bel 'X90/Y14/PIOA'.
+Info: pin 'o[69]$tr_io' constrained to Bel 'X90/Y11/PIOB'.
+Info: pin 'o[68]$tr_io' constrained to Bel 'X90/Y17/PIOA'.
+Info: pin 'o[67]$tr_io' constrained to Bel 'X90/Y11/PIOD'.
+Info: pin 'o[66]$tr_io' constrained to Bel 'X90/Y26/PIOA'.
+Info: pin 'o[65]$tr_io' constrained to Bel 'X90/Y23/PIOA'.
+Info: pin 'o[64]$tr_io' constrained to Bel 'X90/Y11/PIOA'.
+Info: pin 'o[63]$tr_io' constrained to Bel 'X51/Y0/PIOA'.
+Info: pin 'o[62]$tr_io' constrained to Bel 'X74/Y0/PIOB'.
+Info: pin 'o[61]$tr_io' constrained to Bel 'X69/Y0/PIOA'.
+Info: pin 'o[60]$tr_io' constrained to Bel 'X85/Y0/PIOA'.
+Info: pin 'o[59]$tr_io' constrained to Bel 'X80/Y0/PIOA'.
+Info: pin 'o[58]$tr_io' constrained to Bel 'X74/Y0/PIOA'.
+Info: pin 'o[57]$tr_io' constrained to Bel 'X83/Y0/PIOA'.
+Info: pin 'o[56]$tr_io' constrained to Bel 'X49/Y0/PIOA'.
+Info: pin 'o[55]$tr_io' constrained to Bel 'X49/Y0/PIOB'.
+Info: pin 'o[54]$tr_io' constrained to Bel 'X56/Y0/PIOA'.
+Info: pin 'o[53]$tr_io' constrained to Bel 'X44/Y0/PIOB'.
+Info: pin 'o[52]$tr_io' constrained to Bel 'X85/Y0/PIOB'.
+Info: pin 'o[51]$tr_io' constrained to Bel 'X83/Y0/PIOB'.
+Info: pin 'o[50]$tr_io' constrained to Bel 'X80/Y0/PIOB'.
+Info: pin 'o[49]$tr_io' constrained to Bel 'X78/Y0/PIOA'.
+Info: pin 'o[48]$tr_io' constrained to Bel 'X76/Y0/PIOA'.
+Info: pin 'o[47]$tr_io' constrained to Bel 'X69/Y0/PIOB'.
+Info: pin 'o[46]$tr_io' constrained to Bel 'X56/Y0/PIOB'.
+Info: pin 'o[45]$tr_io' constrained to Bel 'X51/Y0/PIOB'.
+Info: pin 'o[44]$tr_io' constrained to Bel 'X44/Y0/PIOA'.
+Info: pin 'o[43]$tr_io' constrained to Bel 'X4/Y0/PIOB'.
+Info: pin 'o[42]$tr_io' constrained to Bel 'X31/Y0/PIOA'.
+Info: pin 'o[41]$tr_io' constrained to Bel 'X15/Y0/PIOB'.
+Info: pin 'o[40]$tr_io' constrained to Bel 'X38/Y0/PIOA'.
+Info: pin 'o[39]$tr_io' constrained to Bel 'X33/Y0/PIOA'.
+Info: pin 'o[38]$tr_io' constrained to Bel 'X18/Y0/PIOB'.
+Info: pin 'o[37]$tr_io' constrained to Bel 'X33/Y0/PIOB'.
+Info: pin 'o[36]$tr_io' constrained to Bel 'X36/Y0/PIOB'.
+Info: pin 'o[35]$tr_io' constrained to Bel 'X4/Y0/PIOA'.
+Info: pin 'o[34]$tr_io' constrained to Bel 'X18/Y0/PIOA'.
+Info: pin 'o[33]$tr_io' constrained to Bel 'X15/Y0/PIOA'.
+Info: pin 'o[32]$tr_io' constrained to Bel 'X11/Y0/PIOB'.
+Info: pin 'o[31]$tr_io' constrained to Bel 'X11/Y0/PIOA'.
+Info: pin 'o[30]$tr_io' constrained to Bel 'X38/Y0/PIOB'.
+Info: pin 'o[29]$tr_io' constrained to Bel 'X31/Y0/PIOB'.
+Info: pin 'o[28]$tr_io' constrained to Bel 'X20/Y0/PIOA'.
+Info: pin 'o[27]$tr_io' constrained to Bel 'X13/Y0/PIOB'.
+Info: pin 'o[26]$tr_io' constrained to Bel 'X9/Y0/PIOB'.
+Info: pin 'o[25]$tr_io' constrained to Bel 'X6/Y0/PIOB'.
+Info: pin 'o[24]$tr_io' constrained to Bel 'X36/Y0/PIOA'.
+Info: pin 'o[23]$tr_io' constrained to Bel 'X0/Y23/PIOB'.
+Info: pin 'o[22]$tr_io' constrained to Bel 'X0/Y11/PIOC'.
+Info: pin 'o[21]$tr_io' constrained to Bel 'X0/Y14/PIOB'.
+Info: pin 'o[20]$tr_io' constrained to Bel 'X0/Y14/PIOD'.
+Info: pin 'o[19]$tr_io' constrained to Bel 'X0/Y23/PIOC'.
+Info: pin 'o[18]$tr_io' constrained to Bel 'X0/Y11/PIOB'.
+Info: pin 'o[17]$tr_io' constrained to Bel 'X0/Y11/PIOA'.
+Info: pin 'o[16]$tr_io' constrained to Bel 'X0/Y35/PIOC'.
+Info: pin 'o[15]$tr_io' constrained to Bel 'X0/Y41/PIOC'.
+Info: pin 'o[14]$tr_io' constrained to Bel 'X0/Y35/PIOD'.
+Info: pin 'o[13]$tr_io' constrained to Bel 'X0/Y35/PIOB'.
+Info: pin 'o[12]$tr_io' constrained to Bel 'X0/Y38/PIOC'.
+Info: pin 'o[11]$tr_io' constrained to Bel 'X0/Y41/PIOB'.
+Info: pin 'o[10]$tr_io' constrained to Bel 'X0/Y41/PIOA'.
+Info: pin 'o[9]$tr_io' constrained to Bel 'X0/Y41/PIOD'.
+Info: pin 'o[8]$tr_io' constrained to Bel 'X0/Y38/PIOB'.
+Info: pin 'o[7]$tr_io' constrained to Bel 'X0/Y38/PIOA'.
+Info: pin 'o[6]$tr_io' constrained to Bel 'X0/Y38/PIOD'.
+Info: pin 'o[5]$tr_io' constrained to Bel 'X0/Y35/PIOA'.
+Info: pin 'o[4]$tr_io' constrained to Bel 'X0/Y62/PIOD'.
+Info: pin 'o[3]$tr_io' constrained to Bel 'X0/Y44/PIOB'.
+Info: pin 'o[2]$tr_io' constrained to Bel 'X0/Y44/PIOA'.
+Info: pin 'o[1]$tr_io' constrained to Bel 'X0/Y65/PIOC'.
+Info: pin 'o[0]$tr_io' constrained to Bel 'X0/Y26/PIOA'.
+Info: pin 'CLK25$tr_io' constrained to Bel 'X0/Y32/PIOC'.
+Info: Packing constants..
+Info: Packing carries...
+Info: Packing LUTs...
+Info: Packing LUT5-7s...
+Info: Packing FFs...
+Info:     26 FFs paired with LUTs.
+Info: Generating derived timing constraints...
+Info: Promoting globals...
+Info:     promoting clock net CLK25$TRELLIS_IO_IN to global network
+Info: Checksum: 0x18aabfac
+
+Info: Device utilisation:
+Info: 	          TRELLIS_IO:     125/    203    61%
+Info: 	                DCCA:       1/     56     1%
+Info: 	              DP16KD:       0/    108     0%
+Info: 	          MULT18X18D:       0/     72     0%
+Info: 	              ALU54B:       0/     36     0%
+Info: 	             EHXPLLL:       0/      4     0%
+Info: 	             EXTREFB:       0/      2     0%
+Info: 	           PCSCLKDIV:       0/      2     0%
+Info: 	             IOLOGIC:       0/    160     0%
+Info: 	            SIOLOGIC:       0/     85     0%
+Info: 	                 GSR:       0/      1     0%
+Info: 	               JTAGG:       0/      1     0%
+Info: 	                OSCG:       0/      1     0%
+Info: 	               SEDGA:       0/      1     0%
+Info: 	                 DTR:       0/      1     0%
+Info: 	             USRMCLK:       0/      1     0%
+Info: 	             CLKDIVF:       0/      4     0%
+Info: 	           ECLKSYNCB:       0/     10     0%
+Info: 	             DLLDELD:       0/      8     0%
+Info: 	              DDRDLL:       0/      4     0%
+Info: 	             DQSBUFM:       0/     10     0%
+Info: 	     TRELLIS_ECLKBUF:       0/      8     0%
+Info: 	        ECLKBRIDGECS:       0/      2     0%
+Info: 	                DCSC:       0/      2     0%
+Info: 	                 GND:       1/      1   100%
+Info: 	          TRELLIS_FF:      26/  43848     0%
+Info: 	                 VCC:       1/      1   100%
+Info: 	        TRELLIS_COMB:     111/  43848     0%
+Info: 	        TRELLIS_RAMW:       0/   5481     0%
+
+Info: Placed 127 cells based on constraints.
+Info: Creating initial analytic placement for 82 cells, random placement wirelen = 10499.
+Info:     at initial placer iter 0, wirelen = 6381
+Info:     at initial placer iter 1, wirelen = 6235
+Info:     at initial placer iter 2, wirelen = 6201
+Info:     at initial placer iter 3, wirelen = 6185
+Info: Running main analytical placer, max placement attempts per cell = 10000.
+Info:     at iteration #1, type TRELLIS_COMB: wirelen solved = 6174, spread = 6202, legal = 6198; time = 0.01s
+Info: HeAP Placer Time: 0.05s
+Info:   of which solving equations: 0.00s
+Info:   of which spreading cells: 0.00s
+Info:   of which strict legalisation: 0.00s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 1, wirelen = 6198
+Info:   at iteration #5: temp = 0.000000, timing cost = 1, wirelen = 6037
+Info:   at iteration #10: temp = 0.000000, timing cost = 1, wirelen = 5990
+Info:   at iteration #12: temp = 0.000000, timing cost = 1, wirelen = 5987 
+Info: SA placement time 0.02s
+
+Info: Estimated post-place max frequency for clock '$glbnet$CLK25$TRELLIS_IO_IN': 348.80 MHz (PASS at 25.00 MHz)
+
+Info: Estimated post-place max delay posedge $glbnet$CLK25$TRELLIS_IO_IN -> <async>: 13.80 ns
+
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 1 endpoint(s)
+Info:          + represents [1,1) endpoint(s)
+Info: [ 37133,  37239) |**** 
+Info: [ 37239,  37345) |** 
+Info: [ 37345,  37451) |**** 
+Info: [ 37451,  37557) |** 
+Info: [ 37557,  37663) |**** 
+Info: [ 37663,  37769) |** 
+Info: [ 37769,  37875) |**** 
+Info: [ 37875,  37981) |** 
+Info: [ 37981,  38087) |* 
+Info: [ 38087,  38193) | 
+Info: [ 38193,  38299) | 
+Info: [ 38299,  38405) | 
+Info: [ 38405,  38511) | 
+Info: [ 38511,  38617) | 
+Info: [ 38617,  38723) | 
+Info: [ 38723,  38829) | 
+Info: [ 38829,  38935) | 
+Info: [ 38935,  39041) | 
+Info: [ 39041,  39147) | 
+Info: [ 39147,  39253) |* 
+Info: Checksum: 0x4f6e870d
+Info: Routing globals...
+Info:     routing clock net $glbnet$CLK25$TRELLIS_IO_IN using global 8
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 368 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:        368 |        0        353 |    0   353 |         0|       0.15       0.15|
+Info: Routing complete.
+Info: Router1 time 0.15s
+Info: Checksum: 0x2b67b809
+
+Info: Critical path report for clock '$glbnet$CLK25$TRELLIS_IO_IN' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.52  0.52 Source c_TRELLIS_FF_Q_5.Q
+Info:    routing  0.91  1.43 Net c[0] (79,14) -> (79,13)
+Info:                          Sink c_TRELLIS_FF_Q_6_DI_CCU2C_S1$CCU2_COMB0.B
+Info:                          Defined in:
+Info:                               iotest.v:2.14-2.15
+Info:      logic  0.45  1.88 Source c_TRELLIS_FF_Q_6_DI_CCU2C_S1$CCU2_COMB0.FCO
+Info:    routing  0.00  1.88 Net c_TRELLIS_FF_Q_6_DI_CCU2C_S1$CCU2_FCI_INT (79,13) -> (79,13)
+Info:                          Sink c_TRELLIS_FF_Q_6_DI_CCU2C_S1$CCU2_COMB1.FCI
+Info:      logic  0.00  1.88 Source c_TRELLIS_FF_Q_6_DI_CCU2C_S1$CCU2_COMB1.FCO
+Info:    routing  0.00  1.88 Net c_TRELLIS_FF_Q_6_DI_CCU2C_S1_COUT (79,13) -> (79,13)
+Info:                          Sink c_TRELLIS_FF_Q_8_DI_CCU2C_S1$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /work/tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /work/tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:                               iotest.v:3.32-3.37
+Info:      logic  0.07  1.95 Source c_TRELLIS_FF_Q_8_DI_CCU2C_S1$CCU2_COMB0.FCO
+Info:    routing  0.00  1.95 Net c_TRELLIS_FF_Q_8_DI_CCU2C_S1$CCU2_FCI_INT (79,13) -> (79,13)
+Info:                          Sink c_TRELLIS_FF_Q_8_DI_CCU2C_S1$CCU2_COMB1.FCI
+Info:      logic  0.00  1.95 Source c_TRELLIS_FF_Q_8_DI_CCU2C_S1$CCU2_COMB1.FCO
+Info:    routing  0.00  1.95 Net c_TRELLIS_FF_Q_8_DI_CCU2C_S1_COUT (79,13) -> (79,13)
+Info:                          Sink c_TRELLIS_FF_Q_10_DI_CCU2C_S1$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /work/tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /work/tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:                               iotest.v:3.32-3.37
+Info:      logic  0.07  2.02 Source c_TRELLIS_FF_Q_10_DI_CCU2C_S1$CCU2_COMB0.FCO
+Info:    routing  0.00  2.02 Net c_TRELLIS_FF_Q_10_DI_CCU2C_S1$CCU2_FCI_INT (79,13) -> (79,13)
+Info:                          Sink c_TRELLIS_FF_Q_10_DI_CCU2C_S1$CCU2_COMB1.FCI
+Info:      logic  0.00  2.02 Source c_TRELLIS_FF_Q_10_DI_CCU2C_S1$CCU2_COMB1.FCO
+Info:    routing  0.00  2.02 Net c_TRELLIS_FF_Q_10_DI_CCU2C_S1_COUT (79,13) -> (80,13)
+Info:                          Sink c_TRELLIS_FF_Q_12_DI_CCU2C_S1$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /work/tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /work/tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:                               iotest.v:3.32-3.37
+Info:      logic  0.07  2.09 Source c_TRELLIS_FF_Q_12_DI_CCU2C_S1$CCU2_COMB0.FCO
+Info:    routing  0.00  2.09 Net c_TRELLIS_FF_Q_12_DI_CCU2C_S1$CCU2_FCI_INT (80,13) -> (80,13)
+Info:                          Sink c_TRELLIS_FF_Q_12_DI_CCU2C_S1$CCU2_COMB1.FCI
+Info:      logic  0.00  2.09 Source c_TRELLIS_FF_Q_12_DI_CCU2C_S1$CCU2_COMB1.FCO
+Info:    routing  0.00  2.09 Net c_TRELLIS_FF_Q_12_DI_CCU2C_S1_COUT (80,13) -> (80,13)
+Info:                          Sink c_TRELLIS_FF_Q_14_DI_CCU2C_S1$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /work/tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /work/tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:                               iotest.v:3.32-3.37
+Info:      logic  0.07  2.16 Source c_TRELLIS_FF_Q_14_DI_CCU2C_S1$CCU2_COMB0.FCO
+Info:    routing  0.00  2.16 Net c_TRELLIS_FF_Q_14_DI_CCU2C_S1$CCU2_FCI_INT (80,13) -> (80,13)
+Info:                          Sink c_TRELLIS_FF_Q_14_DI_CCU2C_S1$CCU2_COMB1.FCI
+Info:      logic  0.00  2.16 Source c_TRELLIS_FF_Q_14_DI_CCU2C_S1$CCU2_COMB1.FCO
+Info:    routing  0.00  2.16 Net c_TRELLIS_FF_Q_14_DI_CCU2C_S1_COUT (80,13) -> (80,13)
+Info:                          Sink c_TRELLIS_FF_Q_16_DI_CCU2C_S1$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /work/tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /work/tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:                               iotest.v:3.32-3.37
+Info:      logic  0.07  2.23 Source c_TRELLIS_FF_Q_16_DI_CCU2C_S1$CCU2_COMB0.FCO
+Info:    routing  0.00  2.23 Net c_TRELLIS_FF_Q_16_DI_CCU2C_S1$CCU2_FCI_INT (80,13) -> (80,13)
+Info:                          Sink c_TRELLIS_FF_Q_16_DI_CCU2C_S1$CCU2_COMB1.FCI
+Info:      logic  0.00  2.23 Source c_TRELLIS_FF_Q_16_DI_CCU2C_S1$CCU2_COMB1.FCO
+Info:    routing  0.00  2.23 Net c_TRELLIS_FF_Q_16_DI_CCU2C_S1_COUT (80,13) -> (80,13)
+Info:                          Sink c_TRELLIS_FF_Q_19_DI_CCU2C_S1$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /work/tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /work/tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:                               iotest.v:3.32-3.37
+Info:      logic  0.07  2.31 Source c_TRELLIS_FF_Q_19_DI_CCU2C_S1$CCU2_COMB0.FCO
+Info:    routing  0.00  2.31 Net c_TRELLIS_FF_Q_19_DI_CCU2C_S1$CCU2_FCI_INT (80,13) -> (80,13)
+Info:                          Sink c_TRELLIS_FF_Q_19_DI_CCU2C_S1$CCU2_COMB1.FCI
+Info:      logic  0.00  2.31 Source c_TRELLIS_FF_Q_19_DI_CCU2C_S1$CCU2_COMB1.FCO
+Info:    routing  0.00  2.31 Net c_TRELLIS_FF_Q_19_DI_CCU2C_S1_COUT (80,13) -> (81,13)
+Info:                          Sink c_TRELLIS_FF_Q_21_DI_CCU2C_S1$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /work/tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /work/tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:                               iotest.v:3.32-3.37
+Info:      logic  0.07  2.38 Source c_TRELLIS_FF_Q_21_DI_CCU2C_S1$CCU2_COMB0.FCO
+Info:    routing  0.00  2.38 Net c_TRELLIS_FF_Q_21_DI_CCU2C_S1$CCU2_FCI_INT (81,13) -> (81,13)
+Info:                          Sink c_TRELLIS_FF_Q_21_DI_CCU2C_S1$CCU2_COMB1.FCI
+Info:      logic  0.00  2.38 Source c_TRELLIS_FF_Q_21_DI_CCU2C_S1$CCU2_COMB1.FCO
+Info:    routing  0.00  2.38 Net c_TRELLIS_FF_Q_21_DI_CCU2C_S1_COUT (81,13) -> (81,13)
+Info:                          Sink c_TRELLIS_FF_Q_23_DI_CCU2C_S1$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /work/tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /work/tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:                               iotest.v:3.32-3.37
+Info:      logic  0.07  2.45 Source c_TRELLIS_FF_Q_23_DI_CCU2C_S1$CCU2_COMB0.FCO
+Info:    routing  0.00  2.45 Net c_TRELLIS_FF_Q_23_DI_CCU2C_S1$CCU2_FCI_INT (81,13) -> (81,13)
+Info:                          Sink c_TRELLIS_FF_Q_23_DI_CCU2C_S1$CCU2_COMB1.FCI
+Info:      logic  0.00  2.45 Source c_TRELLIS_FF_Q_23_DI_CCU2C_S1$CCU2_COMB1.FCO
+Info:    routing  0.00  2.45 Net c_TRELLIS_FF_Q_23_DI_CCU2C_S1_COUT (81,13) -> (81,13)
+Info:                          Sink c_TRELLIS_FF_Q_25_DI_CCU2C_S1$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /work/tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /work/tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:                               iotest.v:3.32-3.37
+Info:      logic  0.07  2.52 Source c_TRELLIS_FF_Q_25_DI_CCU2C_S1$CCU2_COMB0.FCO
+Info:    routing  0.00  2.52 Net c_TRELLIS_FF_Q_25_DI_CCU2C_S1$CCU2_FCI_INT (81,13) -> (81,13)
+Info:                          Sink c_TRELLIS_FF_Q_25_DI_CCU2C_S1$CCU2_COMB1.FCI
+Info:      logic  0.00  2.52 Source c_TRELLIS_FF_Q_25_DI_CCU2C_S1$CCU2_COMB1.FCO
+Info:    routing  0.00  2.52 Net c_TRELLIS_FF_Q_25_DI_CCU2C_S1_COUT (81,13) -> (81,13)
+Info:                          Sink c_TRELLIS_FF_Q_DI_CCU2C_S0$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /work/tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /work/tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:                               iotest.v:3.32-3.37
+Info:      logic  0.07  2.59 Source c_TRELLIS_FF_Q_DI_CCU2C_S0$CCU2_COMB0.FCO
+Info:    routing  0.00  2.59 Net c_TRELLIS_FF_Q_DI_CCU2C_S0$CCU2_FCI_INT (81,13) -> (81,13)
+Info:                          Sink c_TRELLIS_FF_Q_DI_CCU2C_S0$CCU2_COMB1.FCI
+Info:      logic  0.00  2.59 Source c_TRELLIS_FF_Q_DI_CCU2C_S0$CCU2_COMB1.FCO
+Info:    routing  0.00  2.59 Net c_TRELLIS_FF_Q_DI_CCU2C_S0_COUT (81,13) -> (82,13)
+Info:                          Sink c_TRELLIS_FF_Q_2_DI_CCU2C_S0$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /work/tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /work/tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:                               iotest.v:3.32-3.37
+Info:      logic  0.07  2.66 Source c_TRELLIS_FF_Q_2_DI_CCU2C_S0$CCU2_COMB0.FCO
+Info:    routing  0.00  2.66 Net c_TRELLIS_FF_Q_2_DI_CCU2C_S0$CCU2_FCI_INT (82,13) -> (82,13)
+Info:                          Sink c_TRELLIS_FF_Q_2_DI_CCU2C_S0$CCU2_COMB1.FCI
+Info:      logic  0.00  2.66 Source c_TRELLIS_FF_Q_2_DI_CCU2C_S0$CCU2_COMB1.FCO
+Info:    routing  0.00  2.66 Net c_TRELLIS_FF_Q_2_DI_CCU2C_S0_COUT (82,13) -> (82,13)
+Info:                          Sink c_TRELLIS_FF_Q_4_DI_CCU2C_S1$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               /work/tools/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /work/tools/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:                               iotest.v:3.32-3.37
+Info:      logic  0.07  2.73 Source c_TRELLIS_FF_Q_4_DI_CCU2C_S1$CCU2_COMB0.FCO
+Info:    routing  0.00  2.73 Net c_TRELLIS_FF_Q_4_DI_CCU2C_S1$CCU2_FCI_INT (82,13) -> (82,13)
+Info:                          Sink c_TRELLIS_FF_Q_4_DI_CCU2C_S1$CCU2_COMB1.FCI
+Info:      logic  0.40  3.13 Source c_TRELLIS_FF_Q_4_DI_CCU2C_S1$CCU2_COMB1.F
+Info:    routing  0.13  3.26 Net c_TRELLIS_FF_Q_4_DI (82,13) -> (82,13)
+Info:                          Sink c_TRELLIS_FF_Q_4.DI
+Info:      setup  0.00  3.26 Source c_TRELLIS_FF_Q_4.DI
+Info: 2.23 ns logic, 1.04 ns routing
+
+Info: Critical path report for cross-domain path 'posedge $glbnet$CLK25$TRELLIS_IO_IN' -> '<async>':
+Info:       type curr  total name
+Info:   clk-to-q  0.52  0.52 Source c_TRELLIS_FF_Q_6.Q
+Info:    routing  1.71  2.24 Net c[1] (79,13) -> (81,17)
+Info:                          Sink o_LUT4_Z_8.D
+Info:                          Defined in:
+Info:                               iotest.v:2.14-2.15
+Info:      logic  0.24  2.47 Source o_LUT4_Z_8.F
+Info:    routing  7.27  9.74 Net o[1]$TRELLIS_IO_OUT (81,17) -> (0,65)
+Info:                          Sink o[1]$tr_io.I
+Info:                          Defined in:
+Info:                               iotest.v:1.40-1.41
+Info: 0.76 ns logic, 8.98 ns routing
+
+Info: Max frequency for clock '$glbnet$CLK25$TRELLIS_IO_IN': 306.37 MHz (PASS at 25.00 MHz)
+
+Info: Max delay posedge $glbnet$CLK25$TRELLIS_IO_IN -> <async>: 9.74 ns
+
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 1 endpoint(s)
+Info:          + represents [1,1) endpoint(s)
+Info: [ 36736,  36844) |**** 
+Info: [ 36844,  36952) |** 
+Info: [ 36952,  37060) |**** 
+Info: [ 37060,  37168) |*** 
+Info: [ 37168,  37276) |** 
+Info: [ 37276,  37384) |**** 
+Info: [ 37384,  37492) |*** 
+Info: [ 37492,  37600) |** 
+Info: [ 37600,  37708) |* 
+Info: [ 37708,  37816) | 
+Info: [ 37816,  37924) | 
+Info: [ 37924,  38032) | 
+Info: [ 38032,  38140) | 
+Info: [ 38140,  38248) | 
+Info: [ 38248,  38356) | 
+Info: [ 38356,  38464) | 
+Info: [ 38464,  38572) | 
+Info: [ 38572,  38680) | 
+Info: [ 38680,  38788) | 
+Info: [ 38788,  38896) |* 
+
+Info: Program finished normally.
