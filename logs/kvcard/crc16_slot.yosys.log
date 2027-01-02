@@ -1,0 +1,27 @@
+
+3. Printing statistics.
+
+=== crc16_slot ===
+
+   Number of wires:               1143
+   Number of wire bits:           1891
+   Number ofexit=0
+ wires:          70
+   Number of public wire bits:     818
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1163
+     $_ANDNOT_                      90
+     $_AND_                          3
+     $_MUX_                        376
+     $_NAND_                        25
+     $_NOR_                         19
+     $_NOT_                        114
+     $_ORNOT_                       27
+     $_OR_                          66
+     $_SDFFE_PP0P_                  53
+     $_SDFF_PP0_                     1
+     $_XNOR_                       113
+     $_XOR_                        276
+

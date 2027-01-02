@@ -1,0 +1,4 @@
+$ python3 sim/kvcard/crc16_slot/gen_vectors.py
+Sat Jan  2 02:55:06 AM UTC 2027
+keys=418 beats=2591 crc16("123456789")=31c3 slot(somekey)=11058 slot(foo{hash_tag})=2515
+exit=0

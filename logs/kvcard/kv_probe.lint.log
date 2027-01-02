@@ -1,0 +1,3 @@
+$ verilator --lint-only -Wall --top-module kv_probe rtl/kvcard/kv_probe.sv
+Sat Jan  2 02:55:12 AM UTC 2027
+exit=0

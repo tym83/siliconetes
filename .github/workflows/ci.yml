@@ -39,9 +39,10 @@ jobs:
           make -C emu/netcard
           make -C emu/pgcard
           make -C emu/dev
+          make -C emu/kvcard
           GOFLAGS=-mod=mod go build -o bin/siliconetes ./cmd/siliconetes
           GOFLAGS=-mod=mod go vet ./pkg/... ./cmd/... ./hack/...
-          GOFLAGS=-mod=mod go test ./pkg/lms ./pkg/gitops ./pkg/netcard ./pkg/devcard ./pkg/vfu
+          GOFLAGS=-mod=mod go test ./pkg/lms ./pkg/gitops ./pkg/netcard ./pkg/devcard ./pkg/vfu ./pkg/kvcard
       - name: etcd v3 smoke test on the emulated chip
         run: |
           bin/siliconetes --listen 127.0.0.1:2379 --debug-listen 127.0.0.1:8080 --journal "" &

@@ -1,0 +1,14 @@
+$ sh sim/kvcard/kv_probe/run.sh
+Sat Jan  2 02:55:12 AM UTC 2027
+commands=4090 results=6884 errors=0 probes(key commands) total=26892 max=64
+clocks per command, command accepted to last result taken (includes key beats and testbench back-pressure of 0..2 clocks per result):
+  GET    n=786 min=6 avg=20 max=73
+  SET    n=803 min=6 avg=20 max=76
+  DEL    n=408 min=6 avg=17 max=70
+  INCR   n=378 min=7 avg=19 max=77
+  EXPIRE n=316 min=6 avg=18 max=71
+  SCAN   n=1395 min=4 avg=12 max=212
+  FLUSH  n=4 min=66 avg=66 max=68 (64 slots)
+PASS
+- tb_kv_probe.sv:149: Verilog $finish
+exit=0

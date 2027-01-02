@@ -1,0 +1,9 @@
+apiVersion: siliconetes.dev/v1alpha1
+kind: Valkey
+metadata:
+  name: cache
+  namespace: default
+spec:
+  replicas: 1
+  size: 1Gi
+  authEnabled: true
