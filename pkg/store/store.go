@@ -523,3 +523,11 @@ func (s *Store) TraceNext(match, path string) <-chan string {
 	s.traceDone = make(chan string, 1)
 	return s.traceDone
 }
+
+// Snapshot writes a consistent copy of the NVM journal (an A/B bank image) and returns its revision.
+func (s *Store) Snapshot(dst string) (int64, int64, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	n, err := s.journal.Snapshot(dst)
+	return s.rev(), n, err
+}

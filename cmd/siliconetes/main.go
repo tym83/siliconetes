@@ -120,6 +120,20 @@ func main() {
 			http.Error(w, "no matching command within 120s", http.StatusGatewayTimeout)
 		}
 	})
+	// /snapshot?path=<file>: copy the NVM journal as it stands (bank image for rollback)
+	http.HandleFunc("/snapshot", func(w http.ResponseWriter, r *http.Request) {
+		path := r.URL.Query().Get("path")
+		if path == "" {
+			http.Error(w, "path is required", http.StatusBadRequest)
+			return
+		}
+		rev, n, err := st.Snapshot(path)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+		fmt.Fprintf(w, "{\"path\":%q,\"revision\":%d,\"bytes\":%d}\n", path, rev, n)
+	})
 	go func() { _ = http.ListenAndServe(*debug, nil) }()
 
 	fmt.Fprintf(os.Stderr, "siliconetes: object store engine online, etcd v3 host interface on %s\n", *listen)

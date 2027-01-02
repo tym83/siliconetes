@@ -47,7 +47,7 @@ module tb_boot_ctrl;
     .sram_wdata(sram_wdata), .sram_rdata(sram_rdata), .bist_fail_addr(bist_fail_addr),
     .nvm_present(flags[0]), .nvm_req_valid(nvm_req_valid), .nvm_req_ready(1'b1),
     .nvm_req_addr(nvm_req_addr), .nvm_rsp_valid(nvm_rsp_valid), .nvm_rsp_data(nvm_rsp_data),
-    .otp_ref(otp_ref), .otp_blank_ok(flags[1]),
+    .otp_ref(otp_ref), .otp_pk_i(128'h0), .otp_blank_ok(flags[1]),
     .ose_replay_req(ose_replay_req), .ose_replay_blank(ose_replay_blank),
     .ose_replay_base(ose_replay_base), .ose_replay_done(ose_replay_done), .ose_replay_err(ose_replay_err),
     .boot_step(boot_step), .boot_err(boot_err), .serving(serving), .halted(halted),

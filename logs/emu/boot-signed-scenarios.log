@@ -1,0 +1,91 @@
+Sat Jan  2 12:40:02 AM UTC 2027
+
+== 1. first power-on: fuse the LMS public key, sign the image, empty object log
+### siliconetes --journal ./nvm.journal --bundle bundle.yaml
+smoke: SMOKE PASS
+level=info msg="boot: first power-on, fused LMS public key I=60dcb88eb873a9c0ff47f3613441fffd root=a3f61bda8393eccf194e4097916bca34d1cf18ab051b88823926288eb32e1818 into ./nvm.journal.otp (signing key ./nvm.journal.key)"
+level=info msg="boot: signed image digest b825a365274d131ebe4071180803df2f85caac51ee0212df134fa653c67a403f with one-time key q=0 (1023 left)"
+level=info msg="store: replayed 0 journal records, revision 0"
+console: KS BOOT
+console: BIST OK
+console: SIG OK
+console: REPLAY OK
+console: SERVING
+level=info msg="boot: steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@129439 CPU@129725 SERVING@129741"
+level=info msg="boot: measured digest b825a365274d131ebe4071180803df2f85caac51ee0212df134fa653c67a403f, LMS signature check 552 SHA-256 blocks (err 0), object log replay 271 cycles"
+level=error msg="error while range on /registry/pods/default/nginx : rpc error: code = OutOfRange desc = etcdserver: mvcc: required revision has been compacted"
+
+== 2. power cycle: same image, the stored signature is reused, the object log replays
+### siliconetes --journal ./nvm.journal --bundle bundle.yaml
+ectl: header rev 10, 5 keys
+ectl:   /registry/pods/kube-system/p0 mod=4 create=4
+ectl:   /registry/pods/kube-system/p1 mod=5 create=5
+ectl:   /registry/pods/kube-system/p2 mod=6 create=6
+ectl:   /registry/pods/kube-system/p3 mod=7 create=7
+ectl:   /registry/pods/kube-system/p4 mod=8 create=8
+level=info msg="store: replayed 11 journal records, revision 10"
+console: KS BOOT
+console: BIST OK
+console: SIG OK
+console: REPLAY OK
+console: SERVING
+level=info msg="boot: steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@129439 CPU@133388 SERVING@133404"
+level=info msg="boot: measured digest b825a365274d131ebe4071180803df2f85caac51ee0212df134fa653c67a403f, LMS signature check 552 SHA-256 blocks (err 0), object log replay 3934 cycles"
+
+== 3. bundle changed and not re-signed: the signature check fails
+### siliconetes --journal ./nvm.journal --bundle bundle.yaml --sign=false
+exit code 3
+level=warning msg="boot: firmware or bundle changed and is not re-signed; booting with the signature of b825a365274d131ebe4071180803df2f85caac51ee0212df134fa653c67a403f"
+console: KS BOOT
+console: BIST OK
+console: SIG BAD
+console: HALT E8
+level=info msg="boot: steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 HALTED@125469"
+level=info msg="boot: measured digest 0c66752f12cc49f507e3021ff01d5ede2fb0526789c94e039fec2655405ccb7e, LMS signature check 522 SHA-256 blocks (err 4), object log replay 0 cycles"
+level=error msg="boot: machine halted with E8 (SIG BAD) at cycle 125469; the CPU complex stays in reset"
+
+== 4. bundle changed and signed by the key holder: boots without touching the fuses
+### siliconetes --journal ./nvm.journal --bundle bundle.yaml
+ectl: header rev 10, 5 keys
+ectl:   /registry/pods/kube-system/p0 mod=4 create=4
+ectl:   /registry/pods/kube-system/p1 mod=5 create=5
+ectl:   /registry/pods/kube-system/p2 mod=6 create=6
+ectl:   /registry/pods/kube-system/p3 mod=7 create=7
+ectl:   /registry/pods/kube-system/p4 mod=8 create=8
+level=info msg="boot: signed image digest 0c66752f12cc49f507e3021ff01d5ede2fb0526789c94e039fec2655405ccb7e with one-time key q=1 (1022 left)"
+level=info msg="store: replayed 11 journal records, revision 10"
+console: KS BOOT
+console: BIST OK
+console: SIG OK
+console: REPLAY OK
+console: SERVING
+level=info msg="boot: steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@129439 CPU@133388 SERVING@133404"
+level=info msg="boot: measured digest 0c66752f12cc49f507e3021ff01d5ede2fb0526789c94e039fec2655405ccb7e, LMS signature check 552 SHA-256 blocks (err 0), object log replay 3934 cycles"
+
+== 5. no signing key on the machine, bundle changed by whoever has NVM access
+### siliconetes --journal ./nvm.journal --bundle bundle.yaml
+exit code 3
+level=warning msg="boot: firmware or bundle changed and is not re-signed; booting with the signature of 0c66752f12cc49f507e3021ff01d5ede2fb0526789c94e039fec2655405ccb7e"
+console: KS BOOT
+console: BIST OK
+console: SIG BAD
+console: HALT E8
+level=info msg="boot: steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 HALTED@137439"
+level=info msg="boot: measured digest edbe6bf6b9761dd8609834e23db6e3d4c5f3070fd599daa74e32ff60278b6203, LMS signature check 612 SHA-256 blocks (err 4), object log replay 0 cycles"
+level=error msg="boot: machine halted with E8 (SIG BAD) at cycle 137439; the CPU complex stays in reset"
+
+== 6. SRAM fault: BIST halts before anything is measured
+### siliconetes --journal ./nvm.journal --bundle bundle.yaml --sram-fault 100
+exit code 3
+console: KS BOOT
+console: BIST FAIL
+console: HALT E1
+level=info msg="boot: steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 HALTED@12544"
+level=info msg="boot: measured digest 6a09e667bb67ae853c6ef372a54ff53a510e527f9b05688c1f83d9ab5be0cd19, LMS signature check 0 SHA-256 blocks (err 0), object log replay 0 cycles"
+level=error msg="boot: machine halted with E1 (BIST FAIL) at cycle 12544; the CPU complex stays in reset"
+
+== files
+-rw------- 1 tim tim  125 Jan  2 01:40 nvm.journal.key
+-r-------- 1 tim tim  137 Jan  2 01:40 nvm.journal.otp
+-rw-r--r-- 1 tim tim 5108 Jan  2 01:40 nvm.journal.sig
+lms-sha256-m32-h10/lmots-sha256-n32-w4 60dcb88eb873a9c0ff47f3613441fffd a3f61bda8393eccf194e4097916bca34d1cf18ab051b88823926288eb32e1818

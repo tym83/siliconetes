@@ -1,0 +1,62 @@
+Sat Jan  2 12:33:46 AM UTC 2027
+Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+scenario 0: valid signature (669 words)
+scenario 1: bundle changed after signing (669 words)
+scenario 2: signature word corrupted (669 words)
+scenario 3: signature from another key (669 words)
+KS BOOT
+BIST OK
+SIG OK
+REPLAY OK
+SERVING
+KS BOOT
+BIST OK
+SIG BAD
+HALT E8
+KS BOOT
+BIST OK
+SIG BAD
+HALT E8
+KS BOOT
+BIST OK
+SIG BAD
+HALT E8
+KS BOOT
+BIST OK
+NVM TIMEOUT
+HALT E4
+PASS (5 boot scenarios)
+- tb_boot_sig.sv:91: Verilog $finish
+--- boot_sig.trace
+14 S 1 0 +10
+18 S 2 0 +14
+32 S 3 0 +28
+736 S 4 0 +732
+73013 S 5 0 +73009
+73048 S 6 0 +73044
+73064 S 7 0 +73060
+73080 E 7 0 sig_err=0 sig_blocks=522 base=0295 digest=6e6141b9a93c4fcfcb6333e12eac0f0f9f8b66584381afbbe80c27e89d88c687
+73094 S 1 0 +10
+73098 S 2 0 +14
+73112 S 3 0 +28
+73816 S 4 0 +732
+158083 S f 8 +84999
+158099 E f 8 sig_err=4 sig_blocks=612 base=0295 digest=6160252be18e245174c9e39d46c24407d011557d29f38dca80898e47c5b69b5e
+158113 S 1 0 +10
+158117 S 2 0 +14
+158131 S 3 0 +28
+158835 S 4 0 +732
+231132 S f 8 +73029
+231148 E f 8 sig_err=4 sig_blocks=522 base=0295 digest=6e6141b9a93c4fcfcb6333e12eac0f0f9f8b66584381afbbe80c27e89d88c687
+231162 S 1 0 +10
+231166 S 2 0 +14
+231180 S 3 0 +28
+231884 S 4 0 +732
+310166 S f 8 +79014
+310182 E f 8 sig_err=4 sig_blocks=567 base=0295 digest=6e6141b9a93c4fcfcb6333e12eac0f0f9f8b66584381afbbe80c27e89d88c687
+310196 S 1 0 +10
+310200 S 2 0 +14
+310214 S 3 0 +28
+310918 S 4 0 +732
+311332 S f 4 +1146
+311348 E f 4 sig_err=0 sig_blocks=0 base=0295 digest=6e6141b9a93c4fcfcb6333e12eac0f0f9f8b66584381afbbe80c27e89d88c687

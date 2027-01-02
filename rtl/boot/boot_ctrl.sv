@@ -6,7 +6,9 @@
 //   2 MEM      release the memory reset
 //   3 BIST     March C- over the object-memory SRAM port; a fault halts with E_BIST
 //   4 MEASURE  stream the firmware image and the desired-state bundle from NVM into SHA-256 and
-//              compare the digest with the fused reference (OTP); no NVM -> "blank machine"
+//              compare the digest with the fused reference (OTP); no NVM -> "blank machine".
+//              With SIG=1 the OTP holds an LMS public key (otp_pk_i, otp_ref = root T[1]) instead of
+//              a digest, and the digest must carry a valid LMS signature (lms_verify, RFC 8554)
 //   5 REPLAY   release the object store reset and hand it the object log to replay
 //   6 CPU      release the CPU complex reset
 //   7 SERVING  the machine serves the Kubernetes API
@@ -15,6 +17,7 @@
 // NVM image (32-bit words, bytes big-endian): word 0 magic "KSB1" (0x4B534231), word 1
 // {firmware words, bundle words}, then the firmware words, then the bundle words, then the
 // persisted object log, whose word address goes to the object store as ose_replay_base.
+// With SIG=1 the 627-word LMS signature of the digest sits between the bundle and the object log.
 // The measured message is firmware || bundle.
 
 module boot_ctrl #(
@@ -25,7 +28,8 @@ module boot_ctrl #(
   parameter NVM_AW    = 16,     // NVM word address width
   parameter TO_NVM    = 64,     // NVM response timeout, cycles
   parameter TO_REPLAY = 1024,   // object log replay timeout, cycles
-  parameter TMR_W     = 16      // step timer width; must hold TO_REPLAY
+  parameter TMR_W     = 16,     // step timer width; must hold TO_REPLAY
+  parameter SIG       = 0       // 1: verify an LMS signature instead of comparing with a fused digest
 ) (
   input  logic               clk,
   input  logic               rst,          // power-on reset from the always-on domain
@@ -51,7 +55,10 @@ module boot_ctrl #(
   input  logic               nvm_rsp_valid,
   input  logic [31:0]        nvm_rsp_data,
   // fuses
-  input  logic [255:0]       otp_ref,      // reference digest of firmware || bundle
+  input  logic [255:0]       otp_ref,      // reference digest of firmware || bundle (SIG=1: LMS root T[1])
+  /* verilator lint_off UNUSEDSIGNAL */
+  input  logic [127:0]       otp_pk_i,     // SIG=1: LMS public key identifier I
+  /* verilator lint_on UNUSEDSIGNAL */
   input  logic               otp_blank_ok, // allow a blank-machine boot without NVM
   // object store replay handshake
   output logic               ose_replay_req,
@@ -65,6 +72,8 @@ module boot_ctrl #(
   output logic               serving,
   output logic               halted,
   output logic [255:0]       meas_digest,
+  output logic [2:0]         sig_err,      // SIG=1: lms_verify error code (0 none, 4 root mismatch)
+  output logic [15:0]        sig_blocks,   // SIG=1: SHA-256 blocks spent on the signature
   // console byte stream (to the UART transmit FIFO)
   output logic               con_valid,
   input  logic               con_ready,
@@ -72,19 +81,21 @@ module boot_ctrl #(
 );
   // error codes
   localparam [3:0] E_NONE = 4'h0, E_BIST = 4'h1, E_NO_NVM = 4'h2, E_IMAGE = 4'h3,
-                   E_NVM_TO = 4'h4, E_HASH = 4'h5, E_REPLAY = 4'h6, E_REPLAY_TO = 4'h7;
+                   E_NVM_TO = 4'h4, E_HASH = 4'h5, E_REPLAY = 4'h6, E_REPLAY_TO = 4'h7,
+                   E_SIG = 4'h8;
   // messages
   localparam [3:0] M_HELLO = 4'd0, M_BIST_OK = 4'd1, M_BIST_FAIL = 4'd2, M_BLANK = 4'd3,
                    M_NO_NVM = 4'd4, M_IMAGE = 4'd5, M_NVM_TO = 4'd6, M_HASH_OK = 4'd7,
                    M_HASH_BAD = 4'd8, M_REPLAY_OK = 4'd9, M_REPLAY_BAD = 4'd10,
-                   M_SERVING = 4'd11, M_HALT = 4'd12;
+                   M_SERVING = 4'd11, M_HALT = 4'd12, M_SIG_OK = 4'd13,
+                   M_SIG_BAD = 4'd14;
   // steps
   localparam [3:0] ST_POWER = 4'd0, ST_IO = 4'd1, ST_MEM = 4'd2, ST_BIST = 4'd3,
                    ST_MEASURE = 4'd4, ST_REPLAY = 4'd5, ST_CPU = 4'd6, ST_SERVING = 4'd7,
                    ST_HALTED = 4'd15;
 
   typedef enum logic [3:0] {
-    B_PG, B_GAP, B_BIST, B_HDR0, B_HDR1, B_HASH, B_DIGEST, B_REPLAY, B_SAY, B_DONE
+    B_PG, B_GAP, B_BIST, B_HDR0, B_HDR1, B_HASH, B_DIGEST, B_REPLAY, B_SAY, B_DONE, B_SIG
   } bstate_t;
 
   bstate_t     st, ret_st;
@@ -123,6 +134,8 @@ module boot_ctrl #(
       4'd9:  s = 128'h5245504c4159204f4b0d0a0000000000;  // "REPLAY OK\r\n"
       4'd10: s = 128'h5245504c4159204641494c0d0a000000;  // "REPLAY FAIL\r\n"
       4'd11: s = 128'h53455256494e470d0a00000000000000;  // "SERVING\r\n"
+      4'd13: s = 128'h534947204f4b0d0a0000000000000000;  // "SIG OK\r\n"
+      4'd14: s = 128'h534947204241440d0a00000000000000;  // "SIG BAD\r\n"
       default: s = {48'h48414c542045, hexdig(boot_err), 16'h0d0a, 56'h0};  // "HALT E<n>\r\n"
     endcase
     msg_ch = 8'h00;
@@ -179,7 +192,27 @@ module boot_ctrl #(
   assign sha_valid   = (st == B_HASH) && blk_full;
   assign meas_digest = sha_digest;
 
-  assign nvm_req_valid = req_out;
+  // ---------------- signature check (SIG=1) ----------------
+  logic        sig_start, sig_done, sig_valid, sig_rq, sig_rsp_pend;
+  logic [9:0]  sig_addr;
+  logic [NVM_AW-1:0] nvm_addr_q, sig_base;
+  assign sig_base = NVM_AW'(32'd2 + {15'd0, n_words});
+  generate if (SIG != 0) begin : g_sig
+    /* verilator lint_off UNUSEDSIGNAL */
+    logic        lms_busy;  // the sequencer waits on done; busy is for debug
+    /* verilator lint_on UNUSEDSIGNAL */
+    lms_verify u_lms (
+      .clk(clk), .rst(rst || brownout), .start(sig_start), .pk_i(otp_pk_i), .pk_root(otp_ref),
+      .msg(sha_digest), .sig_req_valid(sig_rq), .sig_req_ready(nvm_req_ready && st == B_SIG),
+      .sig_req_addr(sig_addr), .sig_rsp_valid(nvm_rsp_valid && st == B_SIG), .sig_rsp_data(nvm_rsp_data),
+      .busy(lms_busy), .done(sig_done), .valid(sig_valid), .err(sig_err), .blocks(sig_blocks));
+  end else begin : g_nosig
+    assign sig_rq = 1'b0; assign sig_addr = 10'd0; assign sig_done = 1'b0; assign sig_valid = 1'b0;
+    assign sig_err = 3'd0; assign sig_blocks = 16'd0;
+  end endgenerate
+
+  assign nvm_req_valid = (st == B_SIG) ? sig_rq : req_out;
+  assign nvm_req_addr  = (st == B_SIG) ? sig_base + NVM_AW'(sig_addr) : nvm_addr_q;
   assign bist_active   = (st == B_BIST);
 
   // ---------------- main sequencer ----------------
@@ -191,10 +224,12 @@ module boot_ctrl #(
       msg <= M_HELLO; msg_idx <= 5'd0; halt_after <= 1'b0;
       m_el <= 3'd0; m_addr <= '0; m_ph <= 1'b0; bist_fail_addr <= '0;
       fw_words <= 16'd0; bd_words <= 16'd0; widx <= 18'd0; bfill <= 4'd0; blk <= '0;
-      blk_full <= 1'b0; first_blk <= 1'b1; req_out <= 1'b0; nvm_req_addr <= '0;
+      blk_full <= 1'b0; first_blk <= 1'b1; req_out <= 1'b0; nvm_addr_q <= '0;
       ose_replay_req <= 1'b0; ose_replay_blank <= 1'b0; ose_replay_base <= '0;
+      sig_start <= 1'b0; sig_rsp_pend <= 1'b0;
     end else begin
       tmr <= tmr + TMR_W'(1);
+      sig_start <= 1'b0;
       case (st)
         // ---- power good, then reset releases ----
         B_PG: begin
@@ -252,15 +287,15 @@ module boot_ctrl #(
               boot_err <= E_NO_NVM; halt_after <= 1'b1; msg <= M_NO_NVM; msg_idx <= 5'd0; st <= B_SAY;
             end
           end else begin
-            if (!req_out && tmr == '0) begin req_out <= 1'b1; nvm_req_addr <= '0; end
+            if (!req_out && tmr == '0) begin req_out <= 1'b1; nvm_addr_q <= '0; end
             if (req_out && nvm_req_ready) req_out <= 1'b0;
             if (nvm_rsp_valid) begin
               tmr <= '0;
-              if (nvm_req_addr == '0) begin
+              if (nvm_addr_q == '0) begin
                 if (nvm_rsp_data != 32'h4B534231) begin
                   boot_err <= E_IMAGE; halt_after <= 1'b1; msg <= M_IMAGE; msg_idx <= 5'd0; st <= B_SAY;
                 end else begin
-                  req_out <= 1'b1; nvm_req_addr <= NVM_AW'(1);
+                  req_out <= 1'b1; nvm_addr_q <= NVM_AW'(1);
                 end
               end else begin
                 fw_words <= nvm_rsp_data[31:16]; bd_words <= nvm_rsp_data[15:0];
@@ -273,9 +308,9 @@ module boot_ctrl #(
         end
         // issue the first data read, if any
         B_HDR1: begin
-          ose_replay_base <= NVM_AW'(32'd2 + {15'd0, n_words});
+          ose_replay_base <= NVM_AW'(32'd2 + {15'd0, n_words} + ((SIG != 0) ? 32'd627 : 32'd0));
           tmr <= '0;
-          if (n_words != 17'd0) begin req_out <= 1'b1; nvm_req_addr <= NVM_AW'(2); end
+          if (n_words != 17'd0) begin req_out <= 1'b1; nvm_addr_q <= NVM_AW'(2); end
           st <= B_HASH;
         end
 
@@ -288,7 +323,7 @@ module boot_ctrl #(
               first_blk <= 1'b0;
               if (widx == p_words) st <= B_DIGEST;
               else if (widx < {1'b0, n_words}) begin
-                req_out <= 1'b1; nvm_req_addr <= NVM_AW'(widx + 18'd2); tmr <= '0;
+                req_out <= 1'b1; nvm_addr_q <= NVM_AW'(widx + 18'd2); tmr <= '0;
               end
             end
           end else if (widx < {1'b0, n_words}) begin
@@ -299,7 +334,7 @@ module boot_ctrl #(
               widx  <= widx + 18'd1;
               if (bfill == 4'd15) blk_full <= 1'b1;
               else if (widx + 18'd1 < {1'b0, n_words}) begin
-                req_out <= 1'b1; nvm_req_addr <= NVM_AW'(widx + 18'd3);
+                req_out <= 1'b1; nvm_addr_q <= NVM_AW'(widx + 18'd3);
               end
             end else if (tmr == TMR_W'(TO_NVM)) begin
               boot_err <= E_NVM_TO; halt_after <= 1'b1; msg <= M_NVM_TO; msg_idx <= 5'd0; st <= B_SAY;
@@ -312,11 +347,29 @@ module boot_ctrl #(
           end
         end
         B_DIGEST: if (sha_ready && sha_dvalid) begin
-          if (sha_digest == otp_ref) begin
+          if (SIG != 0) begin
+            sig_start <= 1'b1; sig_rsp_pend <= 1'b0; tmr <= '0; st <= B_SIG;
+          end else if (sha_digest == otp_ref) begin
             boot_step <= ST_REPLAY; rst_ose <= 1'b0; tmr <= '0;
             msg <= M_HASH_OK; msg_idx <= 5'd0; ret_st <= B_GAP; st <= B_SAY;
           end else begin
             boot_err <= E_HASH; halt_after <= 1'b1; msg <= M_HASH_BAD; msg_idx <= 5'd0; st <= B_SAY;
+          end
+        end
+
+        // ---- LMS signature of the digest (SIG=1) ----
+        B_SIG: begin
+          if (sig_rq && nvm_req_ready) begin sig_rsp_pend <= 1'b1; tmr <= '0; end
+          if (nvm_rsp_valid) sig_rsp_pend <= 1'b0;
+          if (sig_done && !sig_start) begin
+            if (sig_valid) begin
+              boot_step <= ST_REPLAY; rst_ose <= 1'b0; tmr <= '0;
+              msg <= M_SIG_OK; msg_idx <= 5'd0; ret_st <= B_GAP; st <= B_SAY;
+            end else begin
+              boot_err <= E_SIG; halt_after <= 1'b1; msg <= M_SIG_BAD; msg_idx <= 5'd0; st <= B_SAY;
+            end
+          end else if (sig_rsp_pend && tmr == TMR_W'(TO_NVM)) begin
+            boot_err <= E_NVM_TO; halt_after <= 1'b1; msg <= M_NVM_TO; msg_idx <= 5'd0; st <= B_SAY;
           end
         end
 

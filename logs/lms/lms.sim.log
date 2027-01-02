@@ -1,0 +1,28 @@
+Sat Jan  2 12:28:37 AM UTC 2027
+0: valid q=0: expect valid=1 err=0
+1: valid q=1: expect valid=1 err=0
+2: valid q=513: expect valid=1 err=0
+3: valid q=1023: expect valid=1 err=0
+4: other message: expect valid=0 err=4
+5: y[5] bit flipped: expect valid=0 err=4
+6: C bit flipped: expect valid=0 err=4
+7: path[9] bit flipped: expect valid=0 err=4
+8: q changed to 8: expect valid=0 err=4
+9: LMOTS type 4: expect valid=0 err=1
+10: LMS type 5: expect valid=0 err=2
+11: q out of range: expect valid=0 err=3
+PASS (12 vectors)
+- tb_lms_verify.sv:62: Verilog $finish
+--- trace.out
+76615 vec=0 valid=1 err=0 blocks=552 cycles=76610
+155221 vec=1 valid=1 err=0 blocks=567 cycles=78605
+225847 vec=2 valid=1 err=0 blocks=507 cycles=70625
+294478 vec=3 valid=1 err=0 blocks=492 cycles=68630
+375079 vec=4 valid=0 err=4 blocks=582 cycles=80600
+453685 vec=5 valid=0 err=4 blocks=567 cycles=78605
+534286 vec=6 valid=0 err=4 blocks=582 cycles=80600
+612892 vec=7 valid=0 err=4 blocks=567 cycles=78605
+699478 vec=8 valid=0 err=4 blocks=627 cycles=86585
+699537 vec=9 valid=0 err=1 blocks=0 cycles=58
+699596 vec=10 valid=0 err=2 blocks=0 cycles=58
+699655 vec=11 valid=0 err=3 blocks=0 cycles=58

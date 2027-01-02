@@ -102,7 +102,8 @@ static void tick(boot *b) {
 }
 
 boot_t *boot_new(const uint32_t *nvm, uint32_t nvm_words, int nvm_present, uint32_t nvm_lat,
-                 const uint8_t otp_ref[32], int otp_blank_ok, int32_t sram_fault_addr) {
+                 const uint8_t otp_ref[32], const uint8_t otp_pk_i[16], int otp_blank_ok,
+                 int32_t sram_fault_addr) {
   boot *b = new boot();
   b->top = new Vboot_ctrl(&b->ctx);
   b->nvm.assign(nvm, nvm + nvm_words);
@@ -115,6 +116,11 @@ boot_t *boot_new(const uint32_t *nvm, uint32_t nvm_words, int nvm_present, uint3
     uint32_t w = 0;
     for (int k = 0; k < 4; k++) w = (w << 8) | otp_ref[(7 - i) * 4 + k];
     t->otp_ref[i] = w;
+  }
+  for (int i = 0; i < 4; i++) {
+    uint32_t w = 0;
+    for (int k = 0; k < 4; k++) w = (w << 8) | otp_pk_i[(3 - i) * 4 + k];
+    t->otp_pk_i[i] = w;
   }
   t->otp_blank_ok = otp_blank_ok;
   t->nvm_present = nvm_present;
@@ -160,6 +166,8 @@ void boot_replay_done(boot_t *b, uint64_t cycles, int err) {
 uint64_t boot_cycles(boot_t *b) { return b->cyc; }
 uint32_t boot_err(boot_t *b) { return b->top->boot_err; }
 uint32_t boot_replay_blank(boot_t *b) { return b->top->ose_replay_blank; }
+uint32_t boot_sig_err(boot_t *b) { return b->top->sig_err; }
+uint32_t boot_sig_blocks(boot_t *b) { return b->top->sig_blocks; }
 
 void boot_digest(boot_t *b, uint8_t out[32]) {
   for (int i = 0; i < 8; i++) {
