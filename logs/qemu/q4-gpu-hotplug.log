@@ -1,23 +1,25 @@
-Sat Jan  2 02:51:58 UTC 2027
+Sat Jan  2 03:51:38 UTC 2027
 == power-on
 result: serving
 
-siliconetes kube-silicon boot ROM 0.1.0
+siliconetes kube-silicon boot ROM 0.2.0
 [fw] RV32 boot core, no MMU, no operating system; timing: [rtl cycles] from Verilated RTL, [vm time] is functional
+[fw] RTC: 2027-01-02 03:51:39 UTC; the object store takes lease expiry from this clock
 [fw] PCIe: 7 functions on the root complex
 [fw]   00:00.0 1b36:0008 class 060000
-[fw]   00:01.0 4b53:0001 unit: boot controller, BAR0 40000000, RTL-backed
-[fw]   00:02.0 4b53:0002 unit: object store engine, BAR0 40080000, RTL-backed
+[fw]   00:01.0 4b53:0001 unit: boot controller, BAR0 40000000, RTL-backed, MSI vector 0
+[fw]   00:02.0 4b53:0002 unit: object store engine, BAR0 40080000, RTL-backed, MSI vector 1
 [fw]   00:10.0 1b36:000c expansion slot 0 (root port)
 [fw]   00:11.0 1b36:000c expansion slot 1 (root port)
 [fw]   00:12.0 1b36:000c expansion slot 2 (root port)
 [fw]   00:13.0 1b36:000c expansion slot 3 (root port)
-[fw] boot controller: power-on (BIST, MEASURE with LMS signature check, REPLAY)
+[fw] boot controller: power-on (BIST, MEASURE with LMS signature check, REPLAY), NVM bank A
 KS BOOT
 BIST OK
 SIG OK
 [fw] boot controller requests the object log replay
-[fw] manifest: 696 bytes of signed bundle at NVM word 3115
+[fw] manifest: 800 bytes of signed bundle at NVM word 4184
+[fw] manifest: release version 1.0.0
 [fw] manifest: kubernetes v1.38.0
 [fw] manifest: object store engine cfg0 = 18
 [fw] manifest: object store engine cfg1 = 17
@@ -28,18 +30,19 @@ SIG OK
 [fw] [rtl cycles] object store replay: 271 cycles, 2 OSE commands, revision 1
 REPLAY OK
 SERVING
-[fw] [rtl cycles] boot steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@179592 CPU@179878 SERVING@179894
-[fw] [rtl cycles] LMS signature check: 567 SHA-256 blocks, sig_err 0; measured digest 1bf925d1e9a75c36040b05bd7c864cfa2011717fd9ade7388eb272f9f197bbd6
-[fw] [rtl cycles] sequencer total: 179903 cycles
-[fw] [vm time, functional] boot sequence: 104.303 ms
+[fw] [rtl cycles] boot steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@188164 CPU@188450 SERVING@188466
+[fw] [rtl cycles] LMS signature check: 507 SHA-256 blocks, sig_err 0; measured digest 29ecebff7d547c3a09ed80e7fee5d979481cdd3e75c29475c305fa1cae490d65
+[fw] [rtl cycles] sequencer total: 188475 cycles
+[fw] [vm time, functional] boot sequence: 113.727 ms
+[fw] interrupts during boot: 3 MSI received, 3 wfi wakeups, 0 watchdog wakeups; doorbell count 3
 [fw] unit boot controller: enabled
 [fw] unit object store engine: enabled
-[fw] slot 0 (00:10.0, bus 1, window 60000000): hot-plug armed, empty
-[fw] slot 1 (00:11.0, bus 2, window 64000000): hot-plug armed, empty
-[fw] slot 2 (00:12.0, bus 3, window 68000000): hot-plug armed, empty
-[fw] slot 3 (00:13.0, bus 4, window 6c000000): hot-plug armed, empty
-[fw] [vm time, functional] power-on to units enabled: 127.303 ms
-[fw] boot core idle; waiting for interrupts
+[fw] slot 0 (00:10.0, bus 1, window 60000000): hot-plug armed, MSI-X vector 16, empty
+[fw] slot 1 (00:11.0, bus 2, window 64000000): hot-plug armed, MSI-X vector 17, empty
+[fw] slot 2 (00:12.0, bus 3, window 68000000): hot-plug armed, MSI-X vector 18, empty
+[fw] slot 3 (00:13.0, bus 4, window 6c000000): hot-plug armed, MSI-X vector 19, empty
+[fw] [vm time, functional] power-on to units enabled: 135.888 ms
+[fw] boot core idle; sleeping in wfi until an interrupt
 
 == QMP transcript: device_add (card into slot ks-slot0)
 <- {"QMP": {"version": {"qemu": {"micro": 0, "minor": 2, "major": 11}, "package": ""}, "capabilities": ["oob"]}}
@@ -48,7 +51,8 @@ SERVING
 -> {"execute": "device_add", "arguments": {"driver": "vfio-user-pci", "id": "gpu0", "bus": "ks-slot0", "socket": {"path": "/tmp/ks-run/q4/gpu0.sock", "type": "unix"}}}
 <- {"return": {}}
 == console after device_add
-[fw] [vm time 1358006 us] slot 0: hot-plug event, slot status 0059
+[fw] [vm time 1363991 us] MSI-X vector 16 from the root port of slot 0
+[fw] [vm time 1364527 us] slot 0: hot-plug event, slot status 0059
 [fw] slot 0: card inserted, powering the slot on
 [fw] slot 0: card enumerated
 [fw]   01:00.0 10de:2330 class 030200 BAR0 60000000 (16384 KiB) BAR1 61000000 (16384 KiB)
@@ -67,6 +71,7 @@ SERVING
 [fw]     [rtl cycles] +122    cycle 234      CPU interrupt (evt_fabric irq_cpu)
 [fw]     [rtl cycles] +124    cycle 236      descriptor first beat taken
 [fw]     [rtl cycles] +186    cycle 298      firmware enumeration done (BARs, windows, MSI-X,
+[fw] slot 0: card interrupts: MSI vector 24
 == info pci with the card
   Bus  0, device  16, function 0:
     PCI bridge: PCI device 1b36:000c
@@ -77,7 +82,7 @@ SERVING
       IO range [0xf000, 0x0fff]
       memory range [0x60000000, 0x63ffffff]
       prefetchable memory range [0xfff00000, 0x000fffff]
-      BAR0: 32 bit memory at 0x00000000 [0x00000fff]
+      BAR0: 32 bit memory at 0x40081000 [0x40081fff]
       id "ks-slot0"
   Bus  1, device   0, function 0:
     3D controller: PCI device 10de:2330
@@ -93,11 +98,13 @@ SERVING
 <- {"return": {}}
 -> {"execute": "device_del", "arguments": {"id": "gpu0"}}
 <- {"return": {}}
-<- {"timestamp": {"seconds": 1798858325, "microseconds": 22284}, "event": "DEVICE_DELETED", "data": {"device": "gpu0", "path": "/machine/peripheral/gpu0"}}
+<- {"timestamp": {"seconds": 1798861905, "microseconds": 955729}, "event": "DEVICE_DELETED", "data": {"device": "gpu0", "path": "/machine/peripheral/gpu0"}}
 == console after device_del
-[fw] [vm time 6451867 us] slot 0: hot-plug event, slot status 0051
+[fw] [vm time 6504458 us] MSI-X vector 16 from the root port of slot 0
+[fw] [vm time 6505478 us] slot 0: hot-plug event, slot status 0051
 [fw] slot 0: attention button, removal requested; powering the slot off
-[fw] [vm time 6453265 us] slot 0: hot-plug event, slot status 0018
+[fw] [vm time 6509599 us] MSI-X vector 16 from the root port of slot 0
+[fw] [vm time 6510187 us] slot 0: hot-plug event, slot status 0018
 [fw] slot 0: card removed
 == QMP: the device is gone
   Bus  0, device  16, function 0:
@@ -109,47 +116,49 @@ SERVING
       IO range [0xf000, 0x0fff]
       memory range [0x60000000, 0x63ffffff]
       prefetchable memory range [0xfff00000, 0x000fffff]
-      BAR0: 32 bit memory at 0x00000000 [0x00000fff]
+      BAR0: 32 bit memory at 0x40081000 [0x40081fff]
       id "ks-slot0"
   Bus  0, device  17, function 0:
 
 == GPU card server (Verilated slot, RTL cycle counts)
-ks-vfu-gpu: 2027/01/02 02:51:59.746435 GPU card (Verilated xbus + gpu_card + evt_fabric) waiting for a slot on /tmp/ks-run/q4/gpu0.sock
-ks-vfu-gpu: 2027/01/02 02:51:59.912342 card inserted into the RTL slot at cycle 112 [rtl cycles]
-ks-vfu-gpu: 2027/01/02 02:51:59.912962 card added: NVIDIA H100 SXM5 80GB 10de:2330 class 030200, 81920 MiB, 7 MIG slices, enumeration 52 cycles [rtl cycles]
-ks-vfu-gpu: 2027/01/02 02:51:59.912987 [rtl cycles] hot-plug: +0      cycle 112      fault-injection op 6 (0 cycles)
-ks-vfu-gpu: 2027/01/02 02:51:59.912994 [rtl cycles] hot-plug: +1      cycle 113      PRSNT# asserted
-ks-vfu-gpu: 2027/01/02 02:51:59.912999 [rtl cycles] hot-plug: +11     cycle 123      presence debounced
-ks-vfu-gpu: 2027/01/02 02:51:59.913004 [rtl cycles] hot-plug: +12     cycle 124      LTSSM Polling
-ks-vfu-gpu: 2027/01/02 02:51:59.913009 [rtl cycles] hot-plug: +21     cycle 133      LTSSM Configuration
-ks-vfu-gpu: 2027/01/02 02:51:59.913014 [rtl cycles] hot-plug: +30     cycle 142      LTSSM L0
-ks-vfu-gpu: 2027/01/02 02:51:59.913019 [rtl cycles] hot-plug: +30     cycle 142      link up
-ks-vfu-gpu: 2027/01/02 02:51:59.913024 [rtl cycles] hot-plug: +33     cycle 145      first configuration request (of 18 in discovery)
-ks-vfu-gpu: 2027/01/02 02:51:59.913030 [rtl cycles] hot-plug: +118    cycle 230      last discovery configuration request
-ks-vfu-gpu: 2027/01/02 02:51:59.913035 [rtl cycles] hot-plug: +121    cycle 233      descriptor offered (desc_valid)
-ks-vfu-gpu: 2027/01/02 02:51:59.913040 [rtl cycles] hot-plug: +122    cycle 234      CPU interrupt (evt_fabric irq_cpu)
-ks-vfu-gpu: 2027/01/02 02:51:59.913045 [rtl cycles] hot-plug: +124    cycle 236      descriptor first beat taken
-ks-vfu-gpu: 2027/01/02 02:51:59.913050 [rtl cycles] hot-plug: +186    cycle 298      firmware enumeration done (BARs, windows, MSI-X, BAR0 reads)
-ks-vfu-gpu: 2027/01/02 02:51:59.913086 vfio-user: client connected on /tmp/ks-run/q4/gpu0.sock
-ks-vfu-gpu: 2027/01/02 02:52:05.022326 vfio-user: client disconnected from /tmp/ks-run/q4/gpu0.sock
-ks-vfu-gpu: 2027/01/02 02:52:05.022411 card pulled from the RTL slot at cycle 358 [rtl cycles]
-ks-vfu-gpu: 2027/01/02 02:52:05.022631 card removed: slot 0 REMOVED
-ks-vfu-gpu: 2027/01/02 02:52:05.022647 [rtl cycles] removal: +0      cycle 358      fault-injection op 5 (0 cycles)
-ks-vfu-gpu: 2027/01/02 02:52:05.022654 [rtl cycles] removal: +1      cycle 359      PRSNT# released
-ks-vfu-gpu: 2027/01/02 02:52:05.022659 [rtl cycles] removal: +3      cycle 361      LTSSM Recovery
-ks-vfu-gpu: 2027/01/02 02:52:05.022664 [rtl cycles] removal: +11     cycle 369      presence lost (debounced)
-ks-vfu-gpu: 2027/01/02 02:52:05.022670 [rtl cycles] removal: +12     cycle 370      LTSSM Detect
-ks-vfu-gpu: 2027/01/02 02:52:05.022675 [rtl cycles] removal: +12     cycle 370      link down
-ks-vfu-gpu: 2027/01/02 02:52:05.022680 [rtl cycles] removal: +13     cycle 371      descriptor offered (desc_valid)
-ks-vfu-gpu: 2027/01/02 02:52:05.022685 [rtl cycles] removal: +14     cycle 372      CPU interrupt (evt_fabric irq_cpu)
-ks-vfu-gpu: 2027/01/02 02:52:05.022690 [rtl cycles] removal: +16     cycle 374      descriptor first beat taken
+ks-vfu-gpu: 2027/01/02 03:51:40.631174 GPU card (Verilated xbus + gpu_card + evt_fabric) waiting for a slot on /tmp/ks-run/q4/gpu0.sock
+ks-vfu-gpu: 2027/01/02 03:51:40.797308 card inserted into the RTL slot at cycle 112 [rtl cycles]
+ks-vfu-gpu: 2027/01/02 03:51:40.797634 card added: NVIDIA H100 SXM5 80GB 10de:2330 class 030200, 81920 MiB, 7 MIG slices, enumeration 52 cycles [rtl cycles]
+ks-vfu-gpu: 2027/01/02 03:51:40.797648 [rtl cycles] hot-plug: +0      cycle 112      fault-injection op 6 (0 cycles)
+ks-vfu-gpu: 2027/01/02 03:51:40.797651 [rtl cycles] hot-plug: +1      cycle 113      PRSNT# asserted
+ks-vfu-gpu: 2027/01/02 03:51:40.797654 [rtl cycles] hot-plug: +11     cycle 123      presence debounced
+ks-vfu-gpu: 2027/01/02 03:51:40.797656 [rtl cycles] hot-plug: +12     cycle 124      LTSSM Polling
+ks-vfu-gpu: 2027/01/02 03:51:40.797659 [rtl cycles] hot-plug: +21     cycle 133      LTSSM Configuration
+ks-vfu-gpu: 2027/01/02 03:51:40.797661 [rtl cycles] hot-plug: +30     cycle 142      LTSSM L0
+ks-vfu-gpu: 2027/01/02 03:51:40.797664 [rtl cycles] hot-plug: +30     cycle 142      link up
+ks-vfu-gpu: 2027/01/02 03:51:40.797666 [rtl cycles] hot-plug: +33     cycle 145      first configuration request (of 18 in discovery)
+ks-vfu-gpu: 2027/01/02 03:51:40.797669 [rtl cycles] hot-plug: +118    cycle 230      last discovery configuration request
+ks-vfu-gpu: 2027/01/02 03:51:40.797671 [rtl cycles] hot-plug: +121    cycle 233      descriptor offered (desc_valid)
+ks-vfu-gpu: 2027/01/02 03:51:40.797674 [rtl cycles] hot-plug: +122    cycle 234      CPU interrupt (evt_fabric irq_cpu)
+ks-vfu-gpu: 2027/01/02 03:51:40.797676 [rtl cycles] hot-plug: +124    cycle 236      descriptor first beat taken
+ks-vfu-gpu: 2027/01/02 03:51:40.797679 [rtl cycles] hot-plug: +186    cycle 298      firmware enumeration done (BARs, windows, MSI-X, BAR0 reads)
+ks-vfu-gpu: 2027/01/02 03:51:40.797697 vfio-user: client connected on /tmp/ks-run/q4/gpu0.sock
+ks-vfu-gpu: 2027/01/02 03:51:40.800072 vfio-user: irq index 3 vectors 0..0 bound to eventfds
+ks-vfu-gpu: 2027/01/02 03:51:40.827234 vfio-user: irq index 1 vectors 0..0 bound to eventfds
+ks-vfu-gpu: 2027/01/02 03:51:45.945577 vfio-user: irq index 1 disabled
+ks-vfu-gpu: 2027/01/02 03:51:45.955789 vfio-user: client disconnected from /tmp/ks-run/q4/gpu0.sock
+ks-vfu-gpu: 2027/01/02 03:51:45.955844 card pulled from the RTL slot at cycle 358 [rtl cycles]
+ks-vfu-gpu: 2027/01/02 03:51:45.955951 card removed: slot 0 REMOVED
+ks-vfu-gpu: 2027/01/02 03:51:45.955958 [rtl cycles] removal: +0      cycle 358      fault-injection op 5 (0 cycles)
+ks-vfu-gpu: 2027/01/02 03:51:45.955965 [rtl cycles] removal: +1      cycle 359      PRSNT# released
+ks-vfu-gpu: 2027/01/02 03:51:45.955971 [rtl cycles] removal: +3      cycle 361      LTSSM Recovery
+ks-vfu-gpu: 2027/01/02 03:51:45.955975 [rtl cycles] removal: +11     cycle 369      presence lost (debounced)
+ks-vfu-gpu: 2027/01/02 03:51:45.955980 [rtl cycles] removal: +12     cycle 370      LTSSM Detect
+ks-vfu-gpu: 2027/01/02 03:51:45.955985 [rtl cycles] removal: +12     cycle 370      link down
+ks-vfu-gpu: 2027/01/02 03:51:45.955990 [rtl cycles] removal: +13     cycle 371      descriptor offered (desc_valid)
+ks-vfu-gpu: 2027/01/02 03:51:45.955995 [rtl cycles] removal: +14     cycle 372      CPU interrupt (evt_fabric irq_cpu)
+ks-vfu-gpu: 2027/01/02 03:51:45.956000 [rtl cycles] removal: +16     cycle 374      descriptor first beat taken
 == second insertion into slot 1
 <- {"QMP": {"version": {"qemu": {"micro": 0, "minor": 2, "major": 11}, "package": ""}, "capabilities": ["oob"]}}
 -> {"execute": "qmp_capabilities"}
 <- {"return": {}}
 -> {"execute": "device_add", "arguments": {"driver": "vfio-user-pci", "id": "gpu1", "bus": "ks-slot1", "socket": {"path": "/tmp/ks-run/q4/gpu0.sock", "type": "unix"}}}
 <- {"return": {}}
-[fw]   card contract: class 7, 13 hot-plug phases [rtl cycles]
 [fw]     [rtl cycles] +0      cycle 112      fault-injection op 6 (0 cycles)
 [fw]     [rtl cycles] +1      cycle 113      PRSNT# asserted
 [fw]     [rtl cycles] +11     cycle 123      presence debounced
@@ -163,4 +172,5 @@ ks-vfu-gpu: 2027/01/02 02:52:05.022690 [rtl cycles] removal: +16     cycle 374  
 [fw]     [rtl cycles] +122    cycle 234      CPU interrupt (evt_fabric irq_cpu)
 [fw]     [rtl cycles] +124    cycle 236      descriptor first beat taken
 [fw]     [rtl cycles] +186    cycle 298      firmware enumeration done (BARs, windows, MSI-X,
+[fw] slot 1: card interrupts: MSI vector 25
 stopped

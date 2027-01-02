@@ -6,7 +6,14 @@
 // Only when the unit is enabled does it open its test port: the host-facing etcd v3 bridge, kept
 // so that the existing storage smoke test and tools can reach the object store inside the running
 // VM. The bridge is a test port of the emulator, not a path of the machine: on the machine, API
-// requests reach the object store from the API frontend unit.
+// requests reach the object store from the API frontend unit. Clearing CTRL.ENABLE stops intake
+// (the test port closes after the requests in flight), CMD=DRAIN flushes the object log to NVM,
+// and a REPLAY on a running engine (after an NVM bank switch) rebuilds the engine with the
+// geometry of the new manifest from the object log, so the data survives the upgrade.
+//
+// The firmware writes the wall clock from the RTC into the CLOCK register before the replay; with
+// CLOCK at zero (a machine without an RTC) the lease-expiry comparator has no time source and keys
+// written with a lease do not expire.
 //
 //	ks-vfu-ose -socket /run/ks/ose.sock -journal nvm.journal -listen 127.0.0.1:23790
 package main
@@ -39,10 +46,12 @@ import (
 
 const (
 	cmdReplay = 1
+	cmdDrain  = 2
 	regRevLo  = 0x200
 	regRevHi  = 0x204
 	regCmdsLo = 0x208
 	regKeys   = 0x20c
+	regClock  = 0x210
 )
 
 // geometry defaults, used when the manifest leaves a CFG register at zero (the values of cmd/siliconetes)
@@ -56,20 +65,45 @@ type oseUnit struct {
 	statsAt  string
 	clockMHz float64
 
-	mu sync.Mutex
-	ch *chip.Chip
-	st *store.Store
-	j  *store.Journal
+	mu     sync.Mutex
+	ch     *chip.Chip
+	st     *store.Store
+	j      *store.Journal
+	cancel context.CancelFunc
+	clock  uint32
+	gs     *grpc.Server
+	lis    net.Listener
+	stats  *http.Server
 }
 
 func (o *oseUnit) command(cmd uint32, args [4]uint32, cfg [32]uint32) vfu.Result {
-	if cmd != cmdReplay {
+	if cmd != cmdReplay && cmd != cmdDrain {
 		return vfu.Result{Err: 2}
 	}
 	o.mu.Lock()
 	defer o.mu.Unlock()
-	if o.ch != nil {
-		return vfu.Result{Err: 3} // the engine replays once per power-on
+	if cmd == cmdDrain {
+		// intake has stopped (CTRL.ENABLE cleared): flush the object log to NVM
+		if o.ch == nil {
+			return vfu.Result{Err: 3}
+		}
+		err := o.j.Close()
+		s := o.ch.Stats()
+		log.Printf("DRAIN: revision %d, %d keys, object log flushed (err %v)", s.CurRev, s.KeysUsed, err)
+		return vfu.Result{Res: [3]uint32{uint32(s.CurRev), s.KeysUsed, 0}}
+	}
+	rebuild := o.ch != nil
+	if rebuild {
+		// a REPLAY on a running engine follows an NVM bank switch: the engine restarts with the new
+		// manifest's geometry and the object log replays into it
+		if o.j == nil {
+			return vfu.Result{Err: 3} // nothing to rebuild from: a volatile store keeps one life
+		}
+		_ = o.j.Close()
+		o.cancel()
+		old := o.ch
+		time.AfterFunc(10*time.Second, old.Close) // after the old store's goroutines have seen the cancel
+		log.Printf("REPLAY on a running engine: rebuilding from the object log")
 	}
 	var g [6]uint32
 	for i := range g {
@@ -82,7 +116,7 @@ func (o *oseUnit) command(cmd uint32, args [4]uint32, cfg [32]uint32) vfu.Result
 	o.ch = chip.New(chip.Config{Log2Buckets: g[0], Log2Dirs: g[1], Log2Slots: g[2], Log2Ring: g[3],
 		LatSRAM: g[4], LatDRAM: g[5]})
 	blank := args[0]&1 != 0
-	if !blank && o.journal != "" {
+	if !blank && o.journal != "" && o.j == nil {
 		j, err := store.OpenJournal(o.journal)
 		if err != nil {
 			log.Printf("journal: %v", err)
@@ -91,8 +125,16 @@ func (o *oseUnit) command(cmd uint32, args [4]uint32, cfg [32]uint32) vfu.Result
 		o.j = j
 	}
 	o.st = store.New(o.ch, o.j)
+	o.st.NoLeaseExpiry = o.clock == 0
+	if o.clock == 0 {
+		log.Printf("CLOCK is 0: the machine has no real-time clock, leases will not expire")
+	} else {
+		log.Printf("CLOCK %s: lease expiry runs", time.Unix(int64(o.clock), 0).UTC().Format(time.RFC3339))
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	o.cancel = cancel
 	s0 := o.ch.Stats()
-	err := o.st.Start(context.Background())
+	err := o.st.Start(ctx)
 	s1 := o.ch.Stats()
 	cycles := s1.Cycles - s0.Cycles
 	log.Printf("REPLAY (blank %v): %d cycles [rtl cycles], %d OSE commands, revision %d, err %v", blank, cycles,
@@ -102,6 +144,31 @@ func (o *oseUnit) command(cmd uint32, args [4]uint32, cfg [32]uint32) vfu.Result
 		r.Err = 6
 	}
 	return r
+}
+
+// disable stops intake: the test port stops accepting connections and finishes the requests in
+// flight.
+func (o *oseUnit) disable() {
+	o.mu.Lock()
+	gs, lis, stats := o.gs, o.lis, o.stats
+	o.gs, o.lis, o.stats = nil, nil, nil
+	o.mu.Unlock()
+	if lis != nil {
+		_ = lis.Close()
+	}
+	if gs != nil {
+		done := make(chan struct{})
+		go func() { gs.GracefulStop(); close(done) }()
+		select {
+		case <-done:
+		case <-time.After(3 * time.Second):
+			gs.Stop() // watches stay open forever; they are closed after the in-flight unary requests
+		}
+	}
+	if stats != nil {
+		_ = stats.Close()
+	}
+	log.Printf("disabled: intake stopped, test port %s closed", o.listen)
 }
 
 func (o *oseUnit) enable(cfg [32]uint32) error {
@@ -134,6 +201,9 @@ func (o *oseUnit) enable(cfg [32]uint32) error {
 	go func() { _ = http.Serve(httpL, hm) }()
 	go func() { _ = gs.Serve(grpcL) }()
 	go func() { _ = mux.Serve() }()
+	o.mu.Lock()
+	o.gs, o.lis = gs, lis
+	o.mu.Unlock()
 	if o.statsAt != "" {
 		sm := http.NewServeMux()
 		sm.HandleFunc("/stats", func(w http.ResponseWriter, r *http.Request) {
@@ -148,7 +218,11 @@ func (o *oseUnit) enable(cfg [32]uint32) error {
 			_ = json.NewEncoder(w).Encode(map[string]any{"timing": "rtl cycles of the Verilated object store engine",
 				"chip": s, "ops": out, "clock_mhz_assumed": o.clockMHz})
 		})
-		go func() { _ = http.ListenAndServe(o.statsAt, sm) }()
+		hs := &http.Server{Addr: o.statsAt, Handler: sm}
+		o.mu.Lock()
+		o.stats = hs
+		o.mu.Unlock()
+		go func() { _ = hs.ListenAndServe() }()
 	}
 	log.Printf("enabled: etcd v3 test port on %s, RTL statistics on %s/stats", o.listen, o.statsAt)
 	return nil
@@ -175,6 +249,12 @@ func (o *oseUnit) readReg(off uint32) uint32 {
 	return 0
 }
 
+func (o *oseUnit) readClock() uint32 {
+	o.mu.Lock()
+	defer o.mu.Unlock()
+	return o.clock
+}
+
 func main() {
 	sock := flag.String("socket", "/tmp/ks-ose.sock", "vfio-user socket")
 	journal := flag.String("journal", "", "NVM object log (empty: volatile)")
@@ -189,7 +269,20 @@ func main() {
 	o.u = &vfu.Unit{ID: vfu.DevOSE, Version: 1, Caps: vfu.CapRTL, Log: log.Printf, Ops: vfu.UnitOps{
 		Command: o.command,
 		Enable:  o.enable,
-		ReadReg: o.readReg,
+		Disable: o.disable,
+		ReadReg: func(off uint32) uint32 {
+			if off == regClock {
+				return o.readClock()
+			}
+			return o.readReg(off)
+		},
+		WriteReg: func(off, v uint32) {
+			if off == regClock {
+				o.mu.Lock()
+				o.clock = v
+				o.mu.Unlock()
+			}
+		},
 		TotalCycles: func() uint64 {
 			o.mu.Lock()
 			defer o.mu.Unlock()

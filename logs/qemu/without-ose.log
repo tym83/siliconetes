@@ -1,0 +1,76 @@
+Sat Jan  2 04:06:19 UTC 2027
+################ the computer without the object store engine
+== power-on
+result: halted
+[fw] RTC: 2027-01-02 04:06:20 UTC; the object store takes lease expiry from this clock
+[fw]   00:01.0 4b53:0001 unit: boot controller, BAR0 40000000, RTL-backed, MSI vector 0
+HALT E6
+[fw] [rtl cycles] boot steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@194149 HALTED@194188
+[fw] machine halted with E6 (REPLAY FAIL) in step HALTED
+[fw] interrupts during boot: 2 MSI received, 2 wfi wakeups, 0 watchdog wakeups; doorbell count 2
+[fw] the machine stays halted; no unit is enabled
+stops    signed boot to SERVING
+
+== storage: the existing smoke test through the object store unit's test port (key prefix /smoke/registry, away from the API objects)
+(no answer on 127.0.0.1:23790)
+stops    object storage
+
+== Kubernetes API: kube-apiserver on the object store unit
+kube-apiserver did not become ready
+W0102 04:07:21.813560  746563 logging.go:55] [core] [Channel #2 SubChannel #4] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:23790", ServerName: "127.0.0.1:23790", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:23790: connect: connection refused"
+W0102 04:07:21.813698  746563 logging.go:55] [core] [Channel #1 SubChannel #3] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:23790", ServerName: "127.0.0.1:23790", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:23790: connect: connection refused"
+E0102 04:07:21.815847  746563 options.go:205] The manifest file is empty, ignoring.
+W0102 04:07:21.816730  746563 logging.go:55] [core] [Channel #5 SubChannel #6] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:23790", ServerName: "127.0.0.1:23790", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:23790: connect: connection refused"
+W0102 04:07:22.814651  746563 logging.go:55] [core] [Channel #2 SubChannel #4] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:23790", ServerName: "127.0.0.1:23790", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:23790: connect: connection refused"
+W0102 04:07:22.814730  746563 logging.go:55] [core] [Channel #1 SubChannel #3] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:23790", ServerName: "127.0.0.1:23790", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:23790: connect: connection refused"
+W0102 04:07:22.818219  746563 logging.go:55] [core] [Channel #5 SubChannel #6] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:23790", ServerName: "127.0.0.1:23790", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:23790: connect: connection refused"
+W0102 04:07:24.221808  746563 logging.go:55] [core] [Channel #1 SubChannel #3] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:23790", ServerName: "127.0.0.1:23790", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:23790: connect: connection refused"
+W0102 04:07:24.383716  746563 logging.go:55] [core] [Channel #5 SubChannel #6] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:23790", ServerName: "127.0.0.1:23790", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:23790: connect: connection refused"
+W0102 04:07:24.606602  746563 logging.go:55] [core] [Channel #2 SubChannel #4] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:23790", ServerName: "127.0.0.1:23790", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:23790: connect: connection refused"
+W0102 04:07:26.684539  746563 logging.go:55] [core] [Channel #2 SubChannel #4] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:23790", ServerName: "127.0.0.1:23790", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:23790: connect: connection refused"
+W0102 04:07:26.935793  746563 logging.go:55] [core] [Channel #5 SubChannel #6] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:23790", ServerName: "127.0.0.1:23790", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:23790: connect: connection refused"
+W0102 04:07:26.956674  746563 logging.go:55] [core] [Channel #1 SubChannel #3] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:23790", ServerName: "127.0.0.1:23790", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:23790: connect: connection refused"
+W0102 04:07:30.536631  746563 logging.go:55] [core] [Channel #5 SubChannel #6] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:23790", ServerName: "127.0.0.1:23790", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:23790: connect: connection refused"
+W0102 04:07:31.039137  746563 logging.go:55] [core] [Channel #1 SubChannel #3] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:23790", ServerName: "127.0.0.1:23790", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:23790: connect: connection refused"
+W0102 04:07:31.550644  746563 logging.go:55] [core] [Channel #2 SubChannel #4] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:23790", ServerName: "127.0.0.1:23790", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:23790: connect: connection refused"
+W0102 04:07:36.403286  746563 logging.go:55] [core] [Channel #1 SubChannel #3] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:23790", ServerName: "127.0.0.1:23790", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:23790: connect: connection refused"
+W0102 04:07:37.497686  746563 logging.go:55] [core] [Channel #5 SubChannel #6] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:23790", ServerName: "127.0.0.1:23790", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:23790: connect: connection refused"
+W0102 04:07:37.590350  746563 logging.go:55] [core] [Channel #2 SubChannel #4] grpc: addrConn.createTransport failed to connect to {Addr: "127.0.0.1:23790", ServerName: "127.0.0.1:23790", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 127.0.0.1:23790: connect: connection refused"
+E0102 04:07:41.817174  746563 run.go:72] "command failed" err="error creating storage factory: etcd grpc connection not ready: context deadline exceeded"
+stops    Kubernetes API
+
+== lease expiry: a key written with a 2-second lease, read again after 5 seconds
+error: context deadline exceeded
+(the object store does not answer)
+stops    lease expiry
+
+== GPU: hot-plug into slot 3
+-> {"execute": "device_add", "arguments": {"driver": "vfio-user-pci", "id": "gpu0", "bus": "ks-slot3", "socket": {"path": "/tmp/ks-run/without-ose/gpu.sock", "type": "unix"}}}
+timeout waiting for '10de:2330' in /tmp/ks-run/without-ose/serial.log
+the firmware did not take the hot-plug event
+stops    GPU hot-plug
+
+== network card: pod network, NetworkPolicy and Service address (slot 0)
+-> {"execute": "device_add", "arguments": {"driver": "vfio-user-pci", "id": "net0", "bus": "ks-slot0", "socket": {"path": "/tmp/ks-run/without-ose/net0.sock", "type": "unix"}}}
+timeout waiting for 'slot 0: card event: card ready' in /tmp/ks-run/without-ose/serial.log
+FAIL  client    -> http://10.96.5.5/      expected ok   got fail 
+stops    NetworkPolicy and Services
+
+== GitOps card: a git repository applied to the API (slot 1)
+ConfigMap from-git is not in the API after 20 s
+stops    GitOps from a git repository
+
+== PostgreSQL card: a Postgres object becomes a database (slot 2)
+stops    PostgreSQL databases
+
+== console since power-on
+
+################ summary: the computer without the object store engine
+  stops   signed boot to SERVING
+  stops   object storage
+  stops   Kubernetes API
+  stops   lease expiry
+  stops   GPU hot-plug
+  stops   NetworkPolicy and Services
+  stops   GitOps from a git repository
+  stops   PostgreSQL databases

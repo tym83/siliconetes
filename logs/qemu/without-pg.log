@@ -1,0 +1,70 @@
+Sat Jan  2 04:03:15 UTC 2027
+################ the computer without the PostgreSQL card
+== power-on
+result: serving
+[fw] RTC: 2027-01-02 04:03:15 UTC; the object store takes lease expiry from this clock
+[fw]   00:01.0 4b53:0001 unit: boot controller, BAR0 40000000, RTL-backed, MSI vector 0
+[fw]   00:02.0 4b53:0002 unit: object store engine, BAR0 40080000, RTL-backed, MSI vector 1
+SERVING
+[fw] [rtl cycles] boot steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@192154 CPU@192440 SERVING@192456
+[fw] interrupts during boot: 3 MSI received, 3 wfi wakeups, 0 watchdog wakeups; doorbell count 3
+works    signed boot to SERVING
+
+== storage: the existing smoke test through the object store unit's test port (key prefix /smoke/registry, away from the API objects)
+SMOKE PASS
+works    object storage
+
+== Kubernetes API: kube-apiserver on the object store unit
+kube-apiserver ready (storage: the VM's object store unit)
+NAME              STATUS   AGE
+default           Active   1s
+kube-node-lease   Active   1s
+kube-public       Active   1s
+kube-system       Active   1s
+works    Kubernetes API
+
+== lease expiry: a key written with a 2-second lease, read again after 5 seconds
+created /registry/leases/demo/holder rev 210
+/registry/leases/demo/holder: not found (header rev 211)
+works    lease expiry
+
+== GPU: hot-plug into slot 3
+-> {"execute": "device_add", "arguments": {"driver": "vfio-user-pci", "id": "gpu0", "bus": "ks-slot3", "socket": {"path": "/tmp/ks-run/without-pg/gpu.sock", "type": "unix"}}}
+[fw] [vm time 9256562 us] MSI-X vector 19 from the root port of slot 3
+[fw] [vm time 9257018 us] slot 3: hot-plug event, slot status 0059
+[fw] slot 3: card inserted, powering the slot on
+[fw] slot 3: card enumerated
+[fw]   04:00.0 10de:2330 class 030200 BAR0 6c000000 (16384 KiB) BAR1 6d000000 (16384 KiB)
+[fw]   GPU registers: ARCH_ID 180000a1, memory 81920 MiB, MIG slices 7
+[fw] slot 3: card interrupts: MSI vector 27
+works    GPU hot-plug
+
+== network card: pod network, NetworkPolicy and Service address (slot 0)
+-> {"execute": "device_add", "arguments": {"driver": "vfio-user-pci", "id": "net0", "bus": "ks-slot0", "socket": {"path": "/tmp/ks-run/without-pg/net0.sock", "type": "unix"}}}
+[fw] slot 0: card event: card ready: network card in the packet path, control socket /run/siliconete
+PASS  client    -> http://10.96.5.5/      expected ok   got ok   server (client 10.244.1.6:59774)
+PASS  intruder  -> http://10.244.1.5:8080/ expected fail got fail 
+works    NetworkPolicy and Services
+
+== GitOps card: a git repository applied to the API (slot 1)
+-> {"execute": "device_add", "arguments": {"driver": "vfio-user-pci", "id": "gitops0", "bus": "ks-slot1", "socket": {"path": "/tmp/ks-run/without-pg/gitops.sock", "type": "unix"}}}
+[fw] slot 1: card event: card ready: GitOps card: repository repo, branch main
+NAME       DATA   AGE
+from-git   1      2s
+works    GitOps from a git repository
+
+== PostgreSQL card: a Postgres object becomes a database (slot 2)
+shop                                            31s
+stops    PostgreSQL databases
+
+== console since power-on
+
+################ summary: the computer without the PostgreSQL card
+  works   signed boot to SERVING
+  works   object storage
+  works   Kubernetes API
+  works   lease expiry
+  works   GPU hot-plug
+  works   NetworkPolicy and Services
+  works   GitOps from a git repository
+  stops   PostgreSQL databases

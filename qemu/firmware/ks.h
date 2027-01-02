@@ -12,10 +12,25 @@ typedef unsigned long long u64;
 #define KS_ACLINT     0x02000000u
 #define KS_MTIME      (KS_ACLINT + 0x4000u + 0x7ff8u)
 #define KS_PLIC       0x0c000000u
+#define KS_MSI        0x0c400000u   /* MSI doorbell: the target of every MSI and MSI-X message */
+#define KS_RTC        0x10001000u   /* goldfish RTC, absent with -M kube-silicon,rtc=off */
+#define KS_MTIMECMP   (KS_ACLINT + 0x4000u)
+#define KS_MSI_IRQ    12
 #define KS_PCIE_ECAM  0x30000000u
 #define KS_PCIE_MMIO  0x40000000u
 #define KS_TIMEBASE   10000000u
 #define KS_PCIE_IRQ   32
+
+/* MSI doorbell registers */
+#define MSI_DOORBELL 0x00
+#define MSI_PENDING  0x04
+#define MSI_CLEAR    0x08
+#define MSI_ENABLE   0x0c
+#define MSI_COUNT    0x10
+/* MSI vectors: units 0..15 in bus order, root port of slot N 16+N, card in slot N 24+N */
+#define VEC_UNIT0 0
+#define VEC_SLOT0 16
+#define VEC_CARD0 24
 
 /* PCI IDs (docs/qemu-machine.md) */
 #define KS_VENDOR     0x4b53u
@@ -77,6 +92,10 @@ typedef unsigned long long u64;
 #define B_NVM        0x250
 #define B_FW_WORDS   0x254
 #define B_BD_WORDS   0x258
+#define B_BANK       0x260 /* active NVM bank: 0 A, 1 B */
+#define B_UPG_REQ    0x264 /* upgrade request from the host: 0 none, 1 bank A, 2 bank B; write to acknowledge */
+#define B_BANKS      0x268 /* bit N: bank N holds an image */
+#define B_CMD_SWITCH_BANK 3
 #define BS_RUNNING 0
 #define BS_REPLAY  1
 #define BS_SERVING 2
@@ -84,14 +103,20 @@ typedef unsigned long long u64;
 
 /* object store engine (device 0x0002) */
 #define O_CMD_REPLAY 1
+#define O_CMD_DRAIN  2
 #define O_REV_LO 0x200
 #define O_REV_HI 0x204
+#define O_KEYS   0x20c
+#define O_CLOCK  0x210 /* wall clock, seconds since 1970 (from the RTC); 0: the machine has no clock */
 
 /* card contract window at BAR0 + 0x1000 of every expansion card */
 #define CARD_WIN      0x1000
 #define C_MAGIC       0x000 /* "KSC1" */
 #define C_CLASS       0x004
 #define C_PHASES      0x008
+#define C_STATE       0x00c /* 0 empty, 1 starting, 2 ready, 3 failed, 4 stopped */
+#define C_EVENTS      0x010 /* events signalled with the card's MSI */
+#define C_INFO        0x040 /* 64 bytes of text: what the card serves */
 #define C_PH_NAME(i)  (0x100 + 0x40 * (i)) /* 48 bytes of name, NUL-padded */
 #define C_PH_CLO(i)   (0x130 + 0x40 * (i))
 #define C_PH_CHI(i)   (0x134 + 0x40 * (i))
@@ -126,6 +151,8 @@ struct pdev {
     u8 secbus;
     u8 pcie_cap;
     int present;      /* root port: card present */
+    int vec;          /* MSI/MSI-X vector, -1 without */
+    u32 events;       /* card: events already logged */
 };
 #define MAX_PDEV 48
 extern struct pdev pdevs[MAX_PDEV];
@@ -139,5 +166,16 @@ struct pdev *pcie_find(u16 vendor, u16 device);
 const char *unit_name(u16 device);
 void hotplug_service(void);
 void hotplug_arm(void);
+int msi_config(struct pdev *p, int vec);
+void card_event(int slot);
+struct pdev *slot_card(int slot);
+
+/* irq.c */
+extern u32 irq_deferred;
+extern u32 irq_msis, irq_wakeups, irq_watchdog;
+void irq_init(void);
+u32 irq_wait(u32 timeout_ms);
+u32 probe_rd32(u32 addr, int *fault);
+u32 trap(u32 mcause, u32 mepc);
 
 #endif

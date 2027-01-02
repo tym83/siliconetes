@@ -1,5 +1,6 @@
 /* PCIe through the ECAM window: enumeration of the units on pcie.0, the expansion slots (root
- * ports) and the cards behind them, and the native hot-plug protocol of the slots. */
+ * ports) and the cards behind them, MSI and MSI-X setup (every function signals to the board's
+ * doorbell), and the native hot-plug protocol of the slots. */
 #include "ks.h"
 
 struct pdev pdevs[MAX_PDEV];
@@ -71,7 +72,8 @@ static int find_cap(int b, int d, int f, u8 id)
 static int assign_bars(struct pdev *p, u32 *next, u32 limit)
 {
     int b = p->bus, d = p->dev, f = p->fn;
-    for (int i = 0; i < 6; i++) {
+    int nbars = p->type1 ? 2 : 6; /* a bridge header has BAR0 and BAR1 only */
+    for (int i = 0; i < nbars; i++) {
         int off = 0x10 + 4 * i;
         u32 orig = cfg_rd32(b, d, f, off);
         if (orig & 1)
@@ -120,8 +122,85 @@ static struct pdev *add_fn(int b, int d, int f)
     p->class_rev = cfg_rd32(b, d, f, 0x08);
     p->type1 = (cfg_rd32(b, d, f, 0x0c) >> 16 & 0x7f) == 1;
     p->slot = -1;
+    p->vec = -1;
     p->pcie_cap = (u8)find_cap(b, d, f, 0x10);
     return p;
+}
+
+/* points the function's MSI (one vector) or MSI-X (table entry 0) at the doorbell with message
+ * data vec and enables it; returns 1 for MSI, 2 for MSI-X, 0 if the function has neither */
+int msi_config(struct pdev *p, int vec)
+{
+    int b = p->bus, d = p->dev, f = p->fn;
+    int cap = find_cap(b, d, f, 0x05);
+    if (cap) {
+        u16 ctl = cfg_rd16(b, d, f, cap + 2);
+        cfg_wr32(b, d, f, cap + 4, KS_MSI + MSI_DOORBELL);
+        if (ctl & 0x80) { /* 64-bit message address */
+            cfg_wr32(b, d, f, cap + 8, 0);
+            cfg_wr16(b, d, f, cap + 12, (u16)vec);
+        } else {
+            cfg_wr16(b, d, f, cap + 8, (u16)vec);
+        }
+        cfg_wr16(b, d, f, cap + 2, (u16)((ctl & ~0x70) | 1));
+        p->vec = vec;
+        return 1;
+    }
+    cap = find_cap(b, d, f, 0x11);
+    if (cap) {
+        u16 ctl = cfg_rd16(b, d, f, cap + 2);
+        u32 t = cfg_rd32(b, d, f, cap + 4);
+        u32 bir = t & 7;
+        if (bir > 5 || !p->barsz[bir])
+            return 0;
+        u32 e = p->bar[bir] + (t & ~7u);
+        wr32(e + 0, KS_MSI + MSI_DOORBELL);
+        wr32(e + 4, 0);
+        wr32(e + 8, (u32)vec);
+        wr32(e + 12, 0); /* unmasked */
+        cfg_wr16(b, d, f, cap + 2, (u16)((ctl | 0x8000) & ~0x4000));
+        p->vec = vec;
+        return 2;
+    }
+    return 0;
+}
+
+static const char *card_state(u32 s)
+{
+    static const char *n[] = {"empty", "starting", "ready", "failed", "stopped"};
+    return s < 5 ? n[s] : "?";
+}
+
+static void card_info(struct pdev *c, const char *what)
+{
+    u32 bar0 = c->bar[0];
+    char info[65];
+    for (int k = 0; k < 64; k += 4) {
+        u32 w = rd32(bar0 + CARD_WIN + C_INFO + k);
+        for (int j = 0; j < 4; j++)
+            info[k + j] = (char)(w >> (8 * j));
+    }
+    info[64] = 0;
+    u32 st = rd32(bar0 + CARD_WIN + C_STATE);
+    c->events = rd32(bar0 + CARD_WIN + C_EVENTS);
+    kprintf("[fw] slot %d: %s: card %s%s%s\n", c->bus - 1, what, card_state(st), info[0] ? ": " : "", info);
+}
+
+struct pdev *slot_card(int slot)
+{
+    for (int i = 0; i < npdev; i++)
+        if (pdevs[i].bus == slot + 1 && !pdevs[i].type1)
+            return &pdevs[i];
+    return 0;
+}
+
+/* a card signalled its MSI vector: it changed state (started serving, failed, stopped) */
+void card_event(int slot)
+{
+    struct pdev *c = slot_card(slot);
+    if (!c || !c->barsz[0] || c->barsz[0] <= CARD_WIN || rd32(c->bar[0] + CARD_WIN + C_MAGIC) != CARD_MAGIC)
+        return;
+    card_info(c, "card event");
 }
 
 static void print_card(struct pdev *c)
@@ -135,6 +214,9 @@ static void print_card(struct pdev *c)
     if (!c->barsz[0])
         return;
     u32 bar0 = c->bar[0];
+    if (c->vendor == KS_VENDOR)
+        kprintf("[fw]   %s\n", c->device == 0x0101 ? "siliconetes network card" : c->device == 0x0102 ? "siliconetes GitOps card"
+                              : c->device == 0x0103 ? "siliconetes PostgreSQL card" : "siliconetes card");
     if (c->vendor == 0x10de)
         kprintf("[fw]   GPU registers: ARCH_ID %08x, memory %u MiB, MIG slices %u\n", rd32(bar0 + 0x000),
                 rd32(bar0 + 0x004), rd32(bar0 + 0x008));
@@ -170,6 +252,12 @@ static void card_attach(struct pdev *rp)
     assign_bars(c, &next, rp->win_base + rp->win_size);
     kprintf("[fw] slot %d: card enumerated\n", rp->slot);
     print_card(c);
+    int m = msi_config(c, VEC_CARD0 + rp->slot);
+    kprintf("[fw] slot %d: card interrupts: %s vector %d\n", rp->slot, m == 1 ? "MSI" : m == 2 ? "MSI-X" : "none,",
+            c->vec);
+    if (c->barsz[0] > CARD_WIN && rd32(c->bar[0] + CARD_WIN + C_MAGIC) == CARD_MAGIC &&
+        rd32(c->bar[0] + CARD_WIN + C_STATE))
+        card_info(c, "after enumeration");
     (void)n;
 }
 
@@ -203,17 +291,22 @@ static void setup_root_port(struct pdev *p, int slot)
 
 void pcie_enumerate(void)
 {
-    int slot = 0;
+    int slot = 0, unit = 0;
     npdev = 0;
     for (int d = 0; d < 32; d++) {
         struct pdev *p = add_fn(0, d, 0);
         if (!p)
             continue;
         if (p->type1) {
-            setup_root_port(p, slot++);
+            assign_bars(p, &unit_next, SLOT_WIN_BASE); /* the MSI-X table of the root port */
+            setup_root_port(p, slot);
+            msi_config(p, VEC_SLOT0 + slot);
+            slot++;
             continue;
         }
         assign_bars(p, &unit_next, SLOT_WIN_BASE);
+        if (msi_config(p, VEC_UNIT0 + unit))
+            unit++;
     }
     /* cards present at power-on */
     int n = npdev;
@@ -247,8 +340,9 @@ void hotplug_arm(void)
         cfg_wr16(0, rp->dev, rp->fn, cap + PCIE_SLTSTA, SLTSTA_EVENTS);
         ctl |= SLTCTL_ABPE | SLTCTL_PDCE | SLTCTL_HPIE | SLTCTL_DLLSCE;
         cfg_wr16(0, rp->dev, rp->fn, cap + PCIE_SLTCTL, ctl);
-        kprintf("[fw] slot %d (%02x:%02x.%x, bus %u, window %08x): hot-plug armed, %s\n", rp->slot, rp->bus,
-                rp->dev, rp->fn, rp->secbus, rp->win_base, rp->present ? "card present" : "empty");
+        kprintf("[fw] slot %d (%02x:%02x.%x, bus %u, window %08x): hot-plug armed, MSI-X vector %d, %s\n",
+                rp->slot, rp->bus, rp->dev, rp->fn, rp->secbus, rp->win_base, rp->vec,
+                rp->present ? "card present" : "empty");
         if (rp->present)
             card_attach(rp);
     }

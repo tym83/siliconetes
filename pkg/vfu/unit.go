@@ -17,6 +17,10 @@ const (
 	DevScheduler = 0x0007
 	DevSHA       = 0x0008
 
+	DevNetCard    = 0x0101 // expansion cards
+	DevGitOpsCard = 0x0102
+	DevPGCard     = 0x0103
+
 	ClassUnit = 0x088000 // base system peripheral, other
 )
 
@@ -64,10 +68,13 @@ type Result struct {
 
 // UnitOps are the unit-specific behaviours. Every field is optional.
 type UnitOps struct {
-	// Command runs a CMD write asynchronously; the guest polls STATUS.BUSY meanwhile.
+	// Command runs a CMD write asynchronously; STATUS.BUSY is set meanwhile, and the unit signals
+	// its MSI vector when the command finishes.
 	Command func(cmd uint32, args [4]uint32, cfg [32]uint32) Result
 	// Enable is called when the firmware sets CTRL.ENABLE; an error keeps the unit disabled.
 	Enable func(cfg [32]uint32) error
+	// Disable is called when the firmware clears CTRL.ENABLE of an enabled unit (intake stops).
+	Disable func()
 	// ReadReg and WriteReg serve unit-specific registers at RegUnitOwn and above.
 	ReadReg  func(off uint32) uint32
 	WriteReg func(off uint32, v uint32)
@@ -99,6 +106,37 @@ type Unit struct {
 	res    [3]uint32
 	cfg    [32]uint32
 	logbuf []byte
+	notify func() error
+	msis   uint64
+}
+
+// SetNotify implements Notifier.
+func (u *Unit) SetNotify(f func() error) {
+	u.mu.Lock()
+	u.notify = f
+	u.mu.Unlock()
+}
+
+// Interrupt signals the unit's MSI vector: a command finished or the unit has an event for the
+// firmware. It reports whether the guest had MSI enabled.
+func (u *Unit) Interrupt() bool {
+	u.mu.Lock()
+	f := u.notify
+	u.mu.Unlock()
+	if f == nil || f() != nil {
+		return false
+	}
+	u.mu.Lock()
+	u.msis++
+	u.mu.Unlock()
+	return true
+}
+
+// MSIs reports how many MSI messages the unit has sent since the server started.
+func (u *Unit) MSIs() uint64 {
+	u.mu.Lock()
+	defer u.mu.Unlock()
+	return u.msis
 }
 
 // Info implements Device.
@@ -208,6 +246,14 @@ func (u *Unit) writeReg(off, v uint32) {
 	switch {
 	case off == RegCtrl:
 		u.ctrl = v
+		if v&CtrlEnable == 0 && u.status&StEnabled != 0 {
+			u.status &^= StEnabled
+			u.mu.Unlock()
+			if u.Ops.Disable != nil {
+				u.Ops.Disable()
+			}
+			return
+		}
 		if v&CtrlEnable != 0 && u.status&StEnabled == 0 {
 			cfg := u.cfg
 			u.mu.Unlock()
@@ -261,6 +307,7 @@ func (u *Unit) run(cmd uint32, args [4]uint32, cfg [32]uint32) {
 		u.status |= StError
 	}
 	u.mu.Unlock()
+	u.Interrupt() // completion: the firmware sleeps in wfi until this MSI
 }
 
 // Read implements Device.

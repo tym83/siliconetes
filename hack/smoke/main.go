@@ -23,17 +23,22 @@ func main() {
 	if len(os.Args) > 1 {
 		ep = os.Args[1]
 	}
+	// the key prefix: a second run against the same store uses another one (smoke EP /run2/registry)
+	prefix := "/registry"
+	if len(os.Args) > 2 {
+		prefix = os.Args[2]
+	}
 	c, err := clientv3.New(clientv3.Config{Endpoints: []string{ep}, DialTimeout: 5 * time.Second})
 	if err != nil {
 		panic(err)
 	}
 	ctx := context.Background()
 	kv := c.KV
-	w := c.Watch(ctx, "/registry/pods/", clientv3.WithPrefix(), clientv3.WithPrevKV())
+	w := c.Watch(ctx, prefix+"/pods/", clientv3.WithPrefix(), clientv3.WithPrevKV())
 	time.Sleep(200 * time.Millisecond)
 
 	// create (the apiserver form: txn with mod_revision == 0)
-	key := "/registry/pods/default/nginx"
+	key := prefix + "/pods/default/nginx"
 	t, err := kv.Txn(ctx).If(clientv3.Compare(clientv3.ModRevision(key), "=", 0)).
 		Then(clientv3.OpPut(key, "v1")).Else(clientv3.OpGet(key)).Commit()
 	check(err == nil && t.Succeeded, "create %s rev=%d", key, t.Header.Revision)
@@ -55,11 +60,11 @@ func main() {
 	g, _ = kv.Get(ctx, key, clientv3.WithRev(r1))
 	check(len(g.Kvs) == 1 && string(g.Kvs[0].Value) == "v1", "historical get at rev %d returns v1", r1)
 	for i := 0; i < 5; i++ {
-		k := fmt.Sprintf("/registry/pods/kube-system/p%d", i)
+		k := fmt.Sprintf(prefix+"/pods/kube-system/p%d", i)
 		kv.Txn(ctx).If(clientv3.Compare(clientv3.ModRevision(k), "=", 0)).Then(clientv3.OpPut(k, "x")).Commit()
 	}
-	kv.Txn(ctx).If(clientv3.Compare(clientv3.ModRevision("/registry/services/a"), "=", 0)).Then(clientv3.OpPut("/registry/services/a", "s")).Commit()
-	l, _ := kv.Get(ctx, "/registry/pods/", clientv3.WithPrefix())
+	kv.Txn(ctx).If(clientv3.Compare(clientv3.ModRevision(prefix+"/services/a"), "=", 0)).Then(clientv3.OpPut(prefix+"/services/a", "s")).Commit()
+	l, _ := kv.Get(ctx, prefix+"/pods/", clientv3.WithPrefix())
 	check(len(l.Kvs) == 6, "prefix list returns 6 pods (got %d)", len(l.Kvs))
 	sorted := true
 	for i := 1; i < len(l.Kvs); i++ {
@@ -68,9 +73,9 @@ func main() {
 		}
 	}
 	check(sorted, "list is sorted by key")
-	l, _ = kv.Get(ctx, "/registry/pods/", clientv3.WithPrefix(), clientv3.WithLimit(2))
+	l, _ = kv.Get(ctx, prefix+"/pods/", clientv3.WithPrefix(), clientv3.WithLimit(2))
 	check(len(l.Kvs) == 2 && l.More && l.Count == 6, "paged list: 2 items, more=%v, count=%d", l.More, l.Count)
-	l, _ = kv.Get(ctx, "/registry/pods/", clientv3.WithPrefix(), clientv3.WithCountOnly())
+	l, _ = kv.Get(ctx, prefix+"/pods/", clientv3.WithPrefix(), clientv3.WithCountOnly())
 	check(l.Count == 6, "count only = %d", l.Count)
 	// delete with precondition
 	d, _ := kv.Txn(ctx).If(clientv3.Compare(clientv3.ModRevision(key), "=", r2)).
@@ -105,12 +110,12 @@ loop:
 	check(len(wr.Events) == 3, "watch from revision %d replays %d events for the key", r1, len(wr.Events))
 
 	// compaction
-	cur, _ := kv.Get(ctx, "/registry/services/a")
+	cur, _ := kv.Get(ctx, prefix+"/services/a")
 	_, err = kv.Compact(ctx, cur.Header.Revision)
 	check(err == nil, "compact to %d", cur.Header.Revision)
 	_, err = kv.Get(ctx, key, clientv3.WithRev(r1))
 	check(err != nil, "read below compaction fails: %v", err)
-	l, _ = kv.Get(ctx, "/registry/pods/", clientv3.WithPrefix())
+	l, _ = kv.Get(ctx, prefix+"/pods/", clientv3.WithPrefix())
 	check(len(l.Kvs) == 5, "live data survives compaction (%d pods)", len(l.Kvs))
 	fmt.Println("SMOKE PASS")
 }

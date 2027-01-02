@@ -1,0 +1,241 @@
+Sat Jan  2 04:01:04 UTC 2027
+== images: release 1.0.0 in bank A, release 1.1.0 to be staged into bank B
+image.nvm:  version: 1.0.0   cfg0: 18   cfg1: 17  
+image-1.1.0.nvm:  version: 1.1.0   cfg0: 19   cfg1: 18  
+
+== power-on from bank A with a persistent NVM object log
+result: serving
+[fw] boot controller: power-on (BIST, MEASURE with LMS signature check, REPLAY), NVM bank A
+[fw] manifest: release version 1.0.0
+[fw] manifest: object store engine cfg0 = 18
+[fw] manifest: object store engine cfg1 = 17
+SERVING
+[fw] [rtl cycles] boot steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@212104 CPU@212390 SERVING@212406
+[fw] interrupts during boot: 3 MSI received, 3 wfi wakeups, 0 watchdog wakeups; doorbell count 3
+
+== before the upgrade: write three keys and run the storage smoke test
+created /registry/configmaps/default/before-upgrade-1 rev 2
+created /registry/configmaps/default/before-upgrade-2 rev 3
+created /registry/configmaps/default/before-upgrade-3 rev 4
+-- release 1.0.0, bank A: storage smoke test (key prefix /smoke1/registry)
+SMOKE PASS
+-- release 1.0.0, bank A: keys written before the first switch
+/registry/configmaps/default/before-upgrade-1 = "value-1" mod=2 create=2 lease=0
+/registry/configmaps/default/before-upgrade-2 = "value-2" mod=3 create=3 lease=0
+/registry/configmaps/default/before-upgrade-3 = "value-3" mod=4 create=4 lease=0
+header rev 13, 10 keys
+
+################################ 1. upgrade: bank B with release 1.1.0
+-- host: stage image-1.1.0.nvm into bank B and request the switch
+staged 20188 bytes into bank B
+upgrade to bank B requested (MSI sent: true)
+-- console
+[fw] [vm time 1666815 us] MSI vector 0 from the boot controller: upgrade request
+[fw] upgrade requested: NVM bank A (release 1.0.0) -> bank B
+[fw] upgrade: unit object store engine: intake stopped
+[fw] upgrade: object store drained: revision 13, 10 keys, object log flushed to NVM
+[fw] upgrade: switching to bank B and verifying its signature (boot_ctrl, LMS in RTL)
+KS BOOT
+BIST OK
+SIG OK
+[fw] boot controller requests the object log replay
+[fw] manifest: 944 bytes of signed bundle at NVM word 4184
+[fw] manifest: release version 1.1.0
+[fw] manifest: kubernetes v1.38.0
+[fw] manifest: object store engine cfg0 = 19
+[fw] manifest: object store engine cfg1 = 18
+[fw] manifest: object store engine cfg2 = 20
+[fw] manifest: object store engine cfg3 = 20
+[fw] manifest: object store engine cfg4 = 1
+[fw] manifest: object store engine cfg5 = 12
+[fw] [rtl cycles] object store replay: 5398 cycles, 16 OSE commands, revision 13
+REPLAY OK
+SERVING
+[fw] [rtl cycles] boot steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@198649 CPU@204062 SERVING@204078
+[fw] [rtl cycles] LMS signature check: 582 SHA-256 blocks, sig_err 0; measured digest 0b7ce6f0c8332b9ca088e5661bb520f9a147ab829c5017b7f43527c70f48544f
+[fw] [rtl cycles] sequencer total: 204087 cycles
+[fw] [vm time, functional] bank verification and replay: 183.997 ms
+[fw] unit boot controller: enabled
+[fw] unit object store engine: enabled
+[fw] interrupts during the bank switch: 4 MSI received, 4 wfi wakeups, 0 watchdog wakeups; doorbell count 8
+[fw] [vm time, functional] upgrade (intake stopped to units enabled): 194.203 ms
+[fw] upgrade done: serving from bank B, release 1.1.0
+-- boot controller status
+{"active_bank":"B","bank_a_bytes":20044,"bank_b_bytes":20188,"boot_err":0,"msi_sent":5,"rtl_cycles":204087,"sig_err":0,"state":"serving"}
+-- release 1.1.0, bank B: storage smoke test (key prefix /smoke2/registry)
+SMOKE PASS
+-- release 1.1.0, bank B: keys written before the first switch
+/registry/configmaps/default/before-upgrade-1 = "value-1" mod=2 create=2 lease=0
+/registry/configmaps/default/before-upgrade-2 = "value-2" mod=3 create=3 lease=0
+/registry/configmaps/default/before-upgrade-3 = "value-3" mod=4 create=4 lease=0
+header rev 22, 16 keys
+
+################################ 2. tampered image in bank A (one flipped bit): rejected with E8, fallback to bank B
+-- host: stage tampered.nvm into bank A and request the switch
+staged 20044 bytes into bank A
+upgrade to bank A requested (MSI sent: true)
+-- console
+[fw] [vm time 3312859 us] MSI vector 0 from the boot controller: upgrade request
+[fw] upgrade requested: NVM bank B (release 1.1.0) -> bank A
+[fw] upgrade: unit object store engine: intake stopped
+[fw] upgrade: object store drained: revision 22, 16 keys, object log flushed to NVM
+[fw] upgrade: switching to bank A and verifying its signature (boot_ctrl, LMS in RTL)
+KS BOOT
+BIST OK
+SIG BAD
+HALT E8
+[fw] [rtl cycles] boot steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 HALTED@208134
+[fw] [rtl cycles] LMS signature check: 657 SHA-256 blocks, sig_err 4; measured digest 5af9378948f518a2c2537e60219069735657c437f827dc6dbc1381436cb6fd66
+[fw] [rtl cycles] sequencer total: 208134 cycles
+[fw] [vm time, functional] bank verification and replay: 79.774 ms
+[fw] machine halted with E8 (SIG BAD) in step HALTED
+[fw] upgrade: bank A rejected, falling back to bank B
+KS BOOT
+BIST OK
+SIG OK
+[fw] boot controller requests the object log replay
+[fw] manifest: 944 bytes of signed bundle at NVM word 4184
+[fw] manifest: release version 1.1.0
+[fw] manifest: kubernetes v1.38.0
+[fw] manifest: object store engine cfg0 = 19
+[fw] manifest: object store engine cfg1 = 18
+[fw] manifest: object store engine cfg2 = 20
+[fw] manifest: object store engine cfg3 = 20
+[fw] manifest: object store engine cfg4 = 1
+[fw] manifest: object store engine cfg5 = 12
+[fw] [rtl cycles] object store replay: 9138 cycles, 27 OSE commands, revision 22
+REPLAY OK
+SERVING
+[fw] [rtl cycles] boot steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@198649 CPU@207802 SERVING@207818
+[fw] [rtl cycles] LMS signature check: 582 SHA-256 blocks, sig_err 0; measured digest 0b7ce6f0c8332b9ca088e5661bb520f9a147ab829c5017b7f43527c70f48544f
+[fw] [rtl cycles] sequencer total: 207827 cycles
+[fw] [vm time, functional] bank verification and replay: 197.983 ms
+[fw] unit boot controller: enabled
+[fw] unit object store engine: enabled
+[fw] interrupts during the bank switch: 5 MSI received, 5 wfi wakeups, 0 watchdog wakeups; doorbell count 14
+[fw] [vm time, functional] upgrade (intake stopped to units enabled): 284.747 ms
+[fw] upgrade rolled back: serving from bank B, release 1.1.0
+-- boot controller status
+{"active_bank":"B","bank_a_bytes":20044,"bank_b_bytes":20188,"boot_err":0,"msi_sent":9,"rtl_cycles":207827,"sig_err":0,"state":"serving"}
+-- after the rejected bank: storage smoke test (key prefix /smoke3/registry)
+SMOKE PASS
+-- after the rejected bank: keys written before the first switch
+/registry/configmaps/default/before-upgrade-1 = "value-1" mod=2 create=2 lease=0
+/registry/configmaps/default/before-upgrade-2 = "value-2" mod=3 create=3 lease=0
+/registry/configmaps/default/before-upgrade-3 = "value-3" mod=4 create=4 lease=0
+header rev 31, 22 keys
+
+################################ 3. rollback: release 1.0.0 into bank A
+-- host: stage image.nvm into bank A and request the switch
+staged 20044 bytes into bank A
+upgrade to bank A requested (MSI sent: true)
+-- console
+[fw] [vm time 5145483 us] MSI vector 0 from the boot controller: upgrade request
+[fw] upgrade requested: NVM bank B (release 1.1.0) -> bank A
+[fw] upgrade: unit object store engine: intake stopped
+[fw] upgrade: object store drained: revision 31, 22 keys, object log flushed to NVM
+[fw] upgrade: switching to bank A and verifying its signature (boot_ctrl, LMS in RTL)
+KS BOOT
+BIST OK
+SIG OK
+[fw] boot controller requests the object log replay
+[fw] manifest: 800 bytes of signed bundle at NVM word 4184
+[fw] manifest: release version 1.0.0
+[fw] manifest: kubernetes v1.38.0
+[fw] manifest: object store engine cfg0 = 18
+[fw] manifest: object store engine cfg1 = 17
+[fw] manifest: object store engine cfg2 = 20
+[fw] manifest: object store engine cfg3 = 20
+[fw] manifest: object store engine cfg4 = 1
+[fw] manifest: object store engine cfg5 = 12
+[fw] [rtl cycles] object store replay: 12878 cycles, 38 OSE commands, revision 31
+REPLAY OK
+SERVING
+[fw] [rtl cycles] boot steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@212104 CPU@224997 SERVING@225013
+[fw] [rtl cycles] LMS signature check: 687 SHA-256 blocks, sig_err 0; measured digest 29ecebff7d547c3a09ed80e7fee5d979481cdd3e75c29475c305fa1cae490d65
+[fw] [rtl cycles] sequencer total: 225022 cycles
+[fw] [vm time, functional] bank verification and replay: 188.731 ms
+[fw] unit boot controller: enabled
+[fw] unit object store engine: enabled
+[fw] interrupts during the bank switch: 4 MSI received, 4 wfi wakeups, 0 watchdog wakeups; doorbell count 19
+[fw] [vm time, functional] upgrade (intake stopped to units enabled): 194.980 ms
+[fw] upgrade done: serving from bank A, release 1.0.0
+-- boot controller status
+{"active_bank":"A","bank_a_bytes":20044,"bank_b_bytes":20188,"boot_err":0,"msi_sent":12,"rtl_cycles":225022,"sig_err":0,"state":"serving"}
+-- release 1.0.0 again, bank A: storage smoke test (key prefix /smoke4/registry)
+SMOKE PASS
+-- release 1.0.0 again, bank A: keys written before the first switch
+/registry/configmaps/default/before-upgrade-1 = "value-1" mod=2 create=2 lease=0
+/registry/configmaps/default/before-upgrade-2 = "value-2" mod=3 create=3 lease=0
+/registry/configmaps/default/before-upgrade-3 = "value-3" mod=4 create=4 lease=0
+header rev 40, 28 keys
+
+== object store unit log (drain, rebuild from the object log, test port)
+ks-vfu-ose: 2027/01/02 04:01:05.281412 geometry log2Buckets = 18 (manifest)
+ks-vfu-ose: 2027/01/02 04:01:05.281434 geometry log2Dirs = 17 (manifest)
+ks-vfu-ose: 2027/01/02 04:01:05.281437 geometry log2Slots = 20 (manifest)
+ks-vfu-ose: 2027/01/02 04:01:05.281439 geometry log2Ring = 20 (manifest)
+ks-vfu-ose: 2027/01/02 04:01:05.281441 geometry latSRAM = 1 (manifest)
+ks-vfu-ose: 2027/01/02 04:01:05.281444 geometry latDRAM = 12 (manifest)
+ks-vfu-ose: 2027/01/02 04:01:05.283065 CLOCK 2027-01-02T04:01:05Z: lease expiry runs
+ks-vfu-ose: 2027/01/02 04:01:05.286348 REPLAY (blank false): 271 cycles [rtl cycles], 2 OSE commands, revision 1, err <nil>
+ks-vfu-ose: 2027/01/02 04:01:05.304905 enabled: etcd v3 test port on 127.0.0.1:23790, RTL statistics on 127.0.0.1:23791/stats
+ks-vfu-ose: 2027/01/02 04:01:06.827849 disabled: intake stopped, test port 127.0.0.1:23790 closed
+ks-vfu-ose: 2027/01/02 04:01:06.829904 DRAIN: revision 13, 10 keys, object log flushed (err <nil>)
+ks-vfu-ose: 2027/01/02 04:01:06.988730 REPLAY on a running engine: rebuilding from the object log
+ks-vfu-ose: 2027/01/02 04:01:06.988841 geometry log2Buckets = 19 (manifest)
+ks-vfu-ose: 2027/01/02 04:01:06.988851 geometry log2Dirs = 18 (manifest)
+ks-vfu-ose: 2027/01/02 04:01:06.988858 geometry log2Slots = 20 (manifest)
+ks-vfu-ose: 2027/01/02 04:01:06.988864 geometry log2Ring = 20 (manifest)
+ks-vfu-ose: 2027/01/02 04:01:06.988870 geometry latSRAM = 1 (manifest)
+ks-vfu-ose: 2027/01/02 04:01:06.988875 geometry latDRAM = 12 (manifest)
+ks-vfu-ose: 2027/01/02 04:01:06.990588 CLOCK 2027-01-02T04:01:05Z: lease expiry runs
+ks-vfu-ose: 2027/01/02 04:01:07.003312 REPLAY (blank false): 5398 cycles [rtl cycles], 16 OSE commands, revision 13, err <nil>
+ks-vfu-ose: 2027/01/02 04:01:07.018322 enabled: etcd v3 test port on 127.0.0.1:23790, RTL statistics on 127.0.0.1:23791/stats
+ks-vfu-ose: 2027/01/02 04:01:08.472087 disabled: intake stopped, test port 127.0.0.1:23790 closed
+ks-vfu-ose: 2027/01/02 04:01:08.473635 DRAIN: revision 22, 16 keys, object log flushed (err <nil>)
+ks-vfu-ose: 2027/01/02 04:01:08.715362 REPLAY on a running engine: rebuilding from the object log
+ks-vfu-ose: 2027/01/02 04:01:08.715393 geometry log2Buckets = 19 (manifest)
+ks-vfu-ose: 2027/01/02 04:01:08.715401 geometry log2Dirs = 18 (manifest)
+ks-vfu-ose: 2027/01/02 04:01:08.715407 geometry log2Slots = 20 (manifest)
+ks-vfu-ose: 2027/01/02 04:01:08.715413 geometry log2Ring = 20 (manifest)
+ks-vfu-ose: 2027/01/02 04:01:08.715418 geometry latSRAM = 1 (manifest)
+ks-vfu-ose: 2027/01/02 04:01:08.715423 geometry latDRAM = 12 (manifest)
+ks-vfu-ose: 2027/01/02 04:01:08.716944 CLOCK 2027-01-02T04:01:05Z: lease expiry runs
+ks-vfu-ose: 2027/01/02 04:01:08.737084 REPLAY (blank false): 9138 cycles [rtl cycles], 27 OSE commands, revision 22, err <nil>
+ks-vfu-ose: 2027/01/02 04:01:08.754606 enabled: etcd v3 test port on 127.0.0.1:23790, RTL statistics on 127.0.0.1:23791/stats
+ks-vfu-ose: 2027/01/02 04:01:10.305937 disabled: intake stopped, test port 127.0.0.1:23790 closed
+ks-vfu-ose: 2027/01/02 04:01:10.306560 DRAIN: revision 31, 22 keys, object log flushed (err <nil>)
+ks-vfu-ose: 2027/01/02 04:01:10.458087 REPLAY on a running engine: rebuilding from the object log
+ks-vfu-ose: 2027/01/02 04:01:10.458126 geometry log2Buckets = 18 (manifest)
+ks-vfu-ose: 2027/01/02 04:01:10.458139 geometry log2Dirs = 17 (manifest)
+ks-vfu-ose: 2027/01/02 04:01:10.458148 geometry log2Slots = 20 (manifest)
+ks-vfu-ose: 2027/01/02 04:01:10.458157 geometry log2Ring = 20 (manifest)
+ks-vfu-ose: 2027/01/02 04:01:10.458167 geometry latSRAM = 1 (manifest)
+ks-vfu-ose: 2027/01/02 04:01:10.458178 geometry latDRAM = 12 (manifest)
+ks-vfu-ose: 2027/01/02 04:01:10.459923 CLOCK 2027-01-02T04:01:05Z: lease expiry runs
+ks-vfu-ose: 2027/01/02 04:01:10.487797 REPLAY (blank false): 12878 cycles [rtl cycles], 38 OSE commands, revision 31, err <nil>
+ks-vfu-ose: 2027/01/02 04:01:10.498677 enabled: etcd v3 test port on 127.0.0.1:23790, RTL statistics on 127.0.0.1:23791/stats
+== boot controller log (bank switches, RTL sequencer)
+ks-vfu-boot: 2027/01/02 04:01:05.039605 ctl: NVM control port on /tmp/ks-run/q8/boot-ctl.sock
+ks-vfu-boot: 2027/01/02 04:01:05.178549 POWER_ON: nvm present true, bank A, 5011 image words, blank boot fuse true, sram fault -1
+ks-vfu-boot: 2027/01/02 04:01:05.288936 rtl console: SERVING
+ks-vfu-boot: 2027/01/02 04:01:05.288948 [rtl cycles] boot_ctrl at cycle 212415, steps: POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@212104 CPU@212390 SERVING@212406
+ks-vfu-boot: 2027/01/02 04:01:06.808740 ctl: staged 20188 bytes into bank B
+ks-vfu-boot: 2027/01/02 04:01:06.823878 ctl: upgrade to bank B requested, MSI sent true
+ks-vfu-boot: 2027/01/02 04:01:06.832785 SWITCH_BANK: bank A -> bank B (20188 bytes); the sequencer measures and verifies it in RTL
+ks-vfu-boot: 2027/01/02 04:01:07.006384 rtl console: SERVING
+ks-vfu-boot: 2027/01/02 04:01:07.006392 [rtl cycles] boot_ctrl at cycle 204087, steps: POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@198649 CPU@204062 SERVING@204078
+ks-vfu-boot: 2027/01/02 04:01:08.454533 ctl: staged 20044 bytes into bank A
+ks-vfu-boot: 2027/01/02 04:01:08.470549 ctl: upgrade to bank A requested, MSI sent true
+ks-vfu-boot: 2027/01/02 04:01:08.474823 SWITCH_BANK: bank B -> bank A (20044 bytes); the sequencer measures and verifies it in RTL
+ks-vfu-boot: 2027/01/02 04:01:08.547080 [rtl cycles] halted with E8 (SIG BAD) at cycle 208134, LMS sig_err 4
+ks-vfu-boot: 2027/01/02 04:01:08.555380 SWITCH_BANK: bank A -> bank B (20188 bytes); the sequencer measures and verifies it in RTL
+ks-vfu-boot: 2027/01/02 04:01:08.743205 rtl console: SERVING
+ks-vfu-boot: 2027/01/02 04:01:08.743220 [rtl cycles] boot_ctrl at cycle 207827, steps: POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@198649 CPU@207802 SERVING@207818
+ks-vfu-boot: 2027/01/02 04:01:10.288990 ctl: staged 20044 bytes into bank A
+ks-vfu-boot: 2027/01/02 04:01:10.302964 ctl: upgrade to bank A requested, MSI sent true
+ks-vfu-boot: 2027/01/02 04:01:10.309104 SWITCH_BANK: bank B -> bank A (20044 bytes); the sequencer measures and verifies it in RTL
+ks-vfu-boot: 2027/01/02 04:01:10.491879 rtl console: SERVING
+ks-vfu-boot: 2027/01/02 04:01:10.491889 [rtl cycles] boot_ctrl at cycle 225022, steps: POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@212104 CPU@224997 SERVING@225013
+stopped

@@ -1,0 +1,102 @@
+Sat Jan  2 03:58:42 UTC 2027
+== power-on
+result: serving
+
+== without the card: no policy is enforced and the Service address does not answer
+PASS  intruder  -> http://10.244.1.5:8080/ expected ok   got ok   server (client 10.244.2.7:50396)
+PASS  client    -> http://10.96.5.5/      expected fail got fail 
+
+== QMP device_add: network card into slot 0
+-> {"execute": "device_add", "arguments": {"driver": "vfio-user-pci", "id": "net0", "bus": "ks-slot0", "socket": {"path": "/tmp/ks-run/q7-net/net0.sock", "type": "unix"}}}
+[fw] [vm time 6788856 us] MSI-X vector 16 from the root port of slot 0
+[fw] [vm time 6789906 us] slot 0: hot-plug event, slot status 0059
+[fw] slot 0: card inserted, powering the slot on
+[fw] slot 0: card enumerated
+[fw]   01:00.0 4b53:0101 class 020000 BAR0 60000000 (64 KiB)
+[fw]   siliconetes network card
+[fw]   card contract: class 1, 3 hot-plug phases [rtl cycles]
+[fw]     [rtl cycles] +0      cycle 5        pipeline reset: S128 E8 R1024 I512
+[fw]     [rtl cycles] +6      cycle 11       first header parsed, verdict 0
+[fw]     [rtl cycles] +6      cycle 11       pipeline latency 6 cycles
+[fw] slot 0: card interrupts: MSI vector 24
+[fw] slot 0: after enumeration: card starting: network card in the packet path, control socket /run/siliconete
+[fw] [vm time 6900747 us] MSI vector 24 from the card in slot 0
+[fw] slot 0: card event: card ready: network card in the packet path, control socket /run/siliconete
+== card server: RTL self-test at insertion
+ks-vfu-net: 2027/01/02 03:58:49.591195 [rtl cycles] insertion: +0      cycle 5        pipeline reset: S128 E8 R1024 I512
+ks-vfu-net: 2027/01/02 03:58:49.591243 [rtl cycles] insertion: +6      cycle 11       first header parsed, verdict 0
+ks-vfu-net: 2027/01/02 03:58:49.591251 [rtl cycles] insertion: +6      cycle 11       pipeline latency 6 cycles
+ks-vfu-net: 2027/01/02 03:58:49.592030 card firmware started: pid 106: /ks/siliconetes-netcard run --node local --state /state.json --log-dir /tmp/nc
+ks-vfu-net: 2027/01/02 03:58:49.692705 card state ready (MSI sent: true)
+
+== with the card (default-deny in namespace demo, allow app=client -> app=server on port http)
+PASS  client    -> http://10.244.1.5:8080/ expected ok   got ok   server (client 10.244.1.6:36866)
+PASS  client    -> http://10.96.5.5/      expected ok   got ok   server (client 10.244.1.6:58372)
+PASS  client    -> http://10.96.5.5/      expected ok   got ok   server (client 10.244.1.6:58380)
+PASS  intruder  -> http://10.244.1.5:8080/ expected fail got fail 
+PASS  intruder  -> http://10.96.5.5/      expected fail got fail 
+PASS  server    -> http://10.244.1.6:8080/ expected fail got fail 
+PASS  server    -> http://10.96.5.5/      expected ok   got ok   server2 (client 10.244.1.5:33326)
+-- hairpin: server reaches itself through Service demo/solo
+PASS  server    -> http://10.96.5.9/      expected ok   got ok   server (client 172.17.0.2:39718)
+-- conntrack: the DNAT of the Service connections follows the card's choice
+tcp      6 119 TIME_WAIT src=10.244.1.5 dst=10.96.5.5 sport=33326 dport=80 src=10.244.1.8 dst=10.244.1.5 sport=8080 dport=33326 [ASSURED] mark=0 use=1
+tcp      6 112 TIME_WAIT src=10.244.1.6 dst=10.96.5.5 sport=58380 dport=80 src=10.244.1.5 dst=10.244.1.6 sport=8080 dport=58380 [ASSURED] mark=0 use=1
+tcp      6 112 TIME_WAIT src=10.244.1.6 dst=10.96.5.5 sport=58372 dport=80 src=10.244.1.5 dst=10.244.1.6 sport=8080 dport=58372 [ASSURED] mark=0 use=1
+card on local: 8294 clocks since power-on, 8204 table writes, tables generation 1, LB mode card
+RTL counters: forwarded 5, dropped by policy 6, dropped without backend 0, flow records lost 0
+datapath: 11 headers judged, pipeline latency 6..6 clocks, 174.0 us per card call
+rules:
+  #0   demo/allow-client            ingress 46370 k8s:ns=demo app=server <- 5734 k8s:ns=demo app=client TCP 8080-8080: 3 hits
+  #1   demo/allow-servers           ingress 46370 k8s:ns=demo app=server <- 46370 k8s:ns=demo app=server TCP 8080-8080: 2 hits
+recent flows:
+  03:58:52.679 local: other/intruder:50356 (ID:52392) -> demo/server:8080 (ID:46370) TCP DROPPED (POLICY_DENIED) [pre, cycle 8236, 6 clocks]
+  03:58:53.690 local: other/intruder:50356 (ID:52392) -> demo/server:8080 (ID:46370) TCP DROPPED (POLICY_DENIED) [pre, cycle 8243, 6 clocks]
+  03:58:54.921 local: other/intruder:38450 (ID:52392) -> demo/server2:8080 (ID:46370) TCP via 10.96.5.5:80 (demo/server:80/6) DROPPED (POLICY_DENIED) [pre, cycle 8250, 6 clocks]
+  03:58:55.802 local: other/intruder:38450 (ID:52392) -> demo/server2:8080 (ID:46370) TCP via 10.96.5.5:80 (demo/server:80/6) DROPPED (POLICY_DENIED) [pre, cycle 8257, 6 clocks]
+  03:58:56.857 local: demo/server:44458 (ID:46370) -> demo/client:8080 (ID:5734) TCP DROPPED (POLICY_DENIED) [pre, cycle 8264, 6 clocks]
+  03:58:57.913 local: demo/server:44458 (ID:46370) -> demo/client:8080 (ID:5734) TCP DROPPED (POLICY_DENIED) [pre, cycle 8271, 6 clocks]
+  03:58:59.130 local: demo/server:33326 (ID:46370) -> demo/server2:8080 (ID:46370) TCP via 10.96.5.5:80 (demo/server:80/6) FORWARDED [pre, cycle 8278, 6 clocks]
+  03:58:59.897 local: demo/server:39718 (ID:46370) -> demo/server:8080 (ID:46370) TCP via 10.96.5.9:80 (demo/solo:80/6) FORWARDED [pre, cycle 8285, 6 clocks]
+
+== QMP device_del: the card leaves slot 0
+-> {"execute": "device_del", "arguments": {"id": "net0"}}
+<- {"timestamp": {"seconds": 1798862340, "microseconds": 118874}, "event": "DEVICE_DELETED", "data": {"device": "net0", "path": "/machine/peripheral/net0"}}
+[fw] [vm time 17313260 us] MSI-X vector 16 from the root port of slot 0
+[fw] [vm time 17314071 us] slot 0: hot-plug event, slot status 0051
+[fw] slot 0: attention button, removal requested; powering the slot off
+[fw] [vm time 17317221 us] MSI-X vector 16 from the root port of slot 0
+[fw] [vm time 17317995 us] slot 0: hot-plug event, slot status 0018
+[fw] slot 0: card removed
+ks-vfu-net: 2027/01/02 03:59:00.124424 card firmware stopped: pid 106
+ks-vfu-net: 2027/01/02 03:59:00.158321 removal: /ks/siliconetes-netcard nft-off: <nil> 
+ks-vfu-net: 2027/01/02 03:59:00.158347 card removed
+== without the card again: hooks gone, no policy, no Service address
+PASS  intruder  -> http://10.244.1.5:8080/ expected ok   got ok   server (client 10.244.2.7:60284)
+PASS  client    -> http://10.96.5.5/      expected fail got fail 
+
+== insert the card again, into slot 3
+-> {"execute": "device_add", "arguments": {"driver": "vfio-user-pci", "id": "net1", "bus": "ks-slot3", "socket": {"path": "/tmp/ks-run/q7-net/net0.sock", "type": "unix"}}}
+[fw] [vm time 26641000 us] MSI-X vector 19 from the root port of slot 3
+[fw] [vm time 26641408 us] slot 3: hot-plug event, slot status 0049
+[fw] slot 3: card inserted, powering the slot on
+[fw] slot 3: card enumerated
+[fw] slot 3: card interrupts: MSI vector 27
+[fw] slot 3: after enumeration: card starting: network card in the packet path, control socket /run/siliconete
+[fw] [vm time 26749116 us] MSI vector 27 from the card in slot 3
+[fw] slot 3: card event: card ready: network card in the packet path, control socket /run/siliconete
+PASS  client    -> http://10.96.5.5/      expected ok   got ok   server2 (client 10.244.1.6:34016)
+PASS  intruder  -> http://10.96.5.5/      expected fail got fail 
+-> {"execute": "device_del", "arguments": {"id": "net1"}}
+<- {"timestamp": {"seconds": 1798862354, "microseconds": 546709}, "event": "DEVICE_DELETED", "data": {"device": "net1", "path": "/machine/peripheral/net1"}}
+== card firmware log
+2027/01/02 03:58:49 card powered on: S=128 services, E=8 endpoints each, M=64 Maglev slots, I=512 identity entries, R=1024 rules, flow-log FIFO 64
+2027/01/02 03:58:49 tables gen 1: 2 services, 5 identity entries, 2 rules; 8204 entries written (8204 clocks of table writes) in 53.67ms
+2027/01/02 03:58:49 nftables hooks installed: new connections of 10.244.0.0/16 and 10.96.0.0/16 go through the card (queues 110, 111), LB mode card
+2027/01/02 03:59:00 card firmware stopping; nftables hooks stay in place (new pod connections are dropped until the card is back)
+2027/01/02 03:59:09 card powered on: S=128 services, E=8 endpoints each, M=64 Maglev slots, I=512 identity entries, R=1024 rules, flow-log FIFO 64
+2027/01/02 03:59:09 tables gen 1: 2 services, 5 identity entries, 2 rules; 8204 entries written (8204 clocks of table writes) in 33.983ms
+2027/01/02 03:59:09 nftables hooks installed: new connections of 10.244.0.0/16 and 10.96.0.0/16 go through the card (queues 110, 111), LB mode card
+2027/01/02 03:59:14 card firmware stopping; nftables hooks stay in place (new pod connections are dropped until the card is back)
+RESULT: PASS
+stopped

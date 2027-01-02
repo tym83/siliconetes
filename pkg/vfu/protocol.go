@@ -6,7 +6,8 @@
 // The implementation follows the vfio-user protocol as spoken by the QEMU client
 // (hw/vfio-user/protocol.h in QEMU v11.2.0): version negotiation, device, region and IRQ
 // information, region reads and writes, DMA map and unmap (accepted, not used: the devices do not
-// touch guest memory), interrupt file descriptors (eventfds, kept for INTx) and reset.
+// touch guest memory), interrupt file descriptors (eventfds; the devices signal MSI vector 0) and
+// reset.
 package vfu
 
 import (
@@ -201,6 +202,9 @@ func (s *Server) handle(c *net.UnixConn) {
 	s.conn = c
 	s.irqs = map[int][]int{}
 	s.mu.Unlock()
+	if n, ok := s.Dev.(Notifier); ok {
+		n.SetNotify(func() error { return s.Interrupt(irqMSI, 0) })
+	}
 	if a, ok := s.Dev.(Attacher); ok {
 		a.Attach() // first: a card learns its identity when it is inserted
 	}
@@ -215,6 +219,9 @@ func (s *Server) handle(c *net.UnixConn) {
 	s.mu.Lock()
 	s.conn = nil
 	s.mu.Unlock()
+	if n, ok := s.Dev.(Notifier); ok {
+		n.SetNotify(nil)
+	}
 	s.logf("vfio-user: client disconnected from %s", s.Path)
 	if a, ok := s.Dev.(Attacher); ok {
 		a.Detach()
@@ -367,6 +374,8 @@ func (s *Server) loop(c *net.UnixConn, cfg *configSpace) error {
 			switch idx {
 			case irqINTx:
 				flags, count = irqFlagEventfd|irqFlagMaskable|irqFlagAutomasked, 1
+			case irqMSI:
+				flags, count = irqFlagEventfd, 1
 			case irqERR, irqREQ:
 				flags, count = irqFlagEventfd, 1
 			default:
@@ -387,6 +396,18 @@ func (s *Server) loop(c *net.UnixConn, cfg *configSpace) error {
 			}
 			flags, idx := le.Uint32(body[4:]), int(le.Uint32(body[8:]))
 			start, count := int(le.Uint32(body[12:])), int(le.Uint32(body[16:]))
+			if flags&irqSetDataNone != 0 && flags&irqSetActionTrig != 0 && count == 0 {
+				// disable the whole index (MSI switched off by the guest)
+				s.mu.Lock()
+				for _, fd := range s.irqs[idx] {
+					if fd >= 0 {
+						syscall.Close(fd)
+					}
+				}
+				delete(s.irqs, idx)
+				s.mu.Unlock()
+				s.logf("vfio-user: irq index %d disabled", idx)
+			}
 			if flags&irqSetDataEventfd != 0 && flags&irqSetActionTrig != 0 {
 				s.mu.Lock()
 				cur := s.irqs[idx]
@@ -404,6 +425,9 @@ func (s *Server) loop(c *net.UnixConn, cfg *configSpace) error {
 				}
 				s.irqs[idx] = cur
 				s.mu.Unlock()
+				if len(fds) > 0 {
+					s.logf("vfio-user: irq index %d vectors %d..%d bound to eventfds", idx, start, start+count-1)
+				}
 				fds = nil
 			}
 			closeFDs(fds)
@@ -461,7 +485,13 @@ func (s *Server) access(cfg *configSpace, info Info, region uint32, off uint64, 
 	switch {
 	case region == RegionConfig:
 		if write {
+			was := cfg.memEnabled()
 			cfg.write(off, p)
+			if now := cfg.memEnabled(); now != was {
+				if m, ok := s.Dev.(MemoryEnabler); ok {
+					m.MemoryEnabled(now)
+				}
+			}
 		} else {
 			cfg.read(off, p)
 		}

@@ -1,0 +1,66 @@
+Sat Jan  2 04:04:35 UTC 2027
+################ the computer without the GPU
+== power-on
+result: serving
+[fw] RTC: 2027-01-02 04:04:36 UTC; the object store takes lease expiry from this clock
+[fw]   00:01.0 4b53:0001 unit: boot controller, BAR0 40000000, RTL-backed, MSI vector 0
+[fw]   00:02.0 4b53:0002 unit: object store engine, BAR0 40080000, RTL-backed, MSI vector 1
+SERVING
+[fw] [rtl cycles] boot steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@192154 CPU@192440 SERVING@192456
+[fw] interrupts during boot: 3 MSI received, 3 wfi wakeups, 0 watchdog wakeups; doorbell count 3
+works    signed boot to SERVING
+
+== storage: the existing smoke test through the object store unit's test port (key prefix /smoke/registry, away from the API objects)
+SMOKE PASS
+works    object storage
+
+== Kubernetes API: kube-apiserver on the object store unit
+kube-apiserver ready (storage: the VM's object store unit)
+NAME              STATUS   AGE
+default           Active   1s
+kube-node-lease   Active   1s
+kube-public       Active   1s
+kube-system       Active   1s
+works    Kubernetes API
+
+== lease expiry: a key written with a 2-second lease, read again after 5 seconds
+created /registry/leases/demo/holder rev 210
+/registry/leases/demo/holder: not found (header rev 211)
+works    lease expiry
+
+== GPU: hot-plug into slot 3
+no GPU in the machine
+GPU functions on the bus: 0
+stops    GPU hot-plug
+
+== network card: pod network, NetworkPolicy and Service address (slot 0)
+-> {"execute": "device_add", "arguments": {"driver": "vfio-user-pci", "id": "net0", "bus": "ks-slot0", "socket": {"path": "/tmp/ks-run/without-gpu/net0.sock", "type": "unix"}}}
+[fw] slot 0: card event: card ready: network card in the packet path, control socket /run/siliconete
+PASS  client    -> http://10.96.5.5/      expected ok   got ok   server2 (client 10.244.1.6:35262)
+PASS  intruder  -> http://10.244.1.5:8080/ expected fail got fail 
+works    NetworkPolicy and Services
+
+== GitOps card: a git repository applied to the API (slot 1)
+-> {"execute": "device_add", "arguments": {"driver": "vfio-user-pci", "id": "gitops0", "bus": "ks-slot1", "socket": {"path": "/tmp/ks-run/without-gpu/gitops.sock", "type": "unix"}}}
+[fw] slot 1: card event: card ready: GitOps card: repository repo, branch main
+NAME       DATA   AGE
+from-git   1      2s
+works    GitOps from a git repository
+
+== PostgreSQL card: a Postgres object becomes a database (slot 2)
+-> {"execute": "device_add", "arguments": {"driver": "vfio-user-pci", "id": "pg0", "bus": "ks-slot2", "socket": {"path": "/tmp/ks-run/without-gpu/pg.sock", "type": "unix"}}}
+[fw] slot 2: card event: card ready: PostgreSQL wire protocol on 127.0.0.1:15432
+psql on the card: PostgreSQL 19.0 (siliconetes PostgreSQL card: Verilated scan_filter, mvcc_vis, crc32c)
+works    PostgreSQL databases
+
+== console since power-on
+
+################ summary: the computer without the GPU
+  works   signed boot to SERVING
+  works   object storage
+  works   Kubernetes API
+  works   lease expiry
+  stops   GPU hot-plug
+  works   NetworkPolicy and Services
+  works   GitOps from a git repository
+  works   PostgreSQL databases

@@ -1,13 +1,17 @@
 /* kube-silicon boot ROM. The core has no MMU and runs no operating system. It enumerates the
  * units, drives the boot controller (Verilated boot_ctrl with LMS verification) through BIST,
  * MEASURE with the signature check and REPLAY, writes the unit configuration from the signed
- * image manifest, enables the units and then only waits for interrupts: hot-plug events of the
- * expansion slots are logged, everything else is done by the units. */
+ * image manifest, enables the units and then only waits for interrupts: every unit command
+ * completes with an MSI, hot-plug events of the expansion slots arrive as MSI-X of the root
+ * ports, cards report their state with MSI, and an upgrade request from the boot controller
+ * starts the NVM bank switch. Between interrupts the core sleeps in wfi. */
 #include "ks.h"
 
-#define FW_VERSION "0.1.0"
+#define FW_VERSION "0.2.0"
 
 static struct pdev *boot_unit, *ose_unit;
+static char manifest_version[32];
+static u32 wall_sec; /* RTC at power-on, 0 without a clock */
 
 static const char *step_name(u32 s)
 {
@@ -43,11 +47,22 @@ static void drain_rtl_console(void)
     }
 }
 
+/* a unit command runs in the unit; the core sleeps in wfi until the unit's completion MSI (the
+ * 2 s watchdog only guards against a unit that never answers, and its wakeups are counted) */
 static void wait_idle(struct pdev *u)
 {
     while (ureg(u, U_STATUS) & ST_BUSY)
-        drain_rtl_console();
+        irq_wait(2000);
+    if (u->vec >= 0)
+        irq_deferred &= ~(1u << u->vec); /* the completion itself needs no further handling */
     drain_rtl_console();
+}
+
+static void print_irq_stats(const char *what)
+{
+    kprintf("[fw] interrupts during %s: %u MSI received, %u wfi wakeups, %u watchdog wakeups; "
+            "doorbell count %u\n",
+            what, irq_msis, irq_wakeups, irq_watchdog, rd32(KS_MSI + MSI_COUNT));
 }
 
 /* ---- manifest: spec.units.<unit>.cfgN: value in the signed bundle ---- */
@@ -132,6 +147,19 @@ static int apply_manifest(void)
             kprintf("[fw] manifest: kubernetes%s\n", s + 11);
             continue;
         }
+        if (ind == 2 && strneq(s, "version:", 8)) {
+            const char *v = s + 8;
+            while (*v == ' ')
+                v++;
+            int k = 0;
+            while (v[k] && k < (int)sizeof(manifest_version) - 1) {
+                manifest_version[k] = v[k];
+                k++;
+            }
+            manifest_version[k] = 0;
+            kprintf("[fw] manifest: release version %s\n", manifest_version);
+            continue;
+        }
         if (ind <= 2) {
             in_units = ind == 2 && streq(s, "units:");
             continue;
@@ -192,11 +220,14 @@ static void halt(void)
         __asm__ volatile("wfi");
 }
 
-static int boot(void)
+/* runs the boot controller's sequence (POWER_ON, or SWITCH_BANK with the bank in ARG0) and relays
+ * the object log replay; returns 0 when the controller reached SERVING */
+static int boot_sequence(u32 cmd, u32 arg)
 {
     u64 t0 = mtime();
-    kprintf("[fw] boot controller: power-on (BIST, MEASURE with LMS signature check, REPLAY)\n");
-    uwr(boot_unit, U_CMD, B_CMD_POWER_ON);
+    manifest_version[0] = 0;
+    uwr(boot_unit, U_ARG0, arg);
+    uwr(boot_unit, U_CMD, cmd);
     wait_idle(boot_unit);
     u32 state = ureg(boot_unit, B_STATE);
     if (state == BS_REPLAY) {
@@ -208,6 +239,7 @@ static int boot(void)
         if (!ose_unit) {
             kprintf("[fw] no object store engine on the bus: the replay cannot run\n");
         } else {
+            uwr(ose_unit, O_CLOCK, wall_sec);
             uwr(ose_unit, U_ARG0, (u32)blank);
             uwr(ose_unit, U_CMD, O_CMD_REPLAY);
             wait_idle(ose_unit);
@@ -225,7 +257,7 @@ static int boot(void)
         state = ureg(boot_unit, B_STATE);
     }
     print_boot_report();
-    print_vmtime("boot sequence", t0, mtime());
+    print_vmtime(cmd == B_CMD_POWER_ON ? "boot sequence" : "bank verification and replay", t0, mtime());
     if (state != BS_SERVING) {
         u32 e = ureg(boot_unit, B_BOOT_ERR);
         kprintf("[fw] machine halted with E%u (%s) in step %s\n", e, err_name(e),
@@ -233,6 +265,15 @@ static int boot(void)
         return -1;
     }
     return 0;
+}
+
+static int boot(void)
+{
+    kprintf("[fw] boot controller: power-on (BIST, MEASURE with LMS signature check, REPLAY), NVM bank %c\n",
+            'A' + (int)ureg(boot_unit, B_BANK));
+    int r = boot_sequence(B_CMD_POWER_ON, 0);
+    print_irq_stats("boot");
+    return r;
 }
 
 static void enable_units(void)
@@ -247,37 +288,142 @@ static void enable_units(void)
     }
 }
 
-/* ---- interrupts ---- */
+/* ---- real-time clock ---- */
 
-#define PLIC_PRIO(s)  (KS_PLIC + 4 * (s))
-#define PLIC_EN(w)    (KS_PLIC + 0x2000 + 4 * (w))
-#define PLIC_THRESH   (KS_PLIC + 0x200000)
-#define PLIC_CLAIM    (KS_PLIC + 0x200004)
-
-void trap(u32 mcause, u32 mepc)
+static void civil(u32 days, u32 *y, u32 *m, u32 *d)
 {
-    if ((mcause & 0x80000000u) && (mcause & 0xff) == 11) {
-        u32 src;
-        while ((src = rd32(PLIC_CLAIM)) != 0) {
-            if (src >= KS_PCIE_IRQ && src < KS_PCIE_IRQ + 4)
-                hotplug_service();
-            wr32(PLIC_CLAIM, src);
-        }
-        return;
-    }
-    kprintf("[fw] unexpected trap mcause %08x mepc %08x\n", mcause, mepc);
-    for (;;)
-        __asm__ volatile("wfi");
+    /* days since 1970-01-01 to a Gregorian date (H. Hinnant's algorithm) */
+    u32 z = days + 719468, era = z / 146097, doe = z - era * 146097;
+    u32 yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+    u32 doy = doe - (365 * yoe + yoe / 4 - yoe / 100), mp = (5 * doy + 2) / 153;
+    *d = doy - (153 * mp + 2) / 5 + 1;
+    *m = mp < 10 ? mp + 3 : mp - 9;
+    *y = yoe + era * 400 + (*m <= 2);
 }
 
-static void irq_enable(void)
+static void read_rtc(void)
 {
-    for (int s = KS_PCIE_IRQ; s < KS_PCIE_IRQ + 4; s++)
-        wr32(PLIC_PRIO(s), 1);
-    wr32(PLIC_EN(KS_PCIE_IRQ / 32), 0xfu << (KS_PCIE_IRQ % 32));
-    wr32(PLIC_THRESH, 0);
-    __asm__ volatile("csrs mie, %0" ::"r"(1u << 11));
-    __asm__ volatile("csrs mstatus, %0" ::"r"(1u << 3));
+    int fault;
+    u32 lo = probe_rd32(KS_RTC, &fault);
+    if (fault) {
+        wall_sec = 0;
+        kprintf("[fw] RTC: no real-time clock on the board: the wall clock is unknown and the lease-expiry "
+                "comparator of the object store has no time source\n");
+        return;
+    }
+    u32 hi = rd32(KS_RTC + 4);
+    u64 ns = ((u64)hi << 32) | lo;
+    wall_sec = (u32)(ns / 1000000000ull);
+    u32 y, m, d, t = wall_sec % 86400;
+    civil(wall_sec / 86400, &y, &m, &d);
+    kprintf("[fw] RTC: %u-%02u-%02u %02u:%02u:%02u UTC; the object store takes lease expiry from this clock\n", y, m,
+            d, t / 3600, t / 60 % 60, t % 60);
+}
+
+/* ---- upgrade: NVM bank switch ---- */
+
+static void disable_units(void)
+{
+    for (int i = 0; i < npdev; i++) {
+        struct pdev *u = &pdevs[i];
+        if (u->bus || u->type1 || u->vendor != KS_VENDOR || !u->barsz[0] || u == boot_unit)
+            continue;
+        if (ureg(u, U_STATUS) & ST_ENABLED) {
+            uwr(u, U_CTRL, 0);
+            kprintf("[fw] upgrade: unit %s: intake stopped\n", unit_name(u->device));
+        }
+    }
+}
+
+/* the host staged an image and asked for a bank: stop intake, drain, switch, verify the new bank's
+ * signature in RTL and reopen; a bank that fails verification (E8) falls back to the old bank */
+static void bank_switch(u32 target)
+{
+    u32 old = ureg(boot_unit, B_BANK);
+    char oldver[32];
+    for (int i = 0; i < 32; i++)
+        oldver[i] = manifest_version[i];
+    u64 t0 = mtime();
+    irq_msis = irq_wakeups = irq_watchdog = 0;
+    kprintf("[fw] upgrade requested: NVM bank %c (release %s) -> bank %c\n", 'A' + (int)old,
+            oldver[0] ? oldver : "?", 'A' + (int)target);
+    if (!(ureg(boot_unit, B_BANKS) & (1u << target))) {
+        kprintf("[fw] upgrade: bank %c is empty, request ignored\n", 'A' + (int)target);
+        return;
+    }
+    disable_units();
+    if (ose_unit) {
+        uwr(ose_unit, U_CMD, O_CMD_DRAIN);
+        wait_idle(ose_unit);
+        kprintf("[fw] upgrade: object store drained: revision %u, %u keys, object log flushed to NVM\n",
+                ureg(ose_unit, U_RES0), ureg(ose_unit, U_RES1));
+    }
+    kprintf("[fw] upgrade: switching to bank %c and verifying its signature (boot_ctrl, LMS in RTL)\n",
+            'A' + (int)target);
+    int r = boot_sequence(B_CMD_SWITCH_BANK, target);
+    if (r < 0) {
+        kprintf("[fw] upgrade: bank %c rejected, falling back to bank %c\n", 'A' + (int)target, 'A' + (int)old);
+        r = boot_sequence(B_CMD_SWITCH_BANK, old);
+        if (r < 0) {
+            kprintf("[fw] upgrade: bank %c failed as well\n", 'A' + (int)old);
+            halt();
+        }
+    }
+    enable_units();
+    u32 now = ureg(boot_unit, B_BANK);
+    print_irq_stats("the bank switch");
+    print_vmtime("upgrade (intake stopped to units enabled)", t0, mtime());
+    kprintf("[fw] %s: serving from bank %c, release %s\n",
+            now == target ? "upgrade done" : "upgrade rolled back", 'A' + (int)now,
+            manifest_version[0] ? manifest_version : "?");
+}
+
+/* ---- idle: dispatch the interrupts ---- */
+
+static void unit_event(struct pdev *u)
+{
+    if (u != boot_unit)
+        return;
+    u32 req = ureg(boot_unit, B_UPG_REQ);
+    if (!req)
+        return;
+    uwr(boot_unit, B_UPG_REQ, 0);
+    kprintf("[fw] [vm time %llu us] MSI vector %d from the boot controller: upgrade request\n",
+            mtime() / (KS_TIMEBASE / 1000000u), u->vec);
+    bank_switch(req - 1);
+}
+
+static void idle(void)
+{
+    kprintf("[fw] boot core idle; sleeping in wfi until an interrupt\n");
+    for (;;) {
+        if (!irq_deferred)
+            irq_wait(0);
+        u32 v = irq_deferred;
+        irq_deferred = 0;
+        if (v & (0xffu << VEC_SLOT0)) { /* MSI-X of a root port */
+            for (int s = 0; s < 8; s++)
+                if (v & (1u << (VEC_SLOT0 + s)))
+                    kprintf("[fw] [vm time %llu us] MSI-X vector %d from the root port of slot %d\n",
+                            mtime() / (KS_TIMEBASE / 1000000u), VEC_SLOT0 + s, s);
+            hotplug_service();
+        }
+        if (v & 0xf0000000u) {       /* INTx fallback of a root port */
+            kprintf("[fw] hot-plug interrupt arrived as INTx (MSI-X not enabled on the root port)\n");
+            hotplug_service();
+        }
+        for (int s = 0; s < 8; s++)
+            if (v & (1u << (VEC_CARD0 + s))) {
+                kprintf("[fw] [vm time %llu us] MSI vector %d from the card in slot %d\n",
+                        mtime() / (KS_TIMEBASE / 1000000u), VEC_CARD0 + s, s);
+                card_event(s);
+            }
+        for (int i = 0; i < npdev; i++) {
+            struct pdev *u = &pdevs[i];
+            if (!u->bus && !u->type1 && u->vec >= 0 && u->vec < VEC_SLOT0 && (v & (1u << u->vec)))
+                unit_event(u);
+        }
+    }
 }
 
 int main(void)
@@ -286,6 +432,8 @@ int main(void)
     kprintf("\nsiliconetes kube-silicon boot ROM %s\n", FW_VERSION);
     kprintf("[fw] RV32 boot core, no MMU, no operating system; timing: [rtl cycles] from Verilated RTL, "
             "[vm time] is functional\n");
+    irq_init();
+    read_rtc();
     pcie_enumerate();
     kprintf("[fw] PCIe: %d functions on the root complex\n", npdev);
     for (int i = 0; i < npdev; i++) {
@@ -295,10 +443,10 @@ int main(void)
                     p->vendor, p->device, p->slot);
         } else if (p->vendor == KS_VENDOR) {
             u32 caps = p->barsz[0] ? ureg(p, U_CAPS) : 0;
-            kprintf("[fw]   %02x:%02x.%x %04x:%04x unit: %s, BAR0 %08x%s%s\n", p->bus, p->dev, p->fn, p->vendor,
-                    p->device, unit_name(p->device), p->bar[0],
+            kprintf("[fw]   %02x:%02x.%x %04x:%04x unit: %s, BAR0 %08x%s%s, MSI vector %d\n", p->bus, p->dev, p->fn,
+                    p->vendor, p->device, unit_name(p->device), p->bar[0],
                     p->barsz[0] && ureg(p, U_MAGIC) == UNIT_MAGIC ? "" : " (no unit registers)",
-                    (caps & CAP_RTL) ? ", RTL-backed" : ", functional model");
+                    (caps & CAP_RTL) ? ", RTL-backed" : ", functional model", p->vec);
         } else {
             kprintf("[fw]   %02x:%02x.%x %04x:%04x class %06x\n", p->bus, p->dev, p->fn, p->vendor, p->device,
                     p->class_rev >> 8);
@@ -316,9 +464,5 @@ int main(void)
     enable_units();
     hotplug_arm();
     print_vmtime("power-on to units enabled", t0, mtime());
-    kprintf("[fw] boot core idle; waiting for interrupts\n");
-    irq_enable();
-    for (;;) {
-        __asm__ volatile("wfi");
-    }
+    idle();
 }

@@ -1,0 +1,100 @@
+Sat Jan  2 03:59:22 UTC 2027
+== power-on, then kube-apiserver on the VM's object store unit
+result: serving
+kube-apiserver ready (storage: the VM's object store unit)
+== git repository
+45f2e5d web app
+config.yaml
+namespace.yaml
+web.yaml
+
+== QMP device_add: GitOps card into slot 1
+-> {"execute": "device_add", "arguments": {"driver": "vfio-user-pci", "id": "gitops0", "bus": "ks-slot1", "socket": {"path": "/tmp/ks-run/q7-gitops/gitops0.sock", "type": "unix"}}}
+[fw] [vm time 3716362 us] MSI-X vector 17 from the root port of slot 1
+[fw] [vm time 3717461 us] slot 1: hot-plug event, slot status 0059
+[fw] slot 1: card inserted, powering the slot on
+[fw] slot 1: card enumerated
+[fw]   02:00.0 4b53:0102 class 0b4000 BAR0 64000000 (64 KiB)
+[fw]   siliconetes GitOps card
+[fw]   card contract: class 2, 3 hot-plug phases [rtl cycles]
+[fw]     [rtl cycles] +82     cycle 82       SHA-1 core: sha1(abc) a9993e364706
+[fw]     [rtl cycles] +152    cycle 152      YAML lexer: 14 tokens
+[fw]     [rtl cycles] +282    cycle 282      reconcile engine: 1 action(s)
+[fw] slot 1: card interrupts: MSI vector 25
+[fw] slot 1: after enumeration: card starting: GitOps card: repository repo, branch main, path apps
+[fw] [vm time 4726958 us] MSI vector 25 from the card in slot 1
+[fw] slot 1: card event: card ready: GitOps card: repository repo, branch main, path apps
+== card server: RTL self-test at insertion
+ks-vfu-gitops: 2027/01/02 03:59:27.158863 [rtl cycles] insertion: +82     cycle 82       SHA-1 core: sha1(abc) a9993e364706
+ks-vfu-gitops: 2027/01/02 03:59:27.158899 [rtl cycles] insertion: +152    cycle 152      YAML lexer: 14 tokens
+ks-vfu-gitops: 2027/01/02 03:59:27.158906 [rtl cycles] insertion: +282    cycle 282      reconcile engine: 1 action(s)
+ks-vfu-gitops: 2027/01/02 03:59:27.159855 card firmware started: pid 727128: /home/tim/qks/bin/siliconetes-gitops --repo /tmp/ks-run/q7-gitops/repo --path apps --name demo --cache /tmp/ks-run/q7-gitops/cache --interval 3s
+ks-vfu-gitops: 2027/01/02 03:59:28.161097 card state ready (MSI sent: true)
+
+== the card applies the repository to the API server
+info msg="commit 45f2e5d8b6dc: verified 6 git objects (892 bytes) in 1476 SHA-1 core cycles; lexed 3 manifests (528 bytes) in 633 cycles, 0 by firmware; reconcile pass 130 cycles, 3 actions"
+info msg="  CREATE v1|Namespace||demo (apps/namespace.yaml)"
+info msg="  CREATE v1|ConfigMap|demo|web-config (apps/config.yaml)"
+info msg="  CREATE apps/v1|Deployment|demo|web (apps/web.yaml)"
+NAME                  READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/web   0/2     0            0           6s
+
+NAME                   DATA   AGE
+configmap/web-config   1      6s
+PASS  namespace, Deployment and ConfigMap from git are in the API
+-- they are stored in the VM's object store unit
+header rev 204, 1 keys
+  /registry/deployments/demo/web mod=203 create=203
+
+== scale in git: 3 replicas
+info msg="commit b39520c98b0f: verified 6 git objects (947 bytes) in 1558 SHA-1 core cycles; lexed 3 manifests (528 bytes) in 633 cycles, 0 by firmware; reconcile pass 131 cycles, 2 actions"
+info msg="  UPDATE apps/v1|Deployment|demo|web (apps/web.yaml)"
+info msg="  SCALE apps/v1|Deployment|demo|web to 3 (delta 1)"
+PASS  replicas follow git (3)
+== drift: the Deployment is scaled by hand to 5
+deployment.apps/web scaled
+info msg="  SCALE apps/v1|Deployment|demo|web to 3 (delta 1)"
+info msg="commit b39520c98b0f: verified 6 git objects (947 bytes) in 1558 SHA-1 core cycles; lexed 3 manifests (528 bytes) in 633 cycles, 0 by firmware; reconcile pass 130 cycles, 1 actions"
+info msg="  SCALE apps/v1|Deployment|demo|web to 3 (delta -2)"
+PASS  the card corrects the drift back to 3
+== the ConfigMap is removed from git: the card prunes it
+info msg="  SCALE apps/v1|Deployment|demo|web to 3 (delta -2)"
+info msg="commit 40ca2ffcb0f2: verified 5 git objects (782 bytes) in 1230 SHA-1 core cycles; lexed 2 manifests (415 bytes) in 495 cycles, 0 by firmware; reconcile pass 130 cycles, 1 actions"
+info msg="  DELETE v1|ConfigMap|demo|web-config (pruned: no longer in git)"
+PASS  pruned
+== a compromised mirror serves different bytes for the same blob id
+        image: registry.k8s.io/e2e-test-images/evil.example/miner:latest
+error msg="pass: integrity failure: blob 14177cd4752f8429e04a1c961d892e8aaa94f03f hashes to 016a5d39a522106d5fc1a54764712afa51add12e in the SHA-1 core"
+error msg="pass: integrity failure: blob 14177cd4752f8429e04a1c961d892e8aaa94f03f hashes to 016a5d39a522106d5fc1a54764712afa51add12e in the SHA-1 core"
+error msg="pass: integrity failure: blob 14177cd4752f8429e04a1c961d892e8aaa94f03f hashes to 016a5d39a522106d5fc1a54764712afa51add12e in the SHA-1 core"
+PASS  the SHA-1 core caught the substituted blob; the image is unchanged
+
+== QMP device_del: the card leaves slot 1
+-> {"execute": "device_del", "arguments": {"id": "gitops0"}}
+<- {"timestamp": {"seconds": 1798862391, "microseconds": 853820}, "event": "DEVICE_DELETED", "data": {"device": "gitops0", "path": "/machine/peripheral/gitops0"}}
+[fw] [vm time 28405708 us] MSI-X vector 17 from the root port of slot 1
+[fw] [vm time 28406589 us] slot 1: hot-plug event, slot status 0051
+[fw] slot 1: attention button, removal requested; powering the slot off
+[fw] [vm time 28410156 us] MSI-X vector 17 from the root port of slot 1
+[fw] [vm time 28410996 us] slot 1: hot-plug event, slot status 0018
+[fw] slot 1: card removed
+ks-vfu-gitops: 2027/01/02 03:59:51.856437 card firmware stopped: pid 727128
+ks-vfu-gitops: 2027/01/02 03:59:51.856492 card removed
+== without the card, a new commit is not applied
+PASS  replicas stay at 3 after the card was removed
+== insert it again into slot 2: the commit is applied
+-> {"execute": "device_add", "arguments": {"driver": "vfio-user-pci", "id": "gitops1", "bus": "ks-slot2", "socket": {"path": "/tmp/ks-run/q7-gitops/gitops0.sock", "type": "unix"}}}
+[fw] [vm time 43593449 us] MSI-X vector 18 from the root port of slot 2
+[fw] [vm time 43593896 us] slot 2: hot-plug event, slot status 0049
+[fw] slot 2: card inserted, powering the slot on
+[fw] slot 2: card enumerated
+[fw] slot 2: card interrupts: MSI vector 26
+[fw] slot 2: after enumeration: card starting: GitOps card: repository repo, branch main, path apps
+[fw] [vm time 44599774 us] MSI vector 26 from the card in slot 2
+[fw] slot 2: card event: card ready: GitOps card: repository repo, branch main, path apps
+PASS  after re-insertion the card applies the pending commit (4)
+-> {"execute": "device_del", "arguments": {"id": "gitops1"}}
+<- {"timestamp": {"seconds": 1798862409, "microseconds": 326956}, "event": "DEVICE_DELETED", "data": {"device": "gitops1", "path": "/machine/peripheral/gitops1"}}
+RESULT: PASS
+kube-apiserver stopped
+stopped
