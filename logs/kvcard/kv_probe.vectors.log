@@ -1,0 +1,4 @@
+$ python3 sim/kvcard/kv_probe/gen_vectors.py
+Sat Jan  2 02:55:12 AM UTC 2027
+commands=4090 results=6884 live_at_end=0 statuses=END:1399 ENTRY:2662 EXPIRED:175 FULL:24 HIT:740 INSERTED:536 MISS:664 NOP:147 NOTINT:81 OVERFLOW:35 TOOLONG:94 UPDATED:327
+exit=0

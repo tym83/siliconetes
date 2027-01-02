@@ -1,0 +1,15 @@
+$ go test -count=1 -v ./pkg/kvcard/
+Sat Jan  2 02:58:50 AM UTC 2027
+=== RUN   TestKeySlot
+    store_test.go:20: crc16("123456789")=31c3 slot=12739 in 2 clocks
+--- PASS: TestKeySlot (0.04s)
+=== RUN   TestString2ll
+--- PASS: TestString2ll (0.00s)
+=== RUN   TestKeyLimits
+--- PASS: TestKeyLimits (0.04s)
+=== RUN   TestRehash
+    store_test.go:125: rehashes=1 live=6000 tombstones=0
+--- PASS: TestRehash (0.33s)
+PASS
+ok  	github.com/tym83/siliconetes/pkg/kvcard	0.425s
+exit=0

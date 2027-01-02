@@ -1,0 +1,9 @@
+$ sh sim/kvcard/crc16_slot/run.sh
+Sat Jan  2 02:55:06 AM UTC 2027
+key 0 "123456789": crc16=31c3 slot=12739
+key 1 "somekey": slot=11058
+key 2 "foo{hash_tag}": slot=2515 tag=1
+keys=418 hashtag_keys=88 beats=2591 bytes=16566 cycles=2591 errors=0 (8 bytes/clock, slot valid 1 clock after the last beat)
+PASS
+- tb_crc16_slot.sv:66: Verilog $finish
+exit=0

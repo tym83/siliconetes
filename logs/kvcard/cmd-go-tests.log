@@ -1,0 +1,111 @@
+$ (cd cmd/siliconetes-kvcard && VALKEY_ADDR=127.0.0.1:16400 go test -count=1 -v .)
+Sat Jan  2 02:58:57 AM UTC 2027
+reference server: valkey_version:7.2.14
+=== RUN   TestGoRedis
+=== RUN   TestGoRedis/resp3
+2027/01/02 04:00:06 instance test-TestGoRedis/resp3: card powered on (262144 slots, 8388608-byte key heap), listening on 127.0.0.1:42537
+    clients_test.go:174: INFO siliconetes after the test:
+        # Siliconetes
+        card_model:Verilated rtl/kvcard (kv_probe, crc16_slot)
+        card_cycles_total:888547
+        card_live_slots:500
+        card_tombstones:0
+        card_rehashes:0
+        card_probes_total:537
+        card_key_bytes_streamed:2610
+        engine_get:calls=14,cycles=94,cycles_per_call=6.71
+        engine_set:calls=511,cycles=3580,cycles_per_call=7.01
+        engine_del:calls=3,cycles=20,cycles_per_call=6.67
+        engine_incr:calls=7,cycles=49,cycles_per_call=7.00
+        engine_expire:calls=2,cycles=14,cycles_per_call=7.00
+        engine_scan:calls=32769,cycles=622623,cycles_per_call=19.00
+        engine_flush:calls=1,cycles=262146,cycles_per_call=262146.00
+        engine_keyslot:calls=2,cycles=3,cycles_per_call=1.50
+        engine_key_read:words=18,cycles=18
+        cmdstat_card_cluster:calls=2,engine_cmds=2,card_cycles=3,card_cycles_per_call=1.50
+        cmdstat_card_decr:calls=1,engine_cmds=1,card_cycles=7,card_cycles_per_call=7.00
+        cmdstat_card_decrby:calls=1,engine_cmds=1,card_cycles=7,card_cycles_per_call=7.00
+        cmdstat_card_del:calls=1,engine_cmds=3,card_cycles=20,card_cycles_per_call=20.00
+        cmdstat_card_exists:calls=1,engine_cmds=3,card_cycles=20,card_cycles_per_call=20.00
+        cmdstat_card_expire:calls=1,engine_cmds=1,card_cycles=7,card_cycles_per_call=7.00
+        cmdstat_card_flushdb:calls=1,engine_cmds=1,card_cycles=262146,card_cycles_per_call=262146.00
+        cmdstat_card_get:calls=4,engine_cmds=4,card_cycles=27,card_cycles_per_call=6.75
+        cmdstat_card_incr:calls=4,engine_cmds=4,card_cycles=28,card_cycles_per_call=7.00
+        cmdstat_card_incrby:calls=1,engine_cmds=1,card_cycles=7,card_cycles_per_call=7.00
+        cmdstat_card_keys:calls=1,engine_cmds=1,card_cycles=262170,card_cycles_per_call=262170.00
+        cmdstat_card_mget:calls=1,engine_cmds=3,card_cycles=20,card_cycles_per_call=20.00
+        cmdstat_card_mset:calls=1,engine_cmds=4,card_cycles=32,card_cycles_per_call=32.00
+        cmdstat_card_persist:calls=1,engine_cmds=1,card_cycles=7,card_cycles_per_call=7.00
+        cmdstat_card_pttl:calls=1,engine_cmds=1,card_cycles=7,card_cycles_per_call=7.00
+        cmdstat_card_scan:calls=17,engine_cmds=32768,card_cycles=360471,card_cycles_per_call=21204.18
+        cmdstat_card_set:calls=507,engine_cmds=507,card_cycles=3548,card_cycles_per_call=7.00
+        cmdstat_card_ttl:calls=3,engine_cmds=3,card_cycles=20,card_cycles_per_call=6.67
+2027/01/02 04:00:08 instance test-TestGoRedis/resp3: removed
+=== RUN   TestGoRedis/resp2
+2027/01/02 04:00:08 instance test-TestGoRedis/resp2: card powered on (262144 slots, 8388608-byte key heap), listening on 127.0.0.1:38837
+    clients_test.go:174: INFO siliconetes after the test:
+        # Siliconetes
+        card_model:Verilated rtl/kvcard (kv_probe, crc16_slot)
+        card_cycles_total:888547
+        card_live_slots:500
+        card_tombstones:0
+        card_rehashes:0
+        card_probes_total:537
+        card_key_bytes_streamed:2610
+        engine_get:calls=14,cycles=94,cycles_per_call=6.71
+        engine_set:calls=511,cycles=3580,cycles_per_call=7.01
+        engine_del:calls=3,cycles=20,cycles_per_call=6.67
+        engine_incr:calls=7,cycles=49,cycles_per_call=7.00
+        engine_expire:calls=2,cycles=14,cycles_per_call=7.00
+        engine_scan:calls=32769,cycles=622623,cycles_per_call=19.00
+        engine_flush:calls=1,cycles=262146,cycles_per_call=262146.00
+        engine_keyslot:calls=2,cycles=3,cycles_per_call=1.50
+        engine_key_read:words=18,cycles=18
+        cmdstat_card_cluster:calls=2,engine_cmds=2,card_cycles=3,card_cycles_per_call=1.50
+        cmdstat_card_decr:calls=1,engine_cmds=1,card_cycles=7,card_cycles_per_call=7.00
+        cmdstat_card_decrby:calls=1,engine_cmds=1,card_cycles=7,card_cycles_per_call=7.00
+        cmdstat_card_del:calls=1,engine_cmds=3,card_cycles=20,card_cycles_per_call=20.00
+        cmdstat_card_exists:calls=1,engine_cmds=3,card_cycles=20,card_cycles_per_call=20.00
+        cmdstat_card_expire:calls=1,engine_cmds=1,card_cycles=7,card_cycles_per_call=7.00
+        cmdstat_card_flushdb:calls=1,engine_cmds=1,card_cycles=262146,card_cycles_per_call=262146.00
+        cmdstat_card_get:calls=4,engine_cmds=4,card_cycles=27,card_cycles_per_call=6.75
+        cmdstat_card_incr:calls=4,engine_cmds=4,card_cycles=28,card_cycles_per_call=7.00
+        cmdstat_card_incrby:calls=1,engine_cmds=1,card_cycles=7,card_cycles_per_call=7.00
+        cmdstat_card_keys:calls=1,engine_cmds=1,card_cycles=262170,card_cycles_per_call=262170.00
+        cmdstat_card_mget:calls=1,engine_cmds=3,card_cycles=20,card_cycles_per_call=20.00
+        cmdstat_card_mset:calls=1,engine_cmds=4,card_cycles=32,card_cycles_per_call=32.00
+        cmdstat_card_persist:calls=1,engine_cmds=1,card_cycles=7,card_cycles_per_call=7.00
+        cmdstat_card_pttl:calls=1,engine_cmds=1,card_cycles=7,card_cycles_per_call=7.00
+        cmdstat_card_scan:calls=17,engine_cmds=32768,card_cycles=360471,card_cycles_per_call=21204.18
+        cmdstat_card_set:calls=507,engine_cmds=507,card_cycles=3548,card_cycles_per_call=7.00
+        cmdstat_card_ttl:calls=3,engine_cmds=3,card_cycles=20,card_cycles_per_call=6.67
+2027/01/02 04:00:10 instance test-TestGoRedis/resp2: removed
+--- PASS: TestGoRedis (3.96s)
+    --- PASS: TestGoRedis/resp3 (1.98s)
+    --- PASS: TestGoRedis/resp2 (1.97s)
+=== RUN   TestAuth
+2027/01/02 04:00:10 instance test-TestAuth: card powered on (262144 slots, 8388608-byte key heap), listening on 127.0.0.1:44285
+2027/01/02 04:00:10 instance test-TestAuth: removed
+--- PASS: TestAuth (0.07s)
+=== RUN   TestManyKeys
+2027/01/02 04:00:10 instance test-TestManyKeys: card powered on (262144 slots, 8388608-byte key heap), listening on 127.0.0.1:45387
+    clients_test.go:245: live=50000 tombstones=50000 rehashes=0 probes=171335 get: 101 calls 9.23 clocks/call, set: 100000 calls 9.14 clocks/call
+2027/01/02 04:00:11 instance test-TestManyKeys: removed
+--- PASS: TestManyKeys (1.05s)
+=== RUN   TestDifferentialValkey
+2027/01/02 04:00:11 instance test-TestDifferentialValkey: card powered on (262144 slots, 8388608-byte key heap), listening on 127.0.0.1:34433
+    clients_test.go:369: 4000 commands compared with the Valkey server at 127.0.0.1:16400, 0 differences
+2027/01/02 04:00:27 instance test-TestDifferentialValkey: removed
+--- PASS: TestDifferentialValkey (15.40s)
+=== RUN   TestReconcile
+2027/01/02 04:00:27 instance default/cache: card powered on (262144 slots, 8388608-byte key heap), listening on 127.0.0.1:45065
+2027/01/02 04:00:27 instance default/cache: created (auth true)
+    k8s_test.go:53: status: map[authSecret:cache-auth card:kvcard0 conditions:[map[lastTransitionTime:2027-01-02T03:00:27Z message:instance on card kvcard0 reason:Ready status:True type:Ready]] host:127.0.0.1 instance:default/cache message:instance on card kvcard0 observedGeneration:1 phase:Ready port:45065]
+2027/01/02 04:00:27 instance default/cache: removed
+2027/01/02 04:00:27 instance default/cache: card powered on (262144 slots, 8388608-byte key heap), listening on 127.0.0.1:40825
+2027/01/02 04:00:27 instance default/cache: created (auth true)
+2027/01/02 04:00:27 instance default/cache: removed
+--- PASS: TestReconcile (0.11s)
+PASS
+ok  	github.com/tym83/siliconetes/cmd/siliconetes-kvcard	20.638s
+exit=0

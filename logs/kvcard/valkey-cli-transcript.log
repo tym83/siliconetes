@@ -1,0 +1,336 @@
+
+# client tools
+$ valkey-cli --version
+valkey-cli 7.2.4
+$ redis-cli --version
+redis-cli 7.0.15
+$ valkey-benchmark --version
+valkey-benchmark 7.2.4
+
+# RESP2 with valkey-cli: strings, options of SET, counters
+$ valkey-cli -p 16379 ping
+PONG
+$ valkey-cli -p 16379 set user:1000 Ada
+OK
+$ valkey-cli -p 16379 get user:1000
+Ada
+$ valkey-cli -p 16379 set user:1000 Grace NX
+
+$ valkey-cli -p 16379 set user:1000 Grace XX GET
+Ada
+$ valkey-cli -p 16379 set nope v XX
+
+$ valkey-cli -p 16379 get nope
+
+$ valkey-cli -p 16379 incr visits
+1
+$ valkey-cli -p 16379 incrby visits 41
+42
+$ valkey-cli -p 16379 decrby visits 50
+-8
+$ valkey-cli -p 16379 set big 9223372036854775807
+OK
+$ valkey-cli -p 16379 incr big
+ERR increment or decrement would overflow
+
+$ valkey-cli -p 16379 incr user:1000
+ERR value is not an integer or out of range
+
+$ valkey-cli -p 16379 append user:1000 ' Hopper'
+12
+$ valkey-cli -p 16379 strlen user:1000
+12
+
+# expiry: EX/PX, TTL/PTTL, EXPIRE with flags, PERSIST, lazy expiry on lookup
+$ valkey-cli -p 16379 set session:42 token PX 1500
+OK
+$ valkey-cli -p 16379 pttl session:42
+1489
+$ valkey-cli -p 16379 ttl user:1000
+-1
+$ valkey-cli -p 16379 ttl missing
+-2
+$ valkey-cli -p 16379 expire visits 100
+1
+$ valkey-cli -p 16379 expire visits 50 GT
+0
+$ valkey-cli -p 16379 expire visits 50 LT
+1
+$ valkey-cli -p 16379 ttl visits
+50
+$ valkey-cli -p 16379 incr visits
+-7
+$ valkey-cli -p 16379 ttl visits
+50
+$ valkey-cli -p 16379 persist visits
+1
+$ valkey-cli -p 16379 ttl visits
+-1
+$ sleep 1.6
+$ valkey-cli -p 16379 get session:42
+
+$ valkey-cli -p 16379 exists session:42
+0
+
+# multi-key commands, KEYS and SCAN with MATCH, DBSIZE
+$ valkey-cli -p 16379 mset fruit:apple 1 fruit:pear 2 fruit:plum 3 veg:leek 4
+OK
+$ valkey-cli -p 16379 mget fruit:apple fruit:fig veg:leek
+1
+
+4
+$ valkey-cli -p 16379 exists fruit:apple fruit:fig veg:leek
+2
+$ valkey-cli -p 16379 keys 'fruit:p*'
+fruit:plum
+fruit:pear
+$ valkey-cli -p 16379 scan 0 match 'fruit:*' count 100
+16400
+
+$ valkey-cli -p 16379 --scan --pattern '*:[ap]*'
+fruit:plum
+fruit:pear
+fruit:apple
+$ valkey-cli -p 16379 dbsize
+7
+$ valkey-cli -p 16379 del fruit:apple fruit:fig
+1
+$ valkey-cli -p 16379 dbsize
+6
+
+# CLUSTER KEYSLOT on the crc16_slot block (examples from the Valkey documentation)
+$ valkey-cli -p 16379 cluster keyslot 123456789
+12739
+$ valkey-cli -p 16379 cluster keyslot somekey
+11058
+$ valkey-cli -p 16379 cluster keyslot 'foo{hash_tag}'
+2515
+$ valkey-cli -p 16379 cluster keyslot 'bar{hash_tag}'
+2515
+$ valkey-cli -p 16379 cluster keyslot '{user1000}.following'
+3443
+$ valkey-cli -p 16379 cluster keyslot '{user1000}.followers'
+3443
+$ valkey-cli -p 16379 cluster keyslot 'foo{}{bar}'
+8363
+
+# RESP3 with valkey-cli -3 and redis-cli -3: HELLO map, null, verbatim INFO
+$ valkey-cli -p 16379 -3 hello 3
+server valkey
+version 9.2.2
+proto 3
+id 46
+mode standalone
+role master
+modules 
+$ valkey-cli -p 16379 -3 get no-such-key
+
+$ redis-cli -p 16379 -3 set resp3 ok
+OK
+$ redis-cli -p 16379 -3 get resp3
+ok
+$ redis-cli -p 16379 -3 info keyspace
+# Keyspace
+
+db0:keys=7
+
+
+# errors
+$ valkey-cli -p 16379 get
+ERR wrong number of arguments for 'get' command
+
+$ valkey-cli -p 16379 set k v EX 0
+ERR invalid expire time in 'set' command
+
+$ valkey-cli -p 16379 set k v EX 10 KEEPTTL
+ERR syntax error
+
+$ valkey-cli -p 16379 select 1
+ERR DB index is out of range
+
+$ valkey-cli -p 16379 flushdb
+OK
+$ valkey-cli -p 16379 dbsize
+0
+
+# throughput with valkey-benchmark (50 clients; pipelines of 1 and 16)
+$ valkey-benchmark -p 16379 -t ping,set,get,incr,mset -n 20000 -r 100000 -q
+ 
+                                                                  
+                                                                            
+PING_INLINE: 57471.27 requests per second, p50=0.423 msec
+ 
+                                                                           
+PING_MBULK: 56818.18 requests per second, p50=0.439 msec
+ 
+                                                                    
+                                                                    
+SET: 57803.47 requests per second, p50=0.431 msec
+ 
+                                                                    
+GET: 58139.53 requests per second, p50=0.439 msec
+ 
+                                                                     
+INCR: 58997.05 requests per second, p50=0.439 msec
+ 
+                                                                              
+                                                                               
+                                                                               
+                                                                               
+                                                                               
+MSET (10 keys): 15835.31 requests per second, p50=3.127 msec
+
+$ valkey-benchmark -p 16379 -t set,get,incr -n 100000 -r 100000 -P 16 -q
+ 
+                                                          
+                                                                    
+                                                                    
+                                                                     
+SET: 101112.23 requests per second, p50=7.487 msec
+ 
+                                                                   
+                                                                      
+                                                                      
+                                                                     
+GET: 107991.36 requests per second, p50=7.039 msec
+ 
+                                                                     
+                                                                       
+                                                                       
+                                                                       
+INCR: 106609.80 requests per second, p50=7.031 msec
+
+$ redis-cli -p 16379 dbsize
+165806
+
+# the same benchmark on a real Valkey server (software hash table) on port 16400, for comparison
+$ valkey-cli -p 16400 info server | grep -E 'valkey_version|redis_version'
+redis_version:7.2.4
+
+valkey_version:7.2.14
+
+$ valkey-benchmark -p 16400 -t ping,set,get,incr,mset -n 20000 -r 100000 -q
+ 
+                                                                  
+                                                                            
+PING_INLINE: 52219.32 requests per second, p50=0.455 msec
+ 
+                                                                           
+                                                                           
+PING_MBULK: 50000.00 requests per second, p50=0.455 msec
+ 
+                                                                    
+SET: 56657.23 requests per second, p50=0.415 msec
+ 
+                                                                    
+                                                                    
+GET: 46189.38 requests per second, p50=0.511 msec
+ 
+                                                                     
+INCR: 57142.86 requests per second, p50=0.431 msec
+ 
+                                                                               
+MSET (10 keys): 66666.66 requests per second, p50=0.399 msec
+
+$ valkey-benchmark -p 16400 -t set,get,incr -n 100000 -r 100000 -P 16 -q
+ 
+                                                          
+SET: 751879.69 requests per second, p50=0.775 msec
+ 
+                                                                      
+GET: 653594.81 requests per second, p50=0.783 msec
+ 
+INCR: 813008.12 requests per second, p50=0.759 msec
+
+$ valkey-cli -p 16400 flushall
+OK
+
+# INFO siliconetes: RTL clocks of the card
+$ valkey-cli -p 16379 info siliconetes
+# Siliconetes
+
+card_model:Verilated rtl/kvcard (kv_probe, crc16_slot)
+
+card_cycles_total:6322018
+
+card_live_slots:165806
+
+card_tombstones:0
+
+card_rehashes:0
+
+card_probes_total:820157
+
+card_key_bytes_streamed:9440350
+
+engine_get:calls=120022,cycles=1069272,cycles_per_call=8.91
+
+engine_set:calls=320012,cycles=2959314,cycles_per_call=9.25
+
+engine_del:calls=2,cycles=16,cycles_per_call=8.00
+
+engine_incr:calls=120006,cycles=1470705,cycles_per_call=12.26
+
+engine_expire:calls=3,cycles=21,cycles_per_call=7.00
+
+engine_scan:calls=6596,cycles=560506,cycles_per_call=84.98
+
+engine_flush:calls=1,cycles=262146,cycles_per_call=262146.00
+
+engine_keyslot:calls=7,cycles=15,cycles_per_call=2.14
+
+engine_key_read:words=23,cycles=23
+
+cmdstat_card_append:calls=1,engine_cmds=2,card_cycles=18,card_cycles_per_call=18.00
+
+cmdstat_card_cluster:calls=7,engine_cmds=7,card_cycles=15,card_cycles_per_call=2.14
+
+cmdstat_card_decrby:calls=1,engine_cmds=1,card_cycles=7,card_cycles_per_call=7.00
+
+cmdstat_card_del:calls=1,engine_cmds=2,card_cycles=16,card_cycles_per_call=16.00
+
+cmdstat_card_exists:calls=2,engine_cmds=4,card_cycles=31,card_cycles_per_call=15.50
+
+cmdstat_card_expire:calls=3,engine_cmds=4,card_cycles=28,card_cycles_per_call=9.33
+
+cmdstat_card_flushdb:calls=1,engine_cmds=1,card_cycles=262146,card_cycles_per_call=262146.00
+
+cmdstat_card_get:calls=120006,engine_cmds=120005,card_cycles=1069141,card_cycles_per_call=8.91
+
+cmdstat_card_incr:calls=120004,engine_cmds=120004,card_cycles=1470691,card_cycles_per_call=12.26
+
+cmdstat_card_incrby:calls=1,engine_cmds=1,card_cycles=7,card_cycles_per_call=7.00
+
+cmdstat_card_keys:calls=1,engine_cmds=1,card_cycles=262172,card_cycles_per_call=262172.00
+
+cmdstat_card_mget:calls=1,engine_cmds=3,card_cycles=23,card_cycles_per_call=23.00
+
+cmdstat_card_mset:calls=20001,engine_cmds=200004,card_cycles=1849709,card_cycles_per_call=92.48
+
+cmdstat_card_persist:calls=1,engine_cmds=1,card_cycles=7,card_cycles_per_call=7.00
+
+cmdstat_card_pttl:calls=1,engine_cmds=1,card_cycles=9,card_cycles_per_call=9.00
+
+cmdstat_card_scan:calls=17,engine_cmds=6595,card_cycles=298357,card_cycles_per_call=17550.41
+
+cmdstat_card_set:calls=120009,engine_cmds=120007,card_cycles=1109596,card_cycles_per_call=9.25
+
+cmdstat_card_strlen:calls=1,engine_cmds=1,card_cycles=9,card_cycles_per_call=9.00
+
+cmdstat_card_ttl:calls=5,engine_cmds=5,card_cycles=36,card_cycles_per_call=7.20
+
+
+# the card log: one trace line per client command with its engine commands and RTL clocks
+$ grep -m 12 'trace' kvcard-local.log
+2027/01/02 03:58:22 trace default: SET engine_cmds=1 cycles=9
+2027/01/02 03:58:22 trace default: GET engine_cmds=1 cycles=9
+2027/01/02 03:58:22 trace default: SET engine_cmds=1 cycles=9
+2027/01/02 03:58:22 trace default: SET engine_cmds=1 cycles=9
+2027/01/02 03:58:22 trace default: SET engine_cmds=1 cycles=6
+2027/01/02 03:58:22 trace default: GET engine_cmds=1 cycles=6
+2027/01/02 03:58:22 trace default: INCR engine_cmds=1 cycles=7
+2027/01/02 03:58:22 trace default: INCRBY engine_cmds=1 cycles=7
+2027/01/02 03:58:22 trace default: DECRBY engine_cmds=1 cycles=7
+2027/01/02 03:58:22 trace default: SET engine_cmds=1 cycles=7
+2027/01/02 03:58:22 trace default: INCR engine_cmds=1 cycles=7
+2027/01/02 03:58:22 trace default: INCR engine_cmds=1 cycles=9
