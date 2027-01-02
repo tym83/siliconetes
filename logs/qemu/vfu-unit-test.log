@@ -1,0 +1,5 @@
+go test -v ./pkg/vfu (go version go1.27.5 linux/amd64)
+=== RUN   TestUnitOverVfioUser
+--- PASS: TestUnitOverVfioUser (0.00s)
+PASS
+ok  	github.com/tym83/siliconetes/pkg/vfu	0.008s

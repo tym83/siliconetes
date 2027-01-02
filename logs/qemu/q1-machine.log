@@ -1,0 +1,391 @@
+== QEMU fork
+c8b5a6f359b0bc67959a2e6e10b22ac9d13ea214 hw/riscv: add the kube-silicon board of the siliconetes machine
+https://github.com/tym83/qemu-siliconetes.git
+QEMU emulator version 11.2.0
+== machine types
+kube-silicon         siliconetes Kubernetes computer (boot ROM only, no OS)
+== -kernel is refused
+qemu-system-riscv32: kube-silicon has no operating system: it boots only the firmware in its boot ROM (-bios), -kernel is not supported
+== firmware
+-rwxrwxr-x 1 tim tim 12452 Jan  2 02:49 /home/tim/qks/qemu/firmware/firmware.bin
+  Class:                             ELF32
+  Machine:                           RISC-V
+  Entry point address:               0x10000
+== boot with the boot controller and object store units
+result: serving
+== console (serial)
+
+siliconetes kube-silicon boot ROM 0.1.0
+[fw] RV32 boot core, no MMU, no operating system; timing: [rtl cycles] from Verilated RTL, [vm time] is functional
+[fw] PCIe: 7 functions on the root complex
+[fw]   00:00.0 1b36:0008 class 060000
+[fw]   00:01.0 4b53:0001 unit: boot controller, BAR0 40000000, RTL-backed
+[fw]   00:02.0 4b53:0002 unit: object store engine, BAR0 40080000, RTL-backed
+[fw]   00:10.0 1b36:000c expansion slot 0 (root port)
+[fw]   00:11.0 1b36:000c expansion slot 1 (root port)
+[fw]   00:12.0 1b36:000c expansion slot 2 (root port)
+[fw]   00:13.0 1b36:000c expansion slot 3 (root port)
+[fw] boot controller: power-on (BIST, MEASURE with LMS signature check, REPLAY)
+KS BOOT
+BIST OK
+SIG OK
+[fw] boot controller requests the object log replay
+[fw] manifest: 696 bytes of signed bundle at NVM word 3115
+[fw] manifest: kubernetes v1.38.0
+[fw] manifest: object store engine cfg0 = 18
+[fw] manifest: object store engine cfg1 = 17
+[fw] manifest: object store engine cfg2 = 20
+[fw] manifest: object store engine cfg3 = 20
+[fw] manifest: object store engine cfg4 = 1
+[fw] manifest: object store engine cfg5 = 12
+[fw] [rtl cycles] object store replay: 271 cycles, 2 OSE commands, revision 1
+REPLAY OK
+SERVING
+[fw] [rtl cycles] boot steps (cycle of entry): POWER@1 IO@14 MEM@18 BIST@32 MEASURE@45088 REPLAY@179592 CPU@179878 SERVING@179894
+[fw] [rtl cycles] LMS signature check: 567 SHA-256 blocks, sig_err 0; measured digest 1bf925d1e9a75c36040b05bd7c864cfa2011717fd9ade7388eb272f9f197bbd6
+[fw] [rtl cycles] sequencer total: 179903 cycles
+[fw] [vm time, functional] boot sequence: 119.617 ms
+[fw] unit boot controller: enabled
+[fw] unit object store engine: enabled
+[fw] slot 0 (00:10.0, bus 1, window 60000000): hot-plug armed, empty
+[fw] slot 1 (00:11.0, bus 2, window 64000000): hot-plug armed, empty
+[fw] slot 2 (00:12.0, bus 3, window 68000000): hot-plug armed, empty
+[fw] slot 3 (00:13.0, bus 4, window 6c000000): hot-plug armed, empty
+[fw] [vm time, functional] power-on to units enabled: 145.445 ms
+[fw] boot core idle; waiting for interrupts
+== info qtree
+bus: main-system-bus
+  type System
+  dev: gpex-pcihost, id ""
+    gpio-out "sysbus-irq" 4
+    allow-unmapped-accesses = true
+    x-ecam-base = 805306368 (0x30000000)
+    x-ecam-size = 268435456 (256 MiB)
+    x-pio-base = 50331648 (0x3000000)
+    x-pio-size = 65536 (64 KiB)
+    x-below-4g-mmio-base = 1073741824 (0x40000000)
+    x-below-4g-mmio-size = 1073741824 (1 GiB)
+    x-above-4g-mmio-base = 0 (0x0)
+    x-above-4g-mmio-size = 0 (0 B)
+    num-irqs = 4 (0x4)
+    x-config-reg-migration-enabled = true
+    bypass-iommu = false
+    mmio ffffffffffffffff/0000000010000000
+    mmio ffffffffffffffff/ffffffffffffffff
+    mmio 0000000003000000/0000000000010000
+    bus: pcie.0
+      type PCIE
+      dev: vfio-user-pci, id "ose"
+        x-pci-vendor-id = 19283 (0x4b53)
+        x-pci-device-id = 2 (0x2)
+        x-pci-sub-vendor-id = 4294967295 (0xffffffff)
+        x-pci-sub-device-id = 4294967295 (0xffffffff)
+        x-pci-class-code = 557056 (0x88000)
+        x-send-queued = false
+        x-msg-timeout = 5000 (0x1388)
+        x-no-posted-writes = false
+        addr = 02.0
+        romfile = ""
+        romsize = 4294967295 (0xffffffff)
+        rombar = -1 (0xffffffffffffffff)
+        multifunction = false
+        x-pcie-lnksta-dllla = true
+        failover_pair_id = ""
+        acpi-index = 0 (0x0)
+        x-pcie-err-unc-mask = true
+        x-pcie-ari-nextfn-1 = false
+        x-max-bounce-buffer-size = 4096 (4 KiB)
+        sriov-pf = ""
+        x-pcie-ext-tag = true
+        busnr = 0 (0x0)
+        class Class 0880, addr 00:02.0, pci id 4b53:0002 (sub 4b53:0002)
+        bar 0: mem at 0x40080000 [0x40080fff]
+      dev: vfio-user-pci, id "boot"
+        x-pci-vendor-id = 19283 (0x4b53)
+        x-pci-device-id = 1 (0x1)
+        x-pci-sub-vendor-id = 4294967295 (0xffffffff)
+        x-pci-sub-device-id = 4294967295 (0xffffffff)
+        x-pci-class-code = 557056 (0x88000)
+        x-send-queued = false
+        x-msg-timeout = 5000 (0x1388)
+        x-no-posted-writes = false
+        addr = 01.0
+        romfile = ""
+        romsize = 4294967295 (0xffffffff)
+        rombar = -1 (0xffffffffffffffff)
+        multifunction = false
+        x-pcie-lnksta-dllla = true
+        failover_pair_id = ""
+        acpi-index = 0 (0x0)
+        x-pcie-err-unc-mask = true
+        x-pcie-ari-nextfn-1 = false
+        x-max-bounce-buffer-size = 4096 (4 KiB)
+        sriov-pf = ""
+        x-pcie-ext-tag = true
+        busnr = 0 (0x0)
+        class Class 0880, addr 00:01.0, pci id 4b53:0001 (sub 4b53:0001)
+        bar 0: mem at 0x40000000 [0x40000fff]
+        bar 1: mem at 0x40040000 [0x4007ffff]
+      dev: pcie-root-port, id "ks-slot3"
+        bus-reserve = 4294967295 (0xffffffff)
+        io-reserve = 18446744073709551615 (16 EiB)
+        mem-reserve = 18446744073709551615 (16 EiB)
+        pref32-reserve = 18446744073709551615 (16 EiB)
+        pref64-reserve = 18446744073709551615 (16 EiB)
+        speed = "64"
+        width = "32"
+        power_controller_present = true
+        chassis = 4 (0x4)
+        slot = 3 (0x3)
+        hotplug = true
+        x-do-not-expose-native-hotplug-cap = false
+        port = 0 (0x0)
+        aer_log_max = 8 (0x8)
+        x-pci-express-writeable-slt-bug = false
+        addr = 13.0
+        romfile = ""
+        romsize = 4294967295 (0xffffffff)
+        rombar = -1 (0xffffffffffffffff)
+        multifunction = false
+        x-pcie-lnksta-dllla = true
+        failover_pair_id = ""
+        acpi-index = 0 (0x0)
+        x-pcie-err-unc-mask = true
+        x-pcie-ari-nextfn-1 = false
+        x-max-bounce-buffer-size = 4096 (4 KiB)
+        sriov-pf = ""
+        x-pcie-ext-tag = true
+        busnr = 0 (0x0)
+        class PCI bridge, addr 00:13.0, pci id 1b36:000c (sub 0000:0000)
+        bar 0: mem at 0x0 [0xfff]
+        bus: ks-slot3
+          type PCIE
+      dev: pcie-root-port, id "ks-slot2"
+        bus-reserve = 4294967295 (0xffffffff)
+        io-reserve = 18446744073709551615 (16 EiB)
+        mem-reserve = 18446744073709551615 (16 EiB)
+        pref32-reserve = 18446744073709551615 (16 EiB)
+        pref64-reserve = 18446744073709551615 (16 EiB)
+        speed = "64"
+        width = "32"
+        power_controller_present = true
+        chassis = 3 (0x3)
+        slot = 2 (0x2)
+        hotplug = true
+        x-do-not-expose-native-hotplug-cap = false
+        port = 0 (0x0)
+        aer_log_max = 8 (0x8)
+        x-pci-express-writeable-slt-bug = false
+        addr = 12.0
+        romfile = ""
+        romsize = 4294967295 (0xffffffff)
+        rombar = -1 (0xffffffffffffffff)
+        multifunction = false
+        x-pcie-lnksta-dllla = true
+        failover_pair_id = ""
+        acpi-index = 0 (0x0)
+        x-pcie-err-unc-mask = true
+        x-pcie-ari-nextfn-1 = false
+        x-max-bounce-buffer-size = 4096 (4 KiB)
+        sriov-pf = ""
+        x-pcie-ext-tag = true
+        busnr = 0 (0x0)
+        class PCI bridge, addr 00:12.0, pci id 1b36:000c (sub 0000:0000)
+        bar 0: mem at 0x0 [0xfff]
+        bus: ks-slot2
+          type PCIE
+      dev: pcie-root-port, id "ks-slot1"
+        bus-reserve = 4294967295 (0xffffffff)
+        io-reserve = 18446744073709551615 (16 EiB)
+        mem-reserve = 18446744073709551615 (16 EiB)
+        pref32-reserve = 18446744073709551615 (16 EiB)
+        pref64-reserve = 18446744073709551615 (16 EiB)
+        speed = "64"
+        width = "32"
+        power_controller_present = true
+        chassis = 2 (0x2)
+        slot = 1 (0x1)
+        hotplug = true
+        x-do-not-expose-native-hotplug-cap = false
+        port = 0 (0x0)
+        aer_log_max = 8 (0x8)
+        x-pci-express-writeable-slt-bug = false
+        addr = 11.0
+        romfile = ""
+        romsize = 4294967295 (0xffffffff)
+        rombar = -1 (0xffffffffffffffff)
+        multifunction = false
+        x-pcie-lnksta-dllla = true
+        failover_pair_id = ""
+        acpi-index = 0 (0x0)
+        x-pcie-err-unc-mask = true
+        x-pcie-ari-nextfn-1 = false
+        x-max-bounce-buffer-size = 4096 (4 KiB)
+        sriov-pf = ""
+        x-pcie-ext-tag = true
+        busnr = 0 (0x0)
+        class PCI bridge, addr 00:11.0, pci id 1b36:000c (sub 0000:0000)
+        bar 0: mem at 0x0 [0xfff]
+        bus: ks-slot1
+          type PCIE
+      dev: pcie-root-port, id "ks-slot0"
+        bus-reserve = 4294967295 (0xffffffff)
+        io-reserve = 18446744073709551615 (16 EiB)
+        mem-reserve = 18446744073709551615 (16 EiB)
+        pref32-reserve = 18446744073709551615 (16 EiB)
+        pref64-reserve = 18446744073709551615 (16 EiB)
+        speed = "64"
+        width = "32"
+        power_controller_present = true
+        chassis = 1 (0x1)
+        slot = 0 (0x0)
+        hotplug = true
+        x-do-not-expose-native-hotplug-cap = false
+        port = 0 (0x0)
+        aer_log_max = 8 (0x8)
+        x-pci-express-writeable-slt-bug = false
+        addr = 10.0
+        romfile = ""
+        romsize = 4294967295 (0xffffffff)
+        rombar = -1 (0xffffffffffffffff)
+        multifunction = false
+        x-pcie-lnksta-dllla = true
+        failover_pair_id = ""
+        acpi-index = 0 (0x0)
+        x-pcie-err-unc-mask = true
+        x-pcie-ari-nextfn-1 = false
+        x-max-bounce-buffer-size = 4096 (4 KiB)
+        sriov-pf = ""
+        x-pcie-ext-tag = true
+        busnr = 0 (0x0)
+        class PCI bridge, addr 00:10.0, pci id 1b36:000c (sub 0000:0000)
+        bar 0: mem at 0x0 [0xfff]
+        bus: ks-slot0
+          type PCIE
+      dev: gpex-root, id ""
+        addr = 00.0
+        romfile = ""
+        romsize = 4294967295 (0xffffffff)
+        rombar = -1 (0xffffffffffffffff)
+        multifunction = false
+        x-pcie-lnksta-dllla = true
+        failover_pair_id = ""
+        acpi-index = 0 (0x0)
+        x-pcie-err-unc-mask = true
+        x-pcie-ari-nextfn-1 = false
+        x-max-bounce-buffer-size = 4096 (4 KiB)
+        sriov-pf = ""
+        x-pcie-ext-tag = true
+        busnr = 0 (0x0)
+        class Host bridge, addr 00:00.0, pci id 1b36:0008 (sub 1af4:1100)
+  dev: goldfish_rtc, id ""
+    gpio-out "sysbus-irq" 1
+    big-endian = false
+    mmio 0000000010001000/0000000000000024
+  dev: serial-mm, id ""
+    gpio-out "sysbus-irq" 1
+    regshift = 0 (0x0)
+    endianness = 2 (0x2)
+    mmio ffffffffffffffff/0000000000000008
+  dev: riscv.aclint.mtimer, id ""
+    gpio-out "" 1
+    hartid-base = 0 (0x0)
+    num-harts = 1 (0x1)
+    timecmp-base = 0 (0x0)
+    time-base = 32760 (0x7ff8)
+    aperture-size = 32768 (0x8000)
+    timebase-freq = 10000000 (0x989680)
+    mmio ffffffffffffffff/0000000000008000
+  dev: riscv.aclint.swi, id ""
+    gpio-out "" 1
+    hartid-base = 0 (0x0)
+    num-harts = 1 (0x1)
+    sswi = 0 (0x0)
+    mmio ffffffffffffffff/0000000000004000
+  dev: riscv.sifive.plic, id ""
+    gpio-in "" 64
+    gpio-out "" 2
+    hart-config = "M"
+    hartid-base = 0 (0x0)
+    num-sources = 64 (0x40)
+    num-priorities = 7 (0x7)
+    priority-base = 0 (0x0)
+    pending-base = 4096 (0x1000)
+    enable-base = 8192 (0x2000)
+    enable-stride = 128 (0x80)
+    context-base = 2097152 (0x200000)
+    context-stride = 4096 (0x1000)
+    aperture-size = 4194304 (0x400000)
+    mmio ffffffffffffffff/0000000000400000
+  dev: riscv.hart_array, id ""
+    num-harts = 1 (0x1)
+    hartid-base = 0 (0x0)
+    cpu-type = "rv32-riscv-cpu"
+    resetvec = 65536 (0x10000)
+    rnmi-interrupt-vector = <null>
+    rnmi-exception-vector = <null>
+    memory = ""
+== info pci
+  Bus  0, device   0, function 0:
+    Host bridge: PCI device 1b36:0008
+      PCI subsystem 1af4:1100
+      id ""
+  Bus  0, device   1, function 0:
+    Class 2176: PCI device 4b53:0001
+      PCI subsystem 4b53:0001
+      BAR0: 32 bit memory at 0x40000000 [0x40000fff]
+      BAR1: 32 bit memory at 0x40040000 [0x4007ffff]
+      id "boot"
+  Bus  0, device   2, function 0:
+    Class 2176: PCI device 4b53:0002
+      PCI subsystem 4b53:0002
+      BAR0: 32 bit memory at 0x40080000 [0x40080fff]
+      id "ose"
+  Bus  0, device  16, function 0:
+    PCI bridge: PCI device 1b36:000c
+      IRQ 0, pin A
+      BUS 0.
+      secondary bus 1.
+      subordinate bus 1.
+      IO range [0xf000, 0x0fff]
+      memory range [0x60000000, 0x63ffffff]
+      prefetchable memory range [0xfff00000, 0x000fffff]
+      BAR0: 32 bit memory at 0x00000000 [0x00000fff]
+      id "ks-slot0"
+  Bus  0, device  17, function 0:
+    PCI bridge: PCI device 1b36:000c
+      IRQ 0, pin A
+      BUS 0.
+      secondary bus 2.
+      subordinate bus 2.
+      IO range [0xf000, 0x0fff]
+      memory range [0x64000000, 0x67ffffff]
+      prefetchable memory range [0xfff00000, 0x000fffff]
+      BAR0: 32 bit memory at 0x00000000 [0x00000fff]
+      id "ks-slot1"
+  Bus  0, device  18, function 0:
+    PCI bridge: PCI device 1b36:000c
+      IRQ 0, pin A
+      BUS 0.
+      secondary bus 3.
+      subordinate bus 3.
+      IO range [0xf000, 0x0fff]
+      memory range [0x68000000, 0x6bffffff]
+      prefetchable memory range [0xfff00000, 0x000fffff]
+      BAR0: 32 bit memory at 0x00000000 [0x00000fff]
+      id "ks-slot2"
+  Bus  0, device  19, function 0:
+    PCI bridge: PCI device 1b36:000c
+      IRQ 0, pin A
+      BUS 0.
+      secondary bus 4.
+      subordinate bus 4.
+      IO range [0xf000, 0x0fff]
+      memory range [0x6c000000, 0x6fffffff]
+      prefetchable memory range [0xfff00000, 0x000fffff]
+      BAR0: 32 bit memory at 0x00000000 [0x00000fff]
+      id "ks-slot3"
+== PCIe capability register of each unit (bits 7:4 = device/port type; 9 = root-complex integrated endpoint)
+00:01.0 @ 0x30008042: 30008042: 0x0092
+00:02.0 @ 0x30010042: 30010042: 0x0092
+stopped
