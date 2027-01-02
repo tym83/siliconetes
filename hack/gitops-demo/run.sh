@@ -3,6 +3,8 @@
 # a real git repository is reconciled by the card: SHA-1 core verifies every git object,
 # the YAML lexer block tokenizes the manifests, the reconcile engine decides the actions.
 set -u
+export GIT_PAGER=cat PAGER=cat TERM=${TERM:-xterm-256color}
+[ "$TERM" = dumb ] && export TERM=xterm-256color
 cd "$(dirname "$0")/../.."
 ROOT=$PWD
 REPO=/tmp/gitops-demo/repo

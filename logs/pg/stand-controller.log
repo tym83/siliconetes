@@ -1,0 +1,57 @@
+2027/01/02 01:47:06 instance default: listening on 127.0.0.1:5432
+2027/01/02 01:47:06 controller: watching siliconetes.dev/v1alpha1, Resource=postgreses
+2027/01/02 01:47:18 instance default/shop: listening on 127.0.0.1:5433
+2027/01/02 01:47:18 instance default/shop: created databases [orders] users [analyst app postgres]
+---
+apiVersion: siliconetes.dev/v1alpha1
+kind: Postgres
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"siliconetes.dev/v1alpha1","kind":"Postgres","metadata":{"annotations":{},"name":"shop","namespace":"default"},"spec":{"databases":{"orders":{"roles":{"admin":["app"],"readonly":["analyst"]}}},"replicas":1,"size":"1Gi","users":{"analyst":{},"app":{}}}}
+  creationTimestamp: "2027-01-02T01:47:18Z"
+  generation: 1
+  name: shop
+  namespace: default
+  resourceVersion: "1498"
+  uid: 5d1a610e-bc6f-4fb3-b6be-133cddd0fc03
+spec:
+  databases:
+    orders:
+      roles:
+        admin:
+        - app
+        readonly:
+        - analyst
+  replicas: 1
+  size: 1Gi
+  users:
+    analyst: {}
+    app: {}
+status:
+  card: pgcard0
+  conditions:
+  - lastTransitionTime: "2027-01-02T01:47:18Z"
+    message: instance on card pgcard0, 1 database(s)
+    reason: Ready
+    status: "True"
+    type: Ready
+  credentialsSecret: shop-credentials
+  databases:
+  - orders
+  host: 127.0.0.1
+  instance: default/shop
+  message: instance on card pgcard0, 1 database(s)
+  observedGeneration: 1
+  phase: Ready
+  port: 5433
+  users:
+  - analyst
+  - app
+  - postgres
+[{"apiVersion":"siliconetes.dev/v1alpha1","kind":"Postgres","name":"shop","uid":"5d1a610e-bc6f-4fb3-b6be-133cddd0fc03"}]
+postgres.siliconetes.dev "shop" deleted from default namespace
+customresourcedefinition.apiextensions.k8s.io "postgreses.siliconetes.dev" deleted
+303029 bash -c cd ~/siliconetes && export WORK=~/pgcard-demo-rec; hack/pg-demo/uninstall.sh; sleep 1; pgrep -af siliconetes-pgcard || echo "pgcard stopped"; kubectl --context kind-silicon get crd postgreses.siliconetes.dev 2>&1 | tail -1
+Error from server (NotFound): customresourcedefinitions.apiextensions.k8s.io "postgreses.siliconetes.dev" not found
+no siliconetes-pgcard serve process
