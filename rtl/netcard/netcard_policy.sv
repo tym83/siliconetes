@@ -16,6 +16,7 @@
 module netcard_policy #(
     parameter int I = 16,    // identity entries
     parameter int R = 16,    // rules
+    parameter int PAW = 10,  // programming address width
     localparam int RW = (R > 1) ? $clog2(R) : 1,
     localparam int IW = (I > 1) ? $clog2(I) : 1
 ) (
@@ -24,7 +25,7 @@ module netcard_policy #(
     input  logic          prog_valid,
     input  logic [2:0]    prog_tbl,
     /* verilator lint_off UNUSEDSIGNAL */   // shared bus: each table uses its own bits
-    input  logic [9:0]    prog_addr,
+    input  logic [PAW-1:0] prog_addr,
     input  logic [79:0]   prog_data,
     /* verilator lint_on UNUSEDSIGNAL */
     input  logic          in_valid,

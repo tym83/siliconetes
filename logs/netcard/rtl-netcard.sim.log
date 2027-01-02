@@ -1,0 +1,13 @@
+# 2027-01-02T00:21:25Z sim/netcard/run.sh after adding the PAW and CAW parameters (defaults unchanged)
+headers=3112 results=3112 flow_records=3100 (expected 3100) latency_cycles=6
+PASS
+- /Users/tym83/projects/infra-tomorrow/kube-silicon/sim/netcard/tb_netcard.sv:133: Verilog $finish
+ClientIP affinity 10.96.0.20:443, timeout 10 s (RTL trace):
+  t=100 client 10.244.3.5  20 connections -> backends ['10.244.2.22'], affinity hits 19
+  t=100 client 10.244.3.6  20 connections -> backends ['10.244.2.21'], affinity hits 19
+  t=105 client 10.244.3.5  10 connections -> backends ['10.244.2.22'], affinity hits 10
+  t=130 client 10.244.3.5  10 connections -> backends ['10.244.2.21'], affinity hits 9
+  t=131 client 10.244.3.6  10 connections -> backends ['10.244.2.21'], affinity hits 9
+  t=132 client 10.244.3.5  10 connections -> backends ['10.244.2.22'], affinity hits 9
+LB_CHECKS_OK
+sim/netcard/trace.out is byte-identical to the committed trace (git diff --quiet: no change, 6236 lines)

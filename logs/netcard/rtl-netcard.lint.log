@@ -1,0 +1,5 @@
+# 2027-01-02T00:44:31Z Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+$ verilator --lint-only -Wall --top-module netcard rtl/netcard/*.sv
+clean (default parameters)
+$ verilator --lint-only -Wall --top-module netcard -GS=128 -GE=8 -GM=64 -GA=64 -GI=512 -GR=1024 -GFL=64 -GPAW=13 -GCAW=12 --unroll-count 8192 --unroll-stmts 100000 rtl/netcard/*.sv
+clean (emulator parameters of emu/netcard/Makefile; without --unroll-count Verilator 5.020 stops with BLKLOOPINIT on the reset loops of the larger tables)

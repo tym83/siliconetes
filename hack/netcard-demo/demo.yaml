@@ -1,0 +1,53 @@
+# Demo workload: a web server behind a Service in namespace shop, and a frontend pod in shop and
+# in guest. Both frontends carry the same label; only the namespace tells them apart.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: shop
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: guest
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web
+  namespace: shop
+  labels: {app: web}
+spec:
+  containers:
+  - name: web
+    image: AGNHOST
+    args: [netexec, --http-port=8080]
+    ports: [{name: http, containerPort: 8080}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  namespace: shop
+spec:
+  selector: {app: web}
+  ports: [{name: http, port: 80, targetPort: http}]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: frontend
+  namespace: shop
+  labels: {app: frontend}
+spec:
+  containers:
+  - {name: sh, image: BUSYBOX, command: [sleep, "86400"]}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: frontend
+  namespace: guest
+  labels: {app: frontend}
+spec:
+  containers:
+  - {name: sh, image: BUSYBOX, command: [sleep, "86400"]}

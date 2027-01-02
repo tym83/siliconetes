@@ -1,0 +1,12 @@
+# 2027-01-02T00:44:34Z go test -count=1 -v ./cmd/siliconetes-netcard (firmware API path on a fake clientset, Verilated card)
+=== RUN   TestWatchAPI
+2027/01/02 01:44:38 informer caches synced
+2027/01/02 01:44:38 tables gen 1: 1 services, 4 identity entries, 0 rules; 8198 entries written (8198 clocks of table writes) in 78.868ms
+    firmware_test.go:75: default-deny: header 0 verdict 1 backend 10.244.1.5:8080 ids 15721->20315
+    firmware_test.go:75: default-deny: header 1 verdict 1 backend 10.244.1.5:8080 ids 31419->20315
+2027/01/02 01:44:38 tables gen 2: 1 services, 4 identity entries, 1 rules; 1 entries written (1 clocks of table writes) in 1.694ms
+    firmware_test.go:75: allow-frontend: header 0 verdict 0 backend 10.244.1.5:8080 ids 15721->20315
+    firmware_test.go:75: allow-frontend: header 1 verdict 1 backend 10.244.1.5:8080 ids 31419->20315
+--- PASS: TestWatchAPI (0.14s)
+PASS
+ok  	github.com/tym83/siliconetes/cmd/siliconetes-netcard	0.157s

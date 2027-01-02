@@ -16,6 +16,7 @@ module netcard_lb #(
     parameter int E = 4,      // endpoints per service
     parameter int M = 64,     // Maglev slots per service (power of two)
     parameter int A = 16,     // affinity entries (power of two)
+    parameter int PAW = 10,   // programming address width
     localparam int SW = (S > 1) ? $clog2(S) : 1,
     localparam int EW = (E > 1) ? $clog2(E) : 1,
     localparam int MW = $clog2(M),
@@ -26,7 +27,7 @@ module netcard_lb #(
     input  logic          prog_valid,
     input  logic [2:0]    prog_tbl,
     /* verilator lint_off UNUSEDSIGNAL */   // shared bus: each table uses its own bits
-    input  logic [9:0]    prog_addr,
+    input  logic [PAW-1:0] prog_addr,
     input  logic [79:0]   prog_data,
     /* verilator lint_on UNUSEDSIGNAL */
     input  logic          in_valid,
