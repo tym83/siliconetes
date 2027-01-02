@@ -1,0 +1,80 @@
+# psql 16.16 against siliconetes-pgcard on 127.0.0.1:55432, 2027-01-02T00:48:25Z
+SELECT version();
+                                        version                                         
+----------------------------------------------------------------------------------------
+ PostgreSQL 19.0 (siliconetes PostgreSQL card: Verilated scan_filter, mvcc_vis, crc32c)
+(1 row)
+
+CREATE TABLE accounts2 (id serial primary key, balance int8 default 0, owner text not null);
+CREATE TABLE
+INSERT INTO accounts2 (balance, owner) SELECT g * 10, 'user' || g FROM generate_series(1, 1000) g;
+INSERT 0 1000
+\dt
+           List of relations
+ Schema |   Name    | Type  |  Owner   
+--------+-----------+-------+----------
+ public | accounts  | table | postgres
+ public | accounts2 | table | postgres
+(2 rows)
+
+\d accounts2
+                             Table "public.accounts2"
+ Column  |  Type   | Collation | Nullable |                Default                
+---------+---------+-----------+----------+---------------------------------------
+ id      | integer |           | not null | nextval('accounts2_id_seq'::regclass)
+ balance | bigint  |           |          | 0
+ owner   | text    |           | not null | 
+
+\l
+                                                 List of databases
+    Name    |  Owner   | Encoding | Locale Provider | Collate | Ctype | ICU Locale | ICU Rules | Access privileges 
+------------+----------+----------+-----------------+---------+-------+------------+-----------+-------------------
+ postgres   | postgres | UTF8     | libc            | C       | C     |            |           | 
+ regression | postgres | UTF8     | libc            | C       | C     |            |           | 
+(2 rows)
+
+SET siliconetes.scan_notice = on;
+SET
+SELECT count(*), sum(balance) FROM accounts2 WHERE id > 100 AND balance <= 5000;
+NOTICE:  accounts2: card scan: pages=7 tuples=1000 terms=2 match=400 clog=1000 slow=0 recheck=0 cycles: dma=7168 filter=20421
+ count |   sum   
+-------+---------
+   400 | 1202000
+(1 row)
+
+SELECT count(*), sum(balance) FROM accounts2 WHERE id > 100 AND balance <= 5000;
+NOTICE:  accounts2: card scan: pages=7 tuples=1000 terms=2 match=400 clog=0 slow=0 recheck=0 cycles: dma=7168 filter=8421
+ count |   sum   
+-------+---------
+   400 | 1202000
+(1 row)
+
+SELECT * FROM accounts2 WHERE owner = 'user42';
+NOTICE:  accounts2: card scan: pages=7 tuples=1000 terms=0 match=1000 clog=0 slow=0 recheck=0 cycles: dma=7168 filter=7021
+ id | balance | owner  
+----+---------+--------
+ 42 |     420 | user42
+(1 row)
+
+UPDATE accounts2 SET balance = balance + 1 WHERE id = 42;
+NOTICE:  accounts2: card scan: pages=7 tuples=1000 terms=1 match=1 clog=0 slow=0 recheck=0 cycles: dma=7168 filter=7022
+UPDATE 1
+SELECT lp, t_xmin, t_xmax, t_ctid, hint_bits FROM card_heap_page('accounts2', 0) WHERE lp IN (1, 42);
+ lp | t_xmin | t_xmax | t_ctid |          hint_bits          
+----+--------+--------+--------+-----------------------------
+  1 |     67 |      0 | (0,1)  | XMIN_COMMITTED|XMAX_INVALID
+ 42 |     67 |     68 | (6,59) | XMIN_COMMITTED
+(2 rows)
+
+SHOW siliconetes.last_scan;
+                                        siliconetes.last_scan                                        
+-----------------------------------------------------------------------------------------------------
+ card scan: pages=7 tuples=1000 terms=1 match=1 clog=0 slow=0 recheck=0 cycles: dma=7168 filter=7022
+(1 row)
+
+SHOW siliconetes.card_stats;
+                                                   siliconetes.card_stats                                                    
+-----------------------------------------------------------------------------------------------------------------------------
+ cycles=1418296 dma=671518 scan=383808 crc=362970 pages=643 scans=13729 tuples=48085 wal_records=23167 wal_crc_cycles=362970
+(1 row)
+

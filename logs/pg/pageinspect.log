@@ -1,0 +1,68 @@
+== statements, run on the card (127.0.0.1:55432) and on the reference server
+CREATE TABLE pi (a int4, b int8, c text, d bool, e int2);
+INSERT INTO pi VALUES (1, 10000000000, 'hello', true, 7), (2, NULL, 'a somewhat longer text value', false, NULL), (3, -5, NULL, NULL, -1);
+UPDATE pi SET c = 'updated' WHERE a = 1;
+DELETE FROM pi WHERE a = 3;
+SELECT count(*) FROM pi;
+NOTICE:  table "pi" does not exist, skipping
+2
+                                                      version                                                       
+--------------------------------------------------------------------------------------------------------------------
+ PostgreSQL 19.0 (Debian 19.0-2.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+
+NOTICE:  table "cardpage" does not exist, skipping
+NOTICE:  extension "pageinspect" already exists, skipping
+== page written by the card, decoded by pageinspect
+ bytes |    lsn     | checksum | flags | lower | upper | special | pagesize | version | prune_xid 
+-------+------------+----------+-------+-------+-------+---------+----------+---------+-----------
+  8192 | 0/010001B8 |        0 |     0 |    40 |  7968 |    8192 |     8192 |       4 |         4
+
+ lp | lp_off | lp_flags | lp_len | t_xmin | t_xmax | t_field3 | t_ctid | t_infomask2 | t_infomask | t_hoff |  t_bits  
+----+--------+----------+--------+--------+--------+----------+--------+-------------+------------+--------+----------
+  1 |   8136 |        1 |     50 |      3 |      4 |        0 | (0,4)  |       16389 |       1282 |     24 | 
+  2 |   8072 |        1 |     58 |      3 |      0 |        0 | (0,2)  |           5 |       2307 |     24 | 10110000
+  3 |   8024 |        1 |     42 |      3 |      5 |        0 | (0,3)  |        8197 |       1281 |     24 | 11001000
+  4 |   7968 |        1 |     52 |      4 |      0 |        0 | (0,4)  |       32773 |      10498 |     24 | 
+
+ count 
+-------
+     2
+
+ lp |                                            card_attrs                                             
+----+---------------------------------------------------------------------------------------------------
+  1 | {"\\x01000000","\\x00e40b5402000000","\\x0d68656c6c6f","\\x01","\\x0700"}
+  2 | {"\\x02000000",NULL,"\\x3b6120736f6d6577686174206c6f6e67657220746578742076616c7565","\\x00",NULL}
+  3 | {"\\x03000000","\\xfbffffffffffffff",NULL,NULL,"\\xffff"}
+  4 | {"\\x01000000","\\x00e40b5402000000","\\x1175706461746564","\\x01","\\x0700"}
+
+== page written by PostgreSQL for the same statements
+ bytes |    lsn     | checksum | flags | lower | upper | special | pagesize | version | prune_xid 
+-------+------------+----------+-------+-------+-------+---------+----------+---------+-----------
+  8192 | 0/01857B98 |        0 |     0 |    40 |  7968 |    8192 |     8192 |       4 |       690
+
+ lp | lp_off | lp_flags | lp_len | t_xmin | t_xmax | t_field3 | t_ctid | t_infomask2 | t_infomask | t_hoff |  t_bits  
+----+--------+----------+--------+--------+--------+----------+--------+-------------+------------+--------+----------
+  1 |   8136 |        1 |     50 |    690 |    691 |        0 | (0,4)  |       16389 |       1282 |     24 | 
+  2 |   8072 |        1 |     58 |    690 |      0 |        0 | (0,2)  |           5 |       2307 |     24 | 10110000
+  3 |   8024 |        1 |     42 |    690 |    692 |        0 | (0,3)  |        8197 |       1281 |     24 | 11001000
+  4 |   7968 |        1 |     52 |    691 |      0 |        0 | (0,4)  |       32773 |      10498 |     24 | 
+
+ lp |                                             pg_attrs                                              
+----+---------------------------------------------------------------------------------------------------
+  1 | {"\\x01000000","\\x00e40b5402000000","\\x0d68656c6c6f","\\x01","\\x0700"}
+  2 | {"\\x02000000",NULL,"\\x3b6120736f6d6577686174206c6f6e67657220746578742076616c7565","\\x00",NULL}
+  3 | {"\\x03000000","\\xfbffffffffffffff",NULL,NULL,"\\xffff"}
+  4 | {"\\x01000000","\\x00e40b5402000000","\\x1175706461746564","\\x01","\\x0700"}
+
+== items that differ in anything but xids and the page LSN
+ lp | lp_off | lp_len | t_infomask2 | t_infomask | t_ctid | t_bits | card_data | lp_off | lp_len | t_infomask2 | t_infomask | t_ctid | t_bits | pg_data 
+----+--------+--------+-------------+------------+--------+--------+-----------+--------+--------+-------------+------------+--------+--------+---------
+
+ differing_items 
+-----------------
+               0
+
+ page_headers_match 
+--------------------
+ t
+

@@ -1,0 +1,112 @@
+# Postgres served by the siliconetes PostgreSQL card.
+# The spec mirrors the Cozystack Postgres application (replicas, size,
+# users, databases with admin/readonly roles); siliconetes-pgcard watches
+# these objects, creates an instance with its databases and roles on the card
+# and reports where to connect in status.
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: postgreses.siliconetes.dev
+spec:
+  group: siliconetes.dev
+  names:
+    kind: Postgres
+    listKind: PostgresList
+    plural: postgreses
+    singular: postgres
+    shortNames: [pg]
+  scope: Namespaced
+  versions:
+    - name: v1alpha1
+      served: true
+      storage: true
+      subresources:
+        status: {}
+      additionalPrinterColumns:
+        - {name: Phase, type: string, jsonPath: .status.phase}
+        - {name: Card, type: string, jsonPath: .status.card}
+        - {name: Host, type: string, jsonPath: .status.host}
+        - {name: Port, type: integer, jsonPath: .status.port}
+        - {name: Databases, type: string, jsonPath: .status.databases}
+        - {name: Age, type: date, jsonPath: .metadata.creationTimestamp}
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              properties:
+                replicas:
+                  type: integer
+                  minimum: 1
+                  default: 1
+                  description: Number of instances. The card runs one; a value above 1 is reported in status.message.
+                size:
+                  type: string
+                  default: 10Gi
+                  pattern: '^[0-9]+(\.[0-9]+)?(Ki|Mi|Gi|Ti|k|M|G|T)?$'
+                  description: Storage quota of the instance; an INSERT past it fails with SQLSTATE 53100 (disk_full).
+                storageClass:
+                  type: string
+                  description: Accepted for compatibility with Cozystack; the card keeps pages in its own memory.
+                users:
+                  type: object
+                  description: Login roles by name.
+                  additionalProperties:
+                    type: object
+                    properties:
+                      password:
+                        type: string
+                        description: Password; generated and stored in the <name>-credentials Secret when empty.
+                      replication:
+                        type: boolean
+                        description: Accepted for compatibility; the card has no replication protocol.
+                databases:
+                  type: object
+                  description: Databases by name.
+                  additionalProperties:
+                    type: object
+                    properties:
+                      roles:
+                        type: object
+                        properties:
+                          admin:
+                            type: array
+                            items: {type: string}
+                            description: Users with read-write access; the first one owns the database.
+                          readonly:
+                            type: array
+                            items: {type: string}
+                            description: Users that may only read.
+                      extensions:
+                        type: array
+                        items: {type: string}
+                        description: Accepted for compatibility; the card has no extensions.
+            status:
+              type: object
+              properties:
+                phase: {type: string}
+                message: {type: string}
+                card: {type: string}
+                host: {type: string}
+                port: {type: integer}
+                instance: {type: string}
+                credentialsSecret: {type: string}
+                observedGeneration: {type: integer, format: int64}
+                databases:
+                  type: array
+                  items: {type: string}
+                users:
+                  type: array
+                  items: {type: string}
+                conditions:
+                  type: array
+                  items:
+                    type: object
+                    required: [type, status]
+                    properties:
+                      type: {type: string}
+                      status: {type: string}
+                      reason: {type: string}
+                      message: {type: string}
+                      lastTransitionTime: {type: string, format: date-time}

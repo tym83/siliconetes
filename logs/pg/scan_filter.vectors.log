@@ -1,0 +1,12 @@
+$ python3 sim/pgcard/scan_filter/gen_vectors.py
+Sat Jan  2 12:44:29 AM UTC 2027
+int4 full page, no predicate             lps=226 expected_out=174
+int4 full page, id > 0                   lps=226 expected_out=103
+int4 full page, id >= -100 AND id < 100  lps=226 expected_out=48
+int4 full page, id = 7 (xip overflow)    lps=226 expected_out=77
+int4 resubmit of one tuple (off 5)       lps=226 expected_out=1
+mixed: a > 0 AND b <= 10                 lps=90 expected_out=33
+mixed: b = 3 (cur_xid 0, read-only)      lps=90 expected_out=33
+mixed: four terms                        lps=90 expected_out=39
+empty page                               lps=0 expected_out=0
+exit=0

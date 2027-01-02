@@ -1,0 +1,23 @@
+=== RUN   TestPgx
+2027/01/02 01:47:47 instance test: listening on 127.0.0.1:45487
+    clients_test.go:119: pgx: ok; last error as expected: ERROR: invalid input syntax for type bigint: "notanumber" (SQLSTATE 22P02)
+2027/01/02 01:47:48 instance test: removed
+--- PASS: TestPgx (1.35s)
+=== RUN   TestLibPQ
+2027/01/02 01:47:48 instance test: listening on 127.0.0.1:35273
+2027/01/02 01:47:48 instance test: removed
+--- PASS: TestLibPQ (0.14s)
+=== RUN   TestReconcile
+2027/01/02 01:47:48 instance test: listening on 127.0.0.1:33901
+2027/01/02 01:47:48 instance default/shop: listening on 127.0.0.1:33902
+2027/01/02 01:47:48 instance default/shop: created databases [orders] users [analyst app postgres]
+    k8s_test.go:54: status: map[card:pgcard0 conditions:[map[lastTransitionTime:2027-01-02T00:47:48Z message:instance on card pgcard0, 1 database(s) reason:Ready status:True type:Ready]] credentialsSecret:shop-credentials databases:[orders] host:127.0.0.1 instance:default/shop message:instance on card pgcard0, 1 database(s) observedGeneration:1 phase:Ready port:33902 users:[analyst app postgres]]
+2027/01/02 01:47:48 default/shop: connection 127.0.0.1:37608: password authentication failed for user "app"
+2027/01/02 01:47:48 default/shop: connection 127.0.0.1:37610: permission denied for database "postgres"
+2027/01/02 01:47:48 instance default/shop: removed
+2027/01/02 01:47:48 instance default/shop: listening on 127.0.0.1:33903
+2027/01/02 01:47:48 instance default/shop: created databases [orders] users [analyst app postgres]
+2027/01/02 01:47:48 instance test: removed
+--- PASS: TestReconcile (0.01s)
+PASS
+ok  	github.com/tym83/siliconetes/cmd/siliconetes-pgcard	1.524s

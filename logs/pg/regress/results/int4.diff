@@ -1,0 +1,97 @@
+--- /tmp/claude-1000/s/734750697487/scratchpad/pg/src/src/test/regress/expected/int4.out	2027-01-02 01:04:03.005119581 +0100
++++ logs/pg/regress/results/int4.out	2027-01-02 01:48:14.991423333 +0100
+@@ -372,31 +372,33 @@
+ 
+ -- check overflow of to_char() with V format
+ SELECT to_char(2, '9V999999999'); -- 10^9
+-   to_char   
+--------------
+-  2000000000
+-(1 row)
+-
++ERROR:  function to_char() is not supported by the siliconetes PostgreSQL card
++LINE 1: SELECT to_char(2, '9V999999999');
++               ^
+ SELECT to_char(3, '9V999999999'); -- 10^9
+-ERROR:  integer out of range
++ERROR:  function to_char() is not supported by the siliconetes PostgreSQL card
++LINE 1: SELECT to_char(3, '9V999999999');
++               ^
+ SELECT to_char(214748364, '999999999V9');
+-   to_char   
+--------------
+-  2147483640
+-(1 row)
+-
++ERROR:  function to_char() is not supported by the siliconetes PostgreSQL card
++LINE 1: SELECT to_char(214748364, '999999999V9');
++               ^
+ SELECT to_char(2147483647, '9V9');
+-ERROR:  integer out of range
++ERROR:  function to_char() is not supported by the siliconetes PostgreSQL card
++LINE 1: SELECT to_char(2147483647, '9V9');
++               ^
+ SELECT to_char(-2, '9V999999999'); -- 10^9
+-   to_char   
+--------------
+- -2000000000
+-(1 row)
+-
++ERROR:  function to_char() is not supported by the siliconetes PostgreSQL card
++LINE 1: SELECT to_char(-2, '9V999999999');
++               ^
+ SELECT to_char((-2147483648)::int4, '9V9');
+-ERROR:  integer out of range
++ERROR:  function to_char() is not supported by the siliconetes PostgreSQL card
++LINE 1: SELECT to_char((-2147483648)::int4, '9V9');
++               ^
+ SELECT to_char(1, '9V9999999999'); -- 10^10
+-ERROR:  integer out of range
++ERROR:  function to_char() is not supported by the siliconetes PostgreSQL card
++LINE 1: SELECT to_char(1, '9V9999999999');
++               ^
+ -- check rounding when casting from float
+ SELECT x, x::int4 AS int4_value
+ FROM (VALUES (-2.5::float8),
+@@ -406,17 +408,9 @@
+              (0.5::float8),
+              (1.5::float8),
+              (2.5::float8)) t(x);
+-  x   | int4_value 
+-------+------------
+- -2.5 |         -2
+- -1.5 |         -2
+- -0.5 |          0
+-    0 |          0
+-  0.5 |          0
+-  1.5 |          2
+-  2.5 |          2
+-(7 rows)
+-
++ERROR:  type "float8" is not supported by the siliconetes PostgreSQL card
++LINE 2: FROM (VALUES (-2.5::float8),
++                            ^
+ -- check rounding when casting from numeric
+ SELECT x, x::int4 AS int4_value
+ FROM (VALUES (-2.5::numeric),
+@@ -426,17 +420,9 @@
+              (0.5::numeric),
+              (1.5::numeric),
+              (2.5::numeric)) t(x);
+-  x   | int4_value 
+-------+------------
+- -2.5 |         -3
+- -1.5 |         -2
+- -0.5 |         -1
+-  0.0 |          0
+-  0.5 |          1
+-  1.5 |          2
+-  2.5 |          3
+-(7 rows)
+-
++ERROR:  type "numeric" is not supported by the siliconetes PostgreSQL card
++LINE 2: FROM (VALUES (-2.5::numeric),
++                            ^
+ -- test gcd()
+ SELECT a, b, gcd(a, b), gcd(a, -b), gcd(b, a), gcd(-b, a)
+ FROM (VALUES (0::int4, 0::int4),

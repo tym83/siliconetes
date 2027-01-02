@@ -1,0 +1,5 @@
+$ python3 sim/pgcard/mvcc_vis/gen_vectors.py
+Sat Jan  2 12:44:28 AM UTC 2027
+vectors=4000 INVISIBLE=2292 VISIBLE=368 CLOG_XMIN=502 CLOG_XMAX=60 SLOW=778
+firmware loop (fast path + pg_xact + hint bits + resubmit) == full HeapTupleSatisfiesMVCC on 2232 cases
+exit=0

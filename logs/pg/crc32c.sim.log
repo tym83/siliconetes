@@ -1,0 +1,6 @@
+$ sim/pgcard/crc32c/run.sh
+Sat Jan  2 12:44:26 AM UTC 2027
+messages=105 beats=7926 bytes=56181 cycles=7926 errors=0 (8 bytes/clock, CRC valid 1 clock after the last beat)
+PASS
+- tb_crc32c.sv:58: Verilog $finish
+exit=0

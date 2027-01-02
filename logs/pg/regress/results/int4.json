@@ -1,0 +1,1813 @@
+{
+ "summary": {
+  "statements": 101,
+  "passed": 92,
+  "failed": 9,
+  "failed_unsupported_feature": 9
+ },
+ "items": [
+  {
+   "line": 8,
+   "sql": "INSERT INTO INT4_TBL(f1) VALUES ('34.5');",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  invalid input syntax for type integer: \"34.5\"",
+    "LINE 1: INSERT INTO INT4_TBL(f1) VALUES ('34.5');",
+    "                                         ^"
+   ],
+   "got": [
+    "ERROR:  invalid input syntax for type integer: \"34.5\"",
+    "LINE 1: INSERT INTO INT4_TBL(f1) VALUES ('34.5');",
+    "                                         ^"
+   ]
+  },
+  {
+   "line": 9,
+   "sql": "INSERT INTO INT4_TBL(f1) VALUES ('1000000000000');",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  value \"1000000000000\" is out of range for type integer",
+    "LINE 1: INSERT INTO INT4_TBL(f1) VALUES ('1000000000000');",
+    "                                         ^"
+   ],
+   "got": [
+    "ERROR:  value \"1000000000000\" is out of range for type integer",
+    "LINE 1: INSERT INTO INT4_TBL(f1) VALUES ('1000000000000');",
+    "                                         ^"
+   ]
+  },
+  {
+   "line": 10,
+   "sql": "INSERT INTO INT4_TBL(f1) VALUES ('asdf');",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  invalid input syntax for type integer: \"asdf\"",
+    "LINE 1: INSERT INTO INT4_TBL(f1) VALUES ('asdf');",
+    "                                         ^"
+   ],
+   "got": [
+    "ERROR:  invalid input syntax for type integer: \"asdf\"",
+    "LINE 1: INSERT INTO INT4_TBL(f1) VALUES ('asdf');",
+    "                                         ^"
+   ]
+  },
+  {
+   "line": 11,
+   "sql": "INSERT INTO INT4_TBL(f1) VALUES ('     ');",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  invalid input syntax for type integer: \"     \"",
+    "LINE 1: INSERT INTO INT4_TBL(f1) VALUES ('     ');",
+    "                                         ^"
+   ],
+   "got": [
+    "ERROR:  invalid input syntax for type integer: \"     \"",
+    "LINE 1: INSERT INTO INT4_TBL(f1) VALUES ('     ');",
+    "                                         ^"
+   ]
+  },
+  {
+   "line": 12,
+   "sql": "INSERT INTO INT4_TBL(f1) VALUES ('   asdf   ');",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  invalid input syntax for type integer: \"   asdf   \"",
+    "LINE 1: INSERT INTO INT4_TBL(f1) VALUES ('   asdf   ');",
+    "                                         ^"
+   ],
+   "got": [
+    "ERROR:  invalid input syntax for type integer: \"   asdf   \"",
+    "LINE 1: INSERT INTO INT4_TBL(f1) VALUES ('   asdf   ');",
+    "                                         ^"
+   ]
+  },
+  {
+   "line": 13,
+   "sql": "INSERT INTO INT4_TBL(f1) VALUES ('- 1234');",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  invalid input syntax for type integer: \"- 1234\"",
+    "LINE 1: INSERT INTO INT4_TBL(f1) VALUES ('- 1234');",
+    "                                         ^"
+   ],
+   "got": [
+    "ERROR:  invalid input syntax for type integer: \"- 1234\"",
+    "LINE 1: INSERT INTO INT4_TBL(f1) VALUES ('- 1234');",
+    "                                         ^"
+   ]
+  },
+  {
+   "line": 14,
+   "sql": "INSERT INTO INT4_TBL(f1) VALUES ('123       5');",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  invalid input syntax for type integer: \"123       5\"",
+    "LINE 1: INSERT INTO INT4_TBL(f1) VALUES ('123       5');",
+    "                                         ^"
+   ],
+   "got": [
+    "ERROR:  invalid input syntax for type integer: \"123       5\"",
+    "LINE 1: INSERT INTO INT4_TBL(f1) VALUES ('123       5');",
+    "                                         ^"
+   ]
+  },
+  {
+   "line": 15,
+   "sql": "INSERT INTO INT4_TBL(f1) VALUES ('');",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  invalid input syntax for type integer: \"\"",
+    "LINE 1: INSERT INTO INT4_TBL(f1) VALUES ('');",
+    "                                         ^"
+   ],
+   "got": [
+    "ERROR:  invalid input syntax for type integer: \"\"",
+    "LINE 1: INSERT INTO INT4_TBL(f1) VALUES ('');",
+    "                                         ^"
+   ]
+  },
+  {
+   "line": 18,
+   "sql": "SELECT * FROM INT4_TBL;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "     f1      ",
+    "-------------",
+    "           0",
+    "      123456",
+    "     -123456",
+    "  2147483647",
+    " -2147483647",
+    "(5 rows)"
+   ],
+   "got": [
+    "     f1      ",
+    "-------------",
+    "           0",
+    "      123456",
+    "     -123456",
+    "  2147483647",
+    " -2147483647",
+    "(5 rows)"
+   ]
+  },
+  {
+   "line": 21,
+   "sql": "SELECT pg_input_is_valid('34', 'int4');",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " pg_input_is_valid ",
+    "-------------------",
+    " t",
+    "(1 row)"
+   ],
+   "got": [
+    " pg_input_is_valid ",
+    "-------------------",
+    " t",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 22,
+   "sql": "SELECT pg_input_is_valid('asdf', 'int4');",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " pg_input_is_valid ",
+    "-------------------",
+    " f",
+    "(1 row)"
+   ],
+   "got": [
+    " pg_input_is_valid ",
+    "-------------------",
+    " f",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 23,
+   "sql": "SELECT pg_input_is_valid('1000000000000', 'int4');",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " pg_input_is_valid ",
+    "-------------------",
+    " f",
+    "(1 row)"
+   ],
+   "got": [
+    " pg_input_is_valid ",
+    "-------------------",
+    " f",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 24,
+   "sql": "SELECT * FROM pg_input_error_info('1000000000000', 'int4');",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "                        message                         | detail | hint | sql_error_code ",
+    "--------------------------------------------------------+--------+------+----------------",
+    " value \"1000000000000\" is out of range for type integer |        |      | 22003",
+    "(1 row)"
+   ],
+   "got": [
+    "                        message                         | detail | hint | sql_error_code ",
+    "--------------------------------------------------------+--------+------+----------------",
+    " value \"1000000000000\" is out of range for type integer |        |      | 22003",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 26,
+   "sql": "SELECT i.* FROM INT4_TBL i WHERE i.f1 <> int2 '0';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "     f1      ",
+    "-------------",
+    "      123456",
+    "     -123456",
+    "  2147483647",
+    " -2147483647",
+    "(4 rows)"
+   ],
+   "got": [
+    "     f1      ",
+    "-------------",
+    "      123456",
+    "     -123456",
+    "  2147483647",
+    " -2147483647",
+    "(4 rows)"
+   ]
+  },
+  {
+   "line": 28,
+   "sql": "SELECT i.* FROM INT4_TBL i WHERE i.f1 <> int4 '0';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "     f1      ",
+    "-------------",
+    "      123456",
+    "     -123456",
+    "  2147483647",
+    " -2147483647",
+    "(4 rows)"
+   ],
+   "got": [
+    "     f1      ",
+    "-------------",
+    "      123456",
+    "     -123456",
+    "  2147483647",
+    " -2147483647",
+    "(4 rows)"
+   ]
+  },
+  {
+   "line": 30,
+   "sql": "SELECT i.* FROM INT4_TBL i WHERE i.f1 = int2 '0';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " f1 ",
+    "----",
+    "  0",
+    "(1 row)"
+   ],
+   "got": [
+    " f1 ",
+    "----",
+    "  0",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 32,
+   "sql": "SELECT i.* FROM INT4_TBL i WHERE i.f1 = int4 '0';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " f1 ",
+    "----",
+    "  0",
+    "(1 row)"
+   ],
+   "got": [
+    " f1 ",
+    "----",
+    "  0",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 34,
+   "sql": "SELECT i.* FROM INT4_TBL i WHERE i.f1 < int2 '0';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "     f1      ",
+    "-------------",
+    "     -123456",
+    " -2147483647",
+    "(2 rows)"
+   ],
+   "got": [
+    "     f1      ",
+    "-------------",
+    "     -123456",
+    " -2147483647",
+    "(2 rows)"
+   ]
+  },
+  {
+   "line": 36,
+   "sql": "SELECT i.* FROM INT4_TBL i WHERE i.f1 < int4 '0';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "     f1      ",
+    "-------------",
+    "     -123456",
+    " -2147483647",
+    "(2 rows)"
+   ],
+   "got": [
+    "     f1      ",
+    "-------------",
+    "     -123456",
+    " -2147483647",
+    "(2 rows)"
+   ]
+  },
+  {
+   "line": 38,
+   "sql": "SELECT i.* FROM INT4_TBL i WHERE i.f1 <= int2 '0';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "     f1      ",
+    "-------------",
+    "           0",
+    "     -123456",
+    " -2147483647",
+    "(3 rows)"
+   ],
+   "got": [
+    "     f1      ",
+    "-------------",
+    "           0",
+    "     -123456",
+    " -2147483647",
+    "(3 rows)"
+   ]
+  },
+  {
+   "line": 40,
+   "sql": "SELECT i.* FROM INT4_TBL i WHERE i.f1 <= int4 '0';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "     f1      ",
+    "-------------",
+    "           0",
+    "     -123456",
+    " -2147483647",
+    "(3 rows)"
+   ],
+   "got": [
+    "     f1      ",
+    "-------------",
+    "           0",
+    "     -123456",
+    " -2147483647",
+    "(3 rows)"
+   ]
+  },
+  {
+   "line": 42,
+   "sql": "SELECT i.* FROM INT4_TBL i WHERE i.f1 > int2 '0';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "     f1     ",
+    "------------",
+    "     123456",
+    " 2147483647",
+    "(2 rows)"
+   ],
+   "got": [
+    "     f1     ",
+    "------------",
+    "     123456",
+    " 2147483647",
+    "(2 rows)"
+   ]
+  },
+  {
+   "line": 44,
+   "sql": "SELECT i.* FROM INT4_TBL i WHERE i.f1 > int4 '0';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "     f1     ",
+    "------------",
+    "     123456",
+    " 2147483647",
+    "(2 rows)"
+   ],
+   "got": [
+    "     f1     ",
+    "------------",
+    "     123456",
+    " 2147483647",
+    "(2 rows)"
+   ]
+  },
+  {
+   "line": 46,
+   "sql": "SELECT i.* FROM INT4_TBL i WHERE i.f1 >= int2 '0';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "     f1     ",
+    "------------",
+    "          0",
+    "     123456",
+    " 2147483647",
+    "(3 rows)"
+   ],
+   "got": [
+    "     f1     ",
+    "------------",
+    "          0",
+    "     123456",
+    " 2147483647",
+    "(3 rows)"
+   ]
+  },
+  {
+   "line": 48,
+   "sql": "SELECT i.* FROM INT4_TBL i WHERE i.f1 >= int4 '0';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "     f1     ",
+    "------------",
+    "          0",
+    "     123456",
+    " 2147483647",
+    "(3 rows)"
+   ],
+   "got": [
+    "     f1     ",
+    "------------",
+    "          0",
+    "     123456",
+    " 2147483647",
+    "(3 rows)"
+   ]
+  },
+  {
+   "line": 51,
+   "sql": "SELECT i.* FROM INT4_TBL i WHERE (i.f1 % int2 '2') = int2 '1';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "     f1     ",
+    "------------",
+    " 2147483647",
+    "(1 row)"
+   ],
+   "got": [
+    "     f1     ",
+    "------------",
+    " 2147483647",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 54,
+   "sql": "SELECT i.* FROM INT4_TBL i WHERE (i.f1 % int4 '2') = int2 '0';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "   f1    ",
+    "---------",
+    "       0",
+    "  123456",
+    " -123456",
+    "(3 rows)"
+   ],
+   "got": [
+    "   f1    ",
+    "---------",
+    "       0",
+    "  123456",
+    " -123456",
+    "(3 rows)"
+   ]
+  },
+  {
+   "line": 56,
+   "sql": "SELECT i.f1, i.f1 * int2 '2' AS x FROM INT4_TBL i;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  integer out of range"
+   ],
+   "got": [
+    "ERROR:  integer out of range"
+   ]
+  },
+  {
+   "line": 59,
+   "sql": "SELECT i.f1, i.f1 * int2 '2' AS x FROM INT4_TBL i\nWHERE abs(f1) < 1073741824;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "   f1    |    x    ",
+    "---------+---------",
+    "       0 |       0",
+    "  123456 |  246912",
+    " -123456 | -246912",
+    "(3 rows)"
+   ],
+   "got": [
+    "   f1    |    x    ",
+    "---------+---------",
+    "       0 |       0",
+    "  123456 |  246912",
+    " -123456 | -246912",
+    "(3 rows)"
+   ]
+  },
+  {
+   "line": 61,
+   "sql": "SELECT i.f1, i.f1 * int4 '2' AS x FROM INT4_TBL i;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  integer out of range"
+   ],
+   "got": [
+    "ERROR:  integer out of range"
+   ]
+  },
+  {
+   "line": 64,
+   "sql": "SELECT i.f1, i.f1 * int4 '2' AS x FROM INT4_TBL i\nWHERE abs(f1) < 1073741824;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "   f1    |    x    ",
+    "---------+---------",
+    "       0 |       0",
+    "  123456 |  246912",
+    " -123456 | -246912",
+    "(3 rows)"
+   ],
+   "got": [
+    "   f1    |    x    ",
+    "---------+---------",
+    "       0 |       0",
+    "  123456 |  246912",
+    " -123456 | -246912",
+    "(3 rows)"
+   ]
+  },
+  {
+   "line": 66,
+   "sql": "SELECT i.f1, i.f1 + int2 '2' AS x FROM INT4_TBL i;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  integer out of range"
+   ],
+   "got": [
+    "ERROR:  integer out of range"
+   ]
+  },
+  {
+   "line": 69,
+   "sql": "SELECT i.f1, i.f1 + int2 '2' AS x FROM INT4_TBL i\nWHERE f1 < 2147483646;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "     f1      |      x      ",
+    "-------------+-------------",
+    "           0 |           2",
+    "      123456 |      123458",
+    "     -123456 |     -123454",
+    " -2147483647 | -2147483645",
+    "(4 rows)"
+   ],
+   "got": [
+    "     f1      |      x      ",
+    "-------------+-------------",
+    "           0 |           2",
+    "      123456 |      123458",
+    "     -123456 |     -123454",
+    " -2147483647 | -2147483645",
+    "(4 rows)"
+   ]
+  },
+  {
+   "line": 71,
+   "sql": "SELECT i.f1, i.f1 + int4 '2' AS x FROM INT4_TBL i;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  integer out of range"
+   ],
+   "got": [
+    "ERROR:  integer out of range"
+   ]
+  },
+  {
+   "line": 74,
+   "sql": "SELECT i.f1, i.f1 + int4 '2' AS x FROM INT4_TBL i\nWHERE f1 < 2147483646;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "     f1      |      x      ",
+    "-------------+-------------",
+    "           0 |           2",
+    "      123456 |      123458",
+    "     -123456 |     -123454",
+    " -2147483647 | -2147483645",
+    "(4 rows)"
+   ],
+   "got": [
+    "     f1      |      x      ",
+    "-------------+-------------",
+    "           0 |           2",
+    "      123456 |      123458",
+    "     -123456 |     -123454",
+    " -2147483647 | -2147483645",
+    "(4 rows)"
+   ]
+  },
+  {
+   "line": 76,
+   "sql": "SELECT i.f1, i.f1 - int2 '2' AS x FROM INT4_TBL i;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  integer out of range"
+   ],
+   "got": [
+    "ERROR:  integer out of range"
+   ]
+  },
+  {
+   "line": 79,
+   "sql": "SELECT i.f1, i.f1 - int2 '2' AS x FROM INT4_TBL i\nWHERE f1 > -2147483647;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "     f1     |     x      ",
+    "------------+------------",
+    "          0 |         -2",
+    "     123456 |     123454",
+    "    -123456 |    -123458",
+    " 2147483647 | 2147483645",
+    "(4 rows)"
+   ],
+   "got": [
+    "     f1     |     x      ",
+    "------------+------------",
+    "          0 |         -2",
+    "     123456 |     123454",
+    "    -123456 |    -123458",
+    " 2147483647 | 2147483645",
+    "(4 rows)"
+   ]
+  },
+  {
+   "line": 81,
+   "sql": "SELECT i.f1, i.f1 - int4 '2' AS x FROM INT4_TBL i;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  integer out of range"
+   ],
+   "got": [
+    "ERROR:  integer out of range"
+   ]
+  },
+  {
+   "line": 84,
+   "sql": "SELECT i.f1, i.f1 - int4 '2' AS x FROM INT4_TBL i\nWHERE f1 > -2147483647;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "     f1     |     x      ",
+    "------------+------------",
+    "          0 |         -2",
+    "     123456 |     123454",
+    "    -123456 |    -123458",
+    " 2147483647 | 2147483645",
+    "(4 rows)"
+   ],
+   "got": [
+    "     f1     |     x      ",
+    "------------+------------",
+    "          0 |         -2",
+    "     123456 |     123454",
+    "    -123456 |    -123458",
+    " 2147483647 | 2147483645",
+    "(4 rows)"
+   ]
+  },
+  {
+   "line": 86,
+   "sql": "SELECT i.f1, i.f1 / int2 '2' AS x FROM INT4_TBL i;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "     f1      |      x      ",
+    "-------------+-------------",
+    "           0 |           0",
+    "      123456 |       61728",
+    "     -123456 |      -61728",
+    "  2147483647 |  1073741823",
+    " -2147483647 | -1073741823",
+    "(5 rows)"
+   ],
+   "got": [
+    "     f1      |      x      ",
+    "-------------+-------------",
+    "           0 |           0",
+    "      123456 |       61728",
+    "     -123456 |      -61728",
+    "  2147483647 |  1073741823",
+    " -2147483647 | -1073741823",
+    "(5 rows)"
+   ]
+  },
+  {
+   "line": 88,
+   "sql": "SELECT i.f1, i.f1 / int4 '2' AS x FROM INT4_TBL i;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "     f1      |      x      ",
+    "-------------+-------------",
+    "           0 |           0",
+    "      123456 |       61728",
+    "     -123456 |      -61728",
+    "  2147483647 |  1073741823",
+    " -2147483647 | -1073741823",
+    "(5 rows)"
+   ],
+   "got": [
+    "     f1      |      x      ",
+    "-------------+-------------",
+    "           0 |           0",
+    "      123456 |       61728",
+    "     -123456 |      -61728",
+    "  2147483647 |  1073741823",
+    " -2147483647 | -1073741823",
+    "(5 rows)"
+   ]
+  },
+  {
+   "line": 95,
+   "sql": "SELECT -2+3 AS one;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " one ",
+    "-----",
+    "   1",
+    "(1 row)"
+   ],
+   "got": [
+    " one ",
+    "-----",
+    "   1",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 97,
+   "sql": "SELECT 4-2 AS two;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " two ",
+    "-----",
+    "   2",
+    "(1 row)"
+   ],
+   "got": [
+    " two ",
+    "-----",
+    "   2",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 99,
+   "sql": "SELECT 2- -1 AS three;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " three ",
+    "-------",
+    "     3",
+    "(1 row)"
+   ],
+   "got": [
+    " three ",
+    "-------",
+    "     3",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 101,
+   "sql": "SELECT 2 - -2 AS four;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " four ",
+    "------",
+    "    4",
+    "(1 row)"
+   ],
+   "got": [
+    " four ",
+    "------",
+    "    4",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 103,
+   "sql": "SELECT int2 '2' * int2 '2' = int2 '16' / int2 '4' AS true;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ],
+   "got": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 105,
+   "sql": "SELECT int4 '2' * int2 '2' = int2 '16' / int4 '4' AS true;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ],
+   "got": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 107,
+   "sql": "SELECT int2 '2' * int4 '2' = int4 '16' / int2 '4' AS true;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ],
+   "got": [
+    " true ",
+    "------",
+    " t",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 109,
+   "sql": "SELECT int4 '1000' < int4 '999' AS false;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " false ",
+    "-------",
+    " f",
+    "(1 row)"
+   ],
+   "got": [
+    " false ",
+    "-------",
+    " f",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 111,
+   "sql": "SELECT 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 AS ten;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " ten ",
+    "-----",
+    "  10",
+    "(1 row)"
+   ],
+   "got": [
+    " ten ",
+    "-----",
+    "  10",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 113,
+   "sql": "SELECT 2 + 2 / 2 AS three;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " three ",
+    "-------",
+    "     3",
+    "(1 row)"
+   ],
+   "got": [
+    " three ",
+    "-------",
+    "     3",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 115,
+   "sql": "SELECT (2 + 2) / 2 AS two;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " two ",
+    "-----",
+    "   2",
+    "(1 row)"
+   ],
+   "got": [
+    " two ",
+    "-----",
+    "   2",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 118,
+   "sql": "SELECT (-1::int4<<31)::text;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "    text     ",
+    "-------------",
+    " -2147483648",
+    "(1 row)"
+   ],
+   "got": [
+    "    text     ",
+    "-------------",
+    " -2147483648",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 119,
+   "sql": "SELECT ((-1::int4<<31)+1)::text;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "    text     ",
+    "-------------",
+    " -2147483647",
+    "(1 row)"
+   ],
+   "got": [
+    "    text     ",
+    "-------------",
+    " -2147483647",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 122,
+   "sql": "SELECT (-2147483648)::int4 * (-1)::int4;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  integer out of range"
+   ],
+   "got": [
+    "ERROR:  integer out of range"
+   ]
+  },
+  {
+   "line": 123,
+   "sql": "SELECT (-2147483648)::int4 / (-1)::int4;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  integer out of range"
+   ],
+   "got": [
+    "ERROR:  integer out of range"
+   ]
+  },
+  {
+   "line": 124,
+   "sql": "SELECT (-2147483648)::int4 % (-1)::int4;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " ?column? ",
+    "----------",
+    "        0",
+    "(1 row)"
+   ],
+   "got": [
+    " ?column? ",
+    "----------",
+    "        0",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 125,
+   "sql": "SELECT (-2147483648)::int4 * (-1)::int2;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  integer out of range"
+   ],
+   "got": [
+    "ERROR:  integer out of range"
+   ]
+  },
+  {
+   "line": 126,
+   "sql": "SELECT (-2147483648)::int4 / (-1)::int2;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  integer out of range"
+   ],
+   "got": [
+    "ERROR:  integer out of range"
+   ]
+  },
+  {
+   "line": 127,
+   "sql": "SELECT (-2147483648)::int4 % (-1)::int2;",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " ?column? ",
+    "----------",
+    "        0",
+    "(1 row)"
+   ],
+   "got": [
+    " ?column? ",
+    "----------",
+    "        0",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 130,
+   "sql": "SELECT to_char(2, '9V999999999'); -- 10^9",
+   "ok": false,
+   "unsupported": true,
+   "expected": [
+    "   to_char   ",
+    "-------------",
+    "  2000000000",
+    "(1 row)"
+   ],
+   "got": [
+    "ERROR:  function to_char() is not supported by the siliconetes PostgreSQL card",
+    "LINE 1: SELECT to_char(2, '9V999999999');",
+    "               ^"
+   ]
+  },
+  {
+   "line": 131,
+   "sql": "SELECT to_char(3, '9V999999999'); -- 10^9",
+   "ok": false,
+   "unsupported": true,
+   "expected": [
+    "ERROR:  integer out of range"
+   ],
+   "got": [
+    "ERROR:  function to_char() is not supported by the siliconetes PostgreSQL card",
+    "LINE 1: SELECT to_char(3, '9V999999999');",
+    "               ^"
+   ]
+  },
+  {
+   "line": 132,
+   "sql": "SELECT to_char(214748364, '999999999V9');",
+   "ok": false,
+   "unsupported": true,
+   "expected": [
+    "   to_char   ",
+    "-------------",
+    "  2147483640",
+    "(1 row)"
+   ],
+   "got": [
+    "ERROR:  function to_char() is not supported by the siliconetes PostgreSQL card",
+    "LINE 1: SELECT to_char(214748364, '999999999V9');",
+    "               ^"
+   ]
+  },
+  {
+   "line": 133,
+   "sql": "SELECT to_char(2147483647, '9V9');",
+   "ok": false,
+   "unsupported": true,
+   "expected": [
+    "ERROR:  integer out of range"
+   ],
+   "got": [
+    "ERROR:  function to_char() is not supported by the siliconetes PostgreSQL card",
+    "LINE 1: SELECT to_char(2147483647, '9V9');",
+    "               ^"
+   ]
+  },
+  {
+   "line": 134,
+   "sql": "SELECT to_char(-2, '9V999999999'); -- 10^9",
+   "ok": false,
+   "unsupported": true,
+   "expected": [
+    "   to_char   ",
+    "-------------",
+    " -2000000000",
+    "(1 row)"
+   ],
+   "got": [
+    "ERROR:  function to_char() is not supported by the siliconetes PostgreSQL card",
+    "LINE 1: SELECT to_char(-2, '9V999999999');",
+    "               ^"
+   ]
+  },
+  {
+   "line": 135,
+   "sql": "SELECT to_char((-2147483648)::int4, '9V9');",
+   "ok": false,
+   "unsupported": true,
+   "expected": [
+    "ERROR:  integer out of range"
+   ],
+   "got": [
+    "ERROR:  function to_char() is not supported by the siliconetes PostgreSQL card",
+    "LINE 1: SELECT to_char((-2147483648)::int4, '9V9');",
+    "               ^"
+   ]
+  },
+  {
+   "line": 136,
+   "sql": "SELECT to_char(1, '9V9999999999'); -- 10^10",
+   "ok": false,
+   "unsupported": true,
+   "expected": [
+    "ERROR:  integer out of range"
+   ],
+   "got": [
+    "ERROR:  function to_char() is not supported by the siliconetes PostgreSQL card",
+    "LINE 1: SELECT to_char(1, '9V9999999999');",
+    "               ^"
+   ]
+  },
+  {
+   "line": 146,
+   "sql": "SELECT x, x::int4 AS int4_value\nFROM (VALUES (-2.5::float8),\n             (-1.5::float8),\n             (-0.5::float8),\n             (0.0::float8),\n             (0.5::float8),\n             (1.5::float8),\n             (2.5::float8)) t(x);",
+   "ok": false,
+   "unsupported": true,
+   "expected": [
+    "  x   | int4_value ",
+    "------+------------",
+    " -2.5 |         -2",
+    " -1.5 |         -2",
+    " -0.5 |          0",
+    "    0 |          0",
+    "  0.5 |          0",
+    "  1.5 |          2",
+    "  2.5 |          2",
+    "(7 rows)"
+   ],
+   "got": [
+    "ERROR:  type \"float8\" is not supported by the siliconetes PostgreSQL card",
+    "LINE 2: FROM (VALUES (-2.5::float8),",
+    "                            ^"
+   ]
+  },
+  {
+   "line": 156,
+   "sql": "SELECT x, x::int4 AS int4_value\nFROM (VALUES (-2.5::numeric),\n             (-1.5::numeric),\n             (-0.5::numeric),\n             (0.0::numeric),\n             (0.5::numeric),\n             (1.5::numeric),\n             (2.5::numeric)) t(x);",
+   "ok": false,
+   "unsupported": true,
+   "expected": [
+    "  x   | int4_value ",
+    "------+------------",
+    " -2.5 |         -3",
+    " -1.5 |         -2",
+    " -0.5 |         -1",
+    "  0.0 |          0",
+    "  0.5 |          1",
+    "  1.5 |          2",
+    "  2.5 |          3",
+    "(7 rows)"
+   ],
+   "got": [
+    "ERROR:  type \"numeric\" is not supported by the siliconetes PostgreSQL card",
+    "LINE 2: FROM (VALUES (-2.5::numeric),",
+    "                            ^"
+   ]
+  },
+  {
+   "line": 166,
+   "sql": "SELECT a, b, gcd(a, b), gcd(a, -b), gcd(b, a), gcd(-b, a)\nFROM (VALUES (0::int4, 0::int4),\n             (0::int4, 6410818::int4),\n             (61866666::int4, 6410818::int4),\n             (-61866666::int4, 6410818::int4),\n             ((-2147483648)::int4, 1::int4),\n             ((-2147483648)::int4, 2147483647::int4),\n             ((-2147483648)::int4, 1073741824::int4)) AS v(a, b);",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "      a      |     b      |    gcd     |    gcd     |    gcd     |    gcd     ",
+    "-------------+------------+------------+------------+------------+------------",
+    "           0 |          0 |          0 |          0 |          0 |          0",
+    "           0 |    6410818 |    6410818 |    6410818 |    6410818 |    6410818",
+    "    61866666 |    6410818 |       1466 |       1466 |       1466 |       1466",
+    "   -61866666 |    6410818 |       1466 |       1466 |       1466 |       1466",
+    " -2147483648 |          1 |          1 |          1 |          1 |          1",
+    " -2147483648 | 2147483647 |          1 |          1 |          1 |          1",
+    " -2147483648 | 1073741824 | 1073741824 | 1073741824 | 1073741824 | 1073741824",
+    "(7 rows)"
+   ],
+   "got": [
+    "      a      |     b      |    gcd     |    gcd     |    gcd     |    gcd     ",
+    "-------------+------------+------------+------------+------------+------------",
+    "           0 |          0 |          0 |          0 |          0 |          0",
+    "           0 |    6410818 |    6410818 |    6410818 |    6410818 |    6410818",
+    "    61866666 |    6410818 |       1466 |       1466 |       1466 |       1466",
+    "   -61866666 |    6410818 |       1466 |       1466 |       1466 |       1466",
+    " -2147483648 |          1 |          1 |          1 |          1 |          1",
+    " -2147483648 | 2147483647 |          1 |          1 |          1 |          1",
+    " -2147483648 | 1073741824 | 1073741824 | 1073741824 | 1073741824 | 1073741824",
+    "(7 rows)"
+   ]
+  },
+  {
+   "line": 168,
+   "sql": "SELECT gcd((-2147483648)::int4, 0::int4); -- overflow",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  integer out of range"
+   ],
+   "got": [
+    "ERROR:  integer out of range"
+   ]
+  },
+  {
+   "line": 169,
+   "sql": "SELECT gcd((-2147483648)::int4, (-2147483648)::int4); -- overflow",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  integer out of range"
+   ],
+   "got": [
+    "ERROR:  integer out of range"
+   ]
+  },
+  {
+   "line": 178,
+   "sql": "SELECT a, b, lcm(a, b), lcm(a, -b), lcm(b, a), lcm(-b, a)\nFROM (VALUES (0::int4, 0::int4),\n             (0::int4, 42::int4),\n             (42::int4, 42::int4),\n             (330::int4, 462::int4),\n             (-330::int4, 462::int4),\n             ((-2147483648)::int4, 0::int4)) AS v(a, b);",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "      a      |  b  | lcm  | lcm  | lcm  | lcm  ",
+    "-------------+-----+------+------+------+------",
+    "           0 |   0 |    0 |    0 |    0 |    0",
+    "           0 |  42 |    0 |    0 |    0 |    0",
+    "          42 |  42 |   42 |   42 |   42 |   42",
+    "         330 | 462 | 2310 | 2310 | 2310 | 2310",
+    "        -330 | 462 | 2310 | 2310 | 2310 | 2310",
+    " -2147483648 |   0 |    0 |    0 |    0 |    0",
+    "(6 rows)"
+   ],
+   "got": [
+    "      a      |  b  | lcm  | lcm  | lcm  | lcm  ",
+    "-------------+-----+------+------+------+------",
+    "           0 |   0 |    0 |    0 |    0 |    0",
+    "           0 |  42 |    0 |    0 |    0 |    0",
+    "          42 |  42 |   42 |   42 |   42 |   42",
+    "         330 | 462 | 2310 | 2310 | 2310 | 2310",
+    "        -330 | 462 | 2310 | 2310 | 2310 | 2310",
+    " -2147483648 |   0 |    0 |    0 |    0 |    0",
+    "(6 rows)"
+   ]
+  },
+  {
+   "line": 180,
+   "sql": "SELECT lcm((-2147483648)::int4, 1::int4); -- overflow",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  integer out of range"
+   ],
+   "got": [
+    "ERROR:  integer out of range"
+   ]
+  },
+  {
+   "line": 181,
+   "sql": "SELECT lcm(2147483647::int4, 2147483646::int4); -- overflow",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  integer out of range"
+   ],
+   "got": [
+    "ERROR:  integer out of range"
+   ]
+  },
+  {
+   "line": 186,
+   "sql": "SELECT int4 '0b100101';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " int4 ",
+    "------",
+    "   37",
+    "(1 row)"
+   ],
+   "got": [
+    " int4 ",
+    "------",
+    "   37",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 187,
+   "sql": "SELECT int4 '0o273';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " int4 ",
+    "------",
+    "  187",
+    "(1 row)"
+   ],
+   "got": [
+    " int4 ",
+    "------",
+    "  187",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 188,
+   "sql": "SELECT int4 '0x42F';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " int4 ",
+    "------",
+    " 1071",
+    "(1 row)"
+   ],
+   "got": [
+    " int4 ",
+    "------",
+    " 1071",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 190,
+   "sql": "SELECT int4 '0b';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  invalid input syntax for type integer: \"0b\"",
+    "LINE 1: SELECT int4 '0b';",
+    "                    ^"
+   ],
+   "got": [
+    "ERROR:  invalid input syntax for type integer: \"0b\"",
+    "LINE 1: SELECT int4 '0b';",
+    "                    ^"
+   ]
+  },
+  {
+   "line": 191,
+   "sql": "SELECT int4 '0o';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  invalid input syntax for type integer: \"0o\"",
+    "LINE 1: SELECT int4 '0o';",
+    "                    ^"
+   ],
+   "got": [
+    "ERROR:  invalid input syntax for type integer: \"0o\"",
+    "LINE 1: SELECT int4 '0o';",
+    "                    ^"
+   ]
+  },
+  {
+   "line": 192,
+   "sql": "SELECT int4 '0x';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  invalid input syntax for type integer: \"0x\"",
+    "LINE 1: SELECT int4 '0x';",
+    "                    ^"
+   ],
+   "got": [
+    "ERROR:  invalid input syntax for type integer: \"0x\"",
+    "LINE 1: SELECT int4 '0x';",
+    "                    ^"
+   ]
+  },
+  {
+   "line": 195,
+   "sql": "SELECT int4 '0b1111111111111111111111111111111';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "    int4    ",
+    "------------",
+    " 2147483647",
+    "(1 row)"
+   ],
+   "got": [
+    "    int4    ",
+    "------------",
+    " 2147483647",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 196,
+   "sql": "SELECT int4 '0b10000000000000000000000000000000';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  value \"0b10000000000000000000000000000000\" is out of range for type integer",
+    "LINE 1: SELECT int4 '0b10000000000000000000000000000000';",
+    "                    ^"
+   ],
+   "got": [
+    "ERROR:  value \"0b10000000000000000000000000000000\" is out of range for type integer",
+    "LINE 1: SELECT int4 '0b10000000000000000000000000000000';",
+    "                    ^"
+   ]
+  },
+  {
+   "line": 197,
+   "sql": "SELECT int4 '0o17777777777';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "    int4    ",
+    "------------",
+    " 2147483647",
+    "(1 row)"
+   ],
+   "got": [
+    "    int4    ",
+    "------------",
+    " 2147483647",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 198,
+   "sql": "SELECT int4 '0o20000000000';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  value \"0o20000000000\" is out of range for type integer",
+    "LINE 1: SELECT int4 '0o20000000000';",
+    "                    ^"
+   ],
+   "got": [
+    "ERROR:  value \"0o20000000000\" is out of range for type integer",
+    "LINE 1: SELECT int4 '0o20000000000';",
+    "                    ^"
+   ]
+  },
+  {
+   "line": 199,
+   "sql": "SELECT int4 '0x7FFFFFFF';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "    int4    ",
+    "------------",
+    " 2147483647",
+    "(1 row)"
+   ],
+   "got": [
+    "    int4    ",
+    "------------",
+    " 2147483647",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 200,
+   "sql": "SELECT int4 '0x80000000';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  value \"0x80000000\" is out of range for type integer",
+    "LINE 1: SELECT int4 '0x80000000';",
+    "                    ^"
+   ],
+   "got": [
+    "ERROR:  value \"0x80000000\" is out of range for type integer",
+    "LINE 1: SELECT int4 '0x80000000';",
+    "                    ^"
+   ]
+  },
+  {
+   "line": 202,
+   "sql": "SELECT int4 '-0b10000000000000000000000000000000';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "    int4     ",
+    "-------------",
+    " -2147483648",
+    "(1 row)"
+   ],
+   "got": [
+    "    int4     ",
+    "-------------",
+    " -2147483648",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 203,
+   "sql": "SELECT int4 '-0b10000000000000000000000000000001';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  value \"-0b10000000000000000000000000000001\" is out of range for type integer",
+    "LINE 1: SELECT int4 '-0b10000000000000000000000000000001';",
+    "                    ^"
+   ],
+   "got": [
+    "ERROR:  value \"-0b10000000000000000000000000000001\" is out of range for type integer",
+    "LINE 1: SELECT int4 '-0b10000000000000000000000000000001';",
+    "                    ^"
+   ]
+  },
+  {
+   "line": 204,
+   "sql": "SELECT int4 '-0o20000000000';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "    int4     ",
+    "-------------",
+    " -2147483648",
+    "(1 row)"
+   ],
+   "got": [
+    "    int4     ",
+    "-------------",
+    " -2147483648",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 205,
+   "sql": "SELECT int4 '-0o20000000001';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  value \"-0o20000000001\" is out of range for type integer",
+    "LINE 1: SELECT int4 '-0o20000000001';",
+    "                    ^"
+   ],
+   "got": [
+    "ERROR:  value \"-0o20000000001\" is out of range for type integer",
+    "LINE 1: SELECT int4 '-0o20000000001';",
+    "                    ^"
+   ]
+  },
+  {
+   "line": 206,
+   "sql": "SELECT int4 '-0x80000000';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "    int4     ",
+    "-------------",
+    " -2147483648",
+    "(1 row)"
+   ],
+   "got": [
+    "    int4     ",
+    "-------------",
+    " -2147483648",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 207,
+   "sql": "SELECT int4 '-0x80000001';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  value \"-0x80000001\" is out of range for type integer",
+    "LINE 1: SELECT int4 '-0x80000001';",
+    "                    ^"
+   ],
+   "got": [
+    "ERROR:  value \"-0x80000001\" is out of range for type integer",
+    "LINE 1: SELECT int4 '-0x80000001';",
+    "                    ^"
+   ]
+  },
+  {
+   "line": 212,
+   "sql": "SELECT int4 '1_000_000';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "  int4   ",
+    "---------",
+    " 1000000",
+    "(1 row)"
+   ],
+   "got": [
+    "  int4   ",
+    "---------",
+    " 1000000",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 213,
+   "sql": "SELECT int4 '1_2_3';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " int4 ",
+    "------",
+    "  123",
+    "(1 row)"
+   ],
+   "got": [
+    " int4 ",
+    "------",
+    "  123",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 214,
+   "sql": "SELECT int4 '0x1EEE_FFFF';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "   int4    ",
+    "-----------",
+    " 518979583",
+    "(1 row)"
+   ],
+   "got": [
+    "   int4    ",
+    "-----------",
+    " 518979583",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 215,
+   "sql": "SELECT int4 '0o2_73';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " int4 ",
+    "------",
+    "  187",
+    "(1 row)"
+   ],
+   "got": [
+    " int4 ",
+    "------",
+    "  187",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 216,
+   "sql": "SELECT int4 '0b_10_0101';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    " int4 ",
+    "------",
+    "   37",
+    "(1 row)"
+   ],
+   "got": [
+    " int4 ",
+    "------",
+    "   37",
+    "(1 row)"
+   ]
+  },
+  {
+   "line": 219,
+   "sql": "SELECT int4 '_100';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  invalid input syntax for type integer: \"_100\"",
+    "LINE 1: SELECT int4 '_100';",
+    "                    ^"
+   ],
+   "got": [
+    "ERROR:  invalid input syntax for type integer: \"_100\"",
+    "LINE 1: SELECT int4 '_100';",
+    "                    ^"
+   ]
+  },
+  {
+   "line": 220,
+   "sql": "SELECT int4 '100_';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  invalid input syntax for type integer: \"100_\"",
+    "LINE 1: SELECT int4 '100_';",
+    "                    ^"
+   ],
+   "got": [
+    "ERROR:  invalid input syntax for type integer: \"100_\"",
+    "LINE 1: SELECT int4 '100_';",
+    "                    ^"
+   ]
+  },
+  {
+   "line": 221,
+   "sql": "SELECT int4 '100__000';",
+   "ok": true,
+   "unsupported": false,
+   "expected": [
+    "ERROR:  invalid input syntax for type integer: \"100__000\"",
+    "LINE 1: SELECT int4 '100__000';",
+    "                    ^"
+   ],
+   "got": [
+    "ERROR:  invalid input syntax for type integer: \"100__000\"",
+    "LINE 1: SELECT int4 '100__000';",
+    "                    ^"
+   ]
+  }
+ ]
+}

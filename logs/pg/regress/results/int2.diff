@@ -1,0 +1,87 @@
+--- /tmp/claude-1000/s/734750697487/scratchpad/pg/src/src/test/regress/expected/int2.out	2027-01-02 01:04:03.005119581 +0100
++++ logs/pg/regress/results/int2.out	2027-01-02 01:48:14.866423704 +0100
+@@ -72,27 +72,25 @@
+ 
+ -- While we're here, check int2vector as well
+ SELECT pg_input_is_valid(' 1 3  5 ', 'int2vector');
+- pg_input_is_valid 
+--------------------
+- t
+-(1 row)
+-
++ERROR:  type "int2vector" does not exist
+ SELECT * FROM pg_input_error_info('1 asdf', 'int2vector');
+-                    message                     | detail | hint | sql_error_code 
+-------------------------------------------------+--------+------+----------------
+- invalid input syntax for type smallint: "asdf" |        |      | 22P02
+-(1 row)
+-
++ERROR:  type int2vector is not supported by the siliconetes PostgreSQL card
+ SELECT * FROM pg_input_error_info('50000', 'int2vector');
+-                     message                     | detail | hint | sql_error_code 
+--------------------------------------------------+--------+------+----------------
+- value "50000" is out of range for type smallint |        |      | 22003
+-(1 row)
+-
++ERROR:  type int2vector is not supported by the siliconetes PostgreSQL card
+ SELECT * FROM INT2_TBL AS f(a, b);
+-ERROR:  table "f" has 1 columns available but 2 columns specified
++   f1   
++--------
++      0
++   1234
++  -1234
++  32767
++ -32767
++(5 rows)
++
+ SELECT * FROM (TABLE int2_tbl) AS s (a, b);
+-ERROR:  table "s" has 1 columns available but 2 columns specified
++ERROR:  syntax error at or near "TABLE"
++LINE 1: SELECT * FROM (TABLE int2_tbl) AS s (a, b);
++                       ^
+ SELECT i.* FROM INT2_TBL i WHERE i.f1 <> int2 '0';
+    f1   
+ --------
+@@ -317,17 +315,9 @@
+              (0.5::float8),
+              (1.5::float8),
+              (2.5::float8)) t(x);
+-  x   | int2_value 
+-------+------------
+- -2.5 |         -2
+- -1.5 |         -2
+- -0.5 |          0
+-    0 |          0
+-  0.5 |          0
+-  1.5 |          2
+-  2.5 |          2
+-(7 rows)
+-
++ERROR:  type "float8" is not supported by the siliconetes PostgreSQL card
++LINE 2: FROM (VALUES (-2.5::float8),
++                            ^
+ -- check rounding when casting from numeric
+ SELECT x, x::int2 AS int2_value
+ FROM (VALUES (-2.5::numeric),
+@@ -337,17 +327,9 @@
+              (0.5::numeric),
+              (1.5::numeric),
+              (2.5::numeric)) t(x);
+-  x   | int2_value 
+-------+------------
+- -2.5 |         -3
+- -1.5 |         -2
+- -0.5 |         -1
+-  0.0 |          0
+-  0.5 |          1
+-  1.5 |          2
+-  2.5 |          3
+-(7 rows)
+-
++ERROR:  type "numeric" is not supported by the siliconetes PostgreSQL card
++LINE 2: FROM (VALUES (-2.5::numeric),
++                            ^
+ -- non-decimal literals
+ SELECT int2 '0b100101';
+  int2 

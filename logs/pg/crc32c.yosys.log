@@ -1,0 +1,27 @@
+
+3. Printing statistics.
+
+=== crc32c ===
+
+   Number of wires:               1515
+   Number of wire bits:           1674
+   Numberexit=0
+lic wires:          12
+   Number of public wire bits:     171
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1600
+     $_ANDNOT_                       4
+     $_AND_                          3
+     $_MUX_                        281
+     $_NOR_                         36
+     $_NOT_                         51
+     $_ORNOT_                        2
+     $_OR_                           3
+     $_SDFFE_PP0P_                  32
+     $_SDFFE_PP1P_                  32
+     $_SDFF_PP0_                     1
+     $_XNOR_                        76
+     $_XOR_                       1079
+
