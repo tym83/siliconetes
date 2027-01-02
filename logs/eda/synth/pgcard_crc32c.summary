@@ -1,0 +1,1 @@
+pgcard_crc32c top=crc32c generic_cells=1240 sky130_cells=1481 flops=65 area_um2=10796.604800 worst_slack_ns=-11.026 reg2reg_period_ns=0.00 fmax_MHz=47.6

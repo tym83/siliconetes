@@ -1,0 +1,2 @@
+PASS
+/work/gls/rtc/tb_gate.sv:118: $finish called at 9100000 (1ps)

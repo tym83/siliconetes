@@ -1,0 +1,1 @@
+pgcard_mvcc_vis top=mvcc_vis generic_cells=2634 sky130_cells=1605 flops=52 area_um2=11123.168000 worst_slack_ns=2.538 reg2reg_period_ns=2.52 fmax_MHz=134.0

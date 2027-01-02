@@ -1,0 +1,3 @@
+blocks=21 errors=0 latency_per_block=82 cycles
+PASS
+- /work/ks/sim/sha1/tb_sha1_core.sv:60: Verilog $finish

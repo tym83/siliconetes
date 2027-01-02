@@ -1,0 +1,1758 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72+165 (git sha1 890d93049, Release, Clang /usr/bin/clang++ 21.1.8)
+
+-- Running command `read_verilog -sv -DSYNTHESIS /work/ks/rtl/pgcard/mvcc_vis.sv; hierarchy -check -top mvcc_vis;  synth_ice40 -top mvcc_vis; tee -o /work/ks/logs/eda/fpga/pgcard_mvcc_vis.ice40.block.stat stat' --
+
+1. Executing Verilog-2005 frontend: /work/ks/rtl/pgcard/mvcc_vis.sv
+Parsing SystemVerilog input from `/work/ks/rtl/pgcard/mvcc_vis.sv' to AST representation.
+Generating RTLIL representation for module `\mvcc_vis'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \mvcc_vis
+
+2.2. Analyzing design hierarchy..
+Top module:  \mvcc_vis
+Removed 0 unused modules.
+
+3. Executing SYNTH_ICE40 pass.
+
+3.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/ice40/cells_sim.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/ice40/cells_sim.v' to AST representation.
+Generating RTLIL representation for module `\SB_IO'.
+Generating RTLIL representation for module `\SB_GB_IO'.
+Generating RTLIL representation for module `\SB_GB'.
+Generating RTLIL representation for module `\SB_LUT4'.
+Generating RTLIL representation for module `\SB_CARRY'.
+Generating RTLIL representation for module `\SB_DFF'.
+Generating RTLIL representation for module `\SB_DFFE'.
+Generating RTLIL representation for module `\SB_DFFSR'.
+Generating RTLIL representation for module `\SB_DFFR'.
+Generating RTLIL representation for module `\SB_DFFSS'.
+Generating RTLIL representation for module `\SB_DFFS'.
+Generating RTLIL representation for module `\SB_DFFESR'.
+Generating RTLIL representation for module `\SB_DFFER'.
+Generating RTLIL representation for module `\SB_DFFESS'.
+Generating RTLIL representation for module `\SB_DFFES'.
+Generating RTLIL representation for module `\SB_DFFN'.
+Generating RTLIL representation for module `\SB_DFFNE'.
+Generating RTLIL representation for module `\SB_DFFNSR'.
+Generating RTLIL representation for module `\SB_DFFNR'.
+Generating RTLIL representation for module `\SB_DFFNSS'.
+Generating RTLIL representation for module `\SB_DFFNS'.
+Generating RTLIL representation for module `\SB_DFFNESR'.
+Generating RTLIL representation for module `\SB_DFFNER'.
+Generating RTLIL representation for module `\SB_DFFNESS'.
+Generating RTLIL representation for module `\SB_DFFNES'.
+Generating RTLIL representation for module `\SB_RAM40_4K'.
+Generating RTLIL representation for module `\SB_RAM40_4KNR'.
+Generating RTLIL representation for module `\SB_RAM40_4KNW'.
+Generating RTLIL representation for module `\SB_RAM40_4KNRNW'.
+Generating RTLIL representation for module `\ICESTORM_LC'.
+Generating RTLIL representation for module `\SB_PLL40_CORE'.
+Generating RTLIL representation for module `\SB_PLL40_PAD'.
+Generating RTLIL representation for module `\SB_PLL40_2_PAD'.
+Generating RTLIL representation for module `\SB_PLL40_2F_CORE'.
+Generating RTLIL representation for module `\SB_PLL40_2F_PAD'.
+Generating RTLIL representation for module `\SB_WARMBOOT'.
+Generating RTLIL representation for module `\SB_SPRAM256KA'.
+Generating RTLIL representation for module `\SB_HFOSC'.
+Generating RTLIL representation for module `\SB_LFOSC'.
+Generating RTLIL representation for module `\SB_RGBA_DRV'.
+Generating RTLIL representation for module `\SB_LED_DRV_CUR'.
+Generating RTLIL representation for module `\SB_RGB_DRV'.
+Generating RTLIL representation for module `\SB_I2C'.
+Generating RTLIL representation for module `\SB_SPI'.
+Generating RTLIL representation for module `\SB_LEDDA_IP'.
+Generating RTLIL representation for module `\SB_FILTER_50NS'.
+Generating RTLIL representation for module `\SB_IO_I3C'.
+Generating RTLIL representation for module `\SB_IO_OD'.
+Generating RTLIL representation for module `\SB_MAC16'.
+Generating RTLIL representation for module `\ICESTORM_RAM'.
+Successfully finished Verilog frontend.
+
+3.2. Executing HIERARCHY pass (managing design hierarchy).
+
+3.2.1. Analyzing design hierarchy..
+Top module:  \mvcc_vis
+
+3.2.2. Analyzing design hierarchy..
+Top module:  \mvcc_vis
+Removed 0 unused modules.
+
+3.3. Executing PROC pass (convert processes to netlists).
+
+3.3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 13 switch rules as full_case in process $/work/ks/rtl/pgcard/mvcc_vis.sv:101$proc$148 in module mvcc_vis.
+Marked 13 switch rules as full_case in process $/work/ks/rtl/pgcard/mvcc_vis.sv:100$proc$54 in module mvcc_vis.
+Marked 1 switch rules as full_case in process $/work/ks/rtl/pgcard/mvcc_vis.sv:169$proc$53 in module mvcc_vis.
+Marked 26 switch rules as full_case in process $/work/ks/rtl/pgcard/mvcc_vis.sv:117$proc$35 in module mvcc_vis.
+Removed a total of 0 dead cases.
+
+3.3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 60 assignments to connections.
+
+3.3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~55 debug messages>
+
+3.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:104$proc$247'.
+Creating decoders for process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:103$proc$242'.
+Creating decoders for process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:101$proc$148'.
+Creating decoders for process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:100$proc$54'.
+Creating decoders for process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:169$proc$53'.
+Creating decoders for process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:117$proc$35'.
+<suppressed ~99 debug messages>
+
+3.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\mvcc_vis.\is_normal$func$/work/ks/rtl/pgcard/mvcc_vis.sv:104$6.$result' from process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:104$proc$247'.
+No latch inferred for signal `\mvcc_vis.\is_normal$func$/work/ks/rtl/pgcard/mvcc_vis.sv:103$5.$result' from process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:103$proc$242'.
+No latch inferred for signal `\mvcc_vis.\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:101$4.$result' from process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:101$proc$148'.
+No latch inferred for signal `\mvcc_vis.\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:100$3.$result' from process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:100$proc$54'.
+No latch inferred for signal `\mvcc_vis.\res' from process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:117$proc$35'.
+No latch inferred for signal `\mvcc_vis.\res_xid' from process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:117$proc$35'.
+
+3.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\mvcc_vis.\out_valid' using process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:169$proc$53'.
+  created $dff cell `$procdff$2062' with positive edge clock.
+Creating register for signal `\mvcc_vis.\out_res' using process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:169$proc$53'.
+  created $dff cell `$procdff$2063' with positive edge clock.
+Creating register for signal `\mvcc_vis.\out_xid' using process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:169$proc$53'.
+  created $dff cell `$procdff$2064' with positive edge clock.
+Creating register for signal `\mvcc_vis.\out_tag' using process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:169$proc$53'.
+  created $dff cell `$procdff$2065' with positive edge clock.
+
+3.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:104$proc$247'.
+Removing empty process `mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:103$proc$242'.
+Found and cleaned up 13 empty switches in `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:101$proc$148'.
+Removing empty process `mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:101$proc$148'.
+Found and cleaned up 13 empty switches in `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:100$proc$54'.
+Removing empty process `mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:100$proc$54'.
+Found and cleaned up 3 empty switches in `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:169$proc$53'.
+Removing empty process `mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:169$proc$53'.
+Found and cleaned up 26 empty switches in `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:117$proc$35'.
+Removing empty process `mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:117$proc$35'.
+Cleaned up 55 empty switches.
+
+3.3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mvcc_vis.
+<suppressed ~84 debug messages>
+
+3.4. Executing CHECK pass (checking for obvious problems).
+Checking module mvcc_vis...
+Found and reported 0 problems.
+
+3.5. Executing FLATTEN pass (flatten design).
+
+3.6. Executing TRIBUF pass.
+
+3.7. Executing DEMINOUT pass (demote inout ports to input or output).
+
+3.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mvcc_vis.
+
+3.9. Executing CHECK pass (checking for obvious problems).
+Checking module mvcc_vis...
+Found and reported 0 problems.
+
+3.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mvcc_vis..
+Removed 45 unused cells and 614 unused wires.
+<suppressed ~46 debug messages>
+
+3.11. Executing OPT pass (performing simple optimizations).
+
+3.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mvcc_vis.
+
+3.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mvcc_vis'.
+Computing hashes of 444 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+Computing hashes of 425 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+Computing hashes of 421 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+<suppressed ~69 debug messages>
+Removed a total of 23 cells.
+
+3.11.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mvcc_vis..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$1865.
+    dead port 1/2 on $mux $procmux$1863.
+    dead port 1/2 on $mux $procmux$1860.
+    dead port 2/2 on $mux $procmux$1857.
+    dead port 1/2 on $mux $procmux$1855.
+    dead port 1/2 on $mux $procmux$1852.
+    dead port 1/2 on $mux $procmux$1849.
+    dead port 1/2 on $mux $procmux$1846.
+    dead port 1/2 on $mux $procmux$1843.
+    dead port 2/2 on $mux $procmux$1840.
+    dead port 1/2 on $mux $procmux$1837.
+    dead port 1/2 on $mux $procmux$1832.
+    dead port 1/2 on $mux $procmux$1830.
+    dead port 1/2 on $mux $procmux$1827.
+    dead port 1/2 on $mux $procmux$1824.
+    dead port 1/2 on $mux $procmux$1817.
+    dead port 1/2 on $mux $procmux$1815.
+    dead port 1/2 on $mux $procmux$1812.
+    dead port 1/2 on $mux $procmux$1809.
+    dead port 1/2 on $mux $procmux$1802.
+    dead port 1/2 on $mux $procmux$1800.
+    dead port 1/2 on $mux $procmux$1797.
+    dead port 1/2 on $mux $procmux$1794.
+    dead port 1/2 on $mux $procmux$1791.
+    dead port 1/2 on $mux $procmux$1784.
+    dead port 1/2 on $mux $procmux$1782.
+    dead port 1/2 on $mux $procmux$1779.
+    dead port 1/2 on $mux $procmux$1776.
+    dead port 1/2 on $mux $procmux$1773.
+    dead port 2/2 on $mux $procmux$1766.
+    dead port 2/2 on $mux $procmux$1760.
+    dead port 2/2 on $mux $procmux$1754.
+    dead port 1/2 on $mux $procmux$1751.
+    dead port 2/2 on $mux $procmux$1745.
+    dead port 1/2 on $mux $procmux$1742.
+    dead port 2/2 on $mux $procmux$1736.
+    dead port 1/2 on $mux $procmux$1733.
+    dead port 1/2 on $mux $procmux$1730.
+    dead port 2/2 on $mux $procmux$1724.
+    dead port 1/2 on $mux $procmux$1721.
+    dead port 1/2 on $mux $procmux$1718.
+    dead port 2/2 on $mux $procmux$1712.
+    dead port 1/2 on $mux $procmux$1709.
+    dead port 1/2 on $mux $procmux$1706.
+    dead port 1/2 on $mux $procmux$1703.
+    dead port 2/2 on $mux $procmux$1697.
+    dead port 1/2 on $mux $procmux$1694.
+    dead port 1/2 on $mux $procmux$1691.
+    dead port 1/2 on $mux $procmux$1688.
+    dead port 2/2 on $mux $procmux$1682.
+    dead port 1/2 on $mux $procmux$1679.
+    dead port 1/2 on $mux $procmux$1676.
+    dead port 1/2 on $mux $procmux$1673.
+    dead port 1/2 on $mux $procmux$1670.
+    dead port 2/2 on $mux $procmux$1664.
+    dead port 1/2 on $mux $procmux$1661.
+    dead port 1/2 on $mux $procmux$1658.
+    dead port 1/2 on $mux $procmux$1655.
+    dead port 1/2 on $mux $procmux$1652.
+    dead port 2/2 on $mux $procmux$1646.
+    dead port 1/2 on $mux $procmux$1643.
+    dead port 1/2 on $mux $procmux$1640.
+    dead port 1/2 on $mux $procmux$1637.
+    dead port 1/2 on $mux $procmux$1634.
+    dead port 1/2 on $mux $procmux$1631.
+    dead port 2/2 on $mux $procmux$1625.
+    dead port 1/2 on $mux $procmux$1622.
+    dead port 1/2 on $mux $procmux$1619.
+    dead port 1/2 on $mux $procmux$1616.
+    dead port 1/2 on $mux $procmux$1613.
+    dead port 1/2 on $mux $procmux$1610.
+    dead port 2/2 on $mux $procmux$1604.
+    dead port 1/2 on $mux $procmux$1601.
+    dead port 1/2 on $mux $procmux$1598.
+    dead port 1/2 on $mux $procmux$1595.
+    dead port 1/2 on $mux $procmux$1592.
+    dead port 1/2 on $mux $procmux$1589.
+    dead port 1/2 on $mux $procmux$1586.
+    dead port 2/2 on $mux $procmux$1580.
+    dead port 1/2 on $mux $procmux$1577.
+    dead port 1/2 on $mux $procmux$1574.
+    dead port 1/2 on $mux $procmux$1571.
+    dead port 1/2 on $mux $procmux$1568.
+    dead port 1/2 on $mux $procmux$1565.
+    dead port 1/2 on $mux $procmux$1562.
+    dead port 2/2 on $mux $procmux$1556.
+    dead port 1/2 on $mux $procmux$1553.
+    dead port 1/2 on $mux $procmux$1550.
+    dead port 1/2 on $mux $procmux$1547.
+    dead port 1/2 on $mux $procmux$1544.
+    dead port 1/2 on $mux $procmux$1541.
+    dead port 1/2 on $mux $procmux$1538.
+    dead port 2/2 on $mux $procmux$1536.
+    dead port 2/2 on $mux $procmux$1529.
+    dead port 1/2 on $mux $procmux$1526.
+    dead port 1/2 on $mux $procmux$1523.
+    dead port 1/2 on $mux $procmux$1520.
+    dead port 1/2 on $mux $procmux$1517.
+    dead port 1/2 on $mux $procmux$1514.
+    dead port 1/2 on $mux $procmux$1511.
+    dead port 2/2 on $mux $procmux$1509.
+    dead port 1/2 on $mux $procmux$1507.
+    dead port 2/2 on $mux $procmux$1499.
+    dead port 1/2 on $mux $procmux$1496.
+    dead port 1/2 on $mux $procmux$1493.
+    dead port 1/2 on $mux $procmux$1490.
+    dead port 1/2 on $mux $procmux$1487.
+    dead port 1/2 on $mux $procmux$1484.
+    dead port 1/2 on $mux $procmux$1481.
+    dead port 1/2 on $mux $procmux$1479.
+    dead port 2/2 on $mux $procmux$1472.
+    dead port 1/2 on $mux $procmux$1469.
+    dead port 1/2 on $mux $procmux$1466.
+    dead port 1/2 on $mux $procmux$1463.
+    dead port 1/2 on $mux $procmux$1460.
+    dead port 1/2 on $mux $procmux$1457.
+    dead port 1/2 on $mux $procmux$1454.
+    dead port 1/2 on $mux $procmux$1452.
+    dead port 2/2 on $mux $procmux$1445.
+    dead port 1/2 on $mux $procmux$1442.
+    dead port 1/2 on $mux $procmux$1439.
+    dead port 1/2 on $mux $procmux$1436.
+    dead port 1/2 on $mux $procmux$1433.
+    dead port 1/2 on $mux $procmux$1430.
+    dead port 1/2 on $mux $procmux$1427.
+    dead port 1/2 on $mux $procmux$1425.
+    dead port 1/2 on $mux $procmux$1422.
+    dead port 2/2 on $mux $procmux$1415.
+    dead port 1/2 on $mux $procmux$1412.
+    dead port 1/2 on $mux $procmux$1409.
+    dead port 1/2 on $mux $procmux$1406.
+    dead port 1/2 on $mux $procmux$1403.
+    dead port 1/2 on $mux $procmux$1400.
+    dead port 1/2 on $mux $procmux$1397.
+    dead port 1/2 on $mux $procmux$1395.
+    dead port 1/2 on $mux $procmux$1392.
+    dead port 2/2 on $mux $procmux$1385.
+    dead port 1/2 on $mux $procmux$1382.
+    dead port 1/2 on $mux $procmux$1379.
+    dead port 1/2 on $mux $procmux$1376.
+    dead port 1/2 on $mux $procmux$1373.
+    dead port 1/2 on $mux $procmux$1370.
+    dead port 2/2 on $mux $procmux$1367.
+    dead port 2/2 on $mux $procmux$1361.
+    dead port 1/2 on $mux $procmux$1358.
+    dead port 1/2 on $mux $procmux$1355.
+    dead port 1/2 on $mux $procmux$1352.
+    dead port 1/2 on $mux $procmux$1349.
+    dead port 1/2 on $mux $procmux$1346.
+    dead port 2/2 on $mux $procmux$1343.
+    dead port 1/2 on $mux $procmux$1340.
+    dead port 2/2 on $mux $procmux$1938.
+    dead port 1/2 on $mux $procmux$1941.
+    dead port 1/2 on $mux $procmux$1944.
+    dead port 1/2 on $mux $procmux$1946.
+    dead port 1/2 on $mux $procmux$1954.
+    dead port 1/2 on $mux $procmux$1957.
+    dead port 2/2 on $mux $procmux$1959.
+    dead port 1/2 on $mux $procmux$1962.
+    dead port 1/2 on $mux $procmux$1965.
+    dead port 1/2 on $mux $procmux$1967.
+    dead port 1/2 on $mux $procmux$1975.
+    dead port 2/2 on $mux $procmux$1977.
+    dead port 1/2 on $mux $procmux$1254.
+    dead port 1/2 on $mux $procmux$1980.
+    dead port 1/2 on $mux $procmux$1983.
+    dead port 1/2 on $mux $procmux$1985.
+    dead port 2/2 on $mux $procmux$1992.
+    dead port 1/2 on $mux $procmux$1995.
+    dead port 1/2 on $mux $procmux$1230.
+    dead port 2/2 on $mux $procmux$1227.
+    dead port 1/2 on $mux $procmux$1221.
+    dead port 2/2 on $mux $procmux$1218.
+    dead port 1/2 on $mux $procmux$1215.
+    dead port 1/2 on $mux $procmux$1209.
+    dead port 2/2 on $mux $procmux$1206.
+    dead port 1/2 on $mux $procmux$1203.
+    dead port 1/2 on $mux $procmux$1197.
+    dead port 2/2 on $mux $procmux$1194.
+    dead port 1/2 on $mux $procmux$1191.
+    dead port 1/2 on $mux $procmux$1185.
+    dead port 2/2 on $mux $procmux$1182.
+    dead port 1/2 on $mux $procmux$1179.
+    dead port 1/2 on $mux $procmux$1173.
+    dead port 2/2 on $mux $procmux$1170.
+    dead port 1/2 on $mux $procmux$1167.
+    dead port 1/2 on $mux $procmux$1161.
+    dead port 2/2 on $mux $procmux$1158.
+    dead port 1/2 on $mux $procmux$1155.
+    dead port 1/2 on $mux $procmux$1149.
+    dead port 2/2 on $mux $procmux$1146.
+    dead port 1/2 on $mux $procmux$1143.
+    dead port 1/2 on $mux $procmux$1998.
+    dead port 1/2 on $mux $procmux$2000.
+    dead port 1/2 on $mux $procmux$2007.
+    dead port 1/2 on $mux $procmux$2010.
+    dead port 1/2 on $mux $procmux$2012.
+    dead port 1/2 on $mux $procmux$2019.
+    dead port 1/2 on $mux $procmux$2022.
+    dead port 1/2 on $mux $procmux$2024.
+    dead port 1/2 on $mux $procmux$2031.
+    dead port 1/2 on $mux $procmux$2033.
+    dead port 1/2 on $mux $procmux$1071.
+    dead port 1/2 on $mux $procmux$2040.
+    dead port 1/2 on $mux $procmux$2042.
+    dead port 1/2 on $mux $procmux$2048.
+    dead port 1/2 on $mux $procmux$2054.
+    dead port 1/2 on $mux $procmux$1047.
+    dead port 2/2 on $mux $procmux$1044.
+    dead port 1/2 on $mux $procmux$1038.
+    dead port 2/2 on $mux $procmux$1035.
+    dead port 1/2 on $mux $procmux$1032.
+    dead port 1/2 on $mux $procmux$1026.
+    dead port 2/2 on $mux $procmux$1023.
+    dead port 1/2 on $mux $procmux$1020.
+    dead port 1/2 on $mux $procmux$1014.
+    dead port 2/2 on $mux $procmux$1011.
+    dead port 1/2 on $mux $procmux$1008.
+    dead port 1/2 on $mux $procmux$1002.
+    dead port 2/2 on $mux $procmux$999.
+    dead port 1/2 on $mux $procmux$996.
+    dead port 1/2 on $mux $procmux$990.
+    dead port 2/2 on $mux $procmux$987.
+    dead port 1/2 on $mux $procmux$984.
+    dead port 1/2 on $mux $procmux$978.
+    dead port 2/2 on $mux $procmux$975.
+    dead port 1/2 on $mux $procmux$972.
+    dead port 1/2 on $mux $procmux$966.
+    dead port 2/2 on $mux $procmux$963.
+    dead port 1/2 on $mux $procmux$960.
+    dead port 1/2 on $mux $procmux$1936.
+    dead port 1/2 on $mux $procmux$1879.
+    dead port 1/2 on $mux $procmux$1933.
+    dead port 1/2 on $mux $procmux$1930.
+    dead port 1/2 on $mux $procmux$1922.
+    dead port 1/2 on $mux $procmux$1920.
+    dead port 1/2 on $mux $procmux$1917.
+    dead port 2/2 on $mux $procmux$1914.
+    dead port 1/2 on $mux $procmux$1912.
+    dead port 1/2 on $mux $procmux$1909.
+    dead port 1/2 on $mux $procmux$1876.
+    dead port 1/2 on $mux $procmux$1906.
+    dead port 1/2 on $mux $procmux$1903.
+    dead port 1/2 on $mux $procmux$1873.
+    dead port 1/2 on $mux $procmux$1895.
+    dead port 1/2 on $mux $procmux$1893.
+    dead port 1/2 on $mux $procmux$1890.
+    dead port 2/2 on $mux $procmux$1887.
+    dead port 1/2 on $mux $procmux$1885.
+    dead port 1/2 on $mux $procmux$1882.
+Removed 250 multiplexer ports.
+<suppressed ~349 debug messages>
+
+3.11.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mvcc_vis.
+Performed a total of 0 changes.
+
+3.11.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mvcc_vis'.
+Computing hashes of 171 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+Removed a total of 0 cells.
+
+3.11.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.11.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mvcc_vis..
+Removed 0 unused cells and 273 unused wires.
+<suppressed ~1 debug messages>
+
+3.11.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mvcc_vis.
+
+3.11.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.11.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mvcc_vis..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~99 debug messages>
+
+3.11.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mvcc_vis.
+Performed a total of 0 changes.
+
+3.11.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mvcc_vis'.
+Computing hashes of 171 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+Removed a total of 0 cells.
+
+3.11.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.11.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mvcc_vis..
+
+3.11.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mvcc_vis.
+
+3.11.16. Finished fast OPT passes. (There is nothing left to do.)
+
+3.12. Executing FSM pass (extract and optimize FSM).
+
+3.12.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking mvcc_vis.out_res as FSM state register:
+    Register is connected to module port.
+    Users of register don't seem to benefit from recoding.
+
+3.12.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+3.12.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.12.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mvcc_vis..
+
+3.12.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.12.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+3.12.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+3.12.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+3.13. Executing OPT pass (performing simple optimizations).
+
+3.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mvcc_vis.
+
+3.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mvcc_vis'.
+Computing hashes of 171 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+Removed a total of 0 cells.
+
+3.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mvcc_vis..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~99 debug messages>
+
+3.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mvcc_vis.
+Performed a total of 0 changes.
+
+3.13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mvcc_vis'.
+Computing hashes of 171 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+Removed a total of 0 cells.
+
+3.13.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$2065 ($dff) from module mvcc_vis (D = $procmux$1312_Y, Q = \out_tag, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:338:slice$2066 ($sdff) from module mvcc_vis (D = \in_tag, Q = \out_tag).
+Adding SRST signal on $procdff$2064 ($dff) from module mvcc_vis (D = $procmux$1319_Y, Q = \out_xid, rval = 0).
+Adding EN signal on $auto$ff.cc:338:slice$2070 ($sdff) from module mvcc_vis (D = \res_xid, Q = \out_xid).
+Adding SRST signal on $procdff$2063 ($dff) from module mvcc_vis (D = $procmux$1326_Y, Q = \out_res, rval = 3'000).
+Adding EN signal on $auto$ff.cc:338:slice$2074 ($sdff) from module mvcc_vis (D = \res, Q = \out_res).
+Adding SRST signal on $procdff$2062 ($dff) from module mvcc_vis (D = $procmux$1331_Y, Q = \out_valid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$2078 ($sdff) from module mvcc_vis (D = \in_valid, Q = \out_valid).
+
+3.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mvcc_vis..
+Removed 11 unused cells and 11 unused wires.
+<suppressed ~12 debug messages>
+
+3.13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mvcc_vis.
+
+3.13.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mvcc_vis..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~86 debug messages>
+
+3.13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mvcc_vis.
+Performed a total of 0 changes.
+
+3.13.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mvcc_vis'.
+Computing hashes of 163 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+Computing hashes of 161 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+3.13.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mvcc_vis..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+3.13.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mvcc_vis.
+
+3.13.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.13.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mvcc_vis..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~86 debug messages>
+
+3.13.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mvcc_vis.
+Performed a total of 0 changes.
+
+3.13.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mvcc_vis'.
+Computing hashes of 161 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+Removed a total of 0 cells.
+
+3.13.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.13.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mvcc_vis..
+
+3.13.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mvcc_vis.
+
+3.13.23. Finished fast OPT passes. (There is nothing left to do.)
+
+3.14. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 3) from port B of cell mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:114$eq$32 ($eq).
+Removed top 1 bits (of 2) from port B of cell mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:141$eq$41 ($eq).
+Removed top 1 bits (of 2) from port B of cell mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:161$eq$49 ($eq).
+Removed top 1 bits (of 2) from mux cell mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:89$ternary$147 ($mux).
+Removed top 30 bits (of 32) from port B of cell mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$177 ($ge).
+Removed top 30 bits (of 32) from port B of cell mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$196 ($ge).
+Removed top 7 bits (of 8) from port A of cell mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$209 ($lt).
+Removed top 7 bits (of 8) from port A of cell mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$213 ($lt).
+Removed top 6 bits (of 8) from port A of cell mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$217 ($lt).
+Removed top 6 bits (of 8) from port A of cell mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$221 ($lt).
+Removed top 5 bits (of 8) from port A of cell mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$225 ($lt).
+Removed top 5 bits (of 8) from port A of cell mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$229 ($lt).
+Removed top 5 bits (of 8) from port A of cell mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$233 ($lt).
+Removed top 5 bits (of 8) from port A of cell mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$237 ($lt).
+Removed top 1 bits (of 2) from mux cell mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:89$ternary$241 ($mux).
+Removed top 30 bits (of 32) from port B of cell mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$246 ($ge).
+Removed top 30 bits (of 32) from port B of cell mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$251 ($ge).
+Removed top 2 bits (of 3) from mux cell mvcc_vis.$procmux$1504 ($mux).
+Removed top 2 bits (of 3) from mux cell mvcc_vis.$procmux$1870 ($mux).
+Removed top 1 bits (of 2) from wire mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:89$ternary$147_Y.
+Removed top 1 bits (of 2) from wire mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:89$ternary$241_Y.
+Removed top 2 bits (of 3) from wire mvcc_vis.$22\res[2:0].
+Removed top 2 bits (of 3) from wire mvcc_vis.$10\res[2:0].
+
+3.15. Executing PEEPOPT pass (run peephole optimizers).
+
+3.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mvcc_vis..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+3.17. Executing SHARE pass (SAT-based resource sharing).
+
+3.18. Executing TECHMAP pass (map to technology primitives).
+
+3.18.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/cmp2lut.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/cmp2lut.v' to AST representation.
+Generating RTLIL representation for module `\_90_lut_cmp_'.
+Successfully finished Verilog frontend.
+
+3.18.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~284 debug messages>
+
+3.19. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mvcc_vis.
+
+3.20. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mvcc_vis..
+
+3.21. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module mvcc_vis:
+  creating $macc model for $/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$194 ($sub).
+  creating $macc model for $/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$175 ($sub).
+  creating $macc model for $/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$100 ($sub).
+  creating $macc model for $/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$81 ($sub).
+  creating $alu model for $macc $/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$81.
+  creating $alu model for $macc $/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$100.
+  creating $alu model for $macc $/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$175.
+  creating $alu model for $macc $/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$194.
+  creating $alu model for $/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$251 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$246 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$237 ($lt): new $alu
+  creating $alu model for $/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$233 ($lt): new $alu
+  creating $alu model for $/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$229 ($lt): new $alu
+  creating $alu model for $/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$225 ($lt): new $alu
+  creating $alu model for $/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$221 ($lt): new $alu
+  creating $alu model for $/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$217 ($lt): new $alu
+  creating $alu model for $/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$213 ($lt): new $alu
+  creating $alu model for $/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$209 ($lt): new $alu
+  creating $alu model for $/work/ks/rtl/pgcard/mvcc_vis.sv:71$lt$201 ($lt): merged with $/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$194.
+  creating $alu model for $/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$196 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/pgcard/mvcc_vis.sv:71$lt$182 ($lt): merged with $/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$175.
+  creating $alu model for $/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$177 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/pgcard/mvcc_vis.sv:71$lt$107 ($lt): merged with $/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$100.
+  creating $alu model for $/work/ks/rtl/pgcard/mvcc_vis.sv:71$lt$88 ($lt): merged with $/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$81.
+  creating $alu model for $/work/ks/rtl/pgcard/mvcc_vis.sv:115$ge$34 ($ge): new $alu
+  creating $alu cell for $/work/ks/rtl/pgcard/mvcc_vis.sv:115$ge$34: $auto$alumacc.cc:577:replace_alu$2097
+  creating $alu cell for $/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$177: $auto$alumacc.cc:577:replace_alu$2110
+  creating $alu cell for $/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$196: $auto$alumacc.cc:577:replace_alu$2123
+  creating $alu cell for $/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$209: $auto$alumacc.cc:577:replace_alu$2136
+  creating $alu cell for $/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$213: $auto$alumacc.cc:577:replace_alu$2141
+  creating $alu cell for $/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$217: $auto$alumacc.cc:577:replace_alu$2146
+  creating $alu cell for $/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$221: $auto$alumacc.cc:577:replace_alu$2151
+  creating $alu cell for $/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$225: $auto$alumacc.cc:577:replace_alu$2156
+  creating $alu cell for $/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$229: $auto$alumacc.cc:577:replace_alu$2161
+  creating $alu cell for $/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$233: $auto$alumacc.cc:577:replace_alu$2166
+  creating $alu cell for $/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$237: $auto$alumacc.cc:577:replace_alu$2171
+  creating $alu cell for $/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$246: $auto$alumacc.cc:577:replace_alu$2176
+  creating $alu cell for $/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$251: $auto$alumacc.cc:577:replace_alu$2189
+  creating $alu cell for $/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$194, $/work/ks/rtl/pgcard/mvcc_vis.sv:71$lt$201: $auto$alumacc.cc:577:replace_alu$2202
+  creating $alu cell for $/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$175, $/work/ks/rtl/pgcard/mvcc_vis.sv:71$lt$182: $auto$alumacc.cc:577:replace_alu$2207
+  creating $alu cell for $/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$100, $/work/ks/rtl/pgcard/mvcc_vis.sv:71$lt$107: $auto$alumacc.cc:577:replace_alu$2212
+  creating $alu cell for $/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$81, $/work/ks/rtl/pgcard/mvcc_vis.sv:71$lt$88: $auto$alumacc.cc:577:replace_alu$2217
+  created 17 $alu and 0 $macc cells.
+
+3.22. Executing OPT pass (performing simple optimizations).
+
+3.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mvcc_vis.
+
+3.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mvcc_vis'.
+Computing hashes of 194 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+Removed a total of 0 cells.
+
+3.22.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mvcc_vis..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~86 debug messages>
+
+3.22.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mvcc_vis.
+Performed a total of 0 changes.
+
+3.22.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mvcc_vis'.
+Computing hashes of 194 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+Removed a total of 0 cells.
+
+3.22.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.22.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mvcc_vis..
+Removed 0 unused cells and 17 unused wires.
+<suppressed ~1 debug messages>
+
+3.22.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mvcc_vis.
+
+3.22.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.22.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mvcc_vis..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~86 debug messages>
+
+3.22.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mvcc_vis.
+Performed a total of 0 changes.
+
+3.22.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mvcc_vis'.
+Computing hashes of 194 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+Removed a total of 0 cells.
+
+3.22.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.22.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mvcc_vis..
+
+3.22.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mvcc_vis.
+
+3.22.16. Finished fast OPT passes. (There is nothing left to do.)
+
+3.23. Executing MEMORY pass.
+
+3.23.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+3.23.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+3.23.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+3.23.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+3.23.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+3.23.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mvcc_vis..
+
+3.23.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+3.23.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+3.23.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mvcc_vis..
+
+3.23.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mvcc_vis..
+
+3.25. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+
+3.26. Executing TECHMAP pass (map to technology primitives).
+
+3.26.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/ice40/brams_map.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/ice40/brams_map.v' to AST representation.
+Generating RTLIL representation for module `$__ICE40_RAM4K_'.
+Successfully finished Verilog frontend.
+
+3.26.2. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/ice40/spram_map.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/ice40/spram_map.v' to AST representation.
+Generating RTLIL representation for module `$__ICE40_SPRAM_'.
+Successfully finished Verilog frontend.
+
+3.26.3. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+3.27. Executing ICE40_BRAMINIT pass.
+
+3.28. Executing OPT pass (performing simple optimizations).
+
+3.28.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mvcc_vis.
+<suppressed ~17 debug messages>
+
+3.28.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mvcc_vis'.
+Computing hashes of 188 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+Computing hashes of 184 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+3.28.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.28.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mvcc_vis..
+Removed 3 unused cells and 20 unused wires.
+<suppressed ~4 debug messages>
+
+3.28.5. Finished fast OPT passes.
+
+3.29. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+3.30. Executing OPT pass (performing simple optimizations).
+
+3.30.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mvcc_vis.
+
+3.30.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mvcc_vis'.
+Computing hashes of 181 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+Removed a total of 0 cells.
+
+3.30.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mvcc_vis..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~71 debug messages>
+
+3.30.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mvcc_vis.
+    Consolidated identical input bits for $mux cell $procmux$1770:
+      Old ports: A=3'010, B=3'100, Y=$13\res[2:0]
+      New ports: A=2'01, B=2'10, Y=$13\res[2:0] [2:1]
+      New connections: $13\res[2:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $procmux$1337:
+      Old ports: A=3'000, B=3'100, Y=$26\res[2:0]
+      New ports: A=1'0, B=1'1, Y=$26\res[2:0] [2]
+      New connections: $26\res[2:0] [1:0] = 2'00
+    Consolidated identical input bits for $mux cell $procmux$1534:
+      Old ports: A={ 2'00 \cid_ge }, B=3'100, Y=$21\res[2:0]
+      New ports: A={ 1'0 \cid_ge }, B=2'10, Y={ $21\res[2:0] [2] $21\res[2:0] [0] }
+      New connections: $21\res[2:0] [1] = 1'0
+    Consolidated identical input bits for $mux cell $procmux$1389:
+      Old ports: A=3'011, B=3'100, Y=$24\res[2:0]
+      New ports: A=2'01, B=2'10, Y={ $24\res[2:0] [2] $24\res[2:0] [0] }
+      New connections: $24\res[2:0] [1] = $24\res[2:0] [0]
+    Consolidated identical input bits for $mux cell $procmux$1900:
+      Old ports: A={ 2'00 $10\res[2:0] }, B=3'100, Y=$9\res[2:0]
+      New ports: A={ 1'0 $10\res[2:0] }, B=2'10, Y={ $9\res[2:0] [2] $9\res[2:0] [0] }
+      New connections: $9\res[2:0] [1] = 1'0
+  Optimizing cells in module \mvcc_vis.
+    Consolidated identical input bits for $mux cell $procmux$1806:
+      Old ports: A=$13\res[2:0], B=3'000, Y=$12\res[2:0]
+      New ports: A=$13\res[2:0] [2:1], B=2'00, Y=$12\res[2:0] [2:1]
+      New connections: $12\res[2:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $procmux$1364:
+      Old ports: A=$26\res[2:0], B=3'001, Y=$25\res[2:0]
+      New ports: A={ $26\res[2:0] [2] 1'0 }, B=2'01, Y={ $25\res[2:0] [2] $25\res[2:0] [0] }
+      New connections: $25\res[2:0] [1] = 1'0
+    Consolidated identical input bits for $mux cell $procmux$1927:
+      Old ports: A=$9\res[2:0], B=3'001, Y=$8\res[2:0]
+      New ports: A={ $9\res[2:0] [2] $9\res[2:0] [0] }, B=2'01, Y={ $8\res[2:0] [2] $8\res[2:0] [0] }
+      New connections: $8\res[2:0] [1] = 1'0
+  Optimizing cells in module \mvcc_vis.
+    Consolidated identical input bits for $mux cell $procmux$1951:
+      Old ports: A=$8\res[2:0], B=3'001, Y=$7\res[2:0]
+      New ports: A={ $8\res[2:0] [2] $8\res[2:0] [0] }, B=2'01, Y={ $7\res[2:0] [2] $7\res[2:0] [0] }
+      New connections: $7\res[2:0] [1] = 1'0
+  Optimizing cells in module \mvcc_vis.
+    Consolidated identical input bits for $mux cell $procmux$1972:
+      Old ports: A=$7\res[2:0], B=3'000, Y=$6\res[2:0]
+      New ports: A={ $7\res[2:0] [2] $7\res[2:0] [0] }, B=2'00, Y={ $6\res[2:0] [2] $6\res[2:0] [0] }
+      New connections: $6\res[2:0] [1] = 1'0
+  Optimizing cells in module \mvcc_vis.
+    Consolidated identical input bits for $mux cell $procmux$1990:
+      Old ports: A=$6\res[2:0], B=3'100, Y=$5\res[2:0]
+      New ports: A={ $6\res[2:0] [2] $6\res[2:0] [0] }, B=2'10, Y={ $5\res[2:0] [2] $5\res[2:0] [0] }
+      New connections: $5\res[2:0] [1] = 1'0
+  Optimizing cells in module \mvcc_vis.
+Performed a total of 11 changes.
+
+3.30.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mvcc_vis'.
+Computing hashes of 181 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+Removed a total of 0 cells.
+
+3.30.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.30.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mvcc_vis..
+
+3.30.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mvcc_vis.
+
+3.30.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.30.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mvcc_vis..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~71 debug messages>
+
+3.30.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mvcc_vis.
+Performed a total of 0 changes.
+
+3.30.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mvcc_vis'.
+Computing hashes of 181 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+Removed a total of 0 cells.
+
+3.30.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.30.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mvcc_vis..
+
+3.30.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mvcc_vis.
+
+3.30.16. Finished fast OPT passes. (There is nothing left to do.)
+
+3.31. Executing ICE40_WRAPCARRY pass (wrap carries).
+
+3.32. Executing TECHMAP pass (map to technology primitives).
+
+3.32.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/techmap.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+3.32.2. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/ice40/arith_map.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/ice40/arith_map.v' to AST representation.
+Generating RTLIL representation for module `\_80_ice40_alu'.
+Successfully finished Verilog frontend.
+
+3.32.3. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_80_ice40_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$a586fc170a813ff4ac6151d914901763ae218e46\_80_ice40_alu for cells of type $alu.
+Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_80_ice40_alu for cells of type $alu.
+Using template $paramod$38e8498ccdc425801fe5312e427e3cf0d9089c58\_80_ice40_alu for cells of type $alu.
+Using template $paramod$a950948e19702336540a1f557d0a91306bdb9188\_80_ice40_alu for cells of type $alu.
+Using template $paramod$821d2886e47353e724eaca46af4992e9c3e6ac1d\_80_ice40_alu for cells of type $alu.
+Using template $paramod$fa8d9e4c2749d63ae521a69564d54ead1ad1232d\_80_ice40_alu for cells of type $alu.
+Using template $paramod$e82bc780abe45b949d821aa3d0d92433ac3b9e09\_80_ice40_alu for cells of type $alu.
+Using template $paramod$3e96e356bb68fcbd4f9c12f6d97ec8513d1af8c6\_80_ice40_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $pos.
+No more expansions possible.
+<suppressed ~496 debug messages>
+
+3.33. Executing OPT pass (performing simple optimizations).
+
+3.33.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mvcc_vis.
+<suppressed ~820 debug messages>
+
+3.33.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mvcc_vis'.
+Computing hashes of 2848 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+Computing hashes of 2671 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+Computing hashes of 2670 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+<suppressed ~534 debug messages>
+Removed a total of 178 cells.
+
+3.33.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.33.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mvcc_vis..
+Removed 128 unused cells and 431 unused wires.
+<suppressed ~129 debug messages>
+
+3.33.5. Finished fast OPT passes.
+
+3.34. Executing ICE40_OPT pass (performing simple optimizations).
+
+3.34.1. Running ICE40 specific optimizations.
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) mvcc_vis.$auto$alumacc.cc:577:replace_alu$2189.slice[0].carry: CO=\in_xmax [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) mvcc_vis.$auto$alumacc.cc:577:replace_alu$2176.slice[0].carry: CO=\in_xmin [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) mvcc_vis.$auto$alumacc.cc:577:replace_alu$2171.slice[0].carry: CO=$auto$alumacc.cc:577:replace_alu$2136.BB [3]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) mvcc_vis.$auto$alumacc.cc:577:replace_alu$2166.slice[0].carry: CO=$auto$alumacc.cc:577:replace_alu$2136.BB [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) mvcc_vis.$auto$alumacc.cc:577:replace_alu$2161.slice[0].carry: CO=$auto$alumacc.cc:577:replace_alu$2136.BB [1]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) mvcc_vis.$auto$alumacc.cc:577:replace_alu$2156.slice[0].carry: CO=$auto$alumacc.cc:577:replace_alu$2136.BB [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) mvcc_vis.$auto$alumacc.cc:577:replace_alu$2151.slice[0].carry: CO=$auto$alumacc.cc:577:replace_alu$2136.BB [2]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) mvcc_vis.$auto$alumacc.cc:577:replace_alu$2146.slice[0].carry: CO=$auto$alumacc.cc:577:replace_alu$2136.BB [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) mvcc_vis.$auto$alumacc.cc:577:replace_alu$2141.slice[0].carry: CO=$auto$alumacc.cc:577:replace_alu$2136.BB [1]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) mvcc_vis.$auto$alumacc.cc:577:replace_alu$2136.slice[0].carry: CO=$auto$alumacc.cc:577:replace_alu$2136.BB [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) mvcc_vis.$auto$alumacc.cc:577:replace_alu$2123.slice[0].carry: CO=\snap_xmax [0]
+Optimized $__ICE40_CARRY_WRAPPER cell back to logic (without SB_CARRY) mvcc_vis.$auto$alumacc.cc:577:replace_alu$2110.slice[0].carry: CO=\snap_xmin [0]
+
+3.34.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mvcc_vis.
+
+3.34.3. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mvcc_vis'.
+Computing hashes of 2542 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+Computing hashes of 2538 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+3.34.4. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.34.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mvcc_vis..
+Removed 8 unused cells and 0 unused wires.
+<suppressed ~8 debug messages>
+
+3.34.6. Rerunning OPT passes. (Removed registers in this run.)
+
+3.34.7. Running ICE40 specific optimizations.
+
+3.34.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mvcc_vis.
+
+3.34.9. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mvcc_vis'.
+Computing hashes of 2530 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+Removed a total of 0 cells.
+
+3.34.10. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.34.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mvcc_vis..
+
+3.34.12. Finished OPT passes. (There is nothing left to do.)
+
+3.35. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+
+3.36. Executing TECHMAP pass (map to technology primitives).
+
+3.36.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/ice40/ff_map.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/ice40/ff_map.v' to AST representation.
+Generating RTLIL representation for module `$_DFF_N_'.
+Generating RTLIL representation for module `$_DFF_P_'.
+Generating RTLIL representation for module `$_DFFE_NP_'.
+Generating RTLIL representation for module `$_DFFE_PP_'.
+Generating RTLIL representation for module `$_DFF_NP0_'.
+Generating RTLIL representation for module `$_DFF_NP1_'.
+Generating RTLIL representation for module `$_DFF_PP0_'.
+Generating RTLIL representation for module `$_DFF_PP1_'.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_SDFF_NP0_'.
+Generating RTLIL representation for module `$_SDFF_NP1_'.
+Generating RTLIL representation for module `$_SDFF_PP0_'.
+Generating RTLIL representation for module `$_SDFF_PP1_'.
+Generating RTLIL representation for module `$_SDFFCE_NP0P_'.
+Generating RTLIL representation for module `$_SDFFCE_NP1P_'.
+Generating RTLIL representation for module `$_SDFFCE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFCE_PP1P_'.
+Successfully finished Verilog frontend.
+
+3.36.2. Continuing TECHMAP pass.
+Using template $_SDFFCE_PP0P_ for cells of type $_SDFFCE_PP0P_.
+No more expansions possible.
+<suppressed ~74 debug messages>
+
+3.37. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mvcc_vis.
+
+3.38. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+
+3.39. Executing ICE40_OPT pass (performing simple optimizations).
+
+3.39.1. Running ICE40 specific optimizations.
+
+3.39.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mvcc_vis.
+<suppressed ~157 debug messages>
+
+3.39.3. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mvcc_vis'.
+Computing hashes of 2582 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+Computing hashes of 2532 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+<suppressed ~150 debug messages>
+Removed a total of 50 cells.
+
+3.39.4. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.39.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mvcc_vis..
+Removed 0 unused cells and 362 unused wires.
+<suppressed ~1 debug messages>
+
+3.39.6. Rerunning OPT passes. (Removed registers in this run.)
+
+3.39.7. Running ICE40 specific optimizations.
+
+3.39.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mvcc_vis.
+
+3.39.9. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mvcc_vis'.
+Computing hashes of 2532 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+Removed a total of 0 cells.
+
+3.39.10. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.39.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mvcc_vis..
+
+3.39.12. Finished OPT passes. (There is nothing left to do.)
+
+3.40. Executing CHECK pass (checking for obvious problems).
+Checking module mvcc_vis...
+Found and reported 0 problems.
+
+3.41. Executing TECHMAP pass (map to technology primitives).
+
+3.41.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/ice40/latches_map.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/ice40/latches_map.v' to AST representation.
+Generating RTLIL representation for module `$_DLATCH_N_'.
+Generating RTLIL representation for module `$_DLATCH_P_'.
+Successfully finished Verilog frontend.
+
+3.41.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+3.42. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/ice40/abc9_model.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/ice40/abc9_model.v' to AST representation.
+Generating RTLIL representation for module `$__ICE40_CARRY_WRAPPER'.
+Successfully finished Verilog frontend.
+
+3.43. Executing ABC9 pass.
+
+3.43.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+3.43.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+3.43.3. Executing SCC pass (detecting logic loops).
+Found 0 SCCs in module mvcc_vis.
+Found 0 SCCs.
+
+3.43.4. Executing ABC9_OPS pass (helper functions for ABC9).
+
+3.43.5. Executing TECHMAP pass (map to technology primitives).
+
+3.43.5.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/techmap.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+3.43.5.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~130 debug messages>
+
+3.43.6. Executing OPT pass (performing simple optimizations).
+
+3.43.6.1. Executing OPT_EXPR pass (perform const folding).
+
+3.43.6.2. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+3.43.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Removed 0 multiplexer ports.
+
+3.43.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+Performed a total of 0 changes.
+
+3.43.6.5. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+3.43.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.43.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+
+3.43.6.8. Executing OPT_EXPR pass (perform const folding).
+
+3.43.6.9. Finished fast OPT passes. (There is nothing left to do.)
+
+3.43.7. Executing TECHMAP pass (map to technology primitives).
+
+3.43.7.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/abc9_map.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/abc9_map.v' to AST representation.
+Lexer warning: The SystemVerilog keyword `bit' (at /work/opt/oss-cad-suite/lib/../share/yosys/abc9_map.v:35) is not recognized unless read_verilog is called with -sv!
+Generating RTLIL representation for module `$__ABC9_BARRIER_MAP'.
+Successfully finished Verilog frontend.
+
+3.43.7.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~3 debug messages>
+
+3.43.8. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/abc9_model.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/abc9_model.v' to AST representation.
+Generating RTLIL representation for module `$__ABC9_DELAY'.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__DFF_N__$abc9_flop'.
+Generating RTLIL representation for module `$__DFF_P__$abc9_flop'.
+Successfully finished Verilog frontend.
+
+3.43.9. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~106 debug messages>
+
+3.43.10. Executing ABC9_OPS pass (helper functions for ABC9).
+
+3.43.11. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~2 debug messages>
+
+3.43.12. Executing TECHMAP pass (map to technology primitives).
+
+3.43.12.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/techmap.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+3.43.12.2. Continuing TECHMAP pass.
+Using template $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1'1 for cells of type $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1'1.
+Using template $paramod\SB_LUT4\LUT_INIT=16'0110100110010110 for cells of type SB_LUT4.
+Using template SB_CARRY for cells of type SB_CARRY.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_or.
+No more expansions possible.
+<suppressed ~151 debug messages>
+
+3.43.13. Executing OPT pass (performing simple optimizations).
+
+3.43.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mvcc_vis.
+<suppressed ~4 debug messages>
+
+3.43.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mvcc_vis'.
+Computing hashes of 30 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+Computing hashes of 20 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+Computing hashes of 18 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+<suppressed ~29 debug messages>
+Removed a total of 12 cells.
+
+3.43.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mvcc_vis..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.43.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mvcc_vis.
+Performed a total of 0 changes.
+
+3.43.13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mvcc_vis'.
+Computing hashes of 18 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+Removed a total of 0 cells.
+
+3.43.13.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.43.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mvcc_vis..
+Removed 0 unused cells and 24 unused wires.
+<suppressed ~1 debug messages>
+
+3.43.13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mvcc_vis.
+
+3.43.13.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.43.13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mvcc_vis..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+3.43.13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mvcc_vis.
+Performed a total of 0 changes.
+
+3.43.13.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mvcc_vis'.
+Computing hashes of 18 cells of `\mvcc_vis'.
+Finding duplicate cells in `\mvcc_vis'.
+Removed a total of 0 cells.
+
+3.43.13.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.43.13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mvcc_vis..
+
+3.43.13.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mvcc_vis.
+
+3.43.13.16. Finished fast OPT passes. (There is nothing left to do.)
+
+3.43.14. Executing AIGMAP pass (map logic to AIG).
+Module mvcc_vis: replaced 1612 cells with 9469 new cells, skipped 1024 cells.
+  replaced 3 cell types:
+     399 $_MUX_
+     605 $_OR_
+     608 $_XOR_
+  not replaced 6 cell types:
+     313 $_AND_
+     222 $_NOT_
+     333 $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1'1
+      52 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000000011001011
+      52 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000000000010101
+      52 SB_DFFESR
+
+3.43.14.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+3.43.14.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+3.43.14.3. Executing XAIGER2 backend.
+<suppressed ~503 debug messages>
+Extracted 4580 AND gates and 0 wires from module `mvcc_vis' to a netlist network with 1347 inputs and 2038 outputs.
+
+3.43.14.4. Executing ABC9_EXE pass (technology mapping using ABC9).
+
+3.43.14.5. Executing ABC9.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_lut <abc-temp-dir>/input.lut 
+ABC: + read_box <abc-temp-dir>/input.box 
+ABC: + &read <abc-temp-dir>/input.xaig 
+ABC: + &ps 
+ABC: <abc-temp-dir>/input : i/o =    577/    269  and =    3231  lev =   33 (0.61)  mem = 0.09 MB  box = 437  bb = 104
+ABC: + &scorr 
+ABC: Warning: The network is combinational.
+ABC: + &sweep 
+ABC: + &dc2 
+ABC: + &dch -f -r 
+ABC: + &ps 
+ABC: <abc-temp-dir>/input : i/o =    577/    269  and =    5291  lev =   18 (0.38)  mem = 0.11 MB  ch =  273  box = 437  bb = 104
+ABC: cst =       0  cls =    248  lit =     273  unused =    6117  proof =     0
+ABC: + &if -W 250 -v 
+ABC: K = 4. Memory (bytes): Truth =    0. Cut =   64. Obj =  144. Set =  672. CutMin = no
+ABC: Node =    5291.  Ch =   248.  Total mem =    1.32 MB. Peak cut mem =    0.06 MB.
+ABC: P:  Del = 6953.00.  Ar =     867.0.  Edge =     2878.  Cut =    24980.  T =     0.00 sec
+ABC: P:  Del = 6953.00.  Ar =     743.0.  Edge =     2485.  Cut =    24374.  T =     0.00 sec
+ABC: P:  Del = 6953.00.  Ar =     770.0.  Edge =     2454.  Cut =    24867.  T =     0.00 sec
+ABC: F:  Del = 6953.00.  Ar =     643.0.  Edge =     2414.  Cut =    25002.  T =     0.00 sec
+ABC: A:  Del = 6953.00.  Ar =     643.0.  Edge =     2400.  Cut =    24837.  T =     0.01 sec
+ABC: A:  Del = 6953.00.  Ar =     639.0.  Edge =     2396.  Cut =    24827.  T =     0.01 sec
+ABC: Total time =     0.02 sec
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + &mfs 
+ABC: + &ps -l 
+ABC: <abc-temp-dir>/input : i/o =    577/    269  and =    2518  lev =   22 (0.44)  mem = 0.08 MB  box = 437  bb = 104
+ABC: Mapping (K=4)  :  lut =    639  edge =    2396  lev =   11 (0.24)  levB =   37  mem = 0.04 MB
+ABC: LUT = 639 : 2=47 7.4 %  3=66 10.3 %  4=526 82.3 %  Ave = 3.75
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + &verify -y 
+ABC: Networks are equivalent.  Time =     0.08 sec
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + time 
+ABC: elapse: 0.43 seconds, total: 0.43 seconds
+
+3.43.14.6. Executing AIGER frontend.
+<suppressed ~10 debug messages>
+Removed 3710 unused cells and 6934 unused wires.
+
+3.43.14.7. Executing ABC_OPS_REINTEGRATE pass (reintegrate ABC mapped design into module).
+ABC RESULTS:              $lut cells:      743
+ABC RESULTS:   $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1'1 cells:      333
+ABC RESULTS:           input signals:       72
+ABC RESULTS:          output signals:        5
+<suppressed ~846 debug messages>
+Removing temp directory.
+
+3.43.15. Executing TECHMAP pass (map to technology primitives).
+
+3.43.15.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/abc9_unmap.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/abc9_unmap.v' to AST representation.
+Generating RTLIL representation for module `$__DFF_x__$abc9_flop'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Successfully finished Verilog frontend.
+
+3.43.15.2. Continuing TECHMAP pass.
+Using template $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1'1 for cells of type $paramod$__ICE40_CARRY_WRAPPER\LUT=16'0110100110010110\I3_IS_CI=1'1.
+No more expansions possible.
+<suppressed ~340 debug messages>
+
+3.44. Executing ICE40_WRAPCARRY pass (wrap carries).
+
+3.45. Executing TECHMAP pass (map to technology primitives).
+
+3.45.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/ice40/ff_map.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/ice40/ff_map.v' to AST representation.
+Generating RTLIL representation for module `$_DFF_N_'.
+Generating RTLIL representation for module `$_DFF_P_'.
+Generating RTLIL representation for module `$_DFFE_NP_'.
+Generating RTLIL representation for module `$_DFFE_PP_'.
+Generating RTLIL representation for module `$_DFF_NP0_'.
+Generating RTLIL representation for module `$_DFF_NP1_'.
+Generating RTLIL representation for module `$_DFF_PP0_'.
+Generating RTLIL representation for module `$_DFF_PP1_'.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_SDFF_NP0_'.
+Generating RTLIL representation for module `$_SDFF_NP1_'.
+Generating RTLIL representation for module `$_SDFF_PP0_'.
+Generating RTLIL representation for module `$_SDFF_PP1_'.
+Generating RTLIL representation for module `$_SDFFCE_NP0P_'.
+Generating RTLIL representation for module `$_SDFFCE_NP1P_'.
+Generating RTLIL representation for module `$_SDFFCE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFCE_PP1P_'.
+Successfully finished Verilog frontend.
+
+3.45.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~22 debug messages>
+Removed 367 unused cells and 4379 unused wires.
+
+3.46. Executing OPT_LUT pass (optimize LUTs).
+Discovering LUTs.
+Number of LUTs:      747
+  1-LUT              104
+  2-LUT               47
+  3-LUT               70
+  4-LUT              526
+  with \SB_CARRY    (#0)    4
+  with \SB_CARRY    (#1)   12
+
+Eliminating LUTs.
+Number of LUTs:      747
+  1-LUT              104
+  2-LUT               47
+  3-LUT               70
+  4-LUT              526
+  with \SB_CARRY    (#0)    4
+  with \SB_CARRY    (#1)   12
+
+Combining LUTs.
+Number of LUTs:      747
+  1-LUT              104
+  2-LUT               47
+  3-LUT               70
+  4-LUT              526
+  with \SB_CARRY    (#0)    4
+  with \SB_CARRY    (#1)   12
+
+Eliminated 0 LUTs.
+Combined 0 LUTs.
+<suppressed ~6364 debug messages>
+
+3.47. Executing TECHMAP pass (map to technology primitives).
+
+3.47.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/ice40/cells_map.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/ice40/cells_map.v' to AST representation.
+Generating RTLIL representation for module `$lut'.
+Successfully finished Verilog frontend.
+
+3.47.2. Continuing TECHMAP pass.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000001\LUT=2'01 for cells of type $lut.
+Using template $paramod$fd904e9e35cfd343a9df248824bd3f1408724879$lut for cells of type $lut.
+Using template $paramod$fca001e3e0b52158a872e76e56c01ec10dfbb1de$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10010000 for cells of type $lut.
+Using template $paramod$234fd643079033ba0cbc98ff572df9b7b7a0dc86$lut for cells of type $lut.
+Using template $paramod$df196ed0a1da5c4a58c5e08a1dac304fd3fccaab$lut for cells of type $lut.
+Using template $paramod$1241d759e3df4cac11dc7c99c36b0d1b07f7a673$lut for cells of type $lut.
+Using template $paramod$7d35f3eb4056e6484203c99fe42cfcf1dfaba704$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001101 for cells of type $lut.
+Using template $paramod$8d7a8d6e3356de09670738ba85f2c6b874f6b06d$lut for cells of type $lut.
+Using template $paramod$5c7d886f3b88971ac55fed4bca034a87bf180f7d$lut for cells of type $lut.
+Using template $paramod$571404c0889eaf57f492cb5e37f8acb5df5852f9$lut for cells of type $lut.
+Using template $paramod$6d6beead1425af15cf78b27fd9b11b41b5d4bce8$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10000000 for cells of type $lut.
+Using template $paramod$25003f26a78bb2f583f23824f1e0b8cc16b88761$lut for cells of type $lut.
+Using template $paramod$c71ed138d834112b80a85f4478e2e21f72e5c48b$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0100 for cells of type $lut.
+Using template $paramod$ba7c22fadfbf9ee7abcb895a21403114111dd201$lut for cells of type $lut.
+Using template $paramod$658b9ed803f0d3d335616d3858b53e0a2522f1e8$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001011 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0010 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00010101 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1000 for cells of type $lut.
+Using template $paramod$0d18ca1a22134a1354b7575f782b2c180f887174$lut for cells of type $lut.
+Using template $paramod$a5788e8bd3559e65ba7c6a1d93529c6fb76569b9$lut for cells of type $lut.
+Using template $paramod$b93d1ea7a612a32c185108f67a153d44ffb9aac2$lut for cells of type $lut.
+Using template $paramod$cdc5bba2585477f1744fd1f869bebc8beb23d707$lut for cells of type $lut.
+Using template $paramod$b4410865e8124402796f9dfbf73ef8d279fdbd08$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10110000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1001 for cells of type $lut.
+Using template $paramod$272652f6c6fbe9a75eff76e45cc7e2788835518b$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0001 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00010000 for cells of type $lut.
+Using template $paramod$66658cbed86a8310f9b7ba1190d35eff90ee749b$lut for cells of type $lut.
+Using template $paramod$a670b08a47dd8a34f954c50cd06e9996d77e8467$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000001 for cells of type $lut.
+Using template $paramod$c6a0421f5b5114b68e9782f0585d571421cf8f01$lut for cells of type $lut.
+Using template $paramod$fcf7673d9bbaa059985dbec8c322a7fd7f718c21$lut for cells of type $lut.
+Using template $paramod$e8b1383c6901b56df73ac402d78a5e0a42461be0$lut for cells of type $lut.
+Using template $paramod$859bbf20189511d5622298a363e8f136876f0d6c$lut for cells of type $lut.
+Using template $paramod$fa874836ac64420bb7d9c67e99a0912e16a50ef2$lut for cells of type $lut.
+Using template $paramod$47a8214374025465e226fa66bee690ff33268a25$lut for cells of type $lut.
+Using template $paramod$e51a8a571bee774247b38f52d6e85fd62ae52cea$lut for cells of type $lut.
+Using template $paramod$517625bf4a7b846fd553901d881a35fcc8afe4c4$lut for cells of type $lut.
+Using template $paramod$39825c5ed3d135e502be79829033166f1762d78b$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000010 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11001000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01000000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000100 for cells of type $lut.
+Using template $paramod$f9813472aa48e533b3838c6f2316dc2e78c66111$lut for cells of type $lut.
+Using template $paramod$4658fedcd7ebe2858c93f54b88221dcf68c6bb6c$lut for cells of type $lut.
+Using template $paramod$4834046533425f54583d6bd31e49deb63455e1a5$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00100000 for cells of type $lut.
+Using template $paramod$06af8e98b1ee32760d0eff675cf4988d49cbfdfa$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1101 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11101010 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1110 for cells of type $lut.
+Using template $paramod$0d3ac82cf5b8a192d5ff4c23e3143360366ae882$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10101110 for cells of type $lut.
+Using template $paramod$73d07df06bdcebf8bcc513075902f140fba061ec$lut for cells of type $lut.
+No more expansions possible.
+<suppressed ~1410 debug messages>
+Removed 0 unused cells and 1859 unused wires.
+
+3.48. Executing AUTONAME pass.
+Renamed 1846 objects in module mvcc_vis.
+<suppressed ~1846 debug messages>
+
+3.49. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `mvcc_vis'. Setting top module to mvcc_vis.
+
+3.49.1. Analyzing design hierarchy..
+Top module:  \mvcc_vis
+
+3.49.2. Analyzing design hierarchy..
+Top module:  \mvcc_vis
+Removed 0 unused modules.
+
+3.50. Printing statistics.
+
+=== mvcc_vis ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      740 wires
+     1962 wire bits
+      740 public wires
+     1962 public wire bits
+       21 ports
+      578 port bits
+     1132 submodules
+      333   SB_CARRY
+       52   SB_DFFESR
+      747   SB_LUT4
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+        - mvcc_vis
+
+        +----------Count including submodules.
+        | 
+      740 wires
+     1962 wire bits
+      740 public wires
+     1962 public wire bits
+       21 ports
+      578 port bits
+        - memories
+        - memory bits
+        - processes
+        - cells
+     1132 submodules
+      333   SB_CARRY
+       52   SB_DFFESR
+      747   SB_LUT4
+
+3.51. Executing CHECK pass (checking for obvious problems).
+Checking module mvcc_vis...
+Found and reported 0 problems.
+
+4. Printing statistics.
+
+=== mvcc_vis ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      740 wires
+     1962 wire bits
+      740 public wires
+     1962 public wire bits
+       21 ports
+      578 port bits
+     1132 cells
+      333   SB_CARRY
+       52   SB_DFFESR
+      747   SB_LUT4
+
+End of script. Logfile hash: 6a8f1be939, time: 1.02s, user: 0.49s, system: 0.10s, MEM: 45.36 MB peak
+Yosys 0.72+165 (git sha1 890d93049, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 43% 1x abc9_exe (0 sec), 7% 21x read_verilog (0 sec), ...

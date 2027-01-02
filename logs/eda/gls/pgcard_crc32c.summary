@@ -1,0 +1,1 @@
+pgcard_crc32c rtl_pass=1 icarus_gate_pass=1 verilator_gate_pass=1 trace_lines=105 icarus_gate_vs_rtl=identical verilator_gate_vs_rtl=identical

@@ -1,0 +1,1 @@
+sched top=sched_core generic_cells=12046 sky130_cells=11863 flops=2387 area_um2=134191.200000 worst_slack_ns=-13.129 reg2reg_period_ns=23.13 fmax_MHz=43.2

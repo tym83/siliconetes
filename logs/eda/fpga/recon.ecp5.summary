@@ -1,0 +1,1 @@
+recon ecp5 block_lut4=6308 block_ff=2754 block_bram=0 block_lutram=0 placed_trellis_comb=6001/83640 fmax_MHz=34.0

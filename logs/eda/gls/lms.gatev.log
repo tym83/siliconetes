@@ -1,0 +1,2 @@
+PASS (12 vectors)
+- /work/gls/lms/tb_gate.sv:62: Verilog $finish

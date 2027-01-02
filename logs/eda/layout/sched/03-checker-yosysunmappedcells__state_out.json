@@ -1,0 +1,10 @@
+{
+    "json_h": "/work/runs/sched/runs/r1/01-yosys-jsonheader/sched_core.h.json",
+    "nl": "/work/runs/sched/runs/r1/02-yosys-synthesis/sched_core.nl.v",
+    "metrics": {
+        "design__instance__count": 15498,
+        "design__instance__area": 153827.5328,
+        "design__instance_unmapped__count": 0,
+        "synthesis__check_error__count": 0
+    }
+}

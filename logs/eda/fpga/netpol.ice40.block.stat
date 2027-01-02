@@ -1,0 +1,20 @@
+
+4. Printing statistics.
+
+=== netpol_card ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1370 wires
+     5418 wire bits
+     1370 public wires
+     5418 public wire bits
+       23 ports
+      168 port bits
+     3918 cells
+       93   SB_CARRY
+     1000   SB_DFFE
+      592   SB_DFFESR
+       42   SB_DFFSR
+     2191   SB_LUT4
+

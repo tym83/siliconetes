@@ -1,0 +1,5 @@
+burst of 400 packets: sent in 400 cycles, verdict latency 3 cycles
+burst of 400 packets: sent in 400 cycles, verdict latency 3 cycles
+packets=800 verdicts=800 errors=0
+PASS
+/work/gls/netpol/tb_gate.sv:132: $finish called at 9450000 (1ps)

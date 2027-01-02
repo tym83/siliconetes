@@ -1,0 +1,3 @@
+headers=3112 results=3112 flow_records=3100 (expected 3100) latency_cycles=6
+PASS
+- /work/gls/netcard/tb_gate.sv:133: Verilog $finish

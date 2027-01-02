@@ -1,0 +1,1 @@
+evt top=evt_fabric generic_cells=1635 sky130_cells=1459 flops=196 area_um2=10685.248000 worst_slack_ns=-6.842 reg2reg_period_ns=16.84 fmax_MHz=59.4

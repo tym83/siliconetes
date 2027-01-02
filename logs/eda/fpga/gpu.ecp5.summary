@@ -1,0 +1,1 @@
+gpu ecp5 block_lut4=1043 block_ff=439 block_bram=0 block_lutram=0 placed_trellis_comb=1188/83640 fmax_MHz=133.8

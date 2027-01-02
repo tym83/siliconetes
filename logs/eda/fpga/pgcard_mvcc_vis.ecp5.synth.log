@@ -1,0 +1,2417 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72+165 (git sha1 890d93049, Release, Clang /usr/bin/clang++ 21.1.8)
+
+-- Running command `read_verilog -sv -DSYNTHESIS /work/ks/rtl/pgcard/mvcc_vis.sv; hierarchy -check -top mvcc_vis; read_verilog /work/fpga/pgcard_mvcc_vis.ecp5/fpga_top.v;  synth_ecp5 -top fpga_top -json /work/fpga/pgcard_mvcc_vis.ecp5/top.json' --
+
+1. Executing Verilog-2005 frontend: /work/ks/rtl/pgcard/mvcc_vis.sv
+Parsing SystemVerilog input from `/work/ks/rtl/pgcard/mvcc_vis.sv' to AST representation.
+Generating RTLIL representation for module `\mvcc_vis'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \mvcc_vis
+
+2.2. Analyzing design hierarchy..
+Top module:  \mvcc_vis
+Removed 0 unused modules.
+
+3. Executing Verilog-2005 frontend: /work/fpga/pgcard_mvcc_vis.ecp5/fpga_top.v
+Parsing Verilog input from `/work/fpga/pgcard_mvcc_vis.ecp5/fpga_top.v' to AST representation.
+Generating RTLIL representation for module `\fpga_top'.
+Successfully finished Verilog frontend.
+
+4. Executing SYNTH_LATTICE pass.
+
+4.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_sim_ecp5.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_sim_ecp5.v' to AST representation.
+Generating RTLIL representation for module `\LUT4'.
+Generating RTLIL representation for module `\$__ABC9_LUT5'.
+Generating RTLIL representation for module `\$__ABC9_LUT6'.
+Generating RTLIL representation for module `\$__ABC9_LUT7'.
+Generating RTLIL representation for module `\L6MUX21'.
+Generating RTLIL representation for module `\TRELLIS_RAM16X2'.
+Generating RTLIL representation for module `\PFUMX'.
+Generating RTLIL representation for module `\TRELLIS_DPR16X4'.
+Generating RTLIL representation for module `\DPR16X4C'.
+Generating RTLIL representation for module `\LUT2'.
+Generating RTLIL representation for module `\TRELLIS_FF'.
+Generating RTLIL representation for module `\TRELLIS_IO'.
+Generating RTLIL representation for module `\INV'.
+Generating RTLIL representation for module `\TRELLIS_COMB'.
+Generating RTLIL representation for module `\VLO'.
+Generating RTLIL representation for module `\VHI'.
+Generating RTLIL representation for module `\FD1P3AX'.
+Generating RTLIL representation for module `\FD1P3AY'.
+Generating RTLIL representation for module `\FD1P3BX'.
+Generating RTLIL representation for module `\FD1P3DX'.
+Generating RTLIL representation for module `\FD1P3IX'.
+Generating RTLIL representation for module `\FD1P3JX'.
+Generating RTLIL representation for module `\FD1S3AX'.
+Generating RTLIL representation for module `\FD1S3AY'.
+Generating RTLIL representation for module `\FD1S3BX'.
+Generating RTLIL representation for module `\FD1S3DX'.
+Generating RTLIL representation for module `\FD1S3IX'.
+Generating RTLIL representation for module `\FD1S3JX'.
+Generating RTLIL representation for module `\IFS1P3BX'.
+Generating RTLIL representation for module `\IFS1P3DX'.
+Generating RTLIL representation for module `\IFS1P3IX'.
+Generating RTLIL representation for module `\IFS1P3JX'.
+Generating RTLIL representation for module `\OFS1P3BX'.
+Generating RTLIL representation for module `\OFS1P3DX'.
+Generating RTLIL representation for module `\OFS1P3IX'.
+Generating RTLIL representation for module `\OFS1P3JX'.
+Generating RTLIL representation for module `\IB'.
+Generating RTLIL representation for module `\IBPU'.
+Generating RTLIL representation for module `\IBPD'.
+Generating RTLIL representation for module `\OB'.
+Generating RTLIL representation for module `\OBZ'.
+Generating RTLIL representation for module `\OBZPU'.
+Generating RTLIL representation for module `\OBZPD'.
+Generating RTLIL representation for module `\OBCO'.
+Generating RTLIL representation for module `\BB'.
+Generating RTLIL representation for module `\BBPU'.
+Generating RTLIL representation for module `\BBPD'.
+Generating RTLIL representation for module `\ILVDS'.
+Generating RTLIL representation for module `\OLVDS'.
+Generating RTLIL representation for module `\CCU2C'.
+Generating RTLIL representation for module `\DP16KD'.
+Successfully finished Verilog frontend.
+
+4.2. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_bb_ecp5.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_bb_ecp5.v' to AST representation.
+Generating RTLIL representation for module `\GSR'.
+Generating RTLIL representation for module `\PUR'.
+Generating RTLIL representation for module `\SGSR'.
+Generating RTLIL representation for module `\PDPW16KD'.
+Generating RTLIL representation for module `\MULT18X18D'.
+Generating RTLIL representation for module `\ALU54B'.
+Generating RTLIL representation for module `\CLKDIVF'.
+Generating RTLIL representation for module `\PCSCLKDIV'.
+Generating RTLIL representation for module `\DCSC'.
+Generating RTLIL representation for module `\DCCA'.
+Generating RTLIL representation for module `\ECLKSYNCB'.
+Generating RTLIL representation for module `\ECLKBRIDGECS'.
+Generating RTLIL representation for module `\DELAYF'.
+Generating RTLIL representation for module `\DELAYG'.
+Generating RTLIL representation for module `\USRMCLK'.
+Generating RTLIL representation for module `\DQSBUFM'.
+Generating RTLIL representation for module `\DDRDLLA'.
+Generating RTLIL representation for module `\DLLDELD'.
+Generating RTLIL representation for module `\IDDRX1F'.
+Generating RTLIL representation for module `\IDDRX2F'.
+Generating RTLIL representation for module `\IDDR71B'.
+Generating RTLIL representation for module `\IDDRX2DQA'.
+Generating RTLIL representation for module `\ODDRX1F'.
+Generating RTLIL representation for module `\ODDRX2F'.
+Generating RTLIL representation for module `\ODDR71B'.
+Generating RTLIL representation for module `\OSHX2A'.
+Generating RTLIL representation for module `\TSHX2DQA'.
+Generating RTLIL representation for module `\TSHX2DQSA'.
+Generating RTLIL representation for module `\ODDRX2DQA'.
+Generating RTLIL representation for module `\ODDRX2DQSB'.
+Generating RTLIL representation for module `\EHXPLLL'.
+Generating RTLIL representation for module `\DTR'.
+Generating RTLIL representation for module `\OSCG'.
+Generating RTLIL representation for module `\EXTREFB'.
+Generating RTLIL representation for module `\JTAGG'.
+Generating RTLIL representation for module `\DCUA'.
+Successfully finished Verilog frontend.
+
+4.3. Executing HIERARCHY pass (managing design hierarchy).
+
+4.3.1. Analyzing design hierarchy..
+Top module:  \fpga_top
+Used module:     \mvcc_vis
+
+4.3.2. Analyzing design hierarchy..
+Top module:  \fpga_top
+Used module:     \mvcc_vis
+Removed 0 unused modules.
+
+4.4. Executing PROC pass (convert processes to netlists).
+
+4.4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 13 switch rules as full_case in process $/work/ks/rtl/pgcard/mvcc_vis.sv:101$proc$148 in module mvcc_vis.
+Marked 13 switch rules as full_case in process $/work/ks/rtl/pgcard/mvcc_vis.sv:100$proc$54 in module mvcc_vis.
+Marked 1 switch rules as full_case in process $/work/ks/rtl/pgcard/mvcc_vis.sv:169$proc$53 in module mvcc_vis.
+Marked 26 switch rules as full_case in process $/work/ks/rtl/pgcard/mvcc_vis.sv:117$proc$35 in module mvcc_vis.
+Removed a total of 0 dead cases.
+
+4.4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 64 assignments to connections.
+
+4.4.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\fpga_top.$/work/fpga/pgcard_mvcc_vis.ecp5/fpga_top.v:4$proc$256'.
+  Set init value: \osh = 53'00000000000000000000000000000000000000000000000000000
+Found init rule in `\fpga_top.$/work/fpga/pgcard_mvcc_vis.ecp5/fpga_top.v:3$proc$255'.
+  Set init value: \ish = 525'000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+
+4.4.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~55 debug messages>
+
+4.4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\fpga_top.$/work/fpga/pgcard_mvcc_vis.ecp5/fpga_top.v:4$proc$256'.
+Creating decoders for process `\fpga_top.$/work/fpga/pgcard_mvcc_vis.ecp5/fpga_top.v:3$proc$255'.
+Creating decoders for process `\fpga_top.$/work/fpga/pgcard_mvcc_vis.ecp5/fpga_top.v:8$proc$253'.
+Creating decoders for process `\fpga_top.$/work/fpga/pgcard_mvcc_vis.ecp5/fpga_top.v:6$proc$252'.
+Creating decoders for process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:104$proc$247'.
+Creating decoders for process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:103$proc$242'.
+Creating decoders for process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:101$proc$148'.
+Creating decoders for process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:100$proc$54'.
+Creating decoders for process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:169$proc$53'.
+Creating decoders for process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:117$proc$35'.
+<suppressed ~99 debug messages>
+
+4.4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\mvcc_vis.\is_normal$func$/work/ks/rtl/pgcard/mvcc_vis.sv:104$6.$result' from process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:104$proc$247'.
+No latch inferred for signal `\mvcc_vis.\is_normal$func$/work/ks/rtl/pgcard/mvcc_vis.sv:103$5.$result' from process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:103$proc$242'.
+No latch inferred for signal `\mvcc_vis.\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:101$4.$result' from process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:101$proc$148'.
+No latch inferred for signal `\mvcc_vis.\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:100$3.$result' from process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:100$proc$54'.
+No latch inferred for signal `\mvcc_vis.\res' from process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:117$proc$35'.
+No latch inferred for signal `\mvcc_vis.\res_xid' from process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:117$proc$35'.
+
+4.4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\fpga_top.\osh' using process `\fpga_top.$/work/fpga/pgcard_mvcc_vis.ecp5/fpga_top.v:8$proc$253'.
+  created $dff cell `$procdff$1600' with positive edge clock.
+Creating register for signal `\fpga_top.\ish' using process `\fpga_top.$/work/fpga/pgcard_mvcc_vis.ecp5/fpga_top.v:6$proc$252'.
+  created $dff cell `$procdff$1601' with positive edge clock.
+Creating register for signal `\mvcc_vis.\out_valid' using process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:169$proc$53'.
+  created $dff cell `$procdff$1602' with positive edge clock.
+Creating register for signal `\mvcc_vis.\out_res' using process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:169$proc$53'.
+  created $dff cell `$procdff$1603' with positive edge clock.
+Creating register for signal `\mvcc_vis.\out_xid' using process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:169$proc$53'.
+  created $dff cell `$procdff$1604' with positive edge clock.
+Creating register for signal `\mvcc_vis.\out_tag' using process `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:169$proc$53'.
+  created $dff cell `$procdff$1605' with positive edge clock.
+
+4.4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `fpga_top.$/work/fpga/pgcard_mvcc_vis.ecp5/fpga_top.v:4$proc$256'.
+Removing empty process `fpga_top.$/work/fpga/pgcard_mvcc_vis.ecp5/fpga_top.v:3$proc$255'.
+Removing empty process `fpga_top.$/work/fpga/pgcard_mvcc_vis.ecp5/fpga_top.v:8$proc$253'.
+Removing empty process `fpga_top.$/work/fpga/pgcard_mvcc_vis.ecp5/fpga_top.v:6$proc$252'.
+Removing empty process `mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:104$proc$247'.
+Removing empty process `mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:103$proc$242'.
+Found and cleaned up 13 empty switches in `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:101$proc$148'.
+Removing empty process `mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:101$proc$148'.
+Found and cleaned up 13 empty switches in `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:100$proc$54'.
+Removing empty process `mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:100$proc$54'.
+Found and cleaned up 3 empty switches in `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:169$proc$53'.
+Removing empty process `mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:169$proc$53'.
+Found and cleaned up 26 empty switches in `\mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:117$proc$35'.
+Removing empty process `mvcc_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:117$proc$35'.
+Cleaned up 55 empty switches.
+
+4.4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_top.
+Optimizing module mvcc_vis.
+<suppressed ~84 debug messages>
+
+4.5. Executing CHECK pass (checking for obvious problems).
+Checking module fpga_top...
+Checking module mvcc_vis...
+Found and reported 0 problems.
+
+4.6. Executing FLATTEN pass (flatten design).
+Deleting now unused module mvcc_vis.
+<suppressed ~1 debug messages>
+
+4.7. Executing TRIBUF pass.
+
+4.8. Executing DEMINOUT pass (demote inout ports to input or output).
+
+4.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_top.
+
+4.10. Executing CHECK pass (checking for obvious problems).
+Checking module fpga_top...
+Found and reported 0 problems.
+
+4.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_top..
+Removed 45 unused cells and 618 unused wires.
+<suppressed ~46 debug messages>
+
+4.12. Executing OPT pass (performing simple optimizations).
+
+4.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_top.
+
+4.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_top'.
+Computing hashes of 448 cells of `\fpga_top'.
+Finding duplicate cells in `\fpga_top'.
+Computing hashes of 429 cells of `\fpga_top'.
+Finding duplicate cells in `\fpga_top'.
+Computing hashes of 425 cells of `\fpga_top'.
+Finding duplicate cells in `\fpga_top'.
+<suppressed ~69 debug messages>
+Removed a total of 23 cells.
+
+4.12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fpga_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $flatten\dut.$procmux$498.
+    dead port 2/2 on $mux $flatten\dut.$procmux$501.
+    dead port 1/2 on $mux $flatten\dut.$procmux$504.
+    dead port 1/2 on $mux $flatten\dut.$procmux$510.
+    dead port 2/2 on $mux $flatten\dut.$procmux$513.
+    dead port 1/2 on $mux $flatten\dut.$procmux$516.
+    dead port 1/2 on $mux $flatten\dut.$procmux$522.
+    dead port 2/2 on $mux $flatten\dut.$procmux$525.
+    dead port 1/2 on $mux $flatten\dut.$procmux$528.
+    dead port 1/2 on $mux $flatten\dut.$procmux$534.
+    dead port 2/2 on $mux $flatten\dut.$procmux$537.
+    dead port 1/2 on $mux $flatten\dut.$procmux$540.
+    dead port 1/2 on $mux $flatten\dut.$procmux$546.
+    dead port 2/2 on $mux $flatten\dut.$procmux$549.
+    dead port 1/2 on $mux $flatten\dut.$procmux$552.
+    dead port 1/2 on $mux $flatten\dut.$procmux$558.
+    dead port 2/2 on $mux $flatten\dut.$procmux$561.
+    dead port 1/2 on $mux $flatten\dut.$procmux$564.
+    dead port 1/2 on $mux $flatten\dut.$procmux$570.
+    dead port 2/2 on $mux $flatten\dut.$procmux$573.
+    dead port 1/2 on $mux $flatten\dut.$procmux$576.
+    dead port 2/2 on $mux $flatten\dut.$procmux$582.
+    dead port 1/2 on $mux $flatten\dut.$procmux$585.
+    dead port 1/2 on $mux $flatten\dut.$procmux$609.
+    dead port 1/2 on $mux $flatten\dut.$procmux$681.
+    dead port 2/2 on $mux $flatten\dut.$procmux$684.
+    dead port 1/2 on $mux $flatten\dut.$procmux$687.
+    dead port 1/2 on $mux $flatten\dut.$procmux$693.
+    dead port 2/2 on $mux $flatten\dut.$procmux$696.
+    dead port 1/2 on $mux $flatten\dut.$procmux$699.
+    dead port 1/2 on $mux $flatten\dut.$procmux$705.
+    dead port 2/2 on $mux $flatten\dut.$procmux$708.
+    dead port 1/2 on $mux $flatten\dut.$procmux$711.
+    dead port 1/2 on $mux $flatten\dut.$procmux$717.
+    dead port 2/2 on $mux $flatten\dut.$procmux$720.
+    dead port 1/2 on $mux $flatten\dut.$procmux$723.
+    dead port 1/2 on $mux $flatten\dut.$procmux$729.
+    dead port 2/2 on $mux $flatten\dut.$procmux$732.
+    dead port 1/2 on $mux $flatten\dut.$procmux$735.
+    dead port 1/2 on $mux $flatten\dut.$procmux$741.
+    dead port 2/2 on $mux $flatten\dut.$procmux$744.
+    dead port 1/2 on $mux $flatten\dut.$procmux$747.
+    dead port 1/2 on $mux $flatten\dut.$procmux$753.
+    dead port 2/2 on $mux $flatten\dut.$procmux$756.
+    dead port 1/2 on $mux $flatten\dut.$procmux$759.
+    dead port 2/2 on $mux $flatten\dut.$procmux$765.
+    dead port 1/2 on $mux $flatten\dut.$procmux$768.
+    dead port 1/2 on $mux $flatten\dut.$procmux$792.
+    dead port 1/2 on $mux $flatten\dut.$procmux$878.
+    dead port 2/2 on $mux $flatten\dut.$procmux$881.
+    dead port 1/2 on $mux $flatten\dut.$procmux$884.
+    dead port 1/2 on $mux $flatten\dut.$procmux$887.
+    dead port 1/2 on $mux $flatten\dut.$procmux$890.
+    dead port 1/2 on $mux $flatten\dut.$procmux$893.
+    dead port 1/2 on $mux $flatten\dut.$procmux$896.
+    dead port 2/2 on $mux $flatten\dut.$procmux$899.
+    dead port 2/2 on $mux $flatten\dut.$procmux$905.
+    dead port 1/2 on $mux $flatten\dut.$procmux$908.
+    dead port 1/2 on $mux $flatten\dut.$procmux$911.
+    dead port 1/2 on $mux $flatten\dut.$procmux$914.
+    dead port 1/2 on $mux $flatten\dut.$procmux$917.
+    dead port 1/2 on $mux $flatten\dut.$procmux$920.
+    dead port 2/2 on $mux $flatten\dut.$procmux$923.
+    dead port 1/2 on $mux $flatten\dut.$procmux$930.
+    dead port 1/2 on $mux $flatten\dut.$procmux$933.
+    dead port 1/2 on $mux $flatten\dut.$procmux$935.
+    dead port 1/2 on $mux $flatten\dut.$procmux$938.
+    dead port 1/2 on $mux $flatten\dut.$procmux$941.
+    dead port 1/2 on $mux $flatten\dut.$procmux$944.
+    dead port 1/2 on $mux $flatten\dut.$procmux$947.
+    dead port 1/2 on $mux $flatten\dut.$procmux$950.
+    dead port 2/2 on $mux $flatten\dut.$procmux$953.
+    dead port 1/2 on $mux $flatten\dut.$procmux$960.
+    dead port 1/2 on $mux $flatten\dut.$procmux$963.
+    dead port 1/2 on $mux $flatten\dut.$procmux$965.
+    dead port 1/2 on $mux $flatten\dut.$procmux$968.
+    dead port 1/2 on $mux $flatten\dut.$procmux$971.
+    dead port 1/2 on $mux $flatten\dut.$procmux$974.
+    dead port 1/2 on $mux $flatten\dut.$procmux$977.
+    dead port 1/2 on $mux $flatten\dut.$procmux$980.
+    dead port 2/2 on $mux $flatten\dut.$procmux$983.
+    dead port 1/2 on $mux $flatten\dut.$procmux$990.
+    dead port 1/2 on $mux $flatten\dut.$procmux$992.
+    dead port 1/2 on $mux $flatten\dut.$procmux$995.
+    dead port 1/2 on $mux $flatten\dut.$procmux$998.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1001.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1004.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1007.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1010.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1017.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1019.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1022.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1025.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1028.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1031.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1034.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1037.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1045.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1047.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1049.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1052.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1055.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1058.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1061.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1064.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1067.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1074.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1076.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1079.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1082.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1085.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1088.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1091.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1094.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1100.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1103.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1106.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1109.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1112.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1115.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1118.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1124.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1127.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1130.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1133.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1136.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1139.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1142.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1148.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1151.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1154.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1157.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1160.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1163.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1169.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1172.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1175.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1178.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1181.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1184.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1190.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1193.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1196.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1199.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1202.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1208.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1211.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1214.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1217.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1220.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1226.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1229.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1232.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1235.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1241.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1244.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1247.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1250.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1256.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1259.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1262.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1268.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1271.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1274.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1280.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1283.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1289.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1292.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1298.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1304.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1311.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1314.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1317.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1320.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1322.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1329.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1332.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1335.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1338.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1340.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1347.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1350.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1353.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1355.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1362.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1365.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1368.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1370.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1375.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1378.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1381.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1384.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1387.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1390.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1393.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1395.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1398.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1401.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1403.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1411.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1414.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1417.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1420.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1423.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1425.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1428.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1431.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1433.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1441.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1444.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1447.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1450.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1452.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1455.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1458.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1460.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1468.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1471.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1474.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1476.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1479.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1482.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1484.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1492.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1495.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1497.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1500.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1503.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1505.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1513.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1515.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1518.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1521.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1523.
+    dead port 2/2 on $mux $flatten\dut.$procmux$1530.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1533.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1536.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1538.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1545.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1548.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1550.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1557.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1560.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1562.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1569.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1571.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1578.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1580.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1586.
+    dead port 1/2 on $mux $flatten\dut.$procmux$1592.
+Removed 250 multiplexer ports.
+<suppressed ~351 debug messages>
+
+4.12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fpga_top.
+Performed a total of 0 changes.
+
+4.12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_top'.
+Computing hashes of 175 cells of `\fpga_top'.
+Finding duplicate cells in `\fpga_top'.
+Removed a total of 0 cells.
+
+4.12.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_top..
+Removed 0 unused cells and 273 unused wires.
+<suppressed ~1 debug messages>
+
+4.12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_top.
+
+4.12.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.12.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fpga_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~101 debug messages>
+
+4.12.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fpga_top.
+Performed a total of 0 changes.
+
+4.12.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_top'.
+Computing hashes of 175 cells of `\fpga_top'.
+Finding duplicate cells in `\fpga_top'.
+Removed a total of 0 cells.
+
+4.12.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.12.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_top..
+
+4.12.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_top.
+
+4.12.16. Finished fast OPT passes. (There is nothing left to do.)
+
+4.13. Executing FSM pass (extract and optimize FSM).
+
+4.13.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking fpga_top.dut.out_res as FSM state register:
+    Users of register don't seem to benefit from recoding.
+
+4.13.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+4.13.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.13.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_top..
+
+4.13.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+4.13.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+4.13.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+4.13.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+4.14. Executing OPT pass (performing simple optimizations).
+
+4.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_top.
+
+4.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_top'.
+Computing hashes of 175 cells of `\fpga_top'.
+Finding duplicate cells in `\fpga_top'.
+Removed a total of 0 cells.
+
+4.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fpga_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~101 debug messages>
+
+4.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fpga_top.
+Performed a total of 0 changes.
+
+4.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_top'.
+Computing hashes of 175 cells of `\fpga_top'.
+Finding duplicate cells in `\fpga_top'.
+Removed a total of 0 cells.
+
+4.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$1600 ($dff) from module fpga_top (D = \dut.in_ready, Q = \osh [0], rval = 1'0).
+Adding SRST signal on $flatten\dut.$procdff$1604 ($dff) from module fpga_top (D = $flatten\dut.$procmux$857_Y, Q = \dut.out_xid, rval = 0).
+Adding EN signal on $auto$ff.cc:338:slice$1609 ($sdff) from module fpga_top (D = \dut.res_xid, Q = \dut.out_xid).
+Adding SRST signal on $flatten\dut.$procdff$1603 ($dff) from module fpga_top (D = $flatten\dut.$procmux$864_Y, Q = \dut.out_res, rval = 3'000).
+Adding EN signal on $auto$ff.cc:338:slice$1613 ($sdff) from module fpga_top (D = \dut.res, Q = \dut.out_res).
+Adding SRST signal on $flatten\dut.$procdff$1602 ($dff) from module fpga_top (D = $flatten\dut.$procmux$869_Y, Q = \dut.out_valid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:338:slice$1617 ($sdff) from module fpga_top (D = \ish [394], Q = \dut.out_valid).
+Adding SRST signal on $flatten\dut.$procdff$1605 ($dff) from module fpga_top (D = $flatten\dut.$procmux$850_Y, Q = \dut.out_tag, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:338:slice$1619 ($sdff) from module fpga_top (D = \ish [522:507], Q = \dut.out_tag).
+
+4.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_top..
+Removed 11 unused cells and 11 unused wires.
+<suppressed ~12 debug messages>
+
+4.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_top.
+
+4.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fpga_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~88 debug messages>
+
+4.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fpga_top.
+Performed a total of 0 changes.
+
+4.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_top'.
+Computing hashes of 168 cells of `\fpga_top'.
+Finding duplicate cells in `\fpga_top'.
+Computing hashes of 166 cells of `\fpga_top'.
+Finding duplicate cells in `\fpga_top'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+4.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_top..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+4.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_top.
+
+4.14.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.14.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fpga_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~88 debug messages>
+
+4.14.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fpga_top.
+Performed a total of 0 changes.
+
+4.14.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_top'.
+Computing hashes of 166 cells of `\fpga_top'.
+Finding duplicate cells in `\fpga_top'.
+Removed a total of 0 cells.
+
+4.14.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_top..
+
+4.14.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_top.
+
+4.14.23. Finished fast OPT passes. (There is nothing left to do.)
+
+4.15. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 525) from FF cell fpga_top.$procdff$1601 ($dff).
+Removed top 30 bits (of 32) from port B of cell fpga_top.$flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$246 ($ge).
+Removed top 7 bits (of 8) from port A of cell fpga_top.$flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$209 ($lt).
+Removed top 30 bits (of 32) from port B of cell fpga_top.$flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$196 ($ge).
+Removed top 30 bits (of 32) from port B of cell fpga_top.$flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$177 ($ge).
+Removed top 30 bits (of 32) from port B of cell fpga_top.$flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$176 ($ge).
+Removed top 5 bits (of 8) from port A of cell fpga_top.$flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$143 ($lt).
+Removed top 5 bits (of 8) from port A of cell fpga_top.$flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$139 ($lt).
+Removed top 5 bits (of 8) from port A of cell fpga_top.$flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$135 ($lt).
+Removed top 5 bits (of 8) from port A of cell fpga_top.$flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$131 ($lt).
+Removed top 6 bits (of 8) from port A of cell fpga_top.$flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$127 ($lt).
+Removed top 6 bits (of 8) from port A of cell fpga_top.$flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$123 ($lt).
+Removed top 7 bits (of 8) from port A of cell fpga_top.$flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$119 ($lt).
+Removed top 1 bits (of 2) from port B of cell fpga_top.$flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:161$eq$49 ($eq).
+Removed top 1 bits (of 2) from port B of cell fpga_top.$flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:141$eq$41 ($eq).
+Removed top 1 bits (of 3) from port B of cell fpga_top.$flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:114$eq$32 ($eq).
+Removed top 2 bits (of 3) from mux cell fpga_top.$flatten\dut.$procmux$1408 ($mux).
+Removed top 2 bits (of 3) from mux cell fpga_top.$flatten\dut.$procmux$1042 ($mux).
+Removed top 1 bits (of 2) from mux cell fpga_top.$flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:89$ternary$241 ($mux).
+Removed top 1 bits (of 2) from mux cell fpga_top.$flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:89$ternary$147 ($mux).
+Removed top 2 bits (of 3) from wire fpga_top.$flatten\dut.$10\res[2:0].
+Removed top 1 bits (of 2) from wire fpga_top.$flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:89$ternary$147_Y.
+Removed top 1 bits (of 2) from wire fpga_top.$flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:89$ternary$241_Y.
+Removed top 2 bits (of 3) from wire fpga_top.$flatten\dut.$22\res[2:0].
+
+4.16. Executing PEEPOPT pass (run peephole optimizers).
+
+4.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_top..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+4.18. Executing SHARE pass (SAT-based resource sharing).
+
+4.19. Executing TECHMAP pass (map to technology primitives).
+
+4.19.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/cmp2lut.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/cmp2lut.v' to AST representation.
+Generating RTLIL representation for module `\_90_lut_cmp_'.
+Successfully finished Verilog frontend.
+
+4.19.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~284 debug messages>
+
+4.20. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_top.
+
+4.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_top..
+
+4.22. Executing TECHMAP pass (map to technology primitives).
+
+4.22.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/mul2dsp.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+4.22.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+4.23. Executing TECHMAP pass (map to technology primitives).
+
+4.23.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/lattice/dsp_map_18x18.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/lattice/dsp_map_18x18.v' to AST representation.
+Generating RTLIL representation for module `$__MUL18X18'.
+Successfully finished Verilog frontend.
+
+4.23.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~3 debug messages>
+
+4.24. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module fpga_top:
+  creating $macc model for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$175 ($sub).
+  creating $macc model for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$194 ($sub).
+  creating $macc model for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$100 ($sub).
+  creating $macc model for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$81 ($sub).
+  creating $alu model for $macc $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$81.
+  creating $alu model for $macc $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$100.
+  creating $alu model for $macc $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$194.
+  creating $alu model for $macc $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$175.
+  creating $alu model for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$246 ($ge): new $alu
+  creating $alu model for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$127 ($lt): new $alu
+  creating $alu model for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$135 ($lt): new $alu
+  creating $alu model for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$139 ($lt): new $alu
+  creating $alu model for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:115$ge$34 ($ge): new $alu
+  creating $alu model for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$123 ($lt): new $alu
+  creating $alu model for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$176 ($ge): new $alu
+  creating $alu model for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$177 ($ge): new $alu
+  creating $alu model for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:71$lt$182 ($lt): merged with $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$175.
+  creating $alu model for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$196 ($ge): new $alu
+  creating $alu model for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:71$lt$201 ($lt): merged with $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$194.
+  creating $alu model for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$209 ($lt): new $alu
+  creating $alu model for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$119 ($lt): new $alu
+  creating $alu model for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:71$lt$107 ($lt): merged with $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$100.
+  creating $alu model for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$143 ($lt): new $alu
+  creating $alu model for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$131 ($lt): new $alu
+  creating $alu model for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:71$lt$88 ($lt): merged with $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$81.
+  creating $alu cell for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$131: $auto$alumacc.cc:577:replace_alu$1640
+  creating $alu cell for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$143: $auto$alumacc.cc:577:replace_alu$1645
+  creating $alu cell for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$119: $auto$alumacc.cc:577:replace_alu$1650
+  creating $alu cell for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$209: $auto$alumacc.cc:577:replace_alu$1655
+  creating $alu cell for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$196: $auto$alumacc.cc:577:replace_alu$1660
+  creating $alu cell for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$177: $auto$alumacc.cc:577:replace_alu$1673
+  creating $alu cell for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$176: $auto$alumacc.cc:577:replace_alu$1686
+  creating $alu cell for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$123: $auto$alumacc.cc:577:replace_alu$1699
+  creating $alu cell for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:115$ge$34: $auto$alumacc.cc:577:replace_alu$1704
+  creating $alu cell for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$139: $auto$alumacc.cc:577:replace_alu$1717
+  creating $alu cell for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$135: $auto$alumacc.cc:577:replace_alu$1722
+  creating $alu cell for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$127: $auto$alumacc.cc:577:replace_alu$1727
+  creating $alu cell for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$246: $auto$alumacc.cc:577:replace_alu$1732
+  creating $alu cell for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$175, $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:71$lt$182: $auto$alumacc.cc:577:replace_alu$1745
+  creating $alu cell for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$194, $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:71$lt$201: $auto$alumacc.cc:577:replace_alu$1750
+  creating $alu cell for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$100, $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:71$lt$107: $auto$alumacc.cc:577:replace_alu$1755
+  creating $alu cell for $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$81, $flatten\dut.$/work/ks/rtl/pgcard/mvcc_vis.sv:71$lt$88: $auto$alumacc.cc:577:replace_alu$1760
+  created 17 $alu and 0 $macc cells.
+
+4.25. Executing OPT pass (performing simple optimizations).
+
+4.25.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_top.
+
+4.25.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_top'.
+Computing hashes of 199 cells of `\fpga_top'.
+Finding duplicate cells in `\fpga_top'.
+Removed a total of 0 cells.
+
+4.25.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fpga_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~88 debug messages>
+
+4.25.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fpga_top.
+Performed a total of 0 changes.
+
+4.25.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_top'.
+Computing hashes of 199 cells of `\fpga_top'.
+Finding duplicate cells in `\fpga_top'.
+Removed a total of 0 cells.
+
+4.25.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.25.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_top..
+Removed 0 unused cells and 17 unused wires.
+<suppressed ~1 debug messages>
+
+4.25.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_top.
+
+4.25.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.25.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fpga_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~88 debug messages>
+
+4.25.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fpga_top.
+Performed a total of 0 changes.
+
+4.25.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_top'.
+Computing hashes of 199 cells of `\fpga_top'.
+Finding duplicate cells in `\fpga_top'.
+Removed a total of 0 cells.
+
+4.25.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.25.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_top..
+
+4.25.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_top.
+
+4.25.16. Finished fast OPT passes. (There is nothing left to do.)
+
+4.26. Executing MEMORY pass.
+
+4.26.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+4.26.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+4.26.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+4.26.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+4.26.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+4.26.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_top..
+
+4.26.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+4.26.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+4.26.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_top..
+
+4.26.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.27. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_top..
+
+4.28. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+
+4.29. Executing TECHMAP pass (map to technology primitives).
+
+4.29.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/lattice/lutrams_map_trellis.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/lattice/lutrams_map_trellis.v' to AST representation.
+Generating RTLIL representation for module `$__TRELLIS_DPR16X4_'.
+Successfully finished Verilog frontend.
+
+4.29.2. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/lattice/brams_map_16kd.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/lattice/brams_map_16kd.v' to AST representation.
+Generating RTLIL representation for module `$__DP16KD_'.
+Generating RTLIL representation for module `$__PDPW16KD_'.
+Successfully finished Verilog frontend.
+
+4.29.3. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~5 debug messages>
+
+4.30. Executing OPT pass (performing simple optimizations).
+
+4.30.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_top.
+<suppressed ~18 debug messages>
+
+4.30.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_top'.
+Computing hashes of 193 cells of `\fpga_top'.
+Finding duplicate cells in `\fpga_top'.
+Computing hashes of 189 cells of `\fpga_top'.
+Finding duplicate cells in `\fpga_top'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+4.30.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.30.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_top..
+Removed 3 unused cells and 20 unused wires.
+<suppressed ~4 debug messages>
+
+4.30.5. Finished fast OPT passes.
+
+4.31. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+4.32. Executing OPT pass (performing simple optimizations).
+
+4.32.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_top.
+
+4.32.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_top'.
+Computing hashes of 186 cells of `\fpga_top'.
+Finding duplicate cells in `\fpga_top'.
+Removed a total of 0 cells.
+
+4.32.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fpga_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~73 debug messages>
+
+4.32.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fpga_top.
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$1308:
+      Old ports: A=3'010, B=3'100, Y=$flatten\dut.$13\res[2:0]
+      New ports: A=2'01, B=2'10, Y=$flatten\dut.$13\res[2:0] [2:1]
+      New connections: $flatten\dut.$13\res[2:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$875:
+      Old ports: A=3'000, B=3'100, Y=$flatten\dut.$26\res[2:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\dut.$26\res[2:0] [2]
+      New connections: $flatten\dut.$26\res[2:0] [1:0] = 2'00
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$927:
+      Old ports: A=3'011, B=3'100, Y=$flatten\dut.$24\res[2:0]
+      New ports: A=2'01, B=2'10, Y={ $flatten\dut.$24\res[2:0] [2] $flatten\dut.$24\res[2:0] [0] }
+      New connections: $flatten\dut.$24\res[2:0] [1] = $flatten\dut.$24\res[2:0] [0]
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$1438:
+      Old ports: A={ 2'00 $auto$wreduce.cc:516:run$1623 [0] }, B=3'100, Y=$flatten\dut.$9\res[2:0]
+      New ports: A={ 1'0 $auto$wreduce.cc:516:run$1623 [0] }, B=2'10, Y={ $flatten\dut.$9\res[2:0] [2] $flatten\dut.$9\res[2:0] [0] }
+      New connections: $flatten\dut.$9\res[2:0] [1] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$1072:
+      Old ports: A={ 2'00 \dut.cid_ge }, B=3'100, Y=$flatten\dut.$21\res[2:0]
+      New ports: A={ 1'0 \dut.cid_ge }, B=2'10, Y={ $flatten\dut.$21\res[2:0] [2] $flatten\dut.$21\res[2:0] [0] }
+      New connections: $flatten\dut.$21\res[2:0] [1] = 1'0
+  Optimizing cells in module \fpga_top.
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$1344:
+      Old ports: A=$flatten\dut.$13\res[2:0], B=3'000, Y=$flatten\dut.$12\res[2:0]
+      New ports: A=$flatten\dut.$13\res[2:0] [2:1], B=2'00, Y=$flatten\dut.$12\res[2:0] [2:1]
+      New connections: $flatten\dut.$12\res[2:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$902:
+      Old ports: A=$flatten\dut.$26\res[2:0], B=3'001, Y=$flatten\dut.$25\res[2:0]
+      New ports: A={ $flatten\dut.$26\res[2:0] [2] 1'0 }, B=2'01, Y={ $flatten\dut.$25\res[2:0] [2] $flatten\dut.$25\res[2:0] [0] }
+      New connections: $flatten\dut.$25\res[2:0] [1] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$1465:
+      Old ports: A=$flatten\dut.$9\res[2:0], B=3'001, Y=$flatten\dut.$8\res[2:0]
+      New ports: A={ $flatten\dut.$9\res[2:0] [2] $flatten\dut.$9\res[2:0] [0] }, B=2'01, Y={ $flatten\dut.$8\res[2:0] [2] $flatten\dut.$8\res[2:0] [0] }
+      New connections: $flatten\dut.$8\res[2:0] [1] = 1'0
+  Optimizing cells in module \fpga_top.
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$1489:
+      Old ports: A=$flatten\dut.$8\res[2:0], B=3'001, Y=$flatten\dut.$7\res[2:0]
+      New ports: A={ $flatten\dut.$8\res[2:0] [2] $flatten\dut.$8\res[2:0] [0] }, B=2'01, Y={ $flatten\dut.$7\res[2:0] [2] $flatten\dut.$7\res[2:0] [0] }
+      New connections: $flatten\dut.$7\res[2:0] [1] = 1'0
+  Optimizing cells in module \fpga_top.
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$1510:
+      Old ports: A=$flatten\dut.$7\res[2:0], B=3'000, Y=$flatten\dut.$6\res[2:0]
+      New ports: A={ $flatten\dut.$7\res[2:0] [2] $flatten\dut.$7\res[2:0] [0] }, B=2'00, Y={ $flatten\dut.$6\res[2:0] [2] $flatten\dut.$6\res[2:0] [0] }
+      New connections: $flatten\dut.$6\res[2:0] [1] = 1'0
+  Optimizing cells in module \fpga_top.
+    Consolidated identical input bits for $mux cell $flatten\dut.$procmux$1528:
+      Old ports: A=$flatten\dut.$6\res[2:0], B=3'100, Y=$flatten\dut.$5\res[2:0]
+      New ports: A={ $flatten\dut.$6\res[2:0] [2] $flatten\dut.$6\res[2:0] [0] }, B=2'10, Y={ $flatten\dut.$5\res[2:0] [2] $flatten\dut.$5\res[2:0] [0] }
+      New connections: $flatten\dut.$5\res[2:0] [1] = 1'0
+  Optimizing cells in module \fpga_top.
+Performed a total of 11 changes.
+
+4.32.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_top'.
+Computing hashes of 186 cells of `\fpga_top'.
+Finding duplicate cells in `\fpga_top'.
+Removed a total of 0 cells.
+
+4.32.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.32.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_top..
+
+4.32.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_top.
+<suppressed ~1 debug messages>
+
+4.32.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.32.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fpga_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~72 debug messages>
+
+4.32.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fpga_top.
+Performed a total of 0 changes.
+
+4.32.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_top'.
+Computing hashes of 185 cells of `\fpga_top'.
+Finding duplicate cells in `\fpga_top'.
+Removed a total of 0 cells.
+
+4.32.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.32.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_top..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+4.32.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_top.
+
+4.32.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.32.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fpga_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~72 debug messages>
+
+4.32.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fpga_top.
+Performed a total of 0 changes.
+
+4.32.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_top'.
+Computing hashes of 185 cells of `\fpga_top'.
+Finding duplicate cells in `\fpga_top'.
+Removed a total of 0 cells.
+
+4.32.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.32.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_top..
+
+4.32.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_top.
+
+4.32.23. Finished fast OPT passes. (There is nothing left to do.)
+
+4.33. Executing TECHMAP pass (map to technology primitives).
+
+4.33.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/techmap.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+4.33.2. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v' to AST representation.
+Generating RTLIL representation for module `\_80_ccu2c_alu'.
+Successfully finished Verilog frontend.
+
+4.33.3. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$fa8d9e4c2749d63ae521a69564d54ead1ad1232d\_80_ccu2c_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$3e96e356bb68fcbd4f9c12f6d97ec8513d1af8c6\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$38e8498ccdc425801fe5312e427e3cf0d9089c58\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$a586fc170a813ff4ac6151d914901763ae218e46\_80_ccu2c_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod$a950948e19702336540a1f557d0a91306bdb9188\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$e82bc780abe45b949d821aa3d0d92433ac3b9e09\_80_ccu2c_alu for cells of type $alu.
+Using template $paramod$821d2886e47353e724eaca46af4992e9c3e6ac1d\_80_ccu2c_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $pos.
+No more expansions possible.
+<suppressed ~1201 debug messages>
+
+4.34. Executing OPT pass (performing simple optimizations).
+
+4.34.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_top.
+<suppressed ~1127 debug messages>
+
+4.34.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_top'.
+Computing hashes of 3704 cells of `\fpga_top'.
+Finding duplicate cells in `\fpga_top'.
+Computing hashes of 3528 cells of `\fpga_top'.
+Finding duplicate cells in `\fpga_top'.
+Computing hashes of 3527 cells of `\fpga_top'.
+Finding duplicate cells in `\fpga_top'.
+<suppressed ~531 debug messages>
+Removed a total of 177 cells.
+
+4.34.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.34.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_top..
+Removed 537 unused cells and 1188 unused wires.
+<suppressed ~538 debug messages>
+
+4.34.5. Finished fast OPT passes.
+
+4.35. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_top..
+
+4.36. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+
+4.37. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_top'.
+Computing hashes of 2991 cells of `\fpga_top'.
+Finding duplicate cells in `\fpga_top'.
+Removed a total of 0 cells.
+
+4.38. Executing TECHMAP pass (map to technology primitives).
+
+4.38.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v' to AST representation.
+Generating RTLIL representation for module `$_DFF_N_'.
+Generating RTLIL representation for module `$_DFF_P_'.
+Generating RTLIL representation for module `$_DFFE_NN_'.
+Generating RTLIL representation for module `$_DFFE_PN_'.
+Generating RTLIL representation for module `$_DFFE_NP_'.
+Generating RTLIL representation for module `$_DFFE_PP_'.
+Generating RTLIL representation for module `$_DFF_NP0_'.
+Generating RTLIL representation for module `$_DFF_NP1_'.
+Generating RTLIL representation for module `$_DFF_PP0_'.
+Generating RTLIL representation for module `$_DFF_PP1_'.
+Generating RTLIL representation for module `$_SDFF_NP0_'.
+Generating RTLIL representation for module `$_SDFF_NP1_'.
+Generating RTLIL representation for module `$_SDFF_PP0_'.
+Generating RTLIL representation for module `$_SDFF_PP1_'.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_DFFE_NP0N_'.
+Generating RTLIL representation for module `$_DFFE_NP1N_'.
+Generating RTLIL representation for module `$_DFFE_PP0N_'.
+Generating RTLIL representation for module `$_DFFE_PP1N_'.
+Generating RTLIL representation for module `$_SDFFE_NP0P_'.
+Generating RTLIL representation for module `$_SDFFE_NP1P_'.
+Generating RTLIL representation for module `$_SDFFE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFE_PP1P_'.
+Generating RTLIL representation for module `$_SDFFE_NP0N_'.
+Generating RTLIL representation for module `$_SDFFE_NP1N_'.
+Generating RTLIL representation for module `$_SDFFE_PP0N_'.
+Generating RTLIL representation for module `$_SDFFE_PP1N_'.
+Generating RTLIL representation for module `$_ALDFF_NP_'.
+Generating RTLIL representation for module `$_ALDFF_PP_'.
+Generating RTLIL representation for module `$_ALDFFE_NPN_'.
+Generating RTLIL representation for module `$_ALDFFE_NPP_'.
+Generating RTLIL representation for module `$_ALDFFE_PPN_'.
+Generating RTLIL representation for module `$_ALDFFE_PPP_'.
+Generating RTLIL representation for module `\FD1P3AX'.
+Generating RTLIL representation for module `\FD1P3AY'.
+Generating RTLIL representation for module `\FD1P3BX'.
+Generating RTLIL representation for module `\FD1P3DX'.
+Generating RTLIL representation for module `\FD1P3IX'.
+Generating RTLIL representation for module `\FD1P3JX'.
+Generating RTLIL representation for module `\FD1S3AX'.
+Generating RTLIL representation for module `\FD1S3AY'.
+Generating RTLIL representation for module `\FD1S3BX'.
+Generating RTLIL representation for module `\FD1S3DX'.
+Generating RTLIL representation for module `\FD1S3IX'.
+Generating RTLIL representation for module `\FD1S3JX'.
+Generating RTLIL representation for module `\IFS1P3BX'.
+Generating RTLIL representation for module `\IFS1P3DX'.
+Generating RTLIL representation for module `\IFS1P3IX'.
+Generating RTLIL representation for module `\IFS1P3JX'.
+Generating RTLIL representation for module `\OFS1P3BX'.
+Generating RTLIL representation for module `\OFS1P3DX'.
+Generating RTLIL representation for module `\OFS1P3IX'.
+Generating RTLIL representation for module `\OFS1P3JX'.
+Generating RTLIL representation for module `\IB'.
+Generating RTLIL representation for module `\IBPU'.
+Generating RTLIL representation for module `\IBPD'.
+Generating RTLIL representation for module `\OB'.
+Generating RTLIL representation for module `\OBZ'.
+Generating RTLIL representation for module `\OBZPU'.
+Generating RTLIL representation for module `\OBZPD'.
+Generating RTLIL representation for module `\OBCO'.
+Generating RTLIL representation for module `\BB'.
+Generating RTLIL representation for module `\BBPU'.
+Generating RTLIL representation for module `\BBPD'.
+Generating RTLIL representation for module `\ILVDS'.
+Generating RTLIL representation for module `\OLVDS'.
+Successfully finished Verilog frontend.
+
+4.38.2. Continuing TECHMAP pass.
+Using template $paramod$_DFF_P_\_TECHMAP_WIREINIT_Q_=1'0 for cells of type $_DFF_P_.
+Using template $_SDFF_PP0_ for cells of type $_SDFF_PP0_.
+Using template $_SDFFE_PP0P_ for cells of type $_SDFFE_PP0P_.
+No more expansions possible.
+<suppressed ~709 debug messages>
+
+4.39. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_top.
+
+4.40. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+
+4.41. Executing LATTICE_GSR pass (implement FF init values).
+Handling GSR in fpga_top.
+
+4.42. Executing ATTRMVCP pass (move or copy attributes).
+
+4.43. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_top..
+Removed 0 unused cells and 2621 unused wires.
+<suppressed ~1 debug messages>
+
+4.44. Executing CHECK pass (checking for obvious problems).
+Checking module fpga_top...
+Found and reported 0 problems.
+
+4.45. Executing TECHMAP pass (map to technology primitives).
+
+4.45.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/lattice/latches_map.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/lattice/latches_map.v' to AST representation.
+Generating RTLIL representation for module `$_DLATCH_N_'.
+Generating RTLIL representation for module `$_DLATCH_P_'.
+Successfully finished Verilog frontend.
+
+4.45.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+4.46. Executing ABC9 pass.
+
+4.46.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+4.46.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+4.46.3. Executing SCC pass (detecting logic loops).
+Found 0 SCCs in module fpga_top.
+Found 0 SCCs.
+
+4.46.4. Executing ABC9_OPS pass (helper functions for ABC9).
+
+4.46.5. Executing TECHMAP pass (map to technology primitives).
+
+4.46.5.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/techmap.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+4.46.5.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~166 debug messages>
+
+4.46.6. Executing OPT pass (performing simple optimizations).
+
+4.46.6.1. Executing OPT_EXPR pass (perform const folding).
+
+4.46.6.2. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+4.46.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Removed 0 multiplexer ports.
+
+4.46.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+Performed a total of 0 changes.
+
+4.46.6.5. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+4.46.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.46.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+
+4.46.6.8. Executing OPT_EXPR pass (perform const folding).
+
+4.46.6.9. Finished fast OPT passes. (There is nothing left to do.)
+
+4.46.7. Executing TECHMAP pass (map to technology primitives).
+
+4.46.7.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/abc9_map.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/abc9_map.v' to AST representation.
+Lexer warning: The SystemVerilog keyword `bit' (at /work/opt/oss-cad-suite/lib/../share/yosys/abc9_map.v:35) is not recognized unless read_verilog is called with -sv!
+Generating RTLIL representation for module `$__ABC9_BARRIER_MAP'.
+Successfully finished Verilog frontend.
+
+4.46.7.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~3 debug messages>
+
+4.46.8. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/abc9_model.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/abc9_model.v' to AST representation.
+Generating RTLIL representation for module `$__ABC9_DELAY'.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__DFF_N__$abc9_flop'.
+Generating RTLIL representation for module `$__DFF_P__$abc9_flop'.
+Successfully finished Verilog frontend.
+
+4.46.9. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~2 debug messages>
+
+4.46.10. Executing ABC9_OPS pass (helper functions for ABC9).
+
+4.46.11. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~2 debug messages>
+
+4.46.12. Executing TECHMAP pass (map to technology primitives).
+
+4.46.12.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/techmap.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+4.46.12.2. Continuing TECHMAP pass.
+Using template $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C for cells of type $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\LUT2\INIT=4'1010 for cells of type LUT2.
+Using template $paramod\LUT4\INIT=16'1001011010101010 for cells of type LUT4.
+Using extmapper simplemap for cells of type $mux.
+No more expansions possible.
+<suppressed ~204 debug messages>
+
+4.46.13. Executing OPT pass (performing simple optimizations).
+
+4.46.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_top.
+<suppressed ~18 debug messages>
+
+4.46.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_top'.
+Computing hashes of 59 cells of `\fpga_top'.
+Finding duplicate cells in `\fpga_top'.
+Computing hashes of 57 cells of `\fpga_top'.
+Finding duplicate cells in `\fpga_top'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+4.46.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fpga_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.46.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fpga_top.
+Performed a total of 0 changes.
+
+4.46.13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_top'.
+Computing hashes of 57 cells of `\fpga_top'.
+Finding duplicate cells in `\fpga_top'.
+Removed a total of 0 cells.
+
+4.46.13.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.46.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_top..
+Removed 0 unused cells and 55 unused wires.
+<suppressed ~1 debug messages>
+
+4.46.13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_top.
+
+4.46.13.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.46.13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fpga_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.46.13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fpga_top.
+Performed a total of 0 changes.
+
+4.46.13.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fpga_top'.
+Computing hashes of 57 cells of `\fpga_top'.
+Finding duplicate cells in `\fpga_top'.
+Removed a total of 0 cells.
+
+4.46.13.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.46.13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fpga_top..
+
+4.46.13.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fpga_top.
+
+4.46.13.16. Finished fast OPT passes. (There is nothing left to do.)
+
+4.46.14. Executing AIGMAP pass (map logic to AIG).
+Module fpga_top: replaced 1797 cells with 10836 new cells, skipped 1194 cells.
+  replaced 3 cell types:
+     608 $_MUX_
+     581 $_OR_
+     608 $_XOR_
+  not replaced 5 cell types:
+     181 $_AND_
+     212 $_NOT_
+       1 $scopeinfo
+     629 TRELLIS_FF
+     171 $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C
+
+4.46.14.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+4.46.14.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+4.46.14.3. Executing XAIGER2 backend.
+<suppressed ~977 debug messages>
+Extracted 4557 AND gates and 0 wires from module `fpga_top' to a netlist network with 1145 inputs and 3237 outputs.
+
+4.46.14.4. Executing ABC9_EXE pass (technology mapping using ABC9).
+
+4.46.14.5. Executing ABC9.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_lut <abc-temp-dir>/input.lut 
+ABC: + read_box <abc-temp-dir>/input.box 
+ABC: + &read <abc-temp-dir>/input.xaig 
+ABC: + &ps 
+ABC: <abc-temp-dir>/input : i/o =    632/   1698  and =    3410  lev =   42 (0.48)  mem = 0.11 MB  box = 171  bb = 0
+ABC: + &scorr 
+ABC: Warning: The network is combinational.
+ABC: + &sweep 
+ABC: + &dc2 
+ABC: + &dch -f -r 
+ABC: + &ps 
+ABC: <abc-temp-dir>/input : i/o =    632/   1698  and =    5623  lev =   18 (0.26)  mem = 0.13 MB  ch =  324  box = 171  bb = 0
+ABC: cst =       0  cls =    301  lit =     324  unused =    6143  proof =     0
+ABC: + &if -W 300 -v 
+ABC: K = 7. Memory (bytes): Truth =    0. Cut =   80. Obj =  160. Set =  816. CutMin = no
+ABC: Node =    5623.  Ch =   301.  Total mem =    1.68 MB. Peak cut mem =    0.07 MB.
+ABC: P:  Del = 3957.00.  Ar =    2190.0.  Edge =     3171.  Cut =    46391.  T =     0.01 sec
+ABC: P:  Del = 3891.00.  Ar =    2394.0.  Edge =     3195.  Cut =    45368.  T =     0.01 sec
+ABC: P:  Del = 3891.00.  Ar =    2056.0.  Edge =     3505.  Cut =    62370.  T =     0.01 sec
+ABC: F:  Del = 3890.00.  Ar =    1505.0.  Edge =     3229.  Cut =    55884.  T =     0.01 sec
+ABC: A:  Del = 3890.00.  Ar =    1411.0.  Edge =     2969.  Cut =    54532.  T =     0.02 sec
+ABC: A:  Del = 3889.00.  Ar =    1395.0.  Edge =     2950.  Cut =    55118.  T =     0.02 sec
+ABC: Total time =     0.06 sec
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + &mfs 
+ABC: + &ps -l 
+ABC: <abc-temp-dir>/input : i/o =    632/   1698  and =    3022  lev =   22 (0.30)  mem = 0.13 MB  box = 171  bb = 0
+ABC: Mapping (K=7)  :  lut =    687  edge =    2847  lev =    8 (0.13)  levB =   22  mem = 0.04 MB
+ABC: LUT = 687 : 2=80 11.6 %  3=101 14.7 %  4=312 45.4 %  5=99 14.4 %  6=24 3.5 %  7=71 10.3 %  Ave = 4.14
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + &verify -y 
+ABC: Networks are equivalent.  Time =     0.10 sec
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + time 
+ABC: elapse: 0.81 seconds, total: 0.81 seconds
+
+4.46.14.6. Executing AIGER frontend.
+<suppressed ~10 debug messages>
+Removed 4501 unused cells and 7276 unused wires.
+
+4.46.14.7. Executing ABC_OPS_REINTEGRATE pass (reintegrate ABC mapped design into module).
+ABC RESULTS:              $lut cells:      688
+ABC RESULTS:   $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C cells:      171
+ABC RESULTS:           input signals:       20
+ABC RESULTS:          output signals:        1
+<suppressed ~2330 debug messages>
+Removing temp directory.
+
+4.46.15. Executing TECHMAP pass (map to technology primitives).
+
+4.46.15.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/abc9_unmap.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/abc9_unmap.v' to AST representation.
+Generating RTLIL representation for module `$__DFF_x__$abc9_flop'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Successfully finished Verilog frontend.
+
+4.46.15.2. Continuing TECHMAP pass.
+Using template $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C for cells of type $paramod$838872d5a4bab89607f53482b205c0fd50d8b82e\CCU2C.
+No more expansions possible.
+<suppressed ~178 debug messages>
+Removed 36 unused cells and 5478 unused wires.
+
+4.47. Executing TECHMAP pass (map to technology primitives).
+
+4.47.1. Executing Verilog-2005 frontend: /work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v
+Parsing Verilog input from `/work/opt/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v' to AST representation.
+Generating RTLIL representation for module `$_DFF_N_'.
+Generating RTLIL representation for module `$_DFF_P_'.
+Generating RTLIL representation for module `$_DFFE_NN_'.
+Generating RTLIL representation for module `$_DFFE_PN_'.
+Generating RTLIL representation for module `$_DFFE_NP_'.
+Generating RTLIL representation for module `$_DFFE_PP_'.
+Generating RTLIL representation for module `$_DFF_NP0_'.
+Generating RTLIL representation for module `$_DFF_NP1_'.
+Generating RTLIL representation for module `$_DFF_PP0_'.
+Generating RTLIL representation for module `$_DFF_PP1_'.
+Generating RTLIL representation for module `$_SDFF_NP0_'.
+Generating RTLIL representation for module `$_SDFF_NP1_'.
+Generating RTLIL representation for module `$_SDFF_PP0_'.
+Generating RTLIL representation for module `$_SDFF_PP1_'.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_DFFE_NP0N_'.
+Generating RTLIL representation for module `$_DFFE_NP1N_'.
+Generating RTLIL representation for module `$_DFFE_PP0N_'.
+Generating RTLIL representation for module `$_DFFE_PP1N_'.
+Generating RTLIL representation for module `$_SDFFE_NP0P_'.
+Generating RTLIL representation for module `$_SDFFE_NP1P_'.
+Generating RTLIL representation for module `$_SDFFE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFE_PP1P_'.
+Generating RTLIL representation for module `$_SDFFE_NP0N_'.
+Generating RTLIL representation for module `$_SDFFE_NP1N_'.
+Generating RTLIL representation for module `$_SDFFE_PP0N_'.
+Generating RTLIL representation for module `$_SDFFE_PP1N_'.
+Generating RTLIL representation for module `$_ALDFF_NP_'.
+Generating RTLIL representation for module `$_ALDFF_PP_'.
+Generating RTLIL representation for module `$_ALDFFE_NPN_'.
+Generating RTLIL representation for module `$_ALDFFE_NPP_'.
+Generating RTLIL representation for module `$_ALDFFE_PPN_'.
+Generating RTLIL representation for module `$_ALDFFE_PPP_'.
+Generating RTLIL representation for module `\FD1P3AX'.
+Generating RTLIL representation for module `\FD1P3AY'.
+Generating RTLIL representation for module `\FD1P3BX'.
+Generating RTLIL representation for module `\FD1P3DX'.
+Generating RTLIL representation for module `\FD1P3IX'.
+Generating RTLIL representation for module `\FD1P3JX'.
+Generating RTLIL representation for module `\FD1S3AX'.
+Generating RTLIL representation for module `\FD1S3AY'.
+Generating RTLIL representation for module `\FD1S3BX'.
+Generating RTLIL representation for module `\FD1S3DX'.
+Generating RTLIL representation for module `\FD1S3IX'.
+Generating RTLIL representation for module `\FD1S3JX'.
+Generating RTLIL representation for module `\IFS1P3BX'.
+Generating RTLIL representation for module `\IFS1P3DX'.
+Generating RTLIL representation for module `\IFS1P3IX'.
+Generating RTLIL representation for module `\IFS1P3JX'.
+Generating RTLIL representation for module `\OFS1P3BX'.
+Generating RTLIL representation for module `\OFS1P3DX'.
+Generating RTLIL representation for module `\OFS1P3IX'.
+Generating RTLIL representation for module `\OFS1P3JX'.
+Generating RTLIL representation for module `\IB'.
+Generating RTLIL representation for module `\IBPU'.
+Generating RTLIL representation for module `\IBPD'.
+Generating RTLIL representation for module `\OB'.
+Generating RTLIL representation for module `\OBZ'.
+Generating RTLIL representation for module `\OBZPU'.
+Generating RTLIL representation for module `\OBZPD'.
+Generating RTLIL representation for module `\OBCO'.
+Generating RTLIL representation for module `\BB'.
+Generating RTLIL representation for module `\BBPU'.
+Generating RTLIL representation for module `\BBPD'.
+Generating RTLIL representation for module `\ILVDS'.
+Generating RTLIL representation for module `\OLVDS'.
+Generating RTLIL representation for module `$lut'.
+Successfully finished Verilog frontend.
+
+4.47.2. Continuing TECHMAP pass.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10101100 for cells of type $lut.
+Using template $paramod$7d35f3eb4056e6484203c99fe42cfcf1dfaba704$lut for cells of type $lut.
+Using template $paramod$8d7a8d6e3356de09670738ba85f2c6b874f6b06d$lut for cells of type $lut.
+Using template $paramod$5c7d886f3b88971ac55fed4bca034a87bf180f7d$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0100 for cells of type $lut.
+Using template $paramod$1241d759e3df4cac11dc7c99c36b0d1b07f7a673$lut for cells of type $lut.
+Using template $paramod$234fd643079033ba0cbc98ff572df9b7b7a0dc86$lut for cells of type $lut.
+Using template $paramod$571404c0889eaf57f492cb5e37f8acb5df5852f9$lut for cells of type $lut.
+Using template $paramod$1769b870d47911d7a8ec3b7224a7974dbc5fe069$lut for cells of type $lut.
+Using template $paramod$fca001e3e0b52158a872e76e56c01ec10dfbb1de$lut for cells of type $lut.
+Using template $paramod$df196ed0a1da5c4a58c5e08a1dac304fd3fccaab$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0010 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1001 for cells of type $lut.
+Using template $paramod$ff24b8f057fb3b0449ed91dce5d3ce8aceed2fbc$lut for cells of type $lut.
+Using template $paramod$7e9df0afb32b76fe5fce0691b8752aca650057fa$lut for cells of type $lut.
+Using template $paramod$3b99cc5838cca2d48a325293ea8b86b65ab41116$lut for cells of type $lut.
+Using template $paramod$25a78e6ec2436d15a882ad4fcb600fe96d80743b$lut for cells of type $lut.
+Using template $paramod$5e2c4e05bbdd2eaa20212f01bb8e88597c0f6680$lut for cells of type $lut.
+Using template $paramod$83fd666e7495e6bc556c9b2d117f2002919d24a5$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10010000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0110 for cells of type $lut.
+Using template $paramod$8adf7fbd410d2cc654c288d5be5f7508ee8809b0$lut for cells of type $lut.
+Using template $paramod$9709b3bf59b466485f7c1c1fe181d319d41202e1$lut for cells of type $lut.
+Using template $paramod$251994398653c4cf8de320f1e306e535d5d2d624$lut for cells of type $lut.
+Using template $paramod$549a24c0b77071744eefd28bf11342e15d6bc181$lut for cells of type $lut.
+Using template $paramod$a6597eda4608f36e684c1dd07ed552fcbec112b2$lut for cells of type $lut.
+Using template $paramod$9a383ca297ef012b6f33ce559547f89432250d88$lut for cells of type $lut.
+Using template $paramod$5bbc8d49c3fc31cf6661312d1516e2aaafe308a4$lut for cells of type $lut.
+Using template $paramod$f45429e380905f064bb0bad3a8bdb941708e63a7$lut for cells of type $lut.
+Using template $paramod$c388bdf5bc34e848632d723db494e9a79bee28dd$lut for cells of type $lut.
+Using template $paramod$233b70872b0d11ad6386b65bc4d8864ac02395bb$lut for cells of type $lut.
+Using template $paramod$15b1be980a14edac79713e171a9494e1b4bd5060$lut for cells of type $lut.
+Using template $paramod$c71ed138d834112b80a85f4478e2e21f72e5c48b$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10110010 for cells of type $lut.
+Using template $paramod$8e224a63a74b6daf8fc2e441cb0688a65e7a4073$lut for cells of type $lut.
+Using template $paramod$d2845ee2da121e591069744d16cf238f53bde61d$lut for cells of type $lut.
+Using template $paramod$b089060a61c5d29ddce66d73edb5ee493ec9de27$lut for cells of type $lut.
+Using template $paramod$adb3580ae7f1e000bff662054d4f52a48cec1e58$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1000 for cells of type $lut.
+Using template $paramod$e2c3c03e082ce42c3d1eb57775661677f5e8ee5a$lut for cells of type $lut.
+Using template $paramod$5bc4b34d04423f5c10a1f36d396093524460bd02$lut for cells of type $lut.
+Using template $paramod$c0b24172d263163a8e6b59024cdb9dfb57b52d61$lut for cells of type $lut.
+Using template $paramod$fe6a5d9c4f188f47ec07e4f5827baa5f3bf54c47$lut for cells of type $lut.
+Using template $paramod$33e58adf67c6b686a154c9ce8ebbc4b04b8cabc5$lut for cells of type $lut.
+Using template $paramod$09194da5f2c8e08bed8f609fd0e254d8629b24b3$lut for cells of type $lut.
+Using template $paramod$8614da24b3846fe751594d00fba789cfcb7b874c$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001101 for cells of type $lut.
+Using template $paramod$905afbc9215f2860361c96121d2743652e460370$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0001 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00010000 for cells of type $lut.
+Using template $paramod$dd7c1583fe0ade167c7826c594e5d16b758a72fe$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11010000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00010011 for cells of type $lut.
+Using template $paramod$6d6beead1425af15cf78b27fd9b11b41b5d4bce8$lut for cells of type $lut.
+Using template $paramod$5980ba3a5eca9061be62335d773e796254ed1b94$lut for cells of type $lut.
+Using template $paramod$21e8a98e2f3596c72a756b59f5039f5659c3c865$lut for cells of type $lut.
+Using template $paramod$b4410865e8124402796f9dfbf73ef8d279fdbd08$lut for cells of type $lut.
+Using template $paramod$b85b6804949c41b79966d3c086f49a2bd9d058ef$lut for cells of type $lut.
+Using template $paramod$d52cb446bc89fafcaa49f2b908e540f513a4d760$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11010100 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10000000 for cells of type $lut.
+Using template $paramod$109e8afca3286256b4d9fee8acd7d843f2f30a22$lut for cells of type $lut.
+Using template $paramod$1e47b2c82141d6a54f09852fad33b92b9763040f$lut for cells of type $lut.
+Using template $paramod$e63359044e0dd44df2eb940c3bdcf1c27f7263ea$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000010 for cells of type $lut.
+Using template $paramod$3f95c15e882729f63793f446e65b165e4b662f5c$lut for cells of type $lut.
+Using template $paramod$525425bfbe66d72ee88210d059d9a74f55ab8de8$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00100000 for cells of type $lut.
+Using template $paramod$ef2c767165ce9756ae03e927c1645baacce9adbc$lut for cells of type $lut.
+Using template $paramod$20f3f4b8e32f8a8b038b0056872dc94926194798$lut for cells of type $lut.
+Using template $paramod$ea164ac10c737fb9a993029ac71757f49d893b6c$lut for cells of type $lut.
+Using template $paramod$1b372cbc15b79410cf4fdcc168c8c694e66f0db0$lut for cells of type $lut.
+Using template $paramod$03b4181d05f7ae07b9b6819e3830b0bd064a4efc$lut for cells of type $lut.
+Using template $paramod$2af3e003254181d08baef124757f4cecfb778e26$lut for cells of type $lut.
+Using template $paramod$299d7fdf67eb7d367c7682215590221b66c8ff50$lut for cells of type $lut.
+Using template $paramod$c362ad8dedc7d166ed978091aca319ab1e81a2d4$lut for cells of type $lut.
+Using template $paramod$cf652acbfbf67d2248e3045cd0f09c58ca55886c$lut for cells of type $lut.
+Using template $paramod$7fd6b83cb740d5b1418573ac55cff8549f09facf$lut for cells of type $lut.
+Using template $paramod$7b3b5e2fdcc05e7a5ee287c04e2f7856d1178aa1$lut for cells of type $lut.
+Using template $paramod$cd5bc4684904f6ea6d89842cdcc695482da2dfdd$lut for cells of type $lut.
+Using template $paramod$9195ba893bf950a0b557d3c4cfbb27633bcb6c5d$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11001010 for cells of type $lut.
+Using template $paramod$999f9d6b9c27198343b5c07883eddc2c1a495f0c$lut for cells of type $lut.
+Using template $paramod$b4f85a6321a00b090afc4e21d68e7b99eb94d149$lut for cells of type $lut.
+Using template $paramod$c6c26b8047ec0055d6d594b2e68a8e9ce96dc14e$lut for cells of type $lut.
+Using template $paramod$b424223c39cb509749e5cec0c2d24d71f0cb5cad$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10110000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001000 for cells of type $lut.
+Using template $paramod$b912d34264b4924bfd644b631c2493e85e11d846$lut for cells of type $lut.
+Using template $paramod$24c475e55866ef2ed375f1bcba93c519be3b9547$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1101 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01110000 for cells of type $lut.
+Using template $paramod$47a8214374025465e226fa66bee690ff33268a25$lut for cells of type $lut.
+Using template $paramod$2734bbcfcc03530a5eb6eacba9bf9c3091b169ac$lut for cells of type $lut.
+Using template $paramod$426d958c84ebbd7af05a40d5a38b18283e3a40a1$lut for cells of type $lut.
+Using template $paramod$5a115ff4aafba58e20bd383535ae3eecaa99c6b2$lut for cells of type $lut.
+Using template $paramod$de81bb4f24bddd9c01fb4a8d2c0db4e04ac2517e$lut for cells of type $lut.
+Using template $paramod$d61dc5ff3a9102f3e1b420770cb57c48730b6a64$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10100011 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000001\LUT=2'01 for cells of type $lut.
+Using template $paramod$a3e182cec3cf17478a81a53c88bce34b75498638$lut for cells of type $lut.
+Using template $paramod$3c1e00fc442136cec7181f3c8724014ce2dc9673$lut for cells of type $lut.
+Using template $paramod$da5f1e7d2cedb65cafdad33a6097c69c6dd436e5$lut for cells of type $lut.
+Using template $paramod$a1fe05762f0a85a4bd92f78dddc08254c9f25f70$lut for cells of type $lut.
+No more expansions possible.
+<suppressed ~1904 debug messages>
+
+4.48. Executing OPT_LUT_INS pass (discard unused LUT inputs).
+Optimizing LUTs in fpga_top.
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33854.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33854.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33854.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33854.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33854.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33854.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33852.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33852.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33852.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33851.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33850.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33850.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33850.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33850.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33850.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33850.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33849.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33849.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33849.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33849.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33849.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33849.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33848.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33848.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33848.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33848.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33848.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33848.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33847.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33847.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33847.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33847.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33847.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33847.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33846.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33846.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33846.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33846.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33846.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33846.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33845.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33845.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33845.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33845.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33845.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33845.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33844.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33844.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33844.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33844.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33844.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33844.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33843.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33843.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33843.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33843.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33843.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33843.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33842.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33842.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33842.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33842.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33842.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33842.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33841.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33841.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33841.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33841.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33841.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33841.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33840.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33840.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33840.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33840.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33840.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33840.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33839.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33839.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33839.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33839.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33839.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33839.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33838.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33838.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33838.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33838.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33838.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33838.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33837.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33837.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33837.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33837.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33837.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33837.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33836.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33836.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33836.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33836.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33836.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33836.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33835.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33835.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33835.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33835.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33835.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33835.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33834.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33834.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33834.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33834.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33834.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33834.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33833.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33833.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33833.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33833.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33833.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33833.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33832.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33832.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33832.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33832.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33832.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33832.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33831.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33831.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33831.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33831.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33831.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33831.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33830.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33830.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33830.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33830.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33830.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33830.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33829.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33829.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33829.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33829.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33829.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33829.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33828.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33828.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33828.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33828.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33828.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33828.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33827.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33827.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33827.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33827.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33827.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33827.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33826.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33826.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33826.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33826.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33826.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33826.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33825.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33825.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33825.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33825.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33825.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33825.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33824.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33824.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33824.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33824.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33824.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33824.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33823.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33823.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33823.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33823.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33823.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33823.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33822.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33822.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33822.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33822.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33822.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33822.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33821.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33821.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33821.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33821.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33821.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33821.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33820.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33820.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33820.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33820.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33820.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33820.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33819.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $abc$33817$lut$aiger33816$4154.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 2)
+  Optimizing lut $abc$33817$lut$aiger33816$4149.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 3)
+  Optimizing lut $abc$33817$lut$aiger33816$4149.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 3)
+  Optimizing lut $abc$33817$lut$aiger33816$4149.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 3)
+  Optimizing lut $abc$33817$lut$aiger33816$4149.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 3)
+  Optimizing lut $abc$33817$lut$aiger33816$4137.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4137.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4125.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4125.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4113.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4113.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4101.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4101.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4089.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4089.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4077.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4077.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4065.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4065.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4053.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4053.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4041.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4041.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4041.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4029.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4029.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4017.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4017.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4005.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4005.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3993.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3993.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3981.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3981.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3969.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3969.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3957.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3957.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3945.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3945.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3933.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3933.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3921.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3921.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2330.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2330.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3909.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3909.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3909.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3897.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3897.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3885.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3885.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3873.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3873.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3861.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3861.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3849.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3849.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3380.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 1)
+  Optimizing lut $abc$33817$lut$aiger33816$3380.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 1)
+  Optimizing lut $abc$33817$lut$aiger33816$2721.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2721.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2721.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2462.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2409.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2386.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2386.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2590.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2507.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2490.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2490.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2490.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2490.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2497.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 3)
+  Optimizing lut $abc$33817$lut$aiger33816$2497.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 2)
+  Optimizing lut $abc$33817$lut$aiger33816$3112.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3837.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3837.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3375.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3375.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3375.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3375.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3375.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3375.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3825.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3825.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2514.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 2)
+  Optimizing lut $abc$33817$lut$aiger33816$2514.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 3)
+  Optimizing lut $abc$33817$lut$aiger33816$2514.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2514.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2514.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2514.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3813.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3813.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2521.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 3)
+  Optimizing lut $abc$33817$lut$aiger33816$2521.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 3)
+  Optimizing lut $abc$33817$lut$aiger33816$3801.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3801.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3789.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3789.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3777.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3777.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2183.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2183.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1795.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1664.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1664.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1274.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1274.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1159.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 3)
+  Optimizing lut $abc$33817$lut$aiger33816$1166.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$33817$lut$aiger33816$1166.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 3)
+  Optimizing lut $abc$33817$lut$aiger33816$1183.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1254.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1269.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2831.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2831.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2831.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2831.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2831.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2831.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2732.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2732.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2732.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2732.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2797.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2784.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 3)
+  Optimizing lut $abc$33817$lut$aiger33816$2777.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut4 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2777.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut5 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2777.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut6 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2777.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut7 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2802.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$33817$lut$aiger33816$2802.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut2 (4 -> 3)
+  Optimizing lut $abc$33817$lut$aiger33816$2802.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut3 (4 -> 2)
+  Optimizing lut $abc$33817$lut$aiger33816$1664.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1945.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2477.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4053.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2146.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2397.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3494.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2951.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1336.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3296.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2896.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2160.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4029.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3289.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2797.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3485.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3137.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1968.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1372.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1961.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2684.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4017.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1685.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2167.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4005.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1378.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2664.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2507.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1312.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3993.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2174.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1403.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2850.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1391.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3465.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1652.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3981.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2497.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$33817$lut$aiger33816$2409.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2556.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3969.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2153.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3451.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4077.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3957.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3257.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3118.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$33817$lut$aiger33816$2700.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2707.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$33817$lut$aiger33816$3945.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2816.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1435.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3933.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1442.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1795.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3112.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1456.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1449.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2764.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3921.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3423.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1762.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3246.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1460.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2590.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3242.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2330.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1481.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2935.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2334.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $abc$33817$lut$aiger33816$2507.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3897.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3885.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3112.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1490.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3227.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1795.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3873.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2590.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3861.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2052.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3849.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2673.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2462.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4065.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2066.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3380.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $abc$33817$lut$aiger33816$3213.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2349.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2437.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3837.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1532.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3375.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1536.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2230.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3825.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2514.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$33817$lut$aiger33816$3600.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3199.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1551.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3813.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3303.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3359.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3801.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3574.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2732.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$33817$lut$aiger33816$2578.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3192.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1567.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3068.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2183.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3789.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3348.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2367.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2450.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3777.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1582.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2979.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1166.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33852.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33850.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33849.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33848.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33847.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33846.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33845.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33844.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33843.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33842.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33841.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33840.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33839.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33838.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33837.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33836.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33835.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33834.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33833.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33832.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33831.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33830.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33829.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33828.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33827.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33826.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33825.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33824.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33823.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33822.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33821.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33820.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33819.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $abc$33817$lut$aiger33816$1254.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1197.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1159.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$33817$lut$aiger33816$1212.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1176.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1152.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1159.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$33817$lut$aiger33816$3182.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1235.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4158.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2098.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2409.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4154.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$33817$lut$aiger33816$4154.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$33817$lut$aiger33816$1597.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4149.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$33817$lut$aiger33816$3333.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1319.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2529.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1269.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1610.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4137.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1903.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2784.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$33817$lut$aiger33816$1254.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $auto$abc_ops_reintegrate.cc:777:reintegrate$33854.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$33817$lut$aiger33816$4125.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2831.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2797.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1269.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1274.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$1624.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4113.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3320.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2732.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 3)
+  Optimizing lut $abc$33817$lut$aiger33816$2462.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3161.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3525.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 1)
+  Optimizing lut $abc$33817$lut$aiger33816$4101.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2386.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$2137.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$4089.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$33817$lut$aiger33816$3518.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 2)
+  Optimizing lut $abc$33817$lut$aiger33816$1896.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+Removed 0 unused cells and 1725 unused wires.
+
+4.49. Executing AUTONAME pass.
+Renamed 5012 objects in module fpga_top.
+<suppressed ~5012 debug messages>
+
+4.50. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `fpga_top'. Setting top module to fpga_top.
+
+4.50.1. Analyzing design hierarchy..
+Top module:  \fpga_top
+
+4.50.2. Analyzing design hierarchy..
+Top module:  \fpga_top
+Removed 0 unused modules.
+
+4.51. Printing statistics.
+
+=== fpga_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     2220 wires
+     4412 wire bits
+     2220 public wires
+     4412 public wire bits
+        4 ports
+        4 port bits
+        1 cells
+        1   $scopeinfo
+     2824 submodules
+      171   CCU2C
+      237   L6MUX21
+     1356   LUT4
+      431   PFUMX
+      629   TRELLIS_FF
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+        1 fpga_top
+
+        +----------Count including submodules.
+        | 
+     2220 wires
+     4412 wire bits
+     2220 public wires
+     4412 public wire bits
+        4 ports
+        4 port bits
+        - memories
+        - memory bits
+        - processes
+        1 cells
+        1   $scopeinfo
+     2824 submodules
+      171   CCU2C
+      237   L6MUX21
+     1356   LUT4
+      431   PFUMX
+      629   TRELLIS_FF
+
+4.52. Executing CHECK pass (checking for obvious problems).
+Checking module fpga_top...
+Found and reported 0 problems.
+
+4.53. Executing JSON backend.
+
+End of script. Logfile hash: b3eaca5473, time: 1.81s, user: 0.88s, system: 0.12s, MEM: 65.96 MB peak
+Yosys 0.72+165 (git sha1 890d93049, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 45% 1x abc9_exe (0 sec), 12% 23x read_verilog (0 sec), ...

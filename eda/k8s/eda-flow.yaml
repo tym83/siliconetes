@@ -1,0 +1,49 @@
+# Pod for the physical-design flow: LibreLane (yosys, OpenROAD, magic, netgen, klayout)
+# plus an Ubuntu side container for ngspice, iverilog, matplotlib and the OSS CAD Suite (nextpnr).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: eda-work
+  namespace: tenant-silicon
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: replicated
+  resources:
+    requests:
+      storage: 60Gi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: eda-flow
+  namespace: tenant-silicon
+  labels:
+    app: eda-flow
+spec:
+  restartPolicy: Always
+  containers:
+    - name: librelane
+      image: ghcr.io/librelane/librelane:3.1.1
+      command: ["sleep", "infinity"]
+      env:
+        - name: PDK_ROOT
+          value: /work/pdk
+        - name: HOME
+          value: /work/home
+      resources:
+        requests: {cpu: "1", memory: 8Gi}
+        limits: {cpu: "10", memory: 20Gi}
+      volumeMounts:
+        - {name: work, mountPath: /work}
+    - name: tools
+      image: ubuntu:24.04
+      command: ["sleep", "infinity"]
+      resources:
+        requests: {cpu: 500m, memory: 1Gi}
+        limits: {cpu: "4", memory: 6Gi}
+      volumeMounts:
+        - {name: work, mountPath: /work}
+  volumes:
+    - name: work
+      persistentVolumeClaim:
+        claimName: eda-work

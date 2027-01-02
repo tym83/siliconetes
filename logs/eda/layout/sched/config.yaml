@@ -1,0 +1,8 @@
+DESIGN_NAME: sched_core
+VERILOG_FILES:
+  - /work/ks/rtl/sched/sched_core.sv
+CLOCK_PORT: clk
+CLOCK_PERIOD: 30
+FP_CORE_UTIL: 40
+PL_TARGET_DENSITY_PCT: 55
+RUN_LINTER: false

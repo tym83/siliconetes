@@ -1,0 +1,12 @@
+scan 0: tuples=226 outputs=174 cycles=1587
+scan 1: tuples=226 outputs=103 cycles=1707
+scan 2: tuples=226 outputs=48 cycles=1868
+scan 3: tuples=226 outputs=77 cycles=1681
+scan 4: tuples=1 outputs=1 cycles=13
+scan 5: tuples=77 outputs=33 cycles=667
+scan 6: tuples=77 outputs=33 cycles=592
+scan 7: tuples=77 outputs=39 cycles=836
+scan 8: tuples=0 outputs=0 cycles=4
+scans=9 tuples=1136 cycles=8955 errors=0
+PASS
+- /work/ks/sim/pgcard/scan_filter/tb_scan_filter.sv:122: Verilog $finish

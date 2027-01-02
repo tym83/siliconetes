@@ -1,0 +1,2 @@
+PASS
+- /work/ks/sim/evt/tb_evt_fabric.sv:82: Verilog $finish

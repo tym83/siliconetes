@@ -1,0 +1,10 @@
+{
+    "json_h": "/work/runs/sha256/runs/r1/01-yosys-jsonheader/sha256_core.h.json",
+    "nl": "/work/runs/sha256/runs/r1/02-yosys-synthesis/sha256_core.nl.v",
+    "metrics": {
+        "design__instance__count": 7658,
+        "design__instance__area": 71832.6432,
+        "design__instance_unmapped__count": 0,
+        "synthesis__check_error__count": 0
+    }
+}

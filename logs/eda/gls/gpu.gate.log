@@ -1,0 +1,2 @@
+PASS
+/work/gls/gpu/tb_gate.sv:110: $finish called at 6990000 (1ps)

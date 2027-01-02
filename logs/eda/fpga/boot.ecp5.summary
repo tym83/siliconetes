@@ -1,0 +1,1 @@
+boot ecp5 block_lut4=3663 block_ff=1742 block_bram=0 block_lutram=0 placed_trellis_comb=3940/83640 fmax_MHz=79.9

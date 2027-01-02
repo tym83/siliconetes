@@ -1,0 +1,10 @@
+DESIGN_NAME: lms_verify
+VERILOG_FILES:
+  - /work/ks/rtl/sha256/sha256_core.sv
+  - /work/ks/rtl/lms/lms_verify.sv
+  - /work/ks/rtl/lms/sha256_stream.sv
+CLOCK_PORT: clk
+CLOCK_PERIOD: 15
+FP_CORE_UTIL: 35
+PL_TARGET_DENSITY_PCT: 50
+RUN_LINTER: false

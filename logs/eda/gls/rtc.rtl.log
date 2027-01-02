@@ -1,0 +1,2 @@
+PASS
+- /work/ks/sim/rtc/tb_rtc.sv:118: Verilog $finish

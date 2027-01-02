@@ -1,0 +1,22 @@
+
+6. Printing statistics.
+
+=== netcard ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    10412 wires
+    23733 wire bits
+    10412 public wires
+    23733 public wire bits
+       28 ports
+      502 port bits
+    17492 cells
+        2   $scopeinfo
+      608   CCU2C
+      829   L6MUX21
+     8518   LUT4
+     1840   PFUMX
+       55   TRELLIS_DPR16X4
+     5640   TRELLIS_FF
+

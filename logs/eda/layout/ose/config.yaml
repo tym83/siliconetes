@@ -1,0 +1,8 @@
+DESIGN_NAME: ose_top
+VERILOG_FILES:
+  - /work/ks/rtl/ose/ose_top.sv
+CLOCK_PORT: clk
+CLOCK_PERIOD: 30
+FP_CORE_UTIL: 25
+PL_TARGET_DENSITY_PCT: 40
+RUN_LINTER: false

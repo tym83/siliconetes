@@ -1,0 +1,3615 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72 (git sha1 fef57373cb4dd79fa27f5f4d1e8e0fcbf8502026, Release, Clang /nix/store/jk1gs3v3ykcn4k7kdwrl5i20gpf6g7nj-clang-wrapper-21.1.8/bin/clang++ 21.1.8)
+
+-- Running command `read_verilog -sv -DSYNTHESIS  /work/ks/rtl/evt/evt_fabric.sv ; ; hierarchy -check -top evt_fabric; synth -top evt_fabric -flatten ;   dfflibmap -dont_use *lpflow* -dont_use *probe* -dont_use *dlygate* -dont_use *clkbuf_16* -dont_use *_0 -liberty /work/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib; abc -dont_use *lpflow* -dont_use *probe* -dont_use *dlygate* -dont_use *clkbuf_16* -dont_use *_0 -D 10000 -liberty /work/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib;   hilomap -hicell sky130_fd_sc_hd__conb_1 HI -locell sky130_fd_sc_hd__conb_1 LO;   setundef -zero; splitnets -ports; opt_clean -purge;   tee -o /work/ks/logs/eda/synth/evt.sky130.stat stat -liberty /work/pdk/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib; write_verilog -noattr -noexpr /work/ks/eda/netlists/evt.sky130.v' --
+
+1. Executing Verilog-2005 frontend: /work/ks/rtl/evt/evt_fabric.sv
+Parsing SystemVerilog input from `/work/ks/rtl/evt/evt_fabric.sv' to AST representation.
+Generating RTLIL representation for module `\evt_fabric'.
+Warning: Replacing memory \target with list of registers. See /work/ks/rtl/evt/evt_fabric.sv:102
+Warning: Replacing memory \prio with list of registers. See /work/ks/rtl/evt/evt_fabric.sv:101
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \evt_fabric
+
+2.2. Analyzing design hierarchy..
+Top module:  \evt_fabric
+Removed 0 unused modules.
+
+3. Executing SYNTH pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \evt_fabric
+
+3.1.2. Analyzing design hierarchy..
+Top module:  \evt_fabric
+Removed 0 unused modules.
+
+3.2. Executing PROC pass (convert processes to netlists).
+
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $/work/ks/rtl/evt/evt_fabric.sv:90$proc$354 in module evt_fabric.
+Marked 17 switch rules as full_case in process $/work/ks/rtl/evt/evt_fabric.sv:71$proc$335 in module evt_fabric.
+Marked 64 switch rules as full_case in process $/work/ks/rtl/evt/evt_fabric.sv:57$proc$130 in module evt_fabric.
+Marked 16 switch rules as full_case in process $/work/ks/rtl/evt/evt_fabric.sv:45$proc$15 in module evt_fabric.
+Removed a total of 0 dead cases.
+
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 32 assignments to connections.
+
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~244 debug messages>
+
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+     1/118: $0\edge_mode[15:0] [15]
+     2/118: $0\edge_mode[15:0] [14]
+     3/118: $0\en[15:0] [14]
+     4/118: $0\inservice[15:0] [14]
+     5/118: $0\pending[15:0] [14]
+     6/118: $0\edge_mode[15:0] [13]
+     7/118: $0\en[15:0] [13]
+     8/118: $0\inservice[15:0] [13]
+     9/118: $0\pending[15:0] [13]
+    10/118: $0\edge_mode[15:0] [12]
+    11/118: $0\en[15:0] [12]
+    12/118: $0\inservice[15:0] [12]
+    13/118: $0\pending[15:0] [12]
+    14/118: $0\edge_mode[15:0] [11]
+    15/118: $0\en[15:0] [11]
+    16/118: $0\inservice[15:0] [11]
+    17/118: $0\pending[15:0] [11]
+    18/118: $0\edge_mode[15:0] [10]
+    19/118: $0\en[15:0] [10]
+    20/118: $0\inservice[15:0] [10]
+    21/118: $0\pending[15:0] [10]
+    22/118: $0\edge_mode[15:0] [9]
+    23/118: $0\en[15:0] [9]
+    24/118: $0\inservice[15:0] [9]
+    25/118: $0\pending[15:0] [9]
+    26/118: $0\edge_mode[15:0] [8]
+    27/118: $0\en[15:0] [8]
+    28/118: $0\inservice[15:0] [8]
+    29/118: $0\pending[15:0] [8]
+    30/118: $0\edge_mode[15:0] [7]
+    31/118: $0\en[15:0] [7]
+    32/118: $0\inservice[15:0] [7]
+    33/118: $0\pending[15:0] [7]
+    34/118: $0\edge_mode[15:0] [6]
+    35/118: $0\en[15:0] [6]
+    36/118: $0\inservice[15:0] [6]
+    37/118: $0\pending[15:0] [6]
+    38/118: $0\edge_mode[15:0] [5]
+    39/118: $0\en[15:0] [5]
+    40/118: $0\inservice[15:0] [5]
+    41/118: $0\pending[15:0] [5]
+    42/118: $0\edge_mode[15:0] [4]
+    43/118: $0\en[15:0] [4]
+    44/118: $0\inservice[15:0] [4]
+    45/118: $0\pending[15:0] [4]
+    46/118: $0\edge_mode[15:0] [3]
+    47/118: $0\en[15:0] [3]
+    48/118: $0\inservice[15:0] [3]
+    49/118: $0\pending[15:0] [3]
+    50/118: $0\edge_mode[15:0] [2]
+    51/118: $0\en[15:0] [2]
+    52/118: $0\inservice[15:0] [2]
+    53/118: $0\pending[15:0] [2]
+    54/118: $0\edge_mode[15:0] [1]
+    55/118: $0\en[15:0] [1]
+    56/118: $0\inservice[15:0] [1]
+    57/118: $0\pending[15:0] [1]
+    58/118: $0\edge_mode[15:0] [0]
+    59/118: $0\en[15:0] [0]
+    60/118: $0\inservice[15:0] [0]
+    61/118: $0\pending[15:0] [0]
+    62/118: $0\reg_rvalid[0:0]
+    63/118: $0\src_d[15:0]
+    64/118: $1$fordecl_block$11.$for_loop$12[15].$fordecl_block$13.r[31:0]$390
+    65/118: $1$fordecl_block$11.$for_loop$12[14].$fordecl_block$13.r[31:0]$389
+    66/118: $1$fordecl_block$11.$for_loop$12[13].$fordecl_block$13.r[31:0]$388
+    67/118: $1$fordecl_block$11.$for_loop$12[12].$fordecl_block$13.r[31:0]$387
+    68/118: $1$fordecl_block$11.$for_loop$12[11].$fordecl_block$13.r[31:0]$386
+    69/118: $1$fordecl_block$11.$for_loop$12[10].$fordecl_block$13.r[31:0]$385
+    70/118: $1$fordecl_block$11.$for_loop$12[9].$fordecl_block$13.r[31:0]$384
+    71/118: $1$fordecl_block$11.$for_loop$12[8].$fordecl_block$13.r[31:0]$383
+    72/118: $1$fordecl_block$11.$for_loop$12[7].$fordecl_block$13.r[31:0]$382
+    73/118: $1$fordecl_block$11.$for_loop$12[6].$fordecl_block$13.r[31:0]$381
+    74/118: $1$fordecl_block$11.$for_loop$12[5].$fordecl_block$13.r[31:0]$380
+    75/118: $1$fordecl_block$11.$for_loop$12[4].$fordecl_block$13.r[31:0]$379
+    76/118: $1$fordecl_block$11.$for_loop$12[3].$fordecl_block$13.r[31:0]$378
+    77/118: $1$fordecl_block$11.$for_loop$12[2].$fordecl_block$13.r[31:0]$377
+    78/118: $1$fordecl_block$11.$for_loop$12[1].$fordecl_block$13.r[31:0]$376
+    79/118: $1$fordecl_block$11.$for_loop$12[0].$fordecl_block$13.r[31:0]$375
+    80/118: $1$fordecl_block$11.i[31:0]$374
+    81/118: $0\target[15][2:0]
+    82/118: $0\target[14][2:0]
+    83/118: $0\target[13][2:0]
+    84/118: $0\target[12][2:0]
+    85/118: $0\target[11][2:0]
+    86/118: $0\target[10][2:0]
+    87/118: $0\target[9][2:0]
+    88/118: $0\target[8][2:0]
+    89/118: $0\target[7][2:0]
+    90/118: $0\target[6][2:0]
+    91/118: $0\target[5][2:0]
+    92/118: $0\target[4][2:0]
+    93/118: $0\target[3][2:0]
+    94/118: $0\target[2][2:0]
+    95/118: $0\target[1][2:0]
+    96/118: $0\target[0][2:0]
+    97/118: $0\prio[15][2:0]
+    98/118: $0\prio[14][2:0]
+    99/118: $0\prio[13][2:0]
+   100/118: $0\prio[12][2:0]
+   101/118: $0\prio[11][2:0]
+   102/118: $0\prio[10][2:0]
+   103/118: $0\prio[9][2:0]
+   104/118: $0\prio[8][2:0]
+   105/118: $0\prio[7][2:0]
+   106/118: $0\prio[6][2:0]
+   107/118: $0\prio[5][2:0]
+   108/118: $0\prio[4][2:0]
+   109/118: $0\prio[3][2:0]
+   110/118: $0\prio[2][2:0]
+   111/118: $0\prio[1][2:0]
+   112/118: $0\prio[0][2:0]
+   113/118: $0\threshold[2:0]
+   114/118: $0\inservice[15:0] [15]
+   115/118: $0\pending[15:0] [15]
+   116/118: $0\en[15:0] [15]
+   117/118: $1$fordecl_block$9.i[31:0]$373
+   118/118: $0\reg_rdata[31:0]
+Creating decoders for process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:71$proc$335'.
+     1/17: $17\rd_mux[31:0]
+     2/17: $16\rd_mux[31:0]
+     3/17: $15\rd_mux[31:0]
+     4/17: $14\rd_mux[31:0]
+     5/17: $13\rd_mux[31:0]
+     6/17: $12\rd_mux[31:0]
+     7/17: $11\rd_mux[31:0]
+     8/17: $10\rd_mux[31:0]
+     9/17: $9\rd_mux[31:0]
+    10/17: $8\rd_mux[31:0]
+    11/17: $7\rd_mux[31:0]
+    12/17: $6\rd_mux[31:0]
+    13/17: $5\rd_mux[31:0]
+    14/17: $4\rd_mux[31:0]
+    15/17: $3\rd_mux[31:0]
+    16/17: $2\rd_mux[31:0]
+    17/17: $1\rd_mux[31:0]
+Creating decoders for process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:57$proc$130'.
+     1/64: $64\kick[3:3]
+     2/64: $63\kick[3:3]
+     3/64: $62\kick[3:3]
+     4/64: $61\kick[3:3]
+     5/64: $60\kick[3:3]
+     6/64: $59\kick[3:3]
+     7/64: $58\kick[3:3]
+     8/64: $57\kick[3:3]
+     9/64: $56\kick[3:3]
+    10/64: $55\kick[3:3]
+    11/64: $54\kick[3:3]
+    12/64: $53\kick[3:3]
+    13/64: $52\kick[3:3]
+    14/64: $51\kick[3:3]
+    15/64: $50\kick[3:3]
+    16/64: $49\kick[3:3]
+    17/64: $48\kick[2:2]
+    18/64: $47\kick[2:2]
+    19/64: $46\kick[2:2]
+    20/64: $45\kick[2:2]
+    21/64: $44\kick[2:2]
+    22/64: $43\kick[2:2]
+    23/64: $42\kick[2:2]
+    24/64: $41\kick[2:2]
+    25/64: $40\kick[2:2]
+    26/64: $39\kick[2:2]
+    27/64: $38\kick[2:2]
+    28/64: $37\kick[2:2]
+    29/64: $36\kick[2:2]
+    30/64: $35\kick[2:2]
+    31/64: $34\kick[2:2]
+    32/64: $33\kick[2:2]
+    33/64: $32\kick[1:1]
+    34/64: $31\kick[1:1]
+    35/64: $30\kick[1:1]
+    36/64: $29\kick[1:1]
+    37/64: $28\kick[1:1]
+    38/64: $27\kick[1:1]
+    39/64: $26\kick[1:1]
+    40/64: $25\kick[1:1]
+    41/64: $24\kick[1:1]
+    42/64: $23\kick[1:1]
+    43/64: $22\kick[1:1]
+    44/64: $21\kick[1:1]
+    45/64: $20\kick[1:1]
+    46/64: $19\kick[1:1]
+    47/64: $18\kick[1:1]
+    48/64: $17\kick[1:1]
+    49/64: $16\kick[0:0]
+    50/64: $15\kick[0:0]
+    51/64: $14\kick[0:0]
+    52/64: $13\kick[0:0]
+    53/64: $12\kick[0:0]
+    54/64: $11\kick[0:0]
+    55/64: $10\kick[0:0]
+    56/64: $9\kick[0:0]
+    57/64: $8\kick[0:0]
+    58/64: $7\kick[0:0]
+    59/64: $6\kick[0:0]
+    60/64: $5\kick[0:0]
+    61/64: $4\kick[0:0]
+    62/64: $3\kick[0:0]
+    63/64: $2\kick[0:0]
+    64/64: $1\kick[0:0]
+Creating decoders for process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:45$proc$15'.
+     1/32: $16\best_id[4:0]
+     2/32: $16\best_prio[2:0]
+     3/32: $15\best_id[4:0]
+     4/32: $15\best_prio[2:0]
+     5/32: $14\best_id[4:0]
+     6/32: $14\best_prio[2:0]
+     7/32: $13\best_id[4:0]
+     8/32: $13\best_prio[2:0]
+     9/32: $12\best_id[4:0]
+    10/32: $12\best_prio[2:0]
+    11/32: $11\best_id[4:0]
+    12/32: $11\best_prio[2:0]
+    13/32: $10\best_id[4:0]
+    14/32: $10\best_prio[2:0]
+    15/32: $9\best_id[4:0]
+    16/32: $9\best_prio[2:0]
+    17/32: $8\best_id[4:0]
+    18/32: $8\best_prio[2:0]
+    19/32: $7\best_id[4:0]
+    20/32: $7\best_prio[2:0]
+    21/32: $6\best_id[4:0]
+    22/32: $6\best_prio[2:0]
+    23/32: $5\best_id[4:0]
+    24/32: $5\best_prio[2:0]
+    25/32: $4\best_id[4:0]
+    26/32: $4\best_prio[2:0]
+    27/32: $3\best_id[4:0]
+    28/32: $3\best_prio[2:0]
+    29/32: $2\best_id[4:0]
+    30/32: $2\best_prio[2:0]
+    31/32: $1\best_id[4:0]
+    32/32: $1\best_prio[2:0]
+
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\evt_fabric.\rd_mux' from process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:71$proc$335'.
+No latch inferred for signal `\evt_fabric.\kick' from process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:57$proc$130'.
+No latch inferred for signal `\evt_fabric.\best_id' from process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:45$proc$15'.
+No latch inferred for signal `\evt_fabric.\best_prio' from process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:45$proc$15'.
+
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\evt_fabric.\reg_rvalid' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1914' with positive edge clock.
+Creating register for signal `\evt_fabric.\reg_rdata' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1915' with positive edge clock.
+Creating register for signal `\evt_fabric.\pending' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1916' with positive edge clock.
+Creating register for signal `\evt_fabric.\en' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1917' with positive edge clock.
+Creating register for signal `\evt_fabric.\edge_mode' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1918' with positive edge clock.
+Creating register for signal `\evt_fabric.\src_d' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1919' with positive edge clock.
+Creating register for signal `\evt_fabric.\inservice' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1920' with positive edge clock.
+Creating register for signal `\evt_fabric.\threshold' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1921' with positive edge clock.
+Creating register for signal `\evt_fabric.$fordecl_block$9.i' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1922' with positive edge clock.
+Creating register for signal `\evt_fabric.$fordecl_block$11.i' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1923' with positive edge clock.
+Creating register for signal `\evt_fabric.$fordecl_block$11.$for_loop$12[0].$fordecl_block$13.r' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1924' with positive edge clock.
+Creating register for signal `\evt_fabric.$fordecl_block$11.$for_loop$12[1].$fordecl_block$13.r' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1925' with positive edge clock.
+Creating register for signal `\evt_fabric.$fordecl_block$11.$for_loop$12[2].$fordecl_block$13.r' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1926' with positive edge clock.
+Creating register for signal `\evt_fabric.$fordecl_block$11.$for_loop$12[3].$fordecl_block$13.r' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1927' with positive edge clock.
+Creating register for signal `\evt_fabric.$fordecl_block$11.$for_loop$12[4].$fordecl_block$13.r' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1928' with positive edge clock.
+Creating register for signal `\evt_fabric.$fordecl_block$11.$for_loop$12[5].$fordecl_block$13.r' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1929' with positive edge clock.
+Creating register for signal `\evt_fabric.$fordecl_block$11.$for_loop$12[6].$fordecl_block$13.r' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1930' with positive edge clock.
+Creating register for signal `\evt_fabric.$fordecl_block$11.$for_loop$12[7].$fordecl_block$13.r' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1931' with positive edge clock.
+Creating register for signal `\evt_fabric.$fordecl_block$11.$for_loop$12[8].$fordecl_block$13.r' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1932' with positive edge clock.
+Creating register for signal `\evt_fabric.$fordecl_block$11.$for_loop$12[9].$fordecl_block$13.r' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1933' with positive edge clock.
+Creating register for signal `\evt_fabric.$fordecl_block$11.$for_loop$12[10].$fordecl_block$13.r' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1934' with positive edge clock.
+Creating register for signal `\evt_fabric.$fordecl_block$11.$for_loop$12[11].$fordecl_block$13.r' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1935' with positive edge clock.
+Creating register for signal `\evt_fabric.$fordecl_block$11.$for_loop$12[12].$fordecl_block$13.r' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1936' with positive edge clock.
+Creating register for signal `\evt_fabric.$fordecl_block$11.$for_loop$12[13].$fordecl_block$13.r' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1937' with positive edge clock.
+Creating register for signal `\evt_fabric.$fordecl_block$11.$for_loop$12[14].$fordecl_block$13.r' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1938' with positive edge clock.
+Creating register for signal `\evt_fabric.$fordecl_block$11.$for_loop$12[15].$fordecl_block$13.r' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1939' with positive edge clock.
+Creating register for signal `\evt_fabric.\prio[0]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1940' with positive edge clock.
+Creating register for signal `\evt_fabric.\prio[1]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1941' with positive edge clock.
+Creating register for signal `\evt_fabric.\prio[2]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1942' with positive edge clock.
+Creating register for signal `\evt_fabric.\prio[3]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1943' with positive edge clock.
+Creating register for signal `\evt_fabric.\prio[4]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1944' with positive edge clock.
+Creating register for signal `\evt_fabric.\prio[5]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1945' with positive edge clock.
+Creating register for signal `\evt_fabric.\prio[6]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1946' with positive edge clock.
+Creating register for signal `\evt_fabric.\prio[7]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1947' with positive edge clock.
+Creating register for signal `\evt_fabric.\prio[8]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1948' with positive edge clock.
+Creating register for signal `\evt_fabric.\prio[9]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1949' with positive edge clock.
+Creating register for signal `\evt_fabric.\prio[10]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1950' with positive edge clock.
+Creating register for signal `\evt_fabric.\prio[11]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1951' with positive edge clock.
+Creating register for signal `\evt_fabric.\prio[12]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1952' with positive edge clock.
+Creating register for signal `\evt_fabric.\prio[13]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1953' with positive edge clock.
+Creating register for signal `\evt_fabric.\prio[14]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1954' with positive edge clock.
+Creating register for signal `\evt_fabric.\prio[15]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1955' with positive edge clock.
+Creating register for signal `\evt_fabric.\target[0]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1956' with positive edge clock.
+Creating register for signal `\evt_fabric.\target[1]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1957' with positive edge clock.
+Creating register for signal `\evt_fabric.\target[2]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1958' with positive edge clock.
+Creating register for signal `\evt_fabric.\target[3]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1959' with positive edge clock.
+Creating register for signal `\evt_fabric.\target[4]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1960' with positive edge clock.
+Creating register for signal `\evt_fabric.\target[5]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1961' with positive edge clock.
+Creating register for signal `\evt_fabric.\target[6]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1962' with positive edge clock.
+Creating register for signal `\evt_fabric.\target[7]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1963' with positive edge clock.
+Creating register for signal `\evt_fabric.\target[8]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1964' with positive edge clock.
+Creating register for signal `\evt_fabric.\target[9]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1965' with positive edge clock.
+Creating register for signal `\evt_fabric.\target[10]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1966' with positive edge clock.
+Creating register for signal `\evt_fabric.\target[11]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1967' with positive edge clock.
+Creating register for signal `\evt_fabric.\target[12]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1968' with positive edge clock.
+Creating register for signal `\evt_fabric.\target[13]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1969' with positive edge clock.
+Creating register for signal `\evt_fabric.\target[14]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1970' with positive edge clock.
+Creating register for signal `\evt_fabric.\target[15]' using process `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+  created $dff cell `$procdff$1971' with positive edge clock.
+
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 147 empty switches in `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+Removing empty process `evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:90$proc$354'.
+Found and cleaned up 17 empty switches in `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:71$proc$335'.
+Removing empty process `evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:71$proc$335'.
+Found and cleaned up 64 empty switches in `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:57$proc$130'.
+Removing empty process `evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:57$proc$130'.
+Found and cleaned up 16 empty switches in `\evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:45$proc$15'.
+Removing empty process `evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:45$proc$15'.
+Cleaned up 244 empty switches.
+
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module evt_fabric.
+<suppressed ~19 debug messages>
+
+3.3. Executing CHECK pass (checking for obvious problems).
+Checking module evt_fabric...
+Found and reported 0 problems.
+
+3.4. Executing FLATTEN pass (flatten design).
+
+3.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module evt_fabric.
+
+3.6. Executing CHECK pass (checking for obvious problems).
+Checking module evt_fabric...
+Found and reported 0 problems.
+
+3.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \evt_fabric..
+Removed 38 unused cells and 756 unused wires.
+<suppressed ~41 debug messages>
+
+3.8. Executing OPT pass (performing simple optimizations).
+
+3.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module evt_fabric.
+
+3.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\evt_fabric'.
+Computing hashes of 1201 cells of `\evt_fabric'.
+Finding duplicate cells in `\evt_fabric'.
+Computing hashes of 1004 cells of `\evt_fabric'.
+Finding duplicate cells in `\evt_fabric'.
+Computing hashes of 987 cells of `\evt_fabric'.
+Finding duplicate cells in `\evt_fabric'.
+<suppressed ~642 debug messages>
+Removed a total of 214 cells.
+
+3.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \evt_fabric..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~574 debug messages>
+
+3.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \evt_fabric.
+Performed a total of 0 changes.
+
+3.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\evt_fabric'.
+Computing hashes of 987 cells of `\evt_fabric'.
+Finding duplicate cells in `\evt_fabric'.
+Removed a total of 0 cells.
+
+3.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \evt_fabric..
+Removed 0 unused cells and 214 unused wires.
+<suppressed ~1 debug messages>
+
+3.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module evt_fabric.
+
+3.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \evt_fabric..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~574 debug messages>
+
+3.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \evt_fabric.
+Performed a total of 0 changes.
+
+3.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\evt_fabric'.
+Computing hashes of 987 cells of `\evt_fabric'.
+Finding duplicate cells in `\evt_fabric'.
+Removed a total of 0 cells.
+
+3.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \evt_fabric..
+
+3.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module evt_fabric.
+
+3.8.16. Finished fast OPT passes. (There is nothing left to do.)
+
+3.9. Executing FSM pass (extract and optimize FSM).
+
+3.9.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+3.9.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+3.9.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \evt_fabric..
+
+3.9.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.9.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+3.9.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+3.9.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+3.10. Executing OPT pass (performing simple optimizations).
+
+3.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module evt_fabric.
+
+3.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\evt_fabric'.
+Computing hashes of 987 cells of `\evt_fabric'.
+Finding duplicate cells in `\evt_fabric'.
+Removed a total of 0 cells.
+
+3.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \evt_fabric..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~574 debug messages>
+
+3.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \evt_fabric.
+Performed a total of 0 changes.
+
+3.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\evt_fabric'.
+Computing hashes of 987 cells of `\evt_fabric'.
+Finding duplicate cells in `\evt_fabric'.
+Removed a total of 0 cells.
+
+3.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$1953 ($dff) from module evt_fabric (D = $procmux$1460_Y, Q = \prio[13], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$1972 ($sdff) from module evt_fabric (D = \reg_wdata [4:2], Q = \prio[13]).
+Adding SRST signal on $procdff$1952 ($dff) from module evt_fabric (D = $procmux$1465_Y, Q = \prio[12], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$1974 ($sdff) from module evt_fabric (D = \reg_wdata [4:2], Q = \prio[12]).
+Adding SRST signal on $procdff$1971 ($dff) from module evt_fabric (D = $procmux$1370_Y, Q = \target[15], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$1976 ($sdff) from module evt_fabric (D = \reg_wdata [10:8], Q = \target[15]).
+Adding SRST signal on $procdff$1914 ($dff) from module evt_fabric (D = $/work/ks/rtl/evt/evt_fabric.sv:106$logic_and$392_Y, Q = \reg_rvalid, rval = 1'0).
+Adding SRST signal on $procdff$1915 ($dff) from module evt_fabric (D = $procmux$1567_Y, Q = \reg_rdata, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$1979 ($sdff) from module evt_fabric (D = \rd_mux, Q = \reg_rdata).
+Adding SRST signal on $procdff$1916 ($dff) from module evt_fabric (D = $procmux$1306_Y, Q = \pending [0], rval = 1'0).
+Adding SRST signal on $procdff$1916 ($dff) from module evt_fabric (D = $procmux$1272_Y, Q = \pending [1], rval = 1'0).
+Adding SRST signal on $procdff$1916 ($dff) from module evt_fabric (D = $procmux$1238_Y, Q = \pending [2], rval = 1'0).
+Adding SRST signal on $procdff$1916 ($dff) from module evt_fabric (D = $procmux$1204_Y, Q = \pending [3], rval = 1'0).
+Adding SRST signal on $procdff$1916 ($dff) from module evt_fabric (D = $procmux$1170_Y, Q = \pending [4], rval = 1'0).
+Adding SRST signal on $procdff$1916 ($dff) from module evt_fabric (D = $procmux$1136_Y, Q = \pending [5], rval = 1'0).
+Adding SRST signal on $procdff$1916 ($dff) from module evt_fabric (D = $procmux$1102_Y, Q = \pending [6], rval = 1'0).
+Adding SRST signal on $procdff$1916 ($dff) from module evt_fabric (D = $procmux$1068_Y, Q = \pending [7], rval = 1'0).
+Adding SRST signal on $procdff$1916 ($dff) from module evt_fabric (D = $procmux$1034_Y, Q = \pending [8], rval = 1'0).
+Adding SRST signal on $procdff$1916 ($dff) from module evt_fabric (D = $procmux$1000_Y, Q = \pending [9], rval = 1'0).
+Adding SRST signal on $procdff$1916 ($dff) from module evt_fabric (D = $procmux$966_Y, Q = \pending [10], rval = 1'0).
+Adding SRST signal on $procdff$1916 ($dff) from module evt_fabric (D = $procmux$932_Y, Q = \pending [11], rval = 1'0).
+Adding SRST signal on $procdff$1916 ($dff) from module evt_fabric (D = $procmux$898_Y, Q = \pending [12], rval = 1'0).
+Adding SRST signal on $procdff$1916 ($dff) from module evt_fabric (D = $procmux$864_Y, Q = \pending [13], rval = 1'0).
+Adding SRST signal on $procdff$1916 ($dff) from module evt_fabric (D = $procmux$830_Y, Q = \pending [14], rval = 1'0).
+Adding SRST signal on $procdff$1916 ($dff) from module evt_fabric (D = $procmux$1552_Y, Q = \pending [15], rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2026 ($sdff) from module evt_fabric (D = $procmux$1552_Y, Q = \pending [15]).
+Adding EN signal on $auto$ff.cc:337:slice$2023 ($sdff) from module evt_fabric (D = $procmux$830_Y, Q = \pending [14]).
+Adding EN signal on $auto$ff.cc:337:slice$2020 ($sdff) from module evt_fabric (D = $procmux$864_Y, Q = \pending [13]).
+Adding EN signal on $auto$ff.cc:337:slice$2017 ($sdff) from module evt_fabric (D = $procmux$898_Y, Q = \pending [12]).
+Adding EN signal on $auto$ff.cc:337:slice$2014 ($sdff) from module evt_fabric (D = $procmux$932_Y, Q = \pending [11]).
+Adding EN signal on $auto$ff.cc:337:slice$2011 ($sdff) from module evt_fabric (D = $procmux$966_Y, Q = \pending [10]).
+Adding EN signal on $auto$ff.cc:337:slice$2008 ($sdff) from module evt_fabric (D = $procmux$1000_Y, Q = \pending [9]).
+Adding EN signal on $auto$ff.cc:337:slice$2005 ($sdff) from module evt_fabric (D = $procmux$1034_Y, Q = \pending [8]).
+Adding EN signal on $auto$ff.cc:337:slice$2002 ($sdff) from module evt_fabric (D = $procmux$1068_Y, Q = \pending [7]).
+Adding EN signal on $auto$ff.cc:337:slice$1999 ($sdff) from module evt_fabric (D = $procmux$1102_Y, Q = \pending [6]).
+Adding EN signal on $auto$ff.cc:337:slice$1996 ($sdff) from module evt_fabric (D = $procmux$1136_Y, Q = \pending [5]).
+Adding EN signal on $auto$ff.cc:337:slice$1993 ($sdff) from module evt_fabric (D = $procmux$1170_Y, Q = \pending [4]).
+Adding EN signal on $auto$ff.cc:337:slice$1990 ($sdff) from module evt_fabric (D = $procmux$1204_Y, Q = \pending [3]).
+Adding EN signal on $auto$ff.cc:337:slice$1987 ($sdff) from module evt_fabric (D = $procmux$1238_Y, Q = \pending [2]).
+Adding EN signal on $auto$ff.cc:337:slice$1984 ($sdff) from module evt_fabric (D = $procmux$1272_Y, Q = \pending [1]).
+Adding EN signal on $auto$ff.cc:337:slice$1981 ($sdff) from module evt_fabric (D = $procmux$1306_Y, Q = \pending [0]).
+Adding SRST signal on $procdff$1917 ($dff) from module evt_fabric (D = { $procmux$1559_Y $procmux$808_Y $procmux$842_Y $procmux$876_Y $procmux$910_Y $procmux$944_Y $procmux$978_Y $procmux$1012_Y $procmux$1046_Y $procmux$1080_Y $procmux$1114_Y $procmux$1148_Y $procmux$1182_Y $procmux$1216_Y $procmux$1250_Y $procmux$1284_Y }, Q = \en, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2077 ($sdff) from module evt_fabric (D = \reg_wdata [0], Q = \en [0]).
+Adding EN signal on $auto$ff.cc:337:slice$2077 ($sdff) from module evt_fabric (D = \reg_wdata [0], Q = \en [1]).
+Adding EN signal on $auto$ff.cc:337:slice$2077 ($sdff) from module evt_fabric (D = \reg_wdata [0], Q = \en [2]).
+Adding EN signal on $auto$ff.cc:337:slice$2077 ($sdff) from module evt_fabric (D = \reg_wdata [0], Q = \en [3]).
+Adding EN signal on $auto$ff.cc:337:slice$2077 ($sdff) from module evt_fabric (D = \reg_wdata [0], Q = \en [4]).
+Adding EN signal on $auto$ff.cc:337:slice$2077 ($sdff) from module evt_fabric (D = \reg_wdata [0], Q = \en [5]).
+Adding EN signal on $auto$ff.cc:337:slice$2077 ($sdff) from module evt_fabric (D = \reg_wdata [0], Q = \en [6]).
+Adding EN signal on $auto$ff.cc:337:slice$2077 ($sdff) from module evt_fabric (D = \reg_wdata [0], Q = \en [7]).
+Adding EN signal on $auto$ff.cc:337:slice$2077 ($sdff) from module evt_fabric (D = \reg_wdata [0], Q = \en [8]).
+Adding EN signal on $auto$ff.cc:337:slice$2077 ($sdff) from module evt_fabric (D = \reg_wdata [0], Q = \en [9]).
+Adding EN signal on $auto$ff.cc:337:slice$2077 ($sdff) from module evt_fabric (D = \reg_wdata [0], Q = \en [10]).
+Adding EN signal on $auto$ff.cc:337:slice$2077 ($sdff) from module evt_fabric (D = \reg_wdata [0], Q = \en [11]).
+Adding EN signal on $auto$ff.cc:337:slice$2077 ($sdff) from module evt_fabric (D = \reg_wdata [0], Q = \en [12]).
+Adding EN signal on $auto$ff.cc:337:slice$2077 ($sdff) from module evt_fabric (D = \reg_wdata [0], Q = \en [13]).
+Adding EN signal on $auto$ff.cc:337:slice$2077 ($sdff) from module evt_fabric (D = \reg_wdata [0], Q = \en [14]).
+Adding EN signal on $auto$ff.cc:337:slice$2077 ($sdff) from module evt_fabric (D = \reg_wdata [0], Q = \en [15]).
+Adding SRST signal on $procdff$1918 ($dff) from module evt_fabric (D = { $procmux$798_Y $procmux$803_Y $procmux$837_Y $procmux$871_Y $procmux$905_Y $procmux$939_Y $procmux$973_Y $procmux$1007_Y $procmux$1041_Y $procmux$1075_Y $procmux$1109_Y $procmux$1143_Y $procmux$1177_Y $procmux$1211_Y $procmux$1245_Y $procmux$1279_Y }, Q = \edge_mode, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2094 ($sdff) from module evt_fabric (D = \reg_wdata [1], Q = \edge_mode [0]).
+Adding EN signal on $auto$ff.cc:337:slice$2094 ($sdff) from module evt_fabric (D = \reg_wdata [1], Q = \edge_mode [1]).
+Adding EN signal on $auto$ff.cc:337:slice$2094 ($sdff) from module evt_fabric (D = \reg_wdata [1], Q = \edge_mode [2]).
+Adding EN signal on $auto$ff.cc:337:slice$2094 ($sdff) from module evt_fabric (D = \reg_wdata [1], Q = \edge_mode [3]).
+Adding EN signal on $auto$ff.cc:337:slice$2094 ($sdff) from module evt_fabric (D = \reg_wdata [1], Q = \edge_mode [4]).
+Adding EN signal on $auto$ff.cc:337:slice$2094 ($sdff) from module evt_fabric (D = \reg_wdata [1], Q = \edge_mode [5]).
+Adding EN signal on $auto$ff.cc:337:slice$2094 ($sdff) from module evt_fabric (D = \reg_wdata [1], Q = \edge_mode [6]).
+Adding EN signal on $auto$ff.cc:337:slice$2094 ($sdff) from module evt_fabric (D = \reg_wdata [1], Q = \edge_mode [7]).
+Adding EN signal on $auto$ff.cc:337:slice$2094 ($sdff) from module evt_fabric (D = \reg_wdata [1], Q = \edge_mode [8]).
+Adding EN signal on $auto$ff.cc:337:slice$2094 ($sdff) from module evt_fabric (D = \reg_wdata [1], Q = \edge_mode [9]).
+Adding EN signal on $auto$ff.cc:337:slice$2094 ($sdff) from module evt_fabric (D = \reg_wdata [1], Q = \edge_mode [10]).
+Adding EN signal on $auto$ff.cc:337:slice$2094 ($sdff) from module evt_fabric (D = \reg_wdata [1], Q = \edge_mode [11]).
+Adding EN signal on $auto$ff.cc:337:slice$2094 ($sdff) from module evt_fabric (D = \reg_wdata [1], Q = \edge_mode [12]).
+Adding EN signal on $auto$ff.cc:337:slice$2094 ($sdff) from module evt_fabric (D = \reg_wdata [1], Q = \edge_mode [13]).
+Adding EN signal on $auto$ff.cc:337:slice$2094 ($sdff) from module evt_fabric (D = \reg_wdata [1], Q = \edge_mode [14]).
+Adding EN signal on $auto$ff.cc:337:slice$2094 ($sdff) from module evt_fabric (D = \reg_wdata [1], Q = \edge_mode [15]).
+Adding SRST signal on $procdff$1919 ($dff) from module evt_fabric (D = \src, Q = \src_d, rval = 16'0000000000000000).
+Adding SRST signal on $procdff$1920 ($dff) from module evt_fabric (D = $procmux$1289_Y, Q = \inservice [0], rval = 1'0).
+Adding SRST signal on $procdff$1920 ($dff) from module evt_fabric (D = $procmux$1255_Y, Q = \inservice [1], rval = 1'0).
+Adding SRST signal on $procdff$1920 ($dff) from module evt_fabric (D = $procmux$1221_Y, Q = \inservice [2], rval = 1'0).
+Adding SRST signal on $procdff$1920 ($dff) from module evt_fabric (D = $procmux$1187_Y, Q = \inservice [3], rval = 1'0).
+Adding SRST signal on $procdff$1920 ($dff) from module evt_fabric (D = $procmux$1153_Y, Q = \inservice [4], rval = 1'0).
+Adding SRST signal on $procdff$1920 ($dff) from module evt_fabric (D = $procmux$1119_Y, Q = \inservice [5], rval = 1'0).
+Adding SRST signal on $procdff$1920 ($dff) from module evt_fabric (D = $procmux$1085_Y, Q = \inservice [6], rval = 1'0).
+Adding SRST signal on $procdff$1920 ($dff) from module evt_fabric (D = $procmux$1051_Y, Q = \inservice [7], rval = 1'0).
+Adding SRST signal on $procdff$1920 ($dff) from module evt_fabric (D = $procmux$1017_Y, Q = \inservice [8], rval = 1'0).
+Adding SRST signal on $procdff$1920 ($dff) from module evt_fabric (D = $procmux$983_Y, Q = \inservice [9], rval = 1'0).
+Adding SRST signal on $procdff$1920 ($dff) from module evt_fabric (D = $procmux$949_Y, Q = \inservice [10], rval = 1'0).
+Adding SRST signal on $procdff$1920 ($dff) from module evt_fabric (D = $procmux$915_Y, Q = \inservice [11], rval = 1'0).
+Adding SRST signal on $procdff$1920 ($dff) from module evt_fabric (D = $procmux$881_Y, Q = \inservice [12], rval = 1'0).
+Adding SRST signal on $procdff$1920 ($dff) from module evt_fabric (D = $procmux$847_Y, Q = \inservice [13], rval = 1'0).
+Adding SRST signal on $procdff$1920 ($dff) from module evt_fabric (D = $procmux$813_Y, Q = \inservice [14], rval = 1'0).
+Adding SRST signal on $procdff$1920 ($dff) from module evt_fabric (D = $procmux$1535_Y, Q = \inservice [15], rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2157 ($sdff) from module evt_fabric (D = 1'1, Q = \inservice [15]).
+Adding EN signal on $auto$ff.cc:337:slice$2154 ($sdff) from module evt_fabric (D = 1'1, Q = \inservice [14]).
+Adding EN signal on $auto$ff.cc:337:slice$2151 ($sdff) from module evt_fabric (D = 1'1, Q = \inservice [13]).
+Adding EN signal on $auto$ff.cc:337:slice$2148 ($sdff) from module evt_fabric (D = 1'1, Q = \inservice [12]).
+Adding EN signal on $auto$ff.cc:337:slice$2145 ($sdff) from module evt_fabric (D = 1'1, Q = \inservice [11]).
+Adding EN signal on $auto$ff.cc:337:slice$2142 ($sdff) from module evt_fabric (D = 1'1, Q = \inservice [10]).
+Adding EN signal on $auto$ff.cc:337:slice$2139 ($sdff) from module evt_fabric (D = 1'1, Q = \inservice [9]).
+Adding EN signal on $auto$ff.cc:337:slice$2136 ($sdff) from module evt_fabric (D = 1'1, Q = \inservice [8]).
+Adding EN signal on $auto$ff.cc:337:slice$2133 ($sdff) from module evt_fabric (D = 1'1, Q = \inservice [7]).
+Adding EN signal on $auto$ff.cc:337:slice$2130 ($sdff) from module evt_fabric (D = 1'1, Q = \inservice [6]).
+Adding EN signal on $auto$ff.cc:337:slice$2127 ($sdff) from module evt_fabric (D = 1'1, Q = \inservice [5]).
+Adding EN signal on $auto$ff.cc:337:slice$2124 ($sdff) from module evt_fabric (D = 1'1, Q = \inservice [4]).
+Adding EN signal on $auto$ff.cc:337:slice$2121 ($sdff) from module evt_fabric (D = 1'1, Q = \inservice [3]).
+Adding EN signal on $auto$ff.cc:337:slice$2118 ($sdff) from module evt_fabric (D = 1'1, Q = \inservice [2]).
+Adding EN signal on $auto$ff.cc:337:slice$2115 ($sdff) from module evt_fabric (D = 1'1, Q = \inservice [1]).
+Adding EN signal on $auto$ff.cc:337:slice$2112 ($sdff) from module evt_fabric (D = 1'1, Q = \inservice [0]).
+Adding SRST signal on $procdff$1921 ($dff) from module evt_fabric (D = $procmux$1530_Y, Q = \threshold, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2176 ($sdff) from module evt_fabric (D = \reg_wdata [2:0], Q = \threshold).
+Adding SRST signal on $procdff$1951 ($dff) from module evt_fabric (D = $procmux$1470_Y, Q = \prio[11], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2178 ($sdff) from module evt_fabric (D = \reg_wdata [4:2], Q = \prio[11]).
+Adding SRST signal on $procdff$1950 ($dff) from module evt_fabric (D = $procmux$1475_Y, Q = \prio[10], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2180 ($sdff) from module evt_fabric (D = \reg_wdata [4:2], Q = \prio[10]).
+Adding SRST signal on $procdff$1949 ($dff) from module evt_fabric (D = $procmux$1480_Y, Q = \prio[9], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2182 ($sdff) from module evt_fabric (D = \reg_wdata [4:2], Q = \prio[9]).
+Adding SRST signal on $procdff$1948 ($dff) from module evt_fabric (D = $procmux$1485_Y, Q = \prio[8], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2184 ($sdff) from module evt_fabric (D = \reg_wdata [4:2], Q = \prio[8]).
+Adding SRST signal on $procdff$1947 ($dff) from module evt_fabric (D = $procmux$1490_Y, Q = \prio[7], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2186 ($sdff) from module evt_fabric (D = \reg_wdata [4:2], Q = \prio[7]).
+Adding SRST signal on $procdff$1946 ($dff) from module evt_fabric (D = $procmux$1495_Y, Q = \prio[6], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2188 ($sdff) from module evt_fabric (D = \reg_wdata [4:2], Q = \prio[6]).
+Adding SRST signal on $procdff$1945 ($dff) from module evt_fabric (D = $procmux$1500_Y, Q = \prio[5], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2190 ($sdff) from module evt_fabric (D = \reg_wdata [4:2], Q = \prio[5]).
+Adding SRST signal on $procdff$1944 ($dff) from module evt_fabric (D = $procmux$1505_Y, Q = \prio[4], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2192 ($sdff) from module evt_fabric (D = \reg_wdata [4:2], Q = \prio[4]).
+Adding SRST signal on $procdff$1943 ($dff) from module evt_fabric (D = $procmux$1510_Y, Q = \prio[3], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2194 ($sdff) from module evt_fabric (D = \reg_wdata [4:2], Q = \prio[3]).
+Adding SRST signal on $procdff$1942 ($dff) from module evt_fabric (D = $procmux$1515_Y, Q = \prio[2], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2196 ($sdff) from module evt_fabric (D = \reg_wdata [4:2], Q = \prio[2]).
+Adding SRST signal on $procdff$1941 ($dff) from module evt_fabric (D = $procmux$1520_Y, Q = \prio[1], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2198 ($sdff) from module evt_fabric (D = \reg_wdata [4:2], Q = \prio[1]).
+Adding SRST signal on $procdff$1940 ($dff) from module evt_fabric (D = $procmux$1525_Y, Q = \prio[0], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2200 ($sdff) from module evt_fabric (D = \reg_wdata [4:2], Q = \prio[0]).
+Adding SRST signal on $procdff$1970 ($dff) from module evt_fabric (D = $procmux$1375_Y, Q = \target[14], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2202 ($sdff) from module evt_fabric (D = \reg_wdata [10:8], Q = \target[14]).
+Adding SRST signal on $procdff$1969 ($dff) from module evt_fabric (D = $procmux$1380_Y, Q = \target[13], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2204 ($sdff) from module evt_fabric (D = \reg_wdata [10:8], Q = \target[13]).
+Adding SRST signal on $procdff$1968 ($dff) from module evt_fabric (D = $procmux$1385_Y, Q = \target[12], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2206 ($sdff) from module evt_fabric (D = \reg_wdata [10:8], Q = \target[12]).
+Adding SRST signal on $procdff$1967 ($dff) from module evt_fabric (D = $procmux$1390_Y, Q = \target[11], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2208 ($sdff) from module evt_fabric (D = \reg_wdata [10:8], Q = \target[11]).
+Adding SRST signal on $procdff$1966 ($dff) from module evt_fabric (D = $procmux$1395_Y, Q = \target[10], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2210 ($sdff) from module evt_fabric (D = \reg_wdata [10:8], Q = \target[10]).
+Adding SRST signal on $procdff$1965 ($dff) from module evt_fabric (D = $procmux$1400_Y, Q = \target[9], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2212 ($sdff) from module evt_fabric (D = \reg_wdata [10:8], Q = \target[9]).
+Adding SRST signal on $procdff$1964 ($dff) from module evt_fabric (D = $procmux$1405_Y, Q = \target[8], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2214 ($sdff) from module evt_fabric (D = \reg_wdata [10:8], Q = \target[8]).
+Adding SRST signal on $procdff$1963 ($dff) from module evt_fabric (D = $procmux$1410_Y, Q = \target[7], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2216 ($sdff) from module evt_fabric (D = \reg_wdata [10:8], Q = \target[7]).
+Adding SRST signal on $procdff$1962 ($dff) from module evt_fabric (D = $procmux$1415_Y, Q = \target[6], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2218 ($sdff) from module evt_fabric (D = \reg_wdata [10:8], Q = \target[6]).
+Adding SRST signal on $procdff$1961 ($dff) from module evt_fabric (D = $procmux$1420_Y, Q = \target[5], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2220 ($sdff) from module evt_fabric (D = \reg_wdata [10:8], Q = \target[5]).
+Adding SRST signal on $procdff$1960 ($dff) from module evt_fabric (D = $procmux$1425_Y, Q = \target[4], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2222 ($sdff) from module evt_fabric (D = \reg_wdata [10:8], Q = \target[4]).
+Adding SRST signal on $procdff$1959 ($dff) from module evt_fabric (D = $procmux$1430_Y, Q = \target[3], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2224 ($sdff) from module evt_fabric (D = \reg_wdata [10:8], Q = \target[3]).
+Adding SRST signal on $procdff$1958 ($dff) from module evt_fabric (D = $procmux$1435_Y, Q = \target[2], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2226 ($sdff) from module evt_fabric (D = \reg_wdata [10:8], Q = \target[2]).
+Adding SRST signal on $procdff$1957 ($dff) from module evt_fabric (D = $procmux$1440_Y, Q = \target[1], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2228 ($sdff) from module evt_fabric (D = \reg_wdata [10:8], Q = \target[1]).
+Adding SRST signal on $procdff$1956 ($dff) from module evt_fabric (D = $procmux$1445_Y, Q = \target[0], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2230 ($sdff) from module evt_fabric (D = \reg_wdata [10:8], Q = \target[0]).
+Adding SRST signal on $procdff$1955 ($dff) from module evt_fabric (D = $procmux$1450_Y, Q = \prio[15], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2232 ($sdff) from module evt_fabric (D = \reg_wdata [4:2], Q = \prio[15]).
+Adding SRST signal on $procdff$1954 ($dff) from module evt_fabric (D = $procmux$1455_Y, Q = \prio[14], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2234 ($sdff) from module evt_fabric (D = \reg_wdata [4:2], Q = \prio[14]).
+
+3.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \evt_fabric..
+Removed 214 unused cells and 154 unused wires.
+<suppressed ~215 debug messages>
+
+3.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module evt_fabric.
+<suppressed ~16 debug messages>
+
+3.10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \evt_fabric..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~277 debug messages>
+
+3.10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \evt_fabric.
+Performed a total of 0 changes.
+
+3.10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\evt_fabric'.
+Computing hashes of 881 cells of `\evt_fabric'.
+Finding duplicate cells in `\evt_fabric'.
+Removed a total of 0 cells.
+
+3.10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \evt_fabric..
+
+3.10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module evt_fabric.
+
+3.10.16. Finished fast OPT passes. (There is nothing left to do.)
+
+3.11. Executing WREDUCE pass (reducing word size of cells).
+Removed top 2 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$404 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$406 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$408 ($eq).
+Removed top 4 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:117$eq$416 ($eq).
+Removed top 4 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:121$eq$418 ($eq).
+Removed top 2 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$429 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$431 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$433 ($eq).
+Removed top 3 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:117$eq$441 ($eq).
+Removed top 3 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:121$eq$443 ($eq).
+Removed top 7 bits (of 8) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:122$eq$446 ($eq).
+Removed top 2 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$454 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$456 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$458 ($eq).
+Removed top 3 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:117$eq$466 ($eq).
+Removed top 3 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:121$eq$468 ($eq).
+Removed top 6 bits (of 8) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:122$eq$471 ($eq).
+Removed top 2 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$479 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$481 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$483 ($eq).
+Removed top 2 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:117$eq$491 ($eq).
+Removed top 2 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:121$eq$493 ($eq).
+Removed top 6 bits (of 8) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:122$eq$496 ($eq).
+Removed top 2 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$504 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$506 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$508 ($eq).
+Removed top 2 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:117$eq$516 ($eq).
+Removed top 2 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:121$eq$518 ($eq).
+Removed top 5 bits (of 8) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:122$eq$521 ($eq).
+Removed top 2 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$529 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$531 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$533 ($eq).
+Removed top 2 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:117$eq$541 ($eq).
+Removed top 2 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:121$eq$543 ($eq).
+Removed top 5 bits (of 8) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:122$eq$546 ($eq).
+Removed top 2 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$554 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$556 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$558 ($eq).
+Removed top 2 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:117$eq$566 ($eq).
+Removed top 2 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:121$eq$568 ($eq).
+Removed top 5 bits (of 8) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:122$eq$571 ($eq).
+Removed top 2 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$579 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$581 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$583 ($eq).
+Removed top 1 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:117$eq$591 ($eq).
+Removed top 1 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:121$eq$593 ($eq).
+Removed top 5 bits (of 8) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:122$eq$596 ($eq).
+Removed top 2 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$604 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$606 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$608 ($eq).
+Removed top 1 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:117$eq$616 ($eq).
+Removed top 1 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:121$eq$618 ($eq).
+Removed top 4 bits (of 8) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:122$eq$621 ($eq).
+Removed top 2 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$629 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$631 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$633 ($eq).
+Removed top 1 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:117$eq$641 ($eq).
+Removed top 1 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:121$eq$643 ($eq).
+Removed top 4 bits (of 8) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:122$eq$646 ($eq).
+Removed top 2 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$654 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$656 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$658 ($eq).
+Removed top 1 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:117$eq$666 ($eq).
+Removed top 1 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:121$eq$668 ($eq).
+Removed top 4 bits (of 8) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:122$eq$671 ($eq).
+Removed top 2 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$679 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$681 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$683 ($eq).
+Removed top 1 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:117$eq$691 ($eq).
+Removed top 1 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:121$eq$693 ($eq).
+Removed top 4 bits (of 8) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:122$eq$696 ($eq).
+Removed top 2 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$704 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$706 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$708 ($eq).
+Removed top 1 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:117$eq$716 ($eq).
+Removed top 1 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:121$eq$718 ($eq).
+Removed top 4 bits (of 8) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:122$eq$721 ($eq).
+Removed top 2 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$729 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$731 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$733 ($eq).
+Removed top 1 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:117$eq$741 ($eq).
+Removed top 1 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:121$eq$743 ($eq).
+Removed top 4 bits (of 8) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:122$eq$746 ($eq).
+Removed top 2 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$754 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$756 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$758 ($eq).
+Removed top 1 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:117$eq$766 ($eq).
+Removed top 1 bits (of 5) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:121$eq$768 ($eq).
+Removed top 4 bits (of 8) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:122$eq$771 ($eq).
+Removed top 2 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$779 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$781 ($eq).
+Removed top 1 bits (of 3) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:114$eq$783 ($eq).
+Removed top 2 bits (of 8) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:115$eq$788 ($eq).
+Removed top 4 bits (of 8) from port B of cell evt_fabric.$/work/ks/rtl/evt/evt_fabric.sv:122$eq$796 ($eq).
+Removed top 2 bits (of 8) from port B of cell evt_fabric.$procmux$1622_CMP0 ($eq).
+Removed top 16 bits (of 32) from mux cell evt_fabric.$procmux$1621 ($pmux).
+Removed top 2 bits (of 8) from port B of cell evt_fabric.$procmux$1623_CMP0 ($eq).
+Removed top 2 bits (of 8) from port B of cell evt_fabric.$procmux$1624_CMP0 ($eq).
+Removed top 2 bits (of 8) from port B of cell evt_fabric.$procmux$1625_CMP0 ($eq).
+Removed top 16 bits (of 32) from wire evt_fabric.$1\rd_mux[31:0].
+
+3.12. Executing PEEPOPT pass (run peephole optimizers).
+
+3.13. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \evt_fabric..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+3.14. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module evt_fabric:
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$127 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$125 ($gt): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$120 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$118 ($gt): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$113 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$111 ($gt): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$106 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$104 ($gt): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$99 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$97 ($gt): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$92 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$90 ($gt): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$85 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$83 ($gt): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$78 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$76 ($gt): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$71 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$69 ($gt): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$64 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$62 ($gt): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$57 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$55 ($gt): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$50 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$48 ($gt): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$43 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$41 ($gt): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$36 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$34 ($gt): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$29 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$27 ($gt): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$22 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$20 ($gt): merged with $/work/ks/rtl/evt/evt_fabric.sv:49$ge$22.
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$22, $/work/ks/rtl/evt/evt_fabric.sv:49$gt$20: $auto$alumacc.cc:578:replace_alu$2268
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$27: $auto$alumacc.cc:578:replace_alu$2281
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$29: $auto$alumacc.cc:578:replace_alu$2292
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$34: $auto$alumacc.cc:578:replace_alu$2305
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$36: $auto$alumacc.cc:578:replace_alu$2316
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$41: $auto$alumacc.cc:578:replace_alu$2329
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$43: $auto$alumacc.cc:578:replace_alu$2340
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$48: $auto$alumacc.cc:578:replace_alu$2353
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$50: $auto$alumacc.cc:578:replace_alu$2364
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$55: $auto$alumacc.cc:578:replace_alu$2377
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$57: $auto$alumacc.cc:578:replace_alu$2388
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$62: $auto$alumacc.cc:578:replace_alu$2401
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$64: $auto$alumacc.cc:578:replace_alu$2412
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$69: $auto$alumacc.cc:578:replace_alu$2425
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$71: $auto$alumacc.cc:578:replace_alu$2436
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$76: $auto$alumacc.cc:578:replace_alu$2449
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$78: $auto$alumacc.cc:578:replace_alu$2460
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$83: $auto$alumacc.cc:578:replace_alu$2473
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$85: $auto$alumacc.cc:578:replace_alu$2484
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$90: $auto$alumacc.cc:578:replace_alu$2497
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$92: $auto$alumacc.cc:578:replace_alu$2508
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$97: $auto$alumacc.cc:578:replace_alu$2521
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$99: $auto$alumacc.cc:578:replace_alu$2532
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$104: $auto$alumacc.cc:578:replace_alu$2545
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$106: $auto$alumacc.cc:578:replace_alu$2556
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$111: $auto$alumacc.cc:578:replace_alu$2569
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$113: $auto$alumacc.cc:578:replace_alu$2580
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$118: $auto$alumacc.cc:578:replace_alu$2593
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$120: $auto$alumacc.cc:578:replace_alu$2604
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$gt$125: $auto$alumacc.cc:578:replace_alu$2617
+  creating $alu cell for $/work/ks/rtl/evt/evt_fabric.sv:49$ge$127: $auto$alumacc.cc:578:replace_alu$2628
+  created 31 $alu and 0 $macc cells.
+
+3.15. Executing SHARE pass (SAT-based resource sharing).
+
+3.16. Executing OPT pass (performing simple optimizations).
+
+3.16.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module evt_fabric.
+
+3.16.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\evt_fabric'.
+Computing hashes of 1020 cells of `\evt_fabric'.
+Finding duplicate cells in `\evt_fabric'.
+Removed a total of 0 cells.
+
+3.16.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \evt_fabric..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~277 debug messages>
+
+3.16.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \evt_fabric.
+Performed a total of 0 changes.
+
+3.16.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\evt_fabric'.
+Computing hashes of 1020 cells of `\evt_fabric'.
+Finding duplicate cells in `\evt_fabric'.
+Removed a total of 0 cells.
+
+3.16.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.16.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \evt_fabric..
+Removed 0 unused cells and 32 unused wires.
+<suppressed ~1 debug messages>
+
+3.16.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module evt_fabric.
+
+3.16.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.16.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \evt_fabric..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~277 debug messages>
+
+3.16.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \evt_fabric.
+Performed a total of 0 changes.
+
+3.16.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\evt_fabric'.
+Computing hashes of 1020 cells of `\evt_fabric'.
+Finding duplicate cells in `\evt_fabric'.
+Removed a total of 0 cells.
+
+3.16.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.16.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \evt_fabric..
+
+3.16.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module evt_fabric.
+
+3.16.16. Finished fast OPT passes. (There is nothing left to do.)
+
+3.17. Executing MEMORY pass.
+
+3.17.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+3.17.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+3.17.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+3.17.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+3.17.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+3.17.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \evt_fabric..
+
+3.17.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+3.17.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+3.17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \evt_fabric..
+
+3.17.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \evt_fabric..
+
+3.19. Executing OPT pass (performing simple optimizations).
+
+3.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module evt_fabric.
+<suppressed ~96 debug messages>
+
+3.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\evt_fabric'.
+Computing hashes of 1000 cells of `\evt_fabric'.
+Finding duplicate cells in `\evt_fabric'.
+Removed a total of 0 cells.
+
+3.19.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.19.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \evt_fabric..
+Removed 0 unused cells and 20 unused wires.
+<suppressed ~1 debug messages>
+
+3.19.5. Finished fast OPT passes.
+
+3.20. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+3.21. Executing OPT pass (performing simple optimizations).
+
+3.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module evt_fabric.
+<suppressed ~16 debug messages>
+
+3.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\evt_fabric'.
+Computing hashes of 1000 cells of `\evt_fabric'.
+Finding duplicate cells in `\evt_fabric'.
+Removed a total of 0 cells.
+
+3.21.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \evt_fabric..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~161 debug messages>
+
+3.21.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \evt_fabric.
+    Consolidated identical input bits for $mux cell $procmux$1909:
+      Old ports: A=5'00000, B=5'10000, Y=$1\best_id[4:0]
+      New ports: A=1'0, B=1'1, Y=$1\best_id[4:0] [4]
+      New connections: $1\best_id[4:0] [3:0] = 4'0000
+    Consolidated identical input bits for $mux cell $procmux$1618:
+      Old ports: A={ 16'0000000000000000 $1\rd_mux[31:0] }, B={ 21'000000000000000000000 \target[0] 3'000 \prio[0] \edge_mode [0] \en [0] }, Y=$2\rd_mux[31:0]
+      New ports: A=$1\rd_mux[31:0], B={ 5'00000 \target[0] 3'000 \prio[0] \edge_mode [0] \en [0] }, Y=$2\rd_mux[31:0] [15:0]
+      New connections: $2\rd_mux[31:0] [31:16] = 16'0000000000000000
+  Optimizing cells in module \evt_fabric.
+    Consolidated identical input bits for $mux cell $procmux$1903:
+      Old ports: A=$1\best_id[4:0], B=5'01111, Y=$2\best_id[4:0]
+      New ports: A={ $1\best_id[4:0] [4] 1'0 }, B=2'01, Y={ $2\best_id[4:0] [4] $2\best_id[4:0] [0] }
+      New connections: $2\best_id[4:0] [3:1] = { $2\best_id[4:0] [0] $2\best_id[4:0] [0] $2\best_id[4:0] [0] }
+    Consolidated identical input bits for $mux cell $procmux$1615:
+      Old ports: A=$2\rd_mux[31:0], B={ 21'000000000000000000000 \target[1] 3'000 \prio[1] \edge_mode [1] \en [1] }, Y=$3\rd_mux[31:0]
+      New ports: A=$2\rd_mux[31:0] [15:0], B={ 5'00000 \target[1] 3'000 \prio[1] \edge_mode [1] \en [1] }, Y=$3\rd_mux[31:0] [15:0]
+      New connections: $3\rd_mux[31:0] [31:16] = 16'0000000000000000
+  Optimizing cells in module \evt_fabric.
+    Consolidated identical input bits for $mux cell $procmux$1897:
+      Old ports: A=$2\best_id[4:0], B=5'01110, Y=$3\best_id[4:0]
+      New ports: A={ $2\best_id[4:0] [4] $2\best_id[4:0] [0] $2\best_id[4:0] [0] }, B=3'010, Y={ $3\best_id[4:0] [4] $3\best_id[4:0] [1:0] }
+      New connections: $3\best_id[4:0] [3:2] = { $3\best_id[4:0] [1] $3\best_id[4:0] [1] }
+    Consolidated identical input bits for $mux cell $procmux$1612:
+      Old ports: A=$3\rd_mux[31:0], B={ 21'000000000000000000000 \target[2] 3'000 \prio[2] \edge_mode [2] \en [2] }, Y=$4\rd_mux[31:0]
+      New ports: A=$3\rd_mux[31:0] [15:0], B={ 5'00000 \target[2] 3'000 \prio[2] \edge_mode [2] \en [2] }, Y=$4\rd_mux[31:0] [15:0]
+      New connections: $4\rd_mux[31:0] [31:16] = 16'0000000000000000
+  Optimizing cells in module \evt_fabric.
+    Consolidated identical input bits for $mux cell $procmux$1891:
+      Old ports: A=$3\best_id[4:0], B=5'01101, Y=$4\best_id[4:0]
+      New ports: A={ $3\best_id[4:0] [4] $3\best_id[4:0] [1] $3\best_id[4:0] [1:0] }, B=4'0101, Y={ $4\best_id[4:0] [4] $4\best_id[4:0] [2:0] }
+      New connections: $4\best_id[4:0] [3] = $4\best_id[4:0] [2]
+    Consolidated identical input bits for $mux cell $procmux$1609:
+      Old ports: A=$4\rd_mux[31:0], B={ 21'000000000000000000000 \target[3] 3'000 \prio[3] \edge_mode [3] \en [3] }, Y=$5\rd_mux[31:0]
+      New ports: A=$4\rd_mux[31:0] [15:0], B={ 5'00000 \target[3] 3'000 \prio[3] \edge_mode [3] \en [3] }, Y=$5\rd_mux[31:0] [15:0]
+      New connections: $5\rd_mux[31:0] [31:16] = 16'0000000000000000
+  Optimizing cells in module \evt_fabric.
+    Consolidated identical input bits for $mux cell $procmux$1885:
+      Old ports: A=$4\best_id[4:0], B=5'01100, Y=$5\best_id[4:0]
+      New ports: A={ $4\best_id[4:0] [4] $4\best_id[4:0] [2:0] }, B=4'0100, Y={ $5\best_id[4:0] [4] $5\best_id[4:0] [2:0] }
+      New connections: $5\best_id[4:0] [3] = $5\best_id[4:0] [2]
+    Consolidated identical input bits for $mux cell $procmux$1606:
+      Old ports: A=$5\rd_mux[31:0], B={ 21'000000000000000000000 \target[4] 3'000 \prio[4] \edge_mode [4] \en [4] }, Y=$6\rd_mux[31:0]
+      New ports: A=$5\rd_mux[31:0] [15:0], B={ 5'00000 \target[4] 3'000 \prio[4] \edge_mode [4] \en [4] }, Y=$6\rd_mux[31:0] [15:0]
+      New connections: $6\rd_mux[31:0] [31:16] = 16'0000000000000000
+  Optimizing cells in module \evt_fabric.
+    Consolidated identical input bits for $mux cell $procmux$1603:
+      Old ports: A=$6\rd_mux[31:0], B={ 21'000000000000000000000 \target[5] 3'000 \prio[5] \edge_mode [5] \en [5] }, Y=$7\rd_mux[31:0]
+      New ports: A=$6\rd_mux[31:0] [15:0], B={ 5'00000 \target[5] 3'000 \prio[5] \edge_mode [5] \en [5] }, Y=$7\rd_mux[31:0] [15:0]
+      New connections: $7\rd_mux[31:0] [31:16] = 16'0000000000000000
+  Optimizing cells in module \evt_fabric.
+    Consolidated identical input bits for $mux cell $procmux$1600:
+      Old ports: A=$7\rd_mux[31:0], B={ 21'000000000000000000000 \target[6] 3'000 \prio[6] \edge_mode [6] \en [6] }, Y=$8\rd_mux[31:0]
+      New ports: A=$7\rd_mux[31:0] [15:0], B={ 5'00000 \target[6] 3'000 \prio[6] \edge_mode [6] \en [6] }, Y=$8\rd_mux[31:0] [15:0]
+      New connections: $8\rd_mux[31:0] [31:16] = 16'0000000000000000
+  Optimizing cells in module \evt_fabric.
+    Consolidated identical input bits for $mux cell $procmux$1597:
+      Old ports: A=$8\rd_mux[31:0], B={ 21'000000000000000000000 \target[7] 3'000 \prio[7] \edge_mode [7] \en [7] }, Y=$9\rd_mux[31:0]
+      New ports: A=$8\rd_mux[31:0] [15:0], B={ 5'00000 \target[7] 3'000 \prio[7] \edge_mode [7] \en [7] }, Y=$9\rd_mux[31:0] [15:0]
+      New connections: $9\rd_mux[31:0] [31:16] = 16'0000000000000000
+  Optimizing cells in module \evt_fabric.
+    Consolidated identical input bits for $mux cell $procmux$1594:
+      Old ports: A=$9\rd_mux[31:0], B={ 21'000000000000000000000 \target[8] 3'000 \prio[8] \edge_mode [8] \en [8] }, Y=$10\rd_mux[31:0]
+      New ports: A=$9\rd_mux[31:0] [15:0], B={ 5'00000 \target[8] 3'000 \prio[8] \edge_mode [8] \en [8] }, Y=$10\rd_mux[31:0] [15:0]
+      New connections: $10\rd_mux[31:0] [31:16] = 16'0000000000000000
+  Optimizing cells in module \evt_fabric.
+    Consolidated identical input bits for $mux cell $procmux$1591:
+      Old ports: A=$10\rd_mux[31:0], B={ 21'000000000000000000000 \target[9] 3'000 \prio[9] \edge_mode [9] \en [9] }, Y=$11\rd_mux[31:0]
+      New ports: A=$10\rd_mux[31:0] [15:0], B={ 5'00000 \target[9] 3'000 \prio[9] \edge_mode [9] \en [9] }, Y=$11\rd_mux[31:0] [15:0]
+      New connections: $11\rd_mux[31:0] [31:16] = 16'0000000000000000
+  Optimizing cells in module \evt_fabric.
+    Consolidated identical input bits for $mux cell $procmux$1588:
+      Old ports: A=$11\rd_mux[31:0], B={ 21'000000000000000000000 \target[10] 3'000 \prio[10] \edge_mode [10] \en [10] }, Y=$12\rd_mux[31:0]
+      New ports: A=$11\rd_mux[31:0] [15:0], B={ 5'00000 \target[10] 3'000 \prio[10] \edge_mode [10] \en [10] }, Y=$12\rd_mux[31:0] [15:0]
+      New connections: $12\rd_mux[31:0] [31:16] = 16'0000000000000000
+  Optimizing cells in module \evt_fabric.
+    Consolidated identical input bits for $mux cell $procmux$1585:
+      Old ports: A=$12\rd_mux[31:0], B={ 21'000000000000000000000 \target[11] 3'000 \prio[11] \edge_mode [11] \en [11] }, Y=$13\rd_mux[31:0]
+      New ports: A=$12\rd_mux[31:0] [15:0], B={ 5'00000 \target[11] 3'000 \prio[11] \edge_mode [11] \en [11] }, Y=$13\rd_mux[31:0] [15:0]
+      New connections: $13\rd_mux[31:0] [31:16] = 16'0000000000000000
+  Optimizing cells in module \evt_fabric.
+    Consolidated identical input bits for $mux cell $procmux$1582:
+      Old ports: A=$13\rd_mux[31:0], B={ 21'000000000000000000000 \target[12] 3'000 \prio[12] \edge_mode [12] \en [12] }, Y=$14\rd_mux[31:0]
+      New ports: A=$13\rd_mux[31:0] [15:0], B={ 5'00000 \target[12] 3'000 \prio[12] \edge_mode [12] \en [12] }, Y=$14\rd_mux[31:0] [15:0]
+      New connections: $14\rd_mux[31:0] [31:16] = 16'0000000000000000
+  Optimizing cells in module \evt_fabric.
+    Consolidated identical input bits for $mux cell $procmux$1579:
+      Old ports: A=$14\rd_mux[31:0], B={ 21'000000000000000000000 \target[13] 3'000 \prio[13] \edge_mode [13] \en [13] }, Y=$15\rd_mux[31:0]
+      New ports: A=$14\rd_mux[31:0] [15:0], B={ 5'00000 \target[13] 3'000 \prio[13] \edge_mode [13] \en [13] }, Y=$15\rd_mux[31:0] [15:0]
+      New connections: $15\rd_mux[31:0] [31:16] = 16'0000000000000000
+  Optimizing cells in module \evt_fabric.
+    Consolidated identical input bits for $mux cell $procmux$1576:
+      Old ports: A=$15\rd_mux[31:0], B={ 21'000000000000000000000 \target[14] 3'000 \prio[14] \edge_mode [14] \en [14] }, Y=$16\rd_mux[31:0]
+      New ports: A=$15\rd_mux[31:0] [15:0], B={ 5'00000 \target[14] 3'000 \prio[14] \edge_mode [14] \en [14] }, Y=$16\rd_mux[31:0] [15:0]
+      New connections: $16\rd_mux[31:0] [31:16] = 16'0000000000000000
+  Optimizing cells in module \evt_fabric.
+    Consolidated identical input bits for $mux cell $procmux$1573:
+      Old ports: A=$16\rd_mux[31:0], B={ 21'000000000000000000000 \target[15] 3'000 \prio[15] \edge_mode [15] \en [15] }, Y=\rd_mux
+      New ports: A=$16\rd_mux[31:0] [15:0], B={ 5'00000 \target[15] 3'000 \prio[15] \edge_mode [15] \en [15] }, Y=\rd_mux [15:0]
+      New connections: \rd_mux [31:16] = 16'0000000000000000
+  Optimizing cells in module \evt_fabric.
+Performed a total of 21 changes.
+
+3.21.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\evt_fabric'.
+Computing hashes of 1000 cells of `\evt_fabric'.
+Finding duplicate cells in `\evt_fabric'.
+Removed a total of 0 cells.
+
+3.21.6. Executing OPT_SHARE pass.
+
+3.21.7. Executing OPT_DFF pass (perform DFF optimizations).
+Setting constant 0-bit at position 16 on $auto$ff.cc:337:slice$1980 ($sdffe) from module evt_fabric.
+Setting constant 0-bit at position 17 on $auto$ff.cc:337:slice$1980 ($sdffe) from module evt_fabric.
+Setting constant 0-bit at position 18 on $auto$ff.cc:337:slice$1980 ($sdffe) from module evt_fabric.
+Setting constant 0-bit at position 19 on $auto$ff.cc:337:slice$1980 ($sdffe) from module evt_fabric.
+Setting constant 0-bit at position 20 on $auto$ff.cc:337:slice$1980 ($sdffe) from module evt_fabric.
+Setting constant 0-bit at position 21 on $auto$ff.cc:337:slice$1980 ($sdffe) from module evt_fabric.
+Setting constant 0-bit at position 22 on $auto$ff.cc:337:slice$1980 ($sdffe) from module evt_fabric.
+Setting constant 0-bit at position 23 on $auto$ff.cc:337:slice$1980 ($sdffe) from module evt_fabric.
+Setting constant 0-bit at position 24 on $auto$ff.cc:337:slice$1980 ($sdffe) from module evt_fabric.
+Setting constant 0-bit at position 25 on $auto$ff.cc:337:slice$1980 ($sdffe) from module evt_fabric.
+Setting constant 0-bit at position 26 on $auto$ff.cc:337:slice$1980 ($sdffe) from module evt_fabric.
+Setting constant 0-bit at position 27 on $auto$ff.cc:337:slice$1980 ($sdffe) from module evt_fabric.
+Setting constant 0-bit at position 28 on $auto$ff.cc:337:slice$1980 ($sdffe) from module evt_fabric.
+Setting constant 0-bit at position 29 on $auto$ff.cc:337:slice$1980 ($sdffe) from module evt_fabric.
+Setting constant 0-bit at position 30 on $auto$ff.cc:337:slice$1980 ($sdffe) from module evt_fabric.
+Setting constant 0-bit at position 31 on $auto$ff.cc:337:slice$1980 ($sdffe) from module evt_fabric.
+
+3.21.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \evt_fabric..
+
+3.21.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module evt_fabric.
+<suppressed ~1 debug messages>
+
+3.21.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.21.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \evt_fabric..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~160 debug messages>
+
+3.21.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \evt_fabric.
+Performed a total of 0 changes.
+
+3.21.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\evt_fabric'.
+Computing hashes of 999 cells of `\evt_fabric'.
+Finding duplicate cells in `\evt_fabric'.
+Removed a total of 0 cells.
+
+3.21.14. Executing OPT_SHARE pass.
+
+3.21.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.21.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \evt_fabric..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+3.21.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module evt_fabric.
+
+3.21.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.21.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \evt_fabric..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~160 debug messages>
+
+3.21.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \evt_fabric.
+Performed a total of 0 changes.
+
+3.21.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\evt_fabric'.
+Computing hashes of 999 cells of `\evt_fabric'.
+Finding duplicate cells in `\evt_fabric'.
+Removed a total of 0 cells.
+
+3.21.22. Executing OPT_SHARE pass.
+
+3.21.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.21.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \evt_fabric..
+
+3.21.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module evt_fabric.
+
+3.21.26. Finished fast OPT passes. (There is nothing left to do.)
+
+3.22. Executing TECHMAP pass (map to technology primitives).
+
+3.22.1. Executing Verilog-2005 frontend: /nix/store/cqzdx90wfgnnnv5s684n6jm566pc66jy-yosys-0.72/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/nix/store/cqzdx90wfgnnnv5s684n6jm566pc66jy-yosys-0.72/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+3.22.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using template $paramod$78e969f2586efcf3a5b0b0440bcca0db83d5cca2\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $and.
+No more expansions possible.
+<suppressed ~1749 debug messages>
+
+3.23. Executing OPT pass (performing simple optimizations).
+
+3.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module evt_fabric.
+<suppressed ~1282 debug messages>
+
+3.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\evt_fabric'.
+Computing hashes of 2716 cells of `\evt_fabric'.
+Finding duplicate cells in `\evt_fabric'.
+Computing hashes of 2469 cells of `\evt_fabric'.
+Finding duplicate cells in `\evt_fabric'.
+Computing hashes of 2390 cells of `\evt_fabric'.
+Finding duplicate cells in `\evt_fabric'.
+Computing hashes of 2382 cells of `\evt_fabric'.
+Finding duplicate cells in `\evt_fabric'.
+<suppressed ~1002 debug messages>
+Removed a total of 334 cells.
+
+3.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \evt_fabric..
+Removed 93 unused cells and 1811 unused wires.
+<suppressed ~94 debug messages>
+
+3.23.5. Finished fast OPT passes.
+
+3.24. Executing ABC pass (technology mapping using ABC).
+
+3.24.1. Summary of detected clock domains:
+  28 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$2075, arst={ }, srst=$auto$simple.cc:254:combine_resets$1982
+  33 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$2072, arst={ }, srst=$auto$simple.cc:254:combine_resets$1985
+  33 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$2069, arst={ }, srst=$auto$simple.cc:254:combine_resets$1988
+  33 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$2066, arst={ }, srst=$auto$simple.cc:254:combine_resets$1991
+  33 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$2063, arst={ }, srst=$auto$simple.cc:254:combine_resets$1994
+  33 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$2060, arst={ }, srst=$auto$simple.cc:254:combine_resets$1997
+  33 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$2057, arst={ }, srst=$auto$simple.cc:254:combine_resets$2000
+  33 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$2054, arst={ }, srst=$auto$simple.cc:254:combine_resets$2003
+  33 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$2051, arst={ }, srst=$auto$simple.cc:254:combine_resets$2006
+  33 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$2030, arst={ }, srst=$auto$simple.cc:254:combine_resets$2027
+  16 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$792_Y, arst={ }, srst=$auto$simple.cc:254:combine_resets$2158
+  13 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$767_Y, arst={ }, srst=$auto$simple.cc:254:combine_resets$2155
+  13 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$742_Y, arst={ }, srst=$auto$simple.cc:254:combine_resets$2152
+  13 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$717_Y, arst={ }, srst=$auto$simple.cc:254:combine_resets$2149
+  14 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$692_Y, arst={ }, srst=$auto$simple.cc:254:combine_resets$2146
+  13 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$667_Y, arst={ }, srst=$auto$simple.cc:254:combine_resets$2143
+  11 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$642_Y, arst={ }, srst=$auto$simple.cc:254:combine_resets$2140
+  11 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$617_Y, arst={ }, srst=$auto$simple.cc:254:combine_resets$2137
+  12 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$592_Y, arst={ }, srst=$auto$simple.cc:254:combine_resets$2134
+  13 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$567_Y, arst={ }, srst=$auto$simple.cc:254:combine_resets$2131
+  11 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$542_Y, arst={ }, srst=$auto$simple.cc:254:combine_resets$2128
+  11 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$517_Y, arst={ }, srst=$auto$simple.cc:254:combine_resets$2125
+  13 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$492_Y, arst={ }, srst=$auto$simple.cc:254:combine_resets$2122
+  14 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$467_Y, arst={ }, srst=$auto$simple.cc:254:combine_resets$2119
+  12 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$442_Y, arst={ }, srst=$auto$simple.cc:254:combine_resets$2116
+  60 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$417_Y, arst={ }, srst=$auto$simple.cc:254:combine_resets$2113
+  32 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$2033, arst={ }, srst=$auto$simple.cc:254:combine_resets$2024
+  32 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$2036, arst={ }, srst=$auto$simple.cc:254:combine_resets$2021
+  32 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$2039, arst={ }, srst=$auto$simple.cc:254:combine_resets$2018
+  32 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$2042, arst={ }, srst=$auto$simple.cc:254:combine_resets$2015
+  32 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$2045, arst={ }, srst=$auto$simple.cc:254:combine_resets$2012
+  34 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$2048, arst={ }, srst=$auto$simple.cc:254:combine_resets$2009
+  177 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:106$logic_and$392_Y, arst={ }, srst=\rst
+  33 cells in clk=\clk, en={ }, arst={ }, srst=\rst
+  32 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:108$logic_and$397_Y, arst={ }, srst=\rst
+  78 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$747_Y, arst={ }, srst=\rst
+  78 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$722_Y, arst={ }, srst=\rst
+  78 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$697_Y, arst={ }, srst=\rst
+  78 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$672_Y, arst={ }, srst=\rst
+  78 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$647_Y, arst={ }, srst=\rst
+  79 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$622_Y, arst={ }, srst=\rst
+  77 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$597_Y, arst={ }, srst=\rst
+  77 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$572_Y, arst={ }, srst=\rst
+  78 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$547_Y, arst={ }, srst=\rst
+  79 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$522_Y, arst={ }, srst=\rst
+  80 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$497_Y, arst={ }, srst=\rst
+  77 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$472_Y, arst={ }, srst=\rst
+  78 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$447_Y, arst={ }, srst=\rst
+  146 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$422_Y, arst={ }, srst=\rst
+  37 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$797_Y, arst={ }, srst=\rst
+  80 cells in clk=\clk, en=$/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$772_Y, arst={ }, srst=\rst
+
+3.24.2. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$2075, synchronously reset by $auto$simple.cc:254:combine_resets$1982
+
+3.24.3. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$2072, synchronously reset by $auto$simple.cc:254:combine_resets$1985
+
+3.24.4. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$2069, synchronously reset by $auto$simple.cc:254:combine_resets$1988
+
+3.24.5. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$2066, synchronously reset by $auto$simple.cc:254:combine_resets$1991
+
+3.24.6. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$2063, synchronously reset by $auto$simple.cc:254:combine_resets$1994
+
+3.24.7. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$2060, synchronously reset by $auto$simple.cc:254:combine_resets$1997
+
+3.24.8. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$2057, synchronously reset by $auto$simple.cc:254:combine_resets$2000
+
+3.24.9. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$2054, synchronously reset by $auto$simple.cc:254:combine_resets$2003
+
+3.24.10. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$2051, synchronously reset by $auto$simple.cc:254:combine_resets$2006
+
+3.24.11. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$2030, synchronously reset by $auto$simple.cc:254:combine_resets$2027
+
+3.24.12. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$792_Y, synchronously reset by $auto$simple.cc:254:combine_resets$2158
+
+3.24.13. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$767_Y, synchronously reset by $auto$simple.cc:254:combine_resets$2155
+
+3.24.14. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$742_Y, synchronously reset by $auto$simple.cc:254:combine_resets$2152
+
+3.24.15. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$717_Y, synchronously reset by $auto$simple.cc:254:combine_resets$2149
+
+3.24.16. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$692_Y, synchronously reset by $auto$simple.cc:254:combine_resets$2146
+
+3.24.17. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$667_Y, synchronously reset by $auto$simple.cc:254:combine_resets$2143
+
+3.24.18. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$642_Y, synchronously reset by $auto$simple.cc:254:combine_resets$2140
+
+3.24.19. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$617_Y, synchronously reset by $auto$simple.cc:254:combine_resets$2137
+
+3.24.20. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$592_Y, synchronously reset by $auto$simple.cc:254:combine_resets$2134
+
+3.24.21. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$567_Y, synchronously reset by $auto$simple.cc:254:combine_resets$2131
+
+3.24.22. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$542_Y, synchronously reset by $auto$simple.cc:254:combine_resets$2128
+
+3.24.23. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$517_Y, synchronously reset by $auto$simple.cc:254:combine_resets$2125
+
+3.24.24. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$492_Y, synchronously reset by $auto$simple.cc:254:combine_resets$2122
+
+3.24.25. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$467_Y, synchronously reset by $auto$simple.cc:254:combine_resets$2119
+
+3.24.26. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$442_Y, synchronously reset by $auto$simple.cc:254:combine_resets$2116
+
+3.24.27. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:117$logic_and$417_Y, synchronously reset by $auto$simple.cc:254:combine_resets$2113
+
+3.24.28. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$2033, synchronously reset by $auto$simple.cc:254:combine_resets$2024
+
+3.24.29. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$2036, synchronously reset by $auto$simple.cc:254:combine_resets$2021
+
+3.24.30. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$2039, synchronously reset by $auto$simple.cc:254:combine_resets$2018
+
+3.24.31. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$2042, synchronously reset by $auto$simple.cc:254:combine_resets$2015
+
+3.24.32. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$2045, synchronously reset by $auto$simple.cc:254:combine_resets$2012
+
+3.24.33. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$2048, synchronously reset by $auto$simple.cc:254:combine_resets$2009
+
+3.24.34. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:106$logic_and$392_Y, synchronously reset by \rst
+
+3.24.35. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, synchronously reset by \rst
+
+3.24.36. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:108$logic_and$397_Y, synchronously reset by \rst
+
+3.24.37. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$747_Y, synchronously reset by \rst
+
+3.24.38. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$722_Y, synchronously reset by \rst
+
+3.24.39. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$697_Y, synchronously reset by \rst
+
+3.24.40. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$672_Y, synchronously reset by \rst
+
+3.24.41. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$647_Y, synchronously reset by \rst
+
+3.24.42. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$622_Y, synchronously reset by \rst
+
+3.24.43. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$597_Y, synchronously reset by \rst
+
+3.24.44. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$572_Y, synchronously reset by \rst
+
+3.24.45. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$547_Y, synchronously reset by \rst
+
+3.24.46. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$522_Y, synchronously reset by \rst
+
+3.24.47. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$497_Y, synchronously reset by \rst
+
+3.24.48. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$472_Y, synchronously reset by \rst
+
+3.24.49. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$447_Y, synchronously reset by \rst
+
+3.24.50. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$422_Y, synchronously reset by \rst
+
+3.24.51. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$797_Y, synchronously reset by \rst
+
+3.24.52. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $/work/ks/rtl/evt/evt_fabric.sv:122$logic_and$772_Y, synchronously reset by \rst
+
+3.24.52.1. Executed ABC.
+Extracted 27 gates and 48 wires to a netlist network with 20 inputs and 10 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        6
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:              NAND cells:        4
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        3
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:        internal signals:       18
+ABC RESULTS:           input signals:       20
+ABC RESULTS:          output signals:       10
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 32 gates and 55 wires to a netlist network with 22 inputs and 9 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        7
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:              NAND cells:        4
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:        5
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:        internal signals:       24
+ABC RESULTS:           input signals:       22
+ABC RESULTS:          output signals:        9
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 32 gates and 55 wires to a netlist network with 22 inputs and 9 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        7
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:              NAND cells:        4
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:        5
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:        internal signals:       24
+ABC RESULTS:           input signals:       22
+ABC RESULTS:          output signals:        9
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 32 gates and 55 wires to a netlist network with 22 inputs and 9 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        7
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:              NAND cells:        4
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:        5
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:        internal signals:       24
+ABC RESULTS:           input signals:       22
+ABC RESULTS:          output signals:        9
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 32 gates and 55 wires to a netlist network with 22 inputs and 9 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        7
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:              NAND cells:        4
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:        5
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:        internal signals:       24
+ABC RESULTS:           input signals:       22
+ABC RESULTS:          output signals:        9
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 32 gates and 55 wires to a netlist network with 22 inputs and 9 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        7
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:              NAND cells:        4
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:        5
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:        internal signals:       24
+ABC RESULTS:           input signals:       22
+ABC RESULTS:          output signals:        9
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 32 gates and 55 wires to a netlist network with 22 inputs and 9 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        7
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:              NAND cells:        4
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:        5
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:        internal signals:       24
+ABC RESULTS:           input signals:       22
+ABC RESULTS:          output signals:        9
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 32 gates and 55 wires to a netlist network with 22 inputs and 9 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        7
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:              NAND cells:        4
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:        5
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:        internal signals:       24
+ABC RESULTS:           input signals:       22
+ABC RESULTS:          output signals:        9
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 32 gates and 55 wires to a netlist network with 22 inputs and 9 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        7
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:              NAND cells:        4
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:        5
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:        internal signals:       24
+ABC RESULTS:           input signals:       22
+ABC RESULTS:          output signals:        9
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 32 gates and 55 wires to a netlist network with 22 inputs and 9 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        7
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:              NAND cells:        4
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:        5
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:        internal signals:       24
+ABC RESULTS:           input signals:       22
+ABC RESULTS:          output signals:        9
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 15 gates and 28 wires to a netlist network with 13 inputs and 7 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        4
+ABC RESULTS:        internal signals:        8
+ABC RESULTS:           input signals:       13
+ABC RESULTS:          output signals:        7
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 12 gates and 24 wires to a netlist network with 12 inputs and 5 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        4
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:        7
+ABC RESULTS:           input signals:       12
+ABC RESULTS:          output signals:        5
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 12 gates and 23 wires to a netlist network with 11 inputs and 5 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:             ORNOT cells:        2
+ABC RESULTS:        internal signals:        7
+ABC RESULTS:           input signals:       11
+ABC RESULTS:          output signals:        5
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 12 gates and 23 wires to a netlist network with 11 inputs and 5 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:             ORNOT cells:        2
+ABC RESULTS:        internal signals:        7
+ABC RESULTS:           input signals:       11
+ABC RESULTS:          output signals:        5
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 13 gates and 24 wires to a netlist network with 11 inputs and 6 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        3
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:        7
+ABC RESULTS:           input signals:       11
+ABC RESULTS:          output signals:        6
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 12 gates and 23 wires to a netlist network with 11 inputs and 5 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:             ORNOT cells:        2
+ABC RESULTS:        internal signals:        7
+ABC RESULTS:           input signals:       11
+ABC RESULTS:          output signals:        5
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 10 gates and 20 wires to a netlist network with 10 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        7
+ABC RESULTS:           input signals:       10
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 10 gates and 20 wires to a netlist network with 10 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        7
+ABC RESULTS:           input signals:       10
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 11 gates and 22 wires to a netlist network with 11 inputs and 4 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        3
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:        7
+ABC RESULTS:           input signals:       11
+ABC RESULTS:          output signals:        4
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 12 gates and 23 wires to a netlist network with 11 inputs and 5 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:             ORNOT cells:        2
+ABC RESULTS:        internal signals:        7
+ABC RESULTS:           input signals:       11
+ABC RESULTS:          output signals:        5
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 10 gates and 20 wires to a netlist network with 10 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        7
+ABC RESULTS:           input signals:       10
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 10 gates and 20 wires to a netlist network with 10 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        2
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:        internal signals:        7
+ABC RESULTS:           input signals:       10
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 12 gates and 24 wires to a netlist network with 12 inputs and 5 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        4
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:        7
+ABC RESULTS:           input signals:       12
+ABC RESULTS:          output signals:        5
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 13 gates and 24 wires to a netlist network with 11 inputs and 6 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        3
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:        7
+ABC RESULTS:           input signals:       11
+ABC RESULTS:          output signals:        6
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 11 gates and 22 wires to a netlist network with 11 inputs and 4 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        3
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:        7
+ABC RESULTS:           input signals:       11
+ABC RESULTS:          output signals:        4
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 59 gates and 106 wires to a netlist network with 46 inputs and 13 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       20
+ABC RESULTS:            ANDNOT cells:        4
+ABC RESULTS:              NAND cells:        2
+ABC RESULTS:               NOR cells:        8
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        9
+ABC RESULTS:             ORNOT cells:        2
+ABC RESULTS:        internal signals:       47
+ABC RESULTS:           input signals:       46
+ABC RESULTS:          output signals:       13
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 31 gates and 54 wires to a netlist network with 22 inputs and 8 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        6
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:              NAND cells:        4
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:        5
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:        internal signals:       24
+ABC RESULTS:           input signals:       22
+ABC RESULTS:          output signals:        8
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 31 gates and 54 wires to a netlist network with 22 inputs and 8 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        6
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:              NAND cells:        4
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:        5
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:        internal signals:       24
+ABC RESULTS:           input signals:       22
+ABC RESULTS:          output signals:        8
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 31 gates and 54 wires to a netlist network with 22 inputs and 8 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        6
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:              NAND cells:        4
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:        5
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:        internal signals:       24
+ABC RESULTS:           input signals:       22
+ABC RESULTS:          output signals:        8
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 31 gates and 54 wires to a netlist network with 22 inputs and 8 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        6
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:              NAND cells:        4
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:        5
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:        internal signals:       24
+ABC RESULTS:           input signals:       22
+ABC RESULTS:          output signals:        8
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 31 gates and 54 wires to a netlist network with 22 inputs and 8 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        6
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:              NAND cells:        4
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:        5
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:        internal signals:       24
+ABC RESULTS:           input signals:       22
+ABC RESULTS:          output signals:        8
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 33 gates and 57 wires to a netlist network with 23 inputs and 9 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        6
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:              NAND cells:        4
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:                OR cells:        5
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:        internal signals:       25
+ABC RESULTS:           input signals:       23
+ABC RESULTS:          output signals:        9
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 161 gates and 207 wires to a netlist network with 45 inputs and 14 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       32
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:                OR cells:       13
+ABC RESULTS:        internal signals:      148
+ABC RESULTS:           input signals:       45
+ABC RESULTS:          output signals:       14
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 16 gates and 32 wires to a netlist network with 16 inputs and 16 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:       16
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:       16
+ABC RESULTS:          output signals:       16
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 29 gates and 47 wires to a netlist network with 18 inputs and 12 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        9
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               MUX cells:        2
+ABC RESULTS:              NAND cells:        2
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        3
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:        internal signals:       17
+ABC RESULTS:           input signals:       18
+ABC RESULTS:          output signals:       12
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 70 gates and 100 wires to a netlist network with 30 inputs and 22 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        9
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:               MUX cells:       11
+ABC RESULTS:              NAND cells:        8
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        3
+ABC RESULTS:                OR cells:        7
+ABC RESULTS:             ORNOT cells:        6
+ABC RESULTS:        internal signals:       48
+ABC RESULTS:           input signals:       30
+ABC RESULTS:          output signals:       22
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 70 gates and 100 wires to a netlist network with 30 inputs and 22 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        9
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:               MUX cells:       11
+ABC RESULTS:              NAND cells:        8
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        3
+ABC RESULTS:                OR cells:        7
+ABC RESULTS:             ORNOT cells:        6
+ABC RESULTS:        internal signals:       48
+ABC RESULTS:           input signals:       30
+ABC RESULTS:          output signals:       22
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 70 gates and 100 wires to a netlist network with 30 inputs and 22 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       14
+ABC RESULTS:            ANDNOT cells:        4
+ABC RESULTS:               MUX cells:       11
+ABC RESULTS:              NAND cells:        6
+ABC RESULTS:               NOR cells:        3
+ABC RESULTS:               NOT cells:        3
+ABC RESULTS:                OR cells:        6
+ABC RESULTS:             ORNOT cells:        6
+ABC RESULTS:        internal signals:       48
+ABC RESULTS:           input signals:       30
+ABC RESULTS:          output signals:       22
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 70 gates and 100 wires to a netlist network with 30 inputs and 22 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       10
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               MUX cells:       11
+ABC RESULTS:              NAND cells:        8
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        4
+ABC RESULTS:                OR cells:        6
+ABC RESULTS:             ORNOT cells:        6
+ABC RESULTS:        internal signals:       48
+ABC RESULTS:           input signals:       30
+ABC RESULTS:          output signals:       22
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 70 gates and 100 wires to a netlist network with 30 inputs and 22 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       10
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               MUX cells:       11
+ABC RESULTS:              NAND cells:        8
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        4
+ABC RESULTS:                OR cells:        6
+ABC RESULTS:             ORNOT cells:        6
+ABC RESULTS:        internal signals:       48
+ABC RESULTS:           input signals:       30
+ABC RESULTS:          output signals:       22
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 71 gates and 102 wires to a netlist network with 31 inputs and 23 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               MUX cells:       11
+ABC RESULTS:              NAND cells:        7
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        3
+ABC RESULTS:                OR cells:        7
+ABC RESULTS:             ORNOT cells:        8
+ABC RESULTS:        internal signals:       48
+ABC RESULTS:           input signals:       31
+ABC RESULTS:          output signals:       23
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 69 gates and 99 wires to a netlist network with 30 inputs and 21 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               MUX cells:       11
+ABC RESULTS:              NAND cells:        7
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        7
+ABC RESULTS:             ORNOT cells:        7
+ABC RESULTS:        internal signals:       48
+ABC RESULTS:           input signals:       30
+ABC RESULTS:          output signals:       21
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 69 gates and 99 wires to a netlist network with 30 inputs and 21 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               MUX cells:       11
+ABC RESULTS:              NAND cells:        7
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        7
+ABC RESULTS:             ORNOT cells:        7
+ABC RESULTS:        internal signals:       48
+ABC RESULTS:           input signals:       30
+ABC RESULTS:          output signals:       21
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 70 gates and 101 wires to a netlist network with 31 inputs and 22 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        8
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               MUX cells:       11
+ABC RESULTS:              NAND cells:        8
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        3
+ABC RESULTS:                OR cells:        7
+ABC RESULTS:             ORNOT cells:        7
+ABC RESULTS:        internal signals:       48
+ABC RESULTS:           input signals:       31
+ABC RESULTS:          output signals:       22
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 71 gates and 102 wires to a netlist network with 31 inputs and 24 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        7
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               MUX cells:       11
+ABC RESULTS:              NAND cells:        8
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        4
+ABC RESULTS:                OR cells:        7
+ABC RESULTS:             ORNOT cells:        8
+ABC RESULTS:        internal signals:       47
+ABC RESULTS:           input signals:       31
+ABC RESULTS:          output signals:       24
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 72 gates and 103 wires to a netlist network with 31 inputs and 25 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        7
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               MUX cells:       11
+ABC RESULTS:              NAND cells:        9
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        5
+ABC RESULTS:                OR cells:        7
+ABC RESULTS:             ORNOT cells:        7
+ABC RESULTS:        internal signals:       47
+ABC RESULTS:           input signals:       31
+ABC RESULTS:          output signals:       25
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 69 gates and 99 wires to a netlist network with 30 inputs and 22 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        7
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               MUX cells:       11
+ABC RESULTS:              NAND cells:        8
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        3
+ABC RESULTS:                OR cells:        7
+ABC RESULTS:             ORNOT cells:        7
+ABC RESULTS:        internal signals:       47
+ABC RESULTS:           input signals:       30
+ABC RESULTS:          output signals:       22
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 70 gates and 101 wires to a netlist network with 31 inputs and 23 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        7
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               MUX cells:       11
+ABC RESULTS:              NAND cells:        8
+ABC RESULTS:               NOR cells:        2
+ABC RESULTS:               NOT cells:        3
+ABC RESULTS:                OR cells:        8
+ABC RESULTS:             ORNOT cells:        7
+ABC RESULTS:        internal signals:       47
+ABC RESULTS:           input signals:       31
+ABC RESULTS:          output signals:       23
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 138 gates and 203 wires to a netlist network with 63 inputs and 40 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       21
+ABC RESULTS:            ANDNOT cells:        5
+ABC RESULTS:              NAND cells:       45
+ABC RESULTS:               NOR cells:       28
+ABC RESULTS:               NOT cells:        3
+ABC RESULTS:                OR cells:       15
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:              XNOR cells:        3
+ABC RESULTS:               XOR cells:        3
+ABC RESULTS:        internal signals:      100
+ABC RESULTS:           input signals:       63
+ABC RESULTS:          output signals:       40
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 29 gates and 53 wires to a netlist network with 24 inputs and 22 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        5
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               MUX cells:        7
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        4
+ABC RESULTS:             ORNOT cells:        2
+ABC RESULTS:               XOR cells:        3
+ABC RESULTS:        internal signals:        7
+ABC RESULTS:           input signals:       24
+ABC RESULTS:          output signals:       22
+Removing temp directory.
+
+3.24.52.1. Executed ABC.
+Extracted 72 gates and 104 wires to a netlist network with 32 inputs and 24 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.52.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        9
+ABC RESULTS:            ANDNOT cells:        3
+ABC RESULTS:               MUX cells:       11
+ABC RESULTS:              NAND cells:        8
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:        3
+ABC RESULTS:                OR cells:        9
+ABC RESULTS:             ORNOT cells:        6
+ABC RESULTS:        internal signals:       48
+ABC RESULTS:           input signals:       32
+ABC RESULTS:          output signals:       24
+Removing temp directory.
+Removing global temp directory.
+
+3.25. Executing OPT pass (performing simple optimizations).
+
+3.25.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module evt_fabric.
+<suppressed ~10 debug messages>
+
+3.25.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\evt_fabric'.
+Computing hashes of 1679 cells of `\evt_fabric'.
+Finding duplicate cells in `\evt_fabric'.
+Computing hashes of 1640 cells of `\evt_fabric'.
+Finding duplicate cells in `\evt_fabric'.
+Computing hashes of 1635 cells of `\evt_fabric'.
+Finding duplicate cells in `\evt_fabric'.
+<suppressed ~132 debug messages>
+Removed a total of 44 cells.
+
+3.25.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.25.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \evt_fabric..
+Removed 0 unused cells and 2848 unused wires.
+<suppressed ~1 debug messages>
+
+3.25.5. Finished fast OPT passes.
+
+3.26. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `evt_fabric'. Setting top module to evt_fabric.
+
+3.26.1. Analyzing design hierarchy..
+Top module:  \evt_fabric
+
+3.26.2. Analyzing design hierarchy..
+Top module:  \evt_fabric
+Removed 0 unused modules.
+
+3.27. Printing statistics.
+
+=== evt_fabric ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1316 wires
+     2091 wire bits
+       54 public wires
+      320 public wire bits
+       13 ports
+      118 port bits
+     1635 cells
+       98   $_ANDNOT_
+      332   $_AND_
+      165   $_MUX_
+      225   $_NAND_
+       99   $_NOR_
+       97   $_NOT_
+      173   $_ORNOT_
+      241   $_OR_
+      179   $_SDFFE_PP0P_
+       17   $_SDFF_PP0_
+        3   $_XNOR_
+        6   $_XOR_
+
+3.28. Executing CHECK pass (checking for obvious problems).
+Checking module evt_fabric...
+Found and reported 0 problems.
+
+4. Executing DFFLIBMAP pass (mapping DFF/DLATCH cells to sequential cells from liberty file).
+  cell sky130_fd_sc_hd__dfxtp_1 (noninv, pins=3, area=20.02) is a direct match for cell type $_DFF_P_.
+  cell sky130_fd_sc_hd__dfrtn_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_NN0_.
+  cell sky130_fd_sc_hd__dfrtp_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_PN0_.
+  cell sky130_fd_sc_hd__dfstp_1 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+  cell sky130_fd_sc_hd__edfxtp_1 (noninv, pins=4, area=30.03) is a direct match for cell type $_DFFE_PP_.
+  cell sky130_fd_sc_hd__dfbbn_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_NNN_.
+  cell sky130_fd_sc_hd__dfbbp_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_PNN_.
+  cell sky130_fd_sc_hd__dlxtn_1 (noninv, pins=3, area=15.01) is a direct match for cell type $_DLATCH_N_.
+  cell sky130_fd_sc_hd__dlxtp_1 (noninv, pins=3, area=15.01) is a direct match for cell type $_DLATCH_P_.
+  cell sky130_fd_sc_hd__dlrtn_1 (noninv, pins=4, area=17.52) is a direct match for cell type $_DLATCH_NN0_.
+  cell sky130_fd_sc_hd__dlrtp_1 (noninv, pins=4, area=16.27) is a direct match for cell type $_DLATCH_PN0_.
+  final dff/dlatch cell mappings:
+    unmapped dff/dlatch cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_1 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    \sky130_fd_sc_hd__dfrtn_1 _DFF_NN0_ (.CLK_N( C), .D( D), .Q( Q), .RESET_B( R));
+    unmapped dff/dlatch cell: $_DFF_NN1_
+    unmapped dff/dlatch cell: $_DFF_NP0_
+    unmapped dff/dlatch cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_1 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_1 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff/dlatch cell: $_DFF_PP0_
+    unmapped dff/dlatch cell: $_DFF_PP1_
+    unmapped dff/dlatch cell: $_DFFE_NN_
+    unmapped dff/dlatch cell: $_DFFE_NP_
+    unmapped dff/dlatch cell: $_DFFE_PN_
+    \sky130_fd_sc_hd__edfxtp_1 _DFFE_PP_ (.CLK( C), .D( D), .DE( E), .Q( Q));
+    \sky130_fd_sc_hd__dfbbn_1 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff/dlatch cell: $_DFFSR_NNP_
+    unmapped dff/dlatch cell: $_DFFSR_NPN_
+    unmapped dff/dlatch cell: $_DFFSR_NPP_
+    \sky130_fd_sc_hd__dfbbp_1 _DFFSR_PNN_ (.CLK( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff/dlatch cell: $_DFFSR_PNP_
+    unmapped dff/dlatch cell: $_DFFSR_PPN_
+    unmapped dff/dlatch cell: $_DFFSR_PPP_
+    \sky130_fd_sc_hd__dlxtn_1 _DLATCH_N_ (.D( D), .GATE_N( E), .Q( Q));
+    \sky130_fd_sc_hd__dlxtp_1 _DLATCH_P_ (.D( D), .GATE( E), .Q( Q));
+    \sky130_fd_sc_hd__dlrtn_1 _DLATCH_NN0_ (.D( D), .GATE_N( E), .Q( Q), .RESET_B( R));
+    unmapped dff/dlatch cell: $_DLATCH_NN1_
+    unmapped dff/dlatch cell: $_DLATCH_NP0_
+    unmapped dff/dlatch cell: $_DLATCH_NP1_
+    \sky130_fd_sc_hd__dlrtp_1 _DLATCH_PN0_ (.D( D), .GATE( E), .Q( Q), .RESET_B( R));
+    unmapped dff/dlatch cell: $_DLATCH_PN1_
+    unmapped dff/dlatch cell: $_DLATCH_PP0_
+    unmapped dff/dlatch cell: $_DLATCH_PP1_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_NPP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PNP_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPN_
+    unmapped dff/dlatch cell: $_DLATCHSR_PPP_
+
+4.1. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+<suppressed ~24 debug messages>
+Mapping DFF/DLATCH cells in module `\evt_fabric':
+  mapped 196 $_DFF_P_ cells to \sky130_fd_sc_hd__dfxtp_1 cells.
+
+5. Executing ABC pass (technology mapping using ABC).
+
+5.1. Summary of detected clock domains:
+  2010 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+5.2. Extracting gate netlist of module `\evt_fabric' to `<abc-temp-dir>/input.blif'..
+ABC: using cached merged SCL: /tmp/yosys-liberty-scl-cache-0/yosys_merged_b9350859.scl (1 files)
+No matching clock domain found. Not extracting any FF cells.
+
+5.2.1. Executed ABC.
+Extracted 1814 gates and 2058 wires to a netlist network with 242 inputs and 201 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_scl /tmp/yosys-liberty-scl-cache-0/yosys_merged_b9350859.scl 
+ABC: Warning: Detected 9 multi-output cells (for example, "sky130_fd_sc_hd__fa_1").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + retime -o -D 10000 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf -D 10000 
+ABC: Warning: Relaxing user-specified delay target from 10000.00 to 10000.00.
+ABC: Warning: Relaxing user-specified delay target from 10000.00 to 10000.00.
+ABC: Warning: Relaxing user-specified delay target from 10000.00 to 10000.00.
+ABC: Warning: Relaxing user-specified delay target from 10000.00 to 10000.00.
+ABC: Warning: Relaxing user-specified delay target from 10000.00 to 10000.00.
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+5.2.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__a211o_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__a211oi_1 cells:       48
+ABC RESULTS:   sky130_fd_sc_hd__a21boi_1 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__a21o_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_1 cells:      163
+ABC RESULTS:   sky130_fd_sc_hd__a221o_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a221oi_1 cells:       22
+ABC RESULTS:   sky130_fd_sc_hd__a222oi_1 cells:       22
+ABC RESULTS:   sky130_fd_sc_hd__a22o_1 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__a22oi_1 cells:       37
+ABC RESULTS:   sky130_fd_sc_hd__a2bb2o_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a311oi_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a31oi_1 cells:       17
+ABC RESULTS:   sky130_fd_sc_hd__a32oi_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__a41o_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__a41oi_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__and2_1 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__and3b_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__clkinv_1 cells:       44
+ABC RESULTS:   sky130_fd_sc_hd__maj3_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__mux2_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__mux2i_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__nand2_1 cells:      319
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_1 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__nand3_1 cells:       36
+ABC RESULTS:   sky130_fd_sc_hd__nand3b_1 cells:       17
+ABC RESULTS:   sky130_fd_sc_hd__nand4_1 cells:       28
+ABC RESULTS:   sky130_fd_sc_hd__nand4b_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nand4bb_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor2_1 cells:      159
+ABC RESULTS:   sky130_fd_sc_hd__nor2b_1 cells:       35
+ABC RESULTS:   sky130_fd_sc_hd__nor3_1 cells:       75
+ABC RESULTS:   sky130_fd_sc_hd__nor3b_1 cells:       21
+ABC RESULTS:   sky130_fd_sc_hd__nor4_1 cells:       18
+ABC RESULTS:   sky130_fd_sc_hd__nor4b_1 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__nor4bb_1 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__o2111ai_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__o211ai_1 cells:       24
+ABC RESULTS:   sky130_fd_sc_hd__o21a_1 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_1 cells:       28
+ABC RESULTS:   sky130_fd_sc_hd__o21bai_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__o221a_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o221ai_1 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__o22ai_1 cells:       14
+ABC RESULTS:   sky130_fd_sc_hd__o311ai_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o31a_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__or2_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__or3_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__or3b_1 cells:        2
+ABC RESULTS:        internal signals:     1615
+ABC RESULTS:           input signals:      242
+ABC RESULTS:          output signals:      201
+Removing temp directory.
+Removing global temp directory.
+
+6. Executing HILOMAP pass (mapping to constant drivers).
+
+7. Executing SETUNDEF pass (replace undef values with defined constants).
+
+8. Executing SPLITNETS pass (splitting up multi-bit signals).
+
+9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \evt_fabric..
+Removed 256 unused cells and 2704 unused wires.
+<suppressed ~296 debug messages>
+
+10. Printing statistics.
+
+=== evt_fabric ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     1523        - wires
+     1523        - wire bits
+      281        - public wires
+      281        - public wire bits
+      118        - ports
+      118        - port bits
+     1459 1.07E+04 cells
+        3   26.275   sky130_fd_sc_hd__a211o_1
+       48  360.346   sky130_fd_sc_hd__a211oi_1
+        6   45.043   sky130_fd_sc_hd__a21boi_1
+        1    7.507   sky130_fd_sc_hd__a21o_1
+      163  815.782   sky130_fd_sc_hd__a21oi_1
+        1    10.01   sky130_fd_sc_hd__a221o_1
+       22  192.685   sky130_fd_sc_hd__a221oi_1
+       22  220.211   sky130_fd_sc_hd__a222oi_1
+        7   61.309   sky130_fd_sc_hd__a22o_1
+       37  277.766   sky130_fd_sc_hd__a22oi_1
+        1    10.01   sky130_fd_sc_hd__a2bb2o_1
+        1    8.758   sky130_fd_sc_hd__a311oi_1
+       17  106.352   sky130_fd_sc_hd__a31oi_1
+        5   43.792   sky130_fd_sc_hd__a32oi_1
+        3   30.029   sky130_fd_sc_hd__a41o_1
+        1    8.758   sky130_fd_sc_hd__a41oi_1
+        8   50.048   sky130_fd_sc_hd__and2_1
+        1    8.758   sky130_fd_sc_hd__and3b_1
+       44  165.158   sky130_fd_sc_hd__clkinv_1
+       16   60.058   sky130_fd_sc_hd__conb_1
+      196 3.92E+03   sky130_fd_sc_hd__dfxtp_1
+        4   40.038   sky130_fd_sc_hd__maj3_1
+        5   56.304   sky130_fd_sc_hd__mux2_1
+        4   40.038   sky130_fd_sc_hd__mux2i_1
+      319  1.2E+03   sky130_fd_sc_hd__nand2_1
+       11   68.816   sky130_fd_sc_hd__nand2b_1
+       36  180.173   sky130_fd_sc_hd__nand3_1
+       17  127.622   sky130_fd_sc_hd__nand3b_1
+       28  175.168   sky130_fd_sc_hd__nand4_1
+        2   17.517   sky130_fd_sc_hd__nand4b_1
+        1   11.261   sky130_fd_sc_hd__nand4bb_1
+      159  596.822   sky130_fd_sc_hd__nor2_1
+       35   218.96   sky130_fd_sc_hd__nor2b_1
+       75   375.36   sky130_fd_sc_hd__nor3_1
+       21  157.651   sky130_fd_sc_hd__nor3b_1
+       18  112.608   sky130_fd_sc_hd__nor4_1
+       11   96.342   sky130_fd_sc_hd__nor4b_1
+        9   90.086   sky130_fd_sc_hd__nor4bb_1
+        5   43.792   sky130_fd_sc_hd__o2111ai_1
+       24  180.173   sky130_fd_sc_hd__o211ai_1
+        8   60.058   sky130_fd_sc_hd__o21a_1
+       28  140.134   sky130_fd_sc_hd__o21ai_1
+        3   22.522   sky130_fd_sc_hd__o21bai_1
+        1   11.261   sky130_fd_sc_hd__o221a_1
+        9   78.826   sky130_fd_sc_hd__o221ai_1
+       14   87.584   sky130_fd_sc_hd__o22ai_1
+        1    8.758   sky130_fd_sc_hd__o311ai_1
+        1    8.758   sky130_fd_sc_hd__o31a_1
+        3   18.768   sky130_fd_sc_hd__or2_1
+        2   12.512   sky130_fd_sc_hd__or3_1
+        2   17.517   sky130_fd_sc_hd__or3b_1
+
+   Chip area for module '\evt_fabric': 10685.248000
+     of which used for sequential elements: 3923.763200 (36.72%)
+
+11. Executing Verilog backend.
+Dumping module `\evt_fabric'.
+
+Warnings: 2 unique messages, 2 total
+End of script. Logfile hash: ae2c09a2fd, time: 1.03s, user: 0.41s, system: 0.09s, MEM: 41.90 MB peak
+Yosys 0.72 (git sha1 fef57373cb4dd79fa27f5f4d1e8e0fcbf8502026, Release, Clang /nix/store/jk1gs3v3ykcn4k7kdwrl5i20gpf6g7nj-clang-wrapper-21.1.8/bin/clang++ 21.1.8)
+Time spent: 84% 2x abc (2 sec), 2% 20x opt_expr (0 sec), ...

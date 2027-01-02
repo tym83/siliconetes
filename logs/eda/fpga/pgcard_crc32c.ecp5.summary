@@ -1,0 +1,1 @@
+pgcard_crc32c ecp5 block_lut4=1249 block_ff=65 block_bram=0 block_lutram=0 placed_trellis_comb=1205/83640 fmax_MHz=36.9

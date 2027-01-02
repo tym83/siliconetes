@@ -1,0 +1,2554 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72 (git sha1 fef57373cb4dd79fa27f5f4d1e8e0fcbf8502026, Release, Clang /nix/store/jk1gs3v3ykcn4k7kdwrl5i20gpf6g7nj-clang-wrapper-21.1.8/bin/clang++ 21.1.8)
+
+-- Running command `read_verilog -sv -DSYNTHESIS /work/ks/rtl/pgcard/mvcc_vis.sv /work/ks/rtl/pgcard/scan_filter.sv; ; hierarchy -check -top scan_filter; synth -top scan_filter -flatten ; splitnets; opt_clean -purge;   tee -o /work/ks/logs/eda/synth/pgcard_scan_filter.generic.stat stat; write_verilog -noattr /work/ks/eda/netlists/pgcard_scan_filter.generic.v' --
+
+1. Executing Verilog-2005 frontend: /work/ks/rtl/pgcard/mvcc_vis.sv
+Parsing SystemVerilog input from `/work/ks/rtl/pgcard/mvcc_vis.sv' to AST representation.
+Generating RTLIL representation for module `\mvcc_vis'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /work/ks/rtl/pgcard/scan_filter.sv
+Parsing SystemVerilog input from `/work/ks/rtl/pgcard/scan_filter.sv' to AST representation.
+Generating RTLIL representation for module `\scan_filter'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \scan_filter
+Used module:     \mvcc_vis
+Parameter \NXIP = 8
+
+3.2. Executing AST frontend in derive mode using pre-parsed AST for module `\mvcc_vis'.
+Parameter \NXIP = 8
+Generating RTLIL representation for module `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000'.
+
+3.3. Analyzing design hierarchy..
+Top module:  \scan_filter
+Used module:     $paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000
+
+3.4. Analyzing design hierarchy..
+Top module:  \scan_filter
+Used module:     $paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000
+Removing unused module `\mvcc_vis'.
+Removed 1 unused modules.
+
+4. Executing SYNTH pass.
+
+4.1. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1.1. Analyzing design hierarchy..
+Top module:  \scan_filter
+Used module:     $paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000
+
+4.1.2. Analyzing design hierarchy..
+Top module:  \scan_filter
+Used module:     $paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000
+Removed 0 unused modules.
+
+4.2. Executing PROC pass (convert processes to netlists).
+
+4.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 8 switch rules as full_case in process $/work/ks/rtl/pgcard/scan_filter.sv:217$proc$363 in module scan_filter.
+Marked 5 switch rules as full_case in process $/work/ks/rtl/pgcard/scan_filter.sv:191$proc$295 in module scan_filter.
+Marked 5 switch rules as full_case in process $/work/ks/rtl/pgcard/scan_filter.sv:174$proc$288 in module scan_filter.
+Marked 2 switch rules as full_case in process $/work/ks/rtl/pgcard/scan_filter.sv:154$proc$278 in module scan_filter.
+Marked 13 switch rules as full_case in process $/work/ks/rtl/pgcard/mvcc_vis.sv:101$proc$529 in module $paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.
+Marked 13 switch rules as full_case in process $/work/ks/rtl/pgcard/mvcc_vis.sv:100$proc$435 in module $paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.
+Marked 1 switch rules as full_case in process $/work/ks/rtl/pgcard/mvcc_vis.sv:169$proc$434 in module $paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.
+Marked 26 switch rules as full_case in process $/work/ks/rtl/pgcard/mvcc_vis.sv:117$proc$416 in module $paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.
+Removed a total of 0 dead cases.
+
+4.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 93 assignments to connections.
+
+4.2.4. Executing PROC_INIT pass (extract init attributes).
+
+4.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~82 debug messages>
+
+4.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:217$proc$363'.
+     1/23: $0\done[0:0]
+     2/23: $0\nout[15:0]
+     3/23: $0\ntup[15:0]
+     4/23: $0\shrt[0:0]
+     5/23: $0\pred[0:0]
+     6/23: $0\k[2:0]
+     7/23: $0\t_hoff[7:0]
+     8/23: $0\t_infomask[15:0]
+     9/23: $0\t_cid[31:0]
+    10/23: $0\t_xmax[31:0]
+    11/23: $0\t_xmin[31:0]
+    12/23: $0\lp_len[14:0]
+    13/23: $0\lp_off[14:0]
+    14/23: $0\last_eff[15:0]
+    15/23: $0\idx[15:0]
+    16/23: $0\state[3:0]
+    17/23: $0\done_nout[15:0]
+    18/23: $0\done_ntup[15:0]
+    19/23: $0\out_kind[1:0]
+    20/23: $0\out_off[15:0]
+    21/23: $0\out_xid[31:0]
+    22/23: $0\out_res[2:0]
+    23/23: $0\out_valid[0:0]
+Creating decoders for process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:191$proc$295'.
+     1/30: $5\mem_addr[9:0]
+     2/30: $2\lp_word$func$/work/ks/rtl/pgcard/scan_filter.sv:212$256.$result[9:0]$356
+     3/30: $2\lp_word$func$/work/ks/rtl/pgcard/scan_filter.sv:212$256.b[15:0]$358
+     4/30: $2\lp_word$func$/work/ks/rtl/pgcard/scan_filter.sv:212$256.i[15:0]$357
+     5/30: $4\mem_re[0:0]
+     6/30: $4\mem_addr[9:0]
+     7/30: $2\lp_word$func$/work/ks/rtl/pgcard/scan_filter.sv:211$255.$result[9:0]$349
+     8/30: $2\lp_word$func$/work/ks/rtl/pgcard/scan_filter.sv:211$255.b[15:0]$351
+     9/30: $2\lp_word$func$/work/ks/rtl/pgcard/scan_filter.sv:211$255.i[15:0]$350
+    10/30: $3\mem_re[0:0]
+    11/30: $3\mem_addr[9:0]
+    12/30: $2\lp_word$func$/work/ks/rtl/pgcard/scan_filter.sv:206$254.b[15:0]$340
+    13/30: $2\lp_word$func$/work/ks/rtl/pgcard/scan_filter.sv:206$254.i[15:0]$339
+    14/30: $2\lp_word$func$/work/ks/rtl/pgcard/scan_filter.sv:206$254.$result[9:0]$338
+    15/30: $2\mem_addr[9:0]
+    16/30: $2\mem_re[0:0]
+    17/30: $1\mem_addr[9:0]
+    18/30: $1\mem_re[0:0]
+    19/30: $1\lp_word$func$/work/ks/rtl/pgcard/scan_filter.sv:212$256.b[15:0]$333
+    20/30: $1\lp_word$func$/work/ks/rtl/pgcard/scan_filter.sv:212$256.i[15:0]$332
+    21/30: $1\lp_word$func$/work/ks/rtl/pgcard/scan_filter.sv:212$256.$result[9:0]$331
+    22/30: $1\lp_word$func$/work/ks/rtl/pgcard/scan_filter.sv:211$255.b[15:0]$330
+    23/30: $1\lp_word$func$/work/ks/rtl/pgcard/scan_filter.sv:211$255.i[15:0]$329
+    24/30: $1\lp_word$func$/work/ks/rtl/pgcard/scan_filter.sv:211$255.$result[9:0]$328
+    25/30: $1\lp_word$func$/work/ks/rtl/pgcard/scan_filter.sv:206$254.b[15:0]$327
+    26/30: $1\lp_word$func$/work/ks/rtl/pgcard/scan_filter.sv:206$254.i[15:0]$326
+    27/30: $1\lp_word$func$/work/ks/rtl/pgcard/scan_filter.sv:206$254.$result[9:0]$325
+    28/30: $1\lp_word$func$/work/ks/rtl/pgcard/scan_filter.sv:202$253.b[15:0]$324
+    29/30: $1\lp_word$func$/work/ks/rtl/pgcard/scan_filter.sv:202$253.i[15:0]$323
+    30/30: $1\lp_word$func$/work/ks/rtl/pgcard/scan_filter.sv:202$253.$result[9:0]$322
+Creating decoders for process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:174$proc$288'.
+     1/10: $5\kind[1:0]
+     2/10: $5\emit[0:0]
+     3/10: $4\kind[1:0]
+     4/10: $4\emit[0:0]
+     5/10: $3\kind[1:0]
+     6/10: $3\emit[0:0]
+     7/10: $2\kind[1:0]
+     8/10: $2\emit[0:0]
+     9/10: $1\kind[1:0]
+    10/10: $1\emit[0:0]
+Creating decoders for process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:154$proc$278'.
+     1/2: $1\cmp[0:0]
+     2/2: $1\av[63:0]
+Creating decoders for process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:138$proc$260'.
+Creating decoders for process `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.$/work/ks/rtl/pgcard/mvcc_vis.sv:104$proc$628'.
+Creating decoders for process `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.$/work/ks/rtl/pgcard/mvcc_vis.sv:103$proc$623'.
+Creating decoders for process `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.$/work/ks/rtl/pgcard/mvcc_vis.sv:101$proc$529'.
+     1/27: $11\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:101$395.hit[0:0]$621
+     2/27: $10\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:101$395.hit[0:0]$617
+     3/27: $9\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:101$395.hit[0:0]$613
+     4/27: $8\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:101$395.hit[0:0]$609
+     5/27: $7\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:101$395.hit[0:0]$605
+     6/27: $6\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:101$395.hit[0:0]$601
+     7/27: $5\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:101$395.hit[0:0]$597
+     8/27: $4\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:101$395.hit[0:0]$593
+     9/27: $3\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:101$395.$result[1:0]$587
+    10/27: $3\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:101$395.$fordecl_block$1.i[31:0]$589
+    11/27: $3\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:101$395.hit[0:0]$588
+    12/27: $2\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:101$395.$result[1:0]$584
+    13/27: $2\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:101$395.$fordecl_block$1.i[31:0]$586
+    14/27: $2\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:101$395.hit[0:0]$585
+    15/27: $2\precedes$func$/work/ks/rtl/pgcard/mvcc_vis.sv:84$397.$result[0:0]$581
+    16/27: $1\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:101$395.$result[1:0]$564
+    17/27: $1\is_normal$func$/work/ks/rtl/pgcard/mvcc_vis.sv:71$399.x[31:0]$574
+    18/27: $1\is_normal$func$/work/ks/rtl/pgcard/mvcc_vis.sv:71$399.$result[0:0]$573
+    19/27: $1\is_normal$func$/work/ks/rtl/pgcard/mvcc_vis.sv:71$398.x[31:0]$572
+    20/27: $1\is_normal$func$/work/ks/rtl/pgcard/mvcc_vis.sv:71$398.$result[0:0]$571
+    21/27: $1\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:101$395.$fordecl_block$1.i[31:0]$570
+    22/27: $1\precedes$func$/work/ks/rtl/pgcard/mvcc_vis.sv:84$397.d[31:0]$569
+    23/27: $1\precedes$func$/work/ks/rtl/pgcard/mvcc_vis.sv:84$397.b[31:0]$568
+    24/27: $1\precedes$func$/work/ks/rtl/pgcard/mvcc_vis.sv:84$397.a[31:0]$567
+    25/27: $1\precedes$func$/work/ks/rtl/pgcard/mvcc_vis.sv:84$397.$result[0:0]$566
+    26/27: $1\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:101$395.hit[0:0]$565
+    27/27: $1\precedes$func$/work/ks/rtl/pgcard/mvcc_vis.sv:83$396.$result[0:0]$562
+Creating decoders for process `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.$/work/ks/rtl/pgcard/mvcc_vis.sv:100$proc$435'.
+     1/27: $11\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:100$388.hit[0:0]$527
+     2/27: $10\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:100$388.hit[0:0]$523
+     3/27: $9\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:100$388.hit[0:0]$519
+     4/27: $8\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:100$388.hit[0:0]$515
+     5/27: $7\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:100$388.hit[0:0]$511
+     6/27: $6\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:100$388.hit[0:0]$507
+     7/27: $5\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:100$388.hit[0:0]$503
+     8/27: $4\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:100$388.hit[0:0]$499
+     9/27: $3\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:100$388.$result[1:0]$493
+    10/27: $3\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:100$388.$fordecl_block$1.i[31:0]$495
+    11/27: $3\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:100$388.hit[0:0]$494
+    12/27: $2\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:100$388.$result[1:0]$490
+    13/27: $2\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:100$388.$fordecl_block$1.i[31:0]$492
+    14/27: $2\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:100$388.hit[0:0]$491
+    15/27: $2\precedes$func$/work/ks/rtl/pgcard/mvcc_vis.sv:84$390.$result[0:0]$487
+    16/27: $1\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:100$388.$result[1:0]$470
+    17/27: $1\is_normal$func$/work/ks/rtl/pgcard/mvcc_vis.sv:71$392.x[31:0]$480
+    18/27: $1\is_normal$func$/work/ks/rtl/pgcard/mvcc_vis.sv:71$392.$result[0:0]$479
+    19/27: $1\is_normal$func$/work/ks/rtl/pgcard/mvcc_vis.sv:71$391.x[31:0]$478
+    20/27: $1\is_normal$func$/work/ks/rtl/pgcard/mvcc_vis.sv:71$391.$result[0:0]$477
+    21/27: $1\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:100$388.$fordecl_block$1.i[31:0]$476
+    22/27: $1\precedes$func$/work/ks/rtl/pgcard/mvcc_vis.sv:84$390.d[31:0]$475
+    23/27: $1\precedes$func$/work/ks/rtl/pgcard/mvcc_vis.sv:84$390.b[31:0]$474
+    24/27: $1\precedes$func$/work/ks/rtl/pgcard/mvcc_vis.sv:84$390.a[31:0]$473
+    25/27: $1\precedes$func$/work/ks/rtl/pgcard/mvcc_vis.sv:84$390.$result[0:0]$472
+    26/27: $1\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:100$388.hit[0:0]$471
+    27/27: $1\precedes$func$/work/ks/rtl/pgcard/mvcc_vis.sv:83$389.$result[0:0]$468
+Creating decoders for process `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.$/work/ks/rtl/pgcard/mvcc_vis.sv:169$proc$434'.
+     1/4: $0\out_tag[15:0]
+     2/4: $0\out_xid[31:0]
+     3/4: $0\out_res[2:0]
+     4/4: $0\out_valid[0:0]
+Creating decoders for process `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.$/work/ks/rtl/pgcard/mvcc_vis.sv:117$proc$416'.
+     1/41: $26\res[2:0]
+     2/41: $25\res[2:0]
+     3/41: $24\res[2:0]
+     4/41: $15\res_xid[31:0]
+     5/41: $23\res[2:0]
+     6/41: $14\res_xid[31:0]
+     7/41: $22\res[2:0]
+     8/41: $21\res[2:0]
+     9/41: $20\res[2:0]
+    10/41: $13\res_xid[31:0]
+    11/41: $12\res_xid[31:0]
+    12/41: $19\res[2:0]
+    13/41: $18\res[2:0]
+    14/41: $11\res_xid[31:0]
+    15/41: $17\res[2:0]
+    16/41: $10\res_xid[31:0]
+    17/41: $16\res[2:0]
+    18/41: $9\res_xid[31:0]
+    19/41: $15\res[2:0]
+    20/41: $8\res_xid[31:0]
+    21/41: $14\res[2:0]
+    22/41: $7\res_xid[31:0]
+    23/41: $13\res[2:0]
+    24/41: $6\res_xid[31:0]
+    25/41: $12\res[2:0]
+    26/41: $5\res_xid[31:0]
+    27/41: $11\res[2:0]
+    28/41: $10\res[2:0]
+    29/41: $9\res[2:0]
+    30/41: $8\res[2:0]
+    31/41: $7\res[2:0]
+    32/41: $6\res[2:0]
+    33/41: $5\res[2:0]
+    34/41: $4\res[2:0]
+    35/41: $4\res_xid[31:0]
+    36/41: $3\res[2:0]
+    37/41: $3\res_xid[31:0]
+    38/41: $2\res[2:0]
+    39/41: $2\res_xid[31:0]
+    40/41: $1\res_xid[31:0]
+    41/41: $1\res[2:0]
+
+4.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\scan_filter.\mem_re' from process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:191$proc$295'.
+No latch inferred for signal `\scan_filter.\mem_addr' from process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:191$proc$295'.
+No latch inferred for signal `\scan_filter.\k_addr' from process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:191$proc$295'.
+No latch inferred for signal `\scan_filter.\pd_lower' from process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:191$proc$295'.
+No latch inferred for signal `\scan_filter.\nlp' from process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:191$proc$295'.
+No latch inferred for signal `\scan_filter.\first_eff' from process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:191$proc$295'.
+No latch inferred for signal `\scan_filter.\lp_raw' from process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:191$proc$295'.
+No latch inferred for signal `\scan_filter.\need_len' from process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:191$proc$295'.
+No latch inferred for signal `\scan_filter.\emit' from process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:174$proc$288'.
+No latch inferred for signal `\scan_filter.\kind' from process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:174$proc$288'.
+No latch inferred for signal `\scan_filter.\cur_abs' from process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:154$proc$278'.
+No latch inferred for signal `\scan_filter.\av' from process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:154$proc$278'.
+No latch inferred for signal `\scan_filter.\cv' from process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:154$proc$278'.
+No latch inferred for signal `\scan_filter.\cmp' from process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:154$proc$278'.
+No latch inferred for signal `\scan_filter.\cur_off' from process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:138$proc$260'.
+No latch inferred for signal `\scan_filter.\cur_w8' from process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:138$proc$260'.
+No latch inferred for signal `\scan_filter.\cur_op' from process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:138$proc$260'.
+No latch inferred for signal `\scan_filter.\cur_val' from process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:138$proc$260'.
+No latch inferred for signal `\scan_filter.\hoff_now' from process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:138$proc$260'.
+No latch inferred for signal `\scan_filter.\att_byte' from process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:138$proc$260'.
+No latch inferred for signal `\scan_filter.\k_off' from process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:138$proc$260'.
+No latch inferred for signal `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.\is_normal$func$/work/ks/rtl/pgcard/mvcc_vis.sv:104$387.$result' from process `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.$/work/ks/rtl/pgcard/mvcc_vis.sv:104$proc$628'.
+No latch inferred for signal `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.\is_normal$func$/work/ks/rtl/pgcard/mvcc_vis.sv:103$386.$result' from process `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.$/work/ks/rtl/pgcard/mvcc_vis.sv:103$proc$623'.
+No latch inferred for signal `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:101$385.$result' from process `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.$/work/ks/rtl/pgcard/mvcc_vis.sv:101$proc$529'.
+No latch inferred for signal `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.\in_snap$func$/work/ks/rtl/pgcard/mvcc_vis.sv:100$384.$result' from process `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.$/work/ks/rtl/pgcard/mvcc_vis.sv:100$proc$435'.
+No latch inferred for signal `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.\res' from process `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.$/work/ks/rtl/pgcard/mvcc_vis.sv:117$proc$416'.
+No latch inferred for signal `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.\res_xid' from process `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.$/work/ks/rtl/pgcard/mvcc_vis.sv:117$proc$416'.
+
+4.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\scan_filter.\out_valid' using process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:217$proc$363'.
+  created $dff cell `$procdff$2397' with positive edge clock.
+Creating register for signal `\scan_filter.\out_res' using process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:217$proc$363'.
+  created $dff cell `$procdff$2398' with positive edge clock.
+Creating register for signal `\scan_filter.\out_xid' using process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:217$proc$363'.
+  created $dff cell `$procdff$2399' with positive edge clock.
+Creating register for signal `\scan_filter.\out_off' using process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:217$proc$363'.
+  created $dff cell `$procdff$2400' with positive edge clock.
+Creating register for signal `\scan_filter.\out_kind' using process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:217$proc$363'.
+  created $dff cell `$procdff$2401' with positive edge clock.
+Creating register for signal `\scan_filter.\done' using process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:217$proc$363'.
+  created $dff cell `$procdff$2402' with positive edge clock.
+Creating register for signal `\scan_filter.\done_ntup' using process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:217$proc$363'.
+  created $dff cell `$procdff$2403' with positive edge clock.
+Creating register for signal `\scan_filter.\done_nout' using process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:217$proc$363'.
+  created $dff cell `$procdff$2404' with positive edge clock.
+Creating register for signal `\scan_filter.\state' using process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:217$proc$363'.
+  created $dff cell `$procdff$2405' with positive edge clock.
+Creating register for signal `\scan_filter.\idx' using process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:217$proc$363'.
+  created $dff cell `$procdff$2406' with positive edge clock.
+Creating register for signal `\scan_filter.\last_eff' using process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:217$proc$363'.
+  created $dff cell `$procdff$2407' with positive edge clock.
+Creating register for signal `\scan_filter.\lp_off' using process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:217$proc$363'.
+  created $dff cell `$procdff$2408' with positive edge clock.
+Creating register for signal `\scan_filter.\lp_len' using process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:217$proc$363'.
+  created $dff cell `$procdff$2409' with positive edge clock.
+Creating register for signal `\scan_filter.\t_xmin' using process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:217$proc$363'.
+  created $dff cell `$procdff$2410' with positive edge clock.
+Creating register for signal `\scan_filter.\t_xmax' using process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:217$proc$363'.
+  created $dff cell `$procdff$2411' with positive edge clock.
+Creating register for signal `\scan_filter.\t_cid' using process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:217$proc$363'.
+  created $dff cell `$procdff$2412' with positive edge clock.
+Creating register for signal `\scan_filter.\t_infomask' using process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:217$proc$363'.
+  created $dff cell `$procdff$2413' with positive edge clock.
+Creating register for signal `\scan_filter.\t_hoff' using process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:217$proc$363'.
+  created $dff cell `$procdff$2414' with positive edge clock.
+Creating register for signal `\scan_filter.\k' using process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:217$proc$363'.
+  created $dff cell `$procdff$2415' with positive edge clock.
+Creating register for signal `\scan_filter.\pred' using process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:217$proc$363'.
+  created $dff cell `$procdff$2416' with positive edge clock.
+Creating register for signal `\scan_filter.\shrt' using process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:217$proc$363'.
+  created $dff cell `$procdff$2417' with positive edge clock.
+Creating register for signal `\scan_filter.\ntup' using process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:217$proc$363'.
+  created $dff cell `$procdff$2418' with positive edge clock.
+Creating register for signal `\scan_filter.\nout' using process `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:217$proc$363'.
+  created $dff cell `$procdff$2419' with positive edge clock.
+Creating register for signal `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.\out_valid' using process `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.$/work/ks/rtl/pgcard/mvcc_vis.sv:169$proc$434'.
+  created $dff cell `$procdff$2420' with positive edge clock.
+Creating register for signal `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.\out_res' using process `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.$/work/ks/rtl/pgcard/mvcc_vis.sv:169$proc$434'.
+  created $dff cell `$procdff$2421' with positive edge clock.
+Creating register for signal `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.\out_xid' using process `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.$/work/ks/rtl/pgcard/mvcc_vis.sv:169$proc$434'.
+  created $dff cell `$procdff$2422' with positive edge clock.
+Creating register for signal `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.\out_tag' using process `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.$/work/ks/rtl/pgcard/mvcc_vis.sv:169$proc$434'.
+  created $dff cell `$procdff$2423' with positive edge clock.
+
+4.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 15 empty switches in `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:217$proc$363'.
+Removing empty process `scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:217$proc$363'.
+Found and cleaned up 5 empty switches in `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:191$proc$295'.
+Removing empty process `scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:191$proc$295'.
+Found and cleaned up 5 empty switches in `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:174$proc$288'.
+Removing empty process `scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:174$proc$288'.
+Found and cleaned up 2 empty switches in `\scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:154$proc$278'.
+Removing empty process `scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:154$proc$278'.
+Removing empty process `scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:138$proc$260'.
+Removing empty process `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.$/work/ks/rtl/pgcard/mvcc_vis.sv:104$proc$628'.
+Removing empty process `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.$/work/ks/rtl/pgcard/mvcc_vis.sv:103$proc$623'.
+Found and cleaned up 13 empty switches in `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.$/work/ks/rtl/pgcard/mvcc_vis.sv:101$proc$529'.
+Removing empty process `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.$/work/ks/rtl/pgcard/mvcc_vis.sv:101$proc$529'.
+Found and cleaned up 13 empty switches in `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.$/work/ks/rtl/pgcard/mvcc_vis.sv:100$proc$435'.
+Removing empty process `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.$/work/ks/rtl/pgcard/mvcc_vis.sv:100$proc$435'.
+Found and cleaned up 3 empty switches in `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.$/work/ks/rtl/pgcard/mvcc_vis.sv:169$proc$434'.
+Removing empty process `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.$/work/ks/rtl/pgcard/mvcc_vis.sv:169$proc$434'.
+Found and cleaned up 26 empty switches in `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.$/work/ks/rtl/pgcard/mvcc_vis.sv:117$proc$416'.
+Removing empty process `$paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.$/work/ks/rtl/pgcard/mvcc_vis.sv:117$proc$416'.
+Cleaned up 82 empty switches.
+
+4.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scan_filter.
+<suppressed ~20 debug messages>
+Optimizing module $paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.
+<suppressed ~84 debug messages>
+
+4.3. Executing CHECK pass (checking for obvious problems).
+Checking module scan_filter...
+Checking module $paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000...
+Found and reported 0 problems.
+
+4.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\mvcc_vis\NXIP=s32'00000000000000000000000000001000.
+<suppressed ~1 debug messages>
+
+4.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scan_filter.
+<suppressed ~6 debug messages>
+
+4.6. Executing CHECK pass (checking for obvious problems).
+Checking module scan_filter...
+Found and reported 0 problems.
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scan_filter..
+Removed 96 unused cells and 895 unused wires.
+<suppressed ~101 debug messages>
+
+4.8. Executing OPT pass (performing simple optimizations).
+
+4.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scan_filter.
+
+4.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scan_filter'.
+Computing hashes of 745 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+Computing hashes of 655 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+Computing hashes of 648 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+Computing hashes of 646 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+<suppressed ~297 debug messages>
+Removed a total of 99 cells.
+
+4.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scan_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1550.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1553.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1556.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1562.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1565.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1589.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1520.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1675.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1678.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1681.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1684.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1687.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1690.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1693.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1696.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1702.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1705.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1708.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1711.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1714.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1717.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1720.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1727.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1730.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1732.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1735.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1738.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1741.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1744.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1747.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1750.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1757.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1760.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1762.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1765.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1768.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1771.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1774.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1777.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1780.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1787.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1789.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1792.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1795.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1798.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1801.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1804.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1807.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1814.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1816.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1819.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1822.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1825.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1828.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1831.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1834.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1842.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1844.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1846.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1849.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1852.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1855.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1858.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1861.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1864.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1871.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1873.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1876.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1879.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1882.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1885.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1888.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1891.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1897.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1900.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1903.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1906.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1909.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1912.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1915.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1921.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1924.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1927.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1930.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1933.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1936.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1939.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1945.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1948.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1951.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1954.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1957.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1960.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1966.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1969.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1972.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1975.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1978.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1981.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1987.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1990.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1993.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1996.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1999.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2005.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2008.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2011.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2014.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$2017.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2023.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2026.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2029.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$2032.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2038.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2041.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2044.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$2047.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2053.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2056.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$2059.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2065.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2068.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$2071.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2077.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$2080.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2086.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$2089.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$2095.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$2101.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2108.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2111.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2114.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2117.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2119.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2126.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2129.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2132.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2135.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2137.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2144.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2147.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2150.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2152.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2159.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2162.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2165.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2167.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2172.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$2175.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2178.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2181.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2184.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2187.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2190.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$2192.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2195.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2198.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2200.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2208.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2211.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2214.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2217.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2220.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$2222.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2225.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2228.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2230.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2238.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2241.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2244.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2247.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$2249.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2252.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2255.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2257.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2265.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2268.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2271.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$2273.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2276.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2279.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2281.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2289.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2292.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$2294.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2297.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2300.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2302.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2310.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$2312.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2315.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2318.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2320.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$2327.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2330.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2333.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2335.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2342.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2345.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2347.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2354.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2357.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2359.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2366.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2368.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2375.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2377.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2383.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$2389.
+    dead port 2/2 on $mux $procmux$1260.
+    dead port 2/2 on $mux $procmux$1254.
+    dead port 2/2 on $mux $procmux$1248.
+    dead port 1/2 on $mux $procmux$1246.
+    dead port 2/2 on $mux $procmux$1239.
+    dead port 1/2 on $mux $procmux$1237.
+    dead port 1/2 on $mux $procmux$1231.
+    dead port 1/2 on $mux $procmux$1225.
+    dead port 1/2 on $mux $procmux$1219.
+    dead port 1/2 on $mux $procmux$1216.
+    dead port 1/2 on $mux $procmux$1210.
+    dead port 1/2 on $mux $procmux$1207.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1526.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1529.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1295.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1532.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1298.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1301.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1307.
+    dead port 2/2 on $mux $procmux$1109.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1310.
+    dead port 2/2 on $mux $procmux$1096.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1313.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1319.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1322.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1325.
+    dead port 2/2 on $mux $procmux$1050.
+    dead port 2/2 on $mux $procmux$1039.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1331.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1334.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1337.
+    dead port 2/2 on $mux $procmux$1011.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1343.
+    dead port 2/2 on $mux $procmux$1004.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1346.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1349.
+    dead port 2/2 on $mux $procmux$980.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1355.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1358.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1361.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1367.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1370.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1373.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1379.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1382.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1406.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1478.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1481.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1484.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1490.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1541.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1493.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1544.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1538.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1496.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1502.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1505.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1508.
+    dead port 1/2 on $mux $flatten\u_vis.$procmux$1514.
+    dead port 2/2 on $mux $flatten\u_vis.$procmux$1517.
+Removed 269 multiplexer ports.
+<suppressed ~515 debug messages>
+
+4.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scan_filter.
+    New ctrl vector for $pmux cell $procmux$1122: { $procmux$1123_CMP $procmux$1124_CMP $auto$opt_reduce.cc:137:opt_pmux$2426 $procmux$1130_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$2425: { $procmux$1129_CMP $procmux$1128_CMP $procmux$1127_CMP $procmux$1126_CMP $procmux$1125_CMP }
+  Optimizing cells in module \scan_filter.
+Performed a total of 2 changes.
+
+4.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scan_filter'.
+Computing hashes of 378 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+Computing hashes of 374 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+4.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scan_filter..
+Removed 0 unused cells and 372 unused wires.
+<suppressed ~1 debug messages>
+
+4.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scan_filter.
+
+4.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scan_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~249 debug messages>
+
+4.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scan_filter.
+Performed a total of 0 changes.
+
+4.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scan_filter'.
+Computing hashes of 374 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+Removed a total of 0 cells.
+
+4.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scan_filter..
+
+4.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scan_filter.
+
+4.8.16. Finished fast OPT passes. (There is nothing left to do.)
+
+4.9. Executing FSM pass (extract and optimize FSM).
+
+4.9.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking scan_filter.u_vis.out_res as FSM state register:
+    Users of register don't seem to benefit from recoding.
+Found FSM state register scan_filter.state.
+Not marking scan_filter.out_kind as FSM state register:
+    Register is connected to module port.
+    Users of register don't seem to benefit from recoding.
+
+4.9.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\state' from module `\scan_filter'.
+  found $dff cell for state register: $procdff$2405
+  root of input selection tree: $0\state[3:0]
+  found reset state: 4'0000 (guessed from mux tree)
+  found ctrl input: \rst
+  found ctrl input: $procmux$1005_CMP
+  found ctrl input: \u_vis.out_ready
+  found ctrl input: \u_vis.in_valid
+  found ctrl input: $procmux$1115_CMP [1]
+  found ctrl input: $/work/ks/rtl/pgcard/scan_filter.sv:144$eq$274_Y
+  found ctrl input: $procmux$1116_CMP
+  found ctrl input: $procmux$1117_CMP
+  found ctrl input: $procmux$1051_CMP
+  found ctrl input: $procmux$1119_CMP
+  found ctrl input: \start_ready
+  found state code: 4'0000
+  found ctrl input: \out_ready
+  found ctrl input: $/work/ks/rtl/pgcard/scan_filter.sv:247$ge$370_Y
+  found state code: 4'0010
+  found state code: 4'1010
+  found ctrl input: \u_vis.out_valid
+  found ctrl input: \emit
+  found state code: 4'1001
+  found ctrl input: \u_vis.in_ready
+  found state code: 4'1000
+  found ctrl input: $/work/ks/rtl/pgcard/scan_filter.sv:261$ge$377_Y
+  found state code: 4'0111
+  found ctrl input: $/work/ks/rtl/pgcard/scan_filter.sv:256$eq$372_Y
+  found state code: 4'0110
+  found state code: 4'0101
+  found state code: 4'0100
+  found ctrl input: $/work/ks/rtl/pgcard/scan_filter.sv:205$eq$337_Y
+  found state code: 4'0011
+  found ctrl input: $/work/ks/rtl/pgcard/scan_filter.sv:238$logic_or$367_Y
+  found ctrl input: \start_valid
+  found state code: 4'0001
+  found ctrl output: \u_vis.in_valid
+  found ctrl output: $procmux$635_CMP
+  found ctrl output: $procmux$1005_CMP
+  found ctrl output: \u_vis.out_ready
+  found ctrl output: $/work/ks/rtl/pgcard/scan_filter.sv:144$eq$274_Y
+  found ctrl output: $procmux$1115_CMP [1]
+  found ctrl output: $procmux$1116_CMP
+  found ctrl output: $procmux$1117_CMP
+  found ctrl output: $procmux$1051_CMP
+  found ctrl output: $procmux$1119_CMP
+  found ctrl output: \start_ready
+  ctrl inputs: { \u_vis.in_ready \u_vis.out_valid $/work/ks/rtl/pgcard/scan_filter.sv:261$ge$377_Y $/work/ks/rtl/pgcard/scan_filter.sv:256$eq$372_Y $/work/ks/rtl/pgcard/scan_filter.sv:247$ge$370_Y $/work/ks/rtl/pgcard/scan_filter.sv:238$logic_or$367_Y $/work/ks/rtl/pgcard/scan_filter.sv:205$eq$337_Y \emit \start_valid \out_ready \rst }
+  ctrl outputs: { \u_vis.in_valid \u_vis.out_ready $procmux$1119_CMP $procmux$1117_CMP $procmux$1116_CMP $procmux$1115_CMP [1] $procmux$1051_CMP $procmux$1005_CMP $procmux$635_CMP $0\state[3:0] $/work/ks/rtl/pgcard/scan_filter.sv:144$eq$274_Y \start_ready }
+  transition:     4'0000 11'--------0-0 ->     4'0000 15'000000000000001
+  transition:     4'0000 11'--------1-0 ->     4'0001 15'000000000000101
+  transition:     4'0000 11'----------1 ->     4'0000 15'000000000000001
+  transition:     4'1000 11'-0--------0 ->     4'1000 15'010000000100000
+  transition:     4'1000 11'-1--0--0--0 ->     4'0010 15'010000000001000
+  transition:     4'1000 11'-1--1--0--0 ->     4'1010 15'010000000101000
+  transition:     4'1000 11'-1-----1--0 ->     4'1001 15'010000000100100
+  transition:     4'1000 11'----------1 ->     4'0000 15'010000000000000
+  transition:     4'0100 11'----------0 ->     4'0101 15'000010000010100
+  transition:     4'0100 11'----------1 ->     4'0000 15'000010000000000
+  transition:     4'0010 11'----0-0---0 ->     4'0010 15'000000100001000
+  transition:     4'0010 11'----1-0---0 ->     4'1010 15'000000100101000
+  transition:     4'0010 11'------1---0 ->     4'0011 15'000000100001100
+  transition:     4'0010 11'----------1 ->     4'0000 15'000000100000000
+  transition:     4'1010 11'----------0 ->     4'0000 15'000000001000000
+  transition:     4'1010 11'----------1 ->     4'0000 15'000000001000000
+  transition:     4'0110 11'--0-------0 ->     4'0110 15'000001000011000
+  transition:     4'0110 11'--1-------0 ->     4'0111 15'000001000011100
+  transition:     4'0110 11'----------1 ->     4'0000 15'000001000000000
+  transition:     4'0001 11'-----0----0 ->     4'0010 15'001000000001000
+  transition:     4'0001 11'-----1----0 ->     4'1010 15'001000000101000
+  transition:     4'0001 11'----------1 ->     4'0000 15'001000000000000
+  transition:     4'1001 11'---------00 ->     4'1001 15'000000010100100
+  transition:     4'1001 11'----0----10 ->     4'0010 15'000000010001000
+  transition:     4'1001 11'----1----10 ->     4'1010 15'000000010101000
+  transition:     4'1001 11'----------1 ->     4'0000 15'000000010000000
+  transition:     4'0101 11'---0------0 ->     4'0110 15'000000000011010
+  transition:     4'0101 11'---1------0 ->     4'0111 15'000000000011110
+  transition:     4'0101 11'----------1 ->     4'0000 15'000000000000010
+  transition:     4'0011 11'----------0 ->     4'0100 15'000100000010000
+  transition:     4'0011 11'----------1 ->     4'0000 15'000100000000000
+  transition:     4'0111 11'0---------0 ->     4'0111 15'100000000011100
+  transition:     4'0111 11'1---------0 ->     4'1000 15'100000000100000
+  transition:     4'0111 11'----------1 ->     4'0000 15'100000000000000
+
+4.9.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$2427' from module `\scan_filter'.
+  Merging pattern 11'----------0 and 11'----------1 from group (4 0 15'000000001000000).
+  Merging pattern 11'----------1 and 11'----------0 from group (4 0 15'000000001000000).
+
+4.9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scan_filter..
+Removed 25 unused cells and 25 unused wires.
+<suppressed ~26 debug messages>
+
+4.9.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$2427' from module `\scan_filter'.
+  Removing unused output signal $0\state[3:0] [0].
+  Removing unused output signal $0\state[3:0] [1].
+  Removing unused output signal $0\state[3:0] [2].
+  Removing unused output signal $0\state[3:0] [3].
+
+4.9.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\state$2427' from module `\scan_filter' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  0000 -> ----------1
+  1000 -> ---------1-
+  0100 -> --------1--
+  0010 -> -------1---
+  1010 -> ------1----
+  0110 -> -----1-----
+  0001 -> ----1------
+  1001 -> ---1-------
+  0101 -> --1--------
+  0011 -> -1---------
+  0111 -> 1----------
+
+4.9.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\state$2427' from module `scan_filter':
+-------------------------------------
+
+  Information on FSM $fsm$\state$2427 (\state):
+
+  Number of input signals:   11
+  Number of output signals:  11
+  Number of state bits:      11
+
+  Input signals:
+    0: \rst
+    1: \out_ready
+    2: \start_valid
+    3: \emit
+    4: $/work/ks/rtl/pgcard/scan_filter.sv:205$eq$337_Y
+    5: $/work/ks/rtl/pgcard/scan_filter.sv:238$logic_or$367_Y
+    6: $/work/ks/rtl/pgcard/scan_filter.sv:247$ge$370_Y
+    7: $/work/ks/rtl/pgcard/scan_filter.sv:256$eq$372_Y
+    8: $/work/ks/rtl/pgcard/scan_filter.sv:261$ge$377_Y
+    9: \u_vis.out_valid
+   10: \u_vis.in_ready
+
+  Output signals:
+    0: \start_ready
+    1: $/work/ks/rtl/pgcard/scan_filter.sv:144$eq$274_Y
+    2: $procmux$635_CMP
+    3: $procmux$1005_CMP
+    4: $procmux$1051_CMP
+    5: $procmux$1115_CMP [1]
+    6: $procmux$1116_CMP
+    7: $procmux$1117_CMP
+    8: $procmux$1119_CMP
+    9: \u_vis.out_ready
+   10: \u_vis.in_valid
+
+  State encoding:
+    0: 11'----------1  <RESET STATE>
+    1: 11'---------1-
+    2: 11'--------1--
+    3: 11'-------1---
+    4: 11'------1----
+    5: 11'-----1-----
+    6: 11'----1------
+    7: 11'---1-------
+    8: 11'--1--------
+    9: 11'-1---------
+   10: 11'1----------
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 11'--------0-0   ->     0 11'00000000001
+      1:     0 11'----------1   ->     0 11'00000000001
+      2:     0 11'--------1-0   ->     6 11'00000000001
+      3:     1 11'----------1   ->     0 11'01000000000
+      4:     1 11'-0--------0   ->     1 11'01000000000
+      5:     1 11'-1--0--0--0   ->     3 11'01000000000
+      6:     1 11'-1--1--0--0   ->     4 11'01000000000
+      7:     1 11'-1-----1--0   ->     7 11'01000000000
+      8:     2 11'----------1   ->     0 11'00001000000
+      9:     2 11'----------0   ->     8 11'00001000000
+     10:     3 11'----------1   ->     0 11'00000010000
+     11:     3 11'----0-0---0   ->     3 11'00000010000
+     12:     3 11'----1-0---0   ->     4 11'00000010000
+     13:     3 11'------1---0   ->     9 11'00000010000
+     14:     4 11'-----------   ->     0 11'00000000100
+     15:     5 11'----------1   ->     0 11'00000100000
+     16:     5 11'--0-------0   ->     5 11'00000100000
+     17:     5 11'--1-------0   ->    10 11'00000100000
+     18:     6 11'----------1   ->     0 11'00100000000
+     19:     6 11'-----0----0   ->     3 11'00100000000
+     20:     6 11'-----1----0   ->     4 11'00100000000
+     21:     7 11'----------1   ->     0 11'00000001000
+     22:     7 11'----0----10   ->     3 11'00000001000
+     23:     7 11'----1----10   ->     4 11'00000001000
+     24:     7 11'---------00   ->     7 11'00000001000
+     25:     8 11'----------1   ->     0 11'00000000010
+     26:     8 11'---0------0   ->     5 11'00000000010
+     27:     8 11'---1------0   ->    10 11'00000000010
+     28:     9 11'----------1   ->     0 11'00010000000
+     29:     9 11'----------0   ->     2 11'00010000000
+     30:    10 11'----------1   ->     0 11'10000000000
+     31:    10 11'1---------0   ->     1 11'10000000000
+     32:    10 11'0---------0   ->    10 11'10000000000
+
+-------------------------------------
+
+4.9.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\state$2427' from module `\scan_filter'.
+
+4.10. Executing OPT pass (performing simple optimizations).
+
+4.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scan_filter.
+<suppressed ~11 debug messages>
+
+4.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scan_filter'.
+Computing hashes of 401 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+Computing hashes of 400 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+4.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scan_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~232 debug messages>
+
+4.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scan_filter.
+Performed a total of 0 changes.
+
+4.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scan_filter'.
+Computing hashes of 400 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+Removed a total of 0 cells.
+
+4.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$2419 ($dff) from module scan_filter (D = $procmux$647_Y, Q = \nout, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2541 ($sdff) from module scan_filter (D = $procmux$647_Y, Q = \nout).
+Adding SRST signal on $procdff$2418 ($dff) from module scan_filter (D = $procmux$667_Y, Q = \ntup, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2553 ($sdff) from module scan_filter (D = $procmux$667_Y, Q = \ntup).
+Adding SRST signal on $procdff$2417 ($dff) from module scan_filter (D = $procmux$682_Y, Q = \shrt, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2563 ($sdff) from module scan_filter (D = $procmux$682_Y, Q = \shrt).
+Adding SRST signal on $procdff$2416 ($dff) from module scan_filter (D = $procmux$693_Y, Q = \pred, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2571 ($sdff) from module scan_filter (D = $procmux$693_Y, Q = \pred).
+Adding SRST signal on $procdff$2415 ($dff) from module scan_filter (D = $procmux$704_Y, Q = \k, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2575 ($sdff) from module scan_filter (D = $procmux$704_Y, Q = \k).
+Adding SRST signal on $procdff$2414 ($dff) from module scan_filter (D = \hoff_now, Q = \t_hoff, rval = 8'00000000).
+Adding SRST signal on $flatten\u_vis.$procdff$2423 ($dff) from module scan_filter (D = $flatten\u_vis.$procmux$1647_Y, Q = \u_vis.out_tag, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2580 ($sdff) from module scan_filter (D = \idx, Q = \u_vis.out_tag).
+Adding SRST signal on $flatten\u_vis.$procdff$2420 ($dff) from module scan_filter (D = $flatten\u_vis.$procmux$1666_Y, Q = \u_vis.out_valid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2584 ($sdff) from module scan_filter (D = \u_vis.in_valid, Q = \u_vis.out_valid).
+Adding SRST signal on $flatten\u_vis.$procdff$2421 ($dff) from module scan_filter (D = $flatten\u_vis.$procmux$1661_Y, Q = \u_vis.out_res, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2586 ($sdff) from module scan_filter (D = \u_vis.res, Q = \u_vis.out_res).
+Adding SRST signal on $flatten\u_vis.$procdff$2422 ($dff) from module scan_filter (D = $flatten\u_vis.$procmux$1654_Y, Q = \u_vis.out_xid, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2590 ($sdff) from module scan_filter (D = \u_vis.res_xid, Q = \u_vis.out_xid).
+Adding SRST signal on $procdff$2413 ($dff) from module scan_filter (D = $procmux$727_Y, Q = \t_infomask, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2594 ($sdff) from module scan_filter (D = \mem_rdata [47:32], Q = \t_infomask).
+Adding SRST signal on $procdff$2412 ($dff) from module scan_filter (D = $procmux$739_Y, Q = \t_cid, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2596 ($sdff) from module scan_filter (D = \mem_rdata [31:0], Q = \t_cid).
+Adding SRST signal on $procdff$2411 ($dff) from module scan_filter (D = $procmux$752_Y, Q = \t_xmax, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2598 ($sdff) from module scan_filter (D = \mem_rdata [63:32], Q = \t_xmax).
+Adding SRST signal on $procdff$2410 ($dff) from module scan_filter (D = $procmux$765_Y, Q = \t_xmin, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2600 ($sdff) from module scan_filter (D = \mem_rdata [31:0], Q = \t_xmin).
+Adding SRST signal on $procdff$2409 ($dff) from module scan_filter (D = $procmux$782_Y, Q = \lp_len, rval = 15'000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2602 ($sdff) from module scan_filter (D = \lp_raw [31:17], Q = \lp_len).
+Adding SRST signal on $procdff$2408 ($dff) from module scan_filter (D = $procmux$799_Y, Q = \lp_off, rval = 15'000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2606 ($sdff) from module scan_filter (D = \lp_raw [14:0], Q = \lp_off).
+Adding SRST signal on $procdff$2397 ($dff) from module scan_filter (D = $procmux$965_Y, Q = \out_valid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2610 ($sdff) from module scan_filter (D = $procmux$965_Y, Q = \out_valid).
+Adding SRST signal on $procdff$2398 ($dff) from module scan_filter (D = $procmux$956_Y, Q = \out_res, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2622 ($sdff) from module scan_filter (D = \u_vis.out_res, Q = \out_res).
+Adding SRST signal on $procdff$2399 ($dff) from module scan_filter (D = $procmux$943_Y, Q = \out_xid, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2626 ($sdff) from module scan_filter (D = \u_vis.out_xid, Q = \out_xid).
+Adding SRST signal on $procdff$2400 ($dff) from module scan_filter (D = $procmux$930_Y, Q = \out_off, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2630 ($sdff) from module scan_filter (D = \u_vis.out_tag, Q = \out_off).
+Adding SRST signal on $procdff$2401 ($dff) from module scan_filter (D = $procmux$917_Y, Q = \out_kind, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$2634 ($sdff) from module scan_filter (D = \kind, Q = \out_kind).
+Adding SRST signal on $procdff$2402 ($dff) from module scan_filter (D = $procmux$634_Y, Q = \done, rval = 1'0).
+Adding SRST signal on $procdff$2403 ($dff) from module scan_filter (D = $procmux$904_Y, Q = \done_ntup, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2639 ($sdff) from module scan_filter (D = \ntup, Q = \done_ntup).
+Adding SRST signal on $procdff$2404 ($dff) from module scan_filter (D = $procmux$898_Y, Q = \done_nout, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2641 ($sdff) from module scan_filter (D = \nout, Q = \done_nout).
+Adding SRST signal on $procdff$2407 ($dff) from module scan_filter (D = $procmux$816_Y, Q = \last_eff, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2643 ($sdff) from module scan_filter (D = $procmux$816_Y, Q = \last_eff).
+Adding SRST signal on $procdff$2406 ($dff) from module scan_filter (D = $procmux$831_Y, Q = \idx, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2653 ($sdff) from module scan_filter (D = $procmux$831_Y, Q = \idx).
+
+4.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scan_filter..
+Removed 55 unused cells and 68 unused wires.
+<suppressed ~56 debug messages>
+
+4.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scan_filter.
+<suppressed ~8 debug messages>
+
+4.10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scan_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~163 debug messages>
+
+4.10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scan_filter.
+Performed a total of 0 changes.
+
+4.10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scan_filter'.
+Computing hashes of 383 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+Computing hashes of 368 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+<suppressed ~45 debug messages>
+Removed a total of 15 cells.
+
+4.10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scan_filter..
+Removed 0 unused cells and 15 unused wires.
+<suppressed ~1 debug messages>
+
+4.10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scan_filter.
+
+4.10.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scan_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~165 debug messages>
+
+4.10.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scan_filter.
+Performed a total of 0 changes.
+
+4.10.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scan_filter'.
+Computing hashes of 368 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+Removed a total of 0 cells.
+
+4.10.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.10.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scan_filter..
+
+4.10.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scan_filter.
+
+4.10.23. Finished fast OPT passes. (There is nothing left to do.)
+
+4.11. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell scan_filter.$auto$simple.cc:214:make_patterns_logic$2548 ($ne).
+Removed top 1 bits (of 2) from port B of cell scan_filter.$auto$simple.cc:214:make_patterns_logic$2550 ($ne).
+Removed top 1 bits (of 3) from port B of cell scan_filter.$auto$fsm_map.cc:77:implement_pattern_cache$2465 ($eq).
+Removed top 1 bits (of 2) from port B of cell scan_filter.$auto$simple.cc:214:make_patterns_logic$2560 ($ne).
+Removed top 1 bits (of 2) from port B of cell scan_filter.$auto$simple.cc:214:make_patterns_logic$2568 ($ne).
+Removed top 1 bits (of 2) from port B of cell scan_filter.$auto$simple.cc:214:make_patterns_logic$2650 ($ne).
+Removed top 28 bits (of 32) from port A of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:139$mul$261 ($mul).
+Removed top 25 bits (of 32) from port Y of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:139$mul$261 ($mul).
+Removed top 24 bits (of 32) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:139$shiftx$263 ($shiftx).
+Removed top 30 bits (of 32) from port A of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:141$mul$265 ($mul).
+Removed top 27 bits (of 32) from port Y of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:141$mul$265 ($mul).
+Removed top 26 bits (of 32) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:141$shiftx$267 ($shiftx).
+Removed top 22 bits (of 32) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:142$shiftx$270 ($shiftx).
+Removed top 28 bits (of 32) from port A of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:143$mul$271 ($mul).
+Removed top 25 bits (of 32) from port Y of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:143$mul$271 ($mul).
+Removed top 24 bits (of 32) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:143$shiftx$273 ($shiftx).
+Removed top 1 bits (of 16) from port A of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:145$add$276 ($add).
+Removed top 8 bits (of 16) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:145$add$276 ($add).
+Removed top 3 bits (of 16) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:145$add$277 ($add).
+Removed top 3 bits (of 16) from port Y of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:145$add$277 ($add).
+Removed top 3 bits (of 16) from port A of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:145$add$277 ($add).
+Removed top 1 bits (of 16) from port A of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:155$add$279 ($add).
+Removed top 8 bits (of 16) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:155$add$279 ($add).
+Removed top 3 bits (of 16) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:155$add$280 ($add).
+Removed top 13 bits (of 16) from port Y of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:155$add$280 ($add).
+Removed top 13 bits (of 16) from port A of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:155$add$280 ($add).
+Removed top 10 bits (of 13) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:155$add$280 ($add).
+Removed top 2 bits (of 3) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:177$eq$289 ($eq).
+Removed top 11 bits (of 16) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:193$gt$308 ($gt).
+Removed top 11 bits (of 16) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:193$sub$309 ($sub).
+Removed top 2 bits (of 16) from mux cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:193$ternary$311 ($mux).
+Removed top 8 bits (of 16) from port A of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:196$add$316 ($add).
+Removed top 3 bits (of 16) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:196$add$316 ($add).
+Removed top 2 bits (of 16) from port Y of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:196$add$316 ($add).
+Removed top 12 bits (of 16) from mux cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:196$ternary$317 ($mux).
+Removed top 2 bits (of 16) from port A of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:196$add$318 ($add).
+Removed top 12 bits (of 16) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:196$add$318 ($add).
+Removed top 1 bits (of 16) from port Y of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:196$add$318 ($add).
+Removed top 15 bits (of 16) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:112$sub$334 ($sub).
+Removed top 2 bits (of 16) from port Y of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:112$sub$334 ($sub).
+Removed top 2 bits (of 16) from port A of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:112$sub$334 ($sub).
+Removed top 11 bits (of 16) from port A of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:112$add$336 ($add).
+Removed top 3 bits (of 16) from port Y of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:112$add$336 ($add).
+Removed top 3 bits (of 16) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:112$add$336 ($add).
+Removed top 9 bits (of 10) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:208$add$345 ($add).
+Removed top 8 bits (of 10) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:209$add$346 ($add).
+Removed top 15 bits (of 16) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:112$sub$360 ($sub).
+Removed top 2 bits (of 16) from port Y of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:112$sub$360 ($sub).
+Removed top 2 bits (of 16) from port A of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:112$sub$360 ($sub).
+Removed top 11 bits (of 16) from port A of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:112$add$362 ($add).
+Removed top 3 bits (of 16) from port Y of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:112$add$362 ($add).
+Removed top 3 bits (of 16) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:112$add$362 ($add).
+Removed top 2 bits (of 16) from port A of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:237$lt$364 ($lt).
+Removed top 2 bits (of 16) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:238$gt$365 ($gt).
+Removed top 1 bits (of 2) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:242$eq$368 ($eq).
+Removed top 15 bits (of 16) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:245$add$369 ($add).
+Removed top 1 bits (of 16) from port A of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:260$gt$375 ($gt).
+Removed top 1 bits (of 16) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:260$gt$375 ($gt).
+Removed top 2 bits (of 3) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:262$add$378 ($add).
+Removed top 15 bits (of 16) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:269$add$379 ($add).
+Removed top 15 bits (of 16) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:277$add$383 ($add).
+Removed top 9 bits (of 10) from mux cell scan_filter.$procmux$1094 ($mux).
+Removed top 1 bits (of 2) from mux cell scan_filter.$procmux$1204 ($mux).
+Removed top 1 bits (of 3) from port B of cell scan_filter.$procmux$1272_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell scan_filter.$procmux$1273_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell scan_filter.$procmux$1274_CMP0 ($eq).
+Removed top 30 bits (of 32) from port B of cell scan_filter.$flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$632 ($ge).
+Removed top 30 bits (of 32) from port B of cell scan_filter.$flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$627 ($ge).
+Removed top 5 bits (of 8) from port A of cell scan_filter.$flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$618 ($lt).
+Removed top 5 bits (of 8) from port A of cell scan_filter.$flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$614 ($lt).
+Removed top 5 bits (of 8) from port A of cell scan_filter.$flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$610 ($lt).
+Removed top 5 bits (of 8) from port A of cell scan_filter.$flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$606 ($lt).
+Removed top 6 bits (of 8) from port A of cell scan_filter.$flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$602 ($lt).
+Removed top 6 bits (of 8) from port A of cell scan_filter.$flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$598 ($lt).
+Removed top 7 bits (of 8) from port A of cell scan_filter.$flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$594 ($lt).
+Removed top 7 bits (of 8) from port A of cell scan_filter.$flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$590 ($lt).
+Removed top 30 bits (of 32) from port B of cell scan_filter.$flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$577 ($ge).
+Removed top 30 bits (of 32) from port B of cell scan_filter.$flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$558 ($ge).
+Removed top 1 bits (of 2) from port B of cell scan_filter.$flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:161$eq$430 ($eq).
+Removed top 1 bits (of 2) from port B of cell scan_filter.$flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:141$eq$422 ($eq).
+Removed top 1 bits (of 3) from port B of cell scan_filter.$flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:114$eq$413 ($eq).
+Removed top 2 bits (of 3) from mux cell scan_filter.$flatten\u_vis.$procmux$2205 ($mux).
+Removed top 2 bits (of 3) from mux cell scan_filter.$flatten\u_vis.$procmux$1839 ($mux).
+Removed top 1 bits (of 2) from mux cell scan_filter.$flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:89$ternary$622 ($mux).
+Removed top 1 bits (of 2) from mux cell scan_filter.$flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:89$ternary$528 ($mux).
+Removed top 3 bits (of 16) from port Y of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:145$add$276 ($add).
+Removed top 2 bits (of 15) from port A of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:145$add$276 ($add).
+Removed top 13 bits (of 16) from port Y of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:155$add$279 ($add).
+Removed top 12 bits (of 15) from port A of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:155$add$279 ($add).
+Removed top 5 bits (of 8) from port B of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:155$add$279 ($add).
+Removed top 3 bits (of 14) from port Y of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:112$sub$334 ($sub).
+Removed top 3 bits (of 14) from port A of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:112$sub$334 ($sub).
+Removed top 3 bits (of 14) from port Y of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:112$sub$360 ($sub).
+Removed top 3 bits (of 14) from port A of cell scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:112$sub$360 ($sub).
+Removed top 2 bits (of 15) from FF cell scan_filter.$auto$ff.cc:337:slice$2607 ($sdffe).
+Removed top 1 bits (of 2) from wire scan_filter.$flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:89$ternary$622_Y.
+Removed top 2 bits (of 3) from wire scan_filter.$flatten\u_vis.$22\res[2:0].
+Removed top 2 bits (of 3) from wire scan_filter.$flatten\u_vis.$10\res[2:0].
+Removed top 1 bits (of 2) from wire scan_filter.$flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:89$ternary$528_Y.
+Removed top 3 bits (of 16) from wire scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:112$add$344_Y.
+Removed top 3 bits (of 16) from wire scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:112$shl$343_Y.
+Removed top 5 bits (of 16) from wire scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:112$sub$342_Y.
+Removed top 3 bits (of 16) from wire scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:112$add$336_Y.
+Removed top 3 bits (of 16) from wire scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:112$shl$335_Y.
+Removed top 5 bits (of 16) from wire scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:112$sub$334_Y.
+Removed top 9 bits (of 10) from wire scan_filter.$2\mem_addr[9:0].
+Removed top 12 bits (of 16) from wire scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:196$ternary$317_Y.
+Removed top 2 bits (of 16) from wire scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:196$add$316_Y.
+Removed top 2 bits (of 16) from wire scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:193$shr$310_Y.
+Removed top 1 bits (of 2) from wire scan_filter.$5\kind[1:0].
+Removed top 13 bits (of 16) from wire scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:155$add$279_Y.
+Removed top 3 bits (of 16) from wire scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:145$add$276_Y.
+Removed top 25 bits (of 32) from wire scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:143$add$272_Y.
+Removed top 27 bits (of 32) from wire scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:141$add$266_Y.
+Removed top 25 bits (of 32) from wire scan_filter.$/work/ks/rtl/pgcard/scan_filter.sv:139$add$262_Y.
+Removed top 1 bits (of 16) from wire scan_filter.need_len.
+Removed top 2 bits (of 16) from wire scan_filter.nlp.
+Removed top 13 bits (of 16) from wire scan_filter.cur_abs.
+Removed top 3 bits (of 16) from wire scan_filter.att_byte.
+Removed top 2 bits (of 15) from wire scan_filter.lp_off.
+
+4.12. Executing PEEPOPT pass (run peephole optimizers).
+right shiftmul pattern in scan_filter: shift=$/work/ks/rtl/pgcard/scan_filter.sv:143$shiftx$273, mul=$/work/ks/rtl/pgcard/scan_filter.sv:143$mul$271
+right shiftmul pattern in scan_filter: shift=$/work/ks/rtl/pgcard/scan_filter.sv:141$shiftx$267, mul=$/work/ks/rtl/pgcard/scan_filter.sv:141$mul$265
+right shiftmul pattern in scan_filter: shift=$/work/ks/rtl/pgcard/scan_filter.sv:139$shiftx$263, mul=$/work/ks/rtl/pgcard/scan_filter.sv:139$mul$261
+shiftpow2 pattern in scan_filter: shift=$/work/ks/rtl/pgcard/scan_filter.sv:142$shiftx$270, index=\k, stride=64, width=64, ways=8
+shiftpow2 pattern in scan_filter: shift=$/work/ks/rtl/pgcard/scan_filter.sv:143$shiftx$273, index=\k_addr, stride=16, width=13, ways=8
+shiftpow2 pattern in scan_filter: shift=$/work/ks/rtl/pgcard/scan_filter.sv:141$shiftx$267, index=\k, stride=4, width=3, ways=8
+shiftpow2 pattern in scan_filter: shift=$/work/ks/rtl/pgcard/scan_filter.sv:139$shiftx$263, index=\k, stride=16, width=13, ways=8
+
+4.13. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scan_filter..
+Removed 3 unused cells and 30 unused wires.
+<suppressed ~4 debug messages>
+
+4.14. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module scan_filter:
+  creating $macc model for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$481 ($sub).
+  creating $macc model for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$556 ($sub).
+  creating $macc model for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$462 ($sub).
+  creating $macc model for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$575 ($sub).
+  creating $macc model for $/work/ks/rtl/pgcard/scan_filter.sv:277$add$383 ($add).
+  creating $macc model for $/work/ks/rtl/pgcard/scan_filter.sv:269$add$379 ($add).
+  creating $macc model for $/work/ks/rtl/pgcard/scan_filter.sv:262$add$378 ($add).
+  creating $macc model for $/work/ks/rtl/pgcard/scan_filter.sv:245$add$369 ($add).
+  creating $macc model for $/work/ks/rtl/pgcard/scan_filter.sv:112$add$362 ($add).
+  creating $macc model for $/work/ks/rtl/pgcard/scan_filter.sv:112$sub$360 ($sub).
+  creating $macc model for $/work/ks/rtl/pgcard/scan_filter.sv:209$add$346 ($add).
+  creating $macc model for $/work/ks/rtl/pgcard/scan_filter.sv:208$add$345 ($add).
+  creating $macc model for $/work/ks/rtl/pgcard/scan_filter.sv:112$add$336 ($add).
+  creating $macc model for $/work/ks/rtl/pgcard/scan_filter.sv:112$sub$334 ($sub).
+  creating $macc model for $/work/ks/rtl/pgcard/scan_filter.sv:196$add$318 ($add).
+  creating $macc model for $/work/ks/rtl/pgcard/scan_filter.sv:196$add$316 ($add).
+  creating $macc model for $/work/ks/rtl/pgcard/scan_filter.sv:193$sub$309 ($sub).
+  creating $macc model for $/work/ks/rtl/pgcard/scan_filter.sv:155$add$280 ($add).
+  creating $macc model for $/work/ks/rtl/pgcard/scan_filter.sv:155$add$279 ($add).
+  creating $macc model for $/work/ks/rtl/pgcard/scan_filter.sv:145$add$277 ($add).
+  creating $macc model for $/work/ks/rtl/pgcard/scan_filter.sv:145$add$276 ($add).
+  merging $macc model for $/work/ks/rtl/pgcard/scan_filter.sv:145$add$276 into $/work/ks/rtl/pgcard/scan_filter.sv:145$add$277.
+  merging $macc model for $/work/ks/rtl/pgcard/scan_filter.sv:155$add$279 into $/work/ks/rtl/pgcard/scan_filter.sv:155$add$280.
+  merging $macc model for $/work/ks/rtl/pgcard/scan_filter.sv:196$add$316 into $/work/ks/rtl/pgcard/scan_filter.sv:196$add$318.
+  creating $alu model for $macc $/work/ks/rtl/pgcard/scan_filter.sv:193$sub$309.
+  creating $alu model for $macc $/work/ks/rtl/pgcard/scan_filter.sv:112$sub$334.
+  creating $alu model for $macc $/work/ks/rtl/pgcard/scan_filter.sv:112$add$336.
+  creating $alu model for $macc $/work/ks/rtl/pgcard/scan_filter.sv:208$add$345.
+  creating $alu model for $macc $/work/ks/rtl/pgcard/scan_filter.sv:209$add$346.
+  creating $alu model for $macc $/work/ks/rtl/pgcard/scan_filter.sv:112$sub$360.
+  creating $alu model for $macc $/work/ks/rtl/pgcard/scan_filter.sv:112$add$362.
+  creating $alu model for $macc $/work/ks/rtl/pgcard/scan_filter.sv:245$add$369.
+  creating $alu model for $macc $/work/ks/rtl/pgcard/scan_filter.sv:262$add$378.
+  creating $alu model for $macc $/work/ks/rtl/pgcard/scan_filter.sv:269$add$379.
+  creating $alu model for $macc $/work/ks/rtl/pgcard/scan_filter.sv:277$add$383.
+  creating $alu model for $macc $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$575.
+  creating $alu model for $macc $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$462.
+  creating $alu model for $macc $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$556.
+  creating $alu model for $macc $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$481.
+  creating $macc cell for $/work/ks/rtl/pgcard/scan_filter.sv:145$add$277: $auto$alumacc.cc:427:replace_macc$2696
+  creating $macc cell for $/work/ks/rtl/pgcard/scan_filter.sv:196$add$318: $auto$alumacc.cc:427:replace_macc$2697
+  creating $macc cell for $/work/ks/rtl/pgcard/scan_filter.sv:155$add$280: $auto$alumacc.cc:427:replace_macc$2698
+  creating $alu model for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$558 ($ge): new $alu
+  creating $alu model for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$627 ($ge): new $alu
+  creating $alu model for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:71$lt$488 ($lt): merged with $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$481.
+  creating $alu model for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$632 ($ge): new $alu
+  creating $alu model for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:71$lt$469 ($lt): merged with $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$462.
+  creating $alu model for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$618 ($lt): new $alu
+  creating $alu model for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:115$ge$415 ($ge): new $alu
+  creating $alu model for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$610 ($lt): new $alu
+  creating $alu model for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$606 ($lt): new $alu
+  creating $alu model for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:71$lt$563 ($lt): merged with $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$556.
+  creating $alu model for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$614 ($lt): new $alu
+  creating $alu model for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$602 ($lt): new $alu
+  creating $alu model for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$598 ($lt): new $alu
+  creating $alu model for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$594 ($lt): new $alu
+  creating $alu model for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$590 ($lt): new $alu
+  creating $alu model for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:71$lt$582 ($lt): merged with $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$575.
+  creating $alu model for $/work/ks/rtl/pgcard/scan_filter.sv:276$ge$382 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/pgcard/scan_filter.sv:261$ge$377 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/pgcard/scan_filter.sv:260$gt$375 ($gt): new $alu
+  creating $alu model for $/work/ks/rtl/pgcard/scan_filter.sv:238$gt$366 ($gt): new $alu
+  creating $alu model for $/work/ks/rtl/pgcard/scan_filter.sv:238$gt$365 ($gt): new $alu
+  creating $alu model for $/work/ks/rtl/pgcard/scan_filter.sv:237$lt$364 ($lt): new $alu
+  creating $alu model for $/work/ks/rtl/pgcard/scan_filter.sv:193$gt$308 ($gt): merged with $/work/ks/rtl/pgcard/scan_filter.sv:193$sub$309.
+  creating $alu model for $/work/ks/rtl/pgcard/scan_filter.sv:166$ge$287 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/pgcard/scan_filter.sv:165$gt$286 ($gt): merged with $/work/ks/rtl/pgcard/scan_filter.sv:166$ge$287.
+  creating $alu model for $/work/ks/rtl/pgcard/scan_filter.sv:164$le$285 ($le): merged with $/work/ks/rtl/pgcard/scan_filter.sv:166$ge$287.
+  creating $alu model for $/work/ks/rtl/pgcard/scan_filter.sv:163$lt$284 ($lt): merged with $/work/ks/rtl/pgcard/scan_filter.sv:166$ge$287.
+  creating $alu model for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$577 ($ge): new $alu
+  creating $alu model for $/work/ks/rtl/pgcard/scan_filter.sv:162$ne$283 ($ne): merged with $/work/ks/rtl/pgcard/scan_filter.sv:166$ge$287.
+  creating $alu model for $/work/ks/rtl/pgcard/scan_filter.sv:161$eq$282 ($eq): merged with $/work/ks/rtl/pgcard/scan_filter.sv:166$ge$287.
+  creating $alu cell for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$577: $auto$alumacc.cc:578:replace_alu$2719
+  creating $alu cell for $/work/ks/rtl/pgcard/scan_filter.sv:166$ge$287, $/work/ks/rtl/pgcard/scan_filter.sv:165$gt$286, $/work/ks/rtl/pgcard/scan_filter.sv:164$le$285, $/work/ks/rtl/pgcard/scan_filter.sv:163$lt$284, $/work/ks/rtl/pgcard/scan_filter.sv:162$ne$283, $/work/ks/rtl/pgcard/scan_filter.sv:161$eq$282: $auto$alumacc.cc:578:replace_alu$2732
+  creating $alu cell for $/work/ks/rtl/pgcard/scan_filter.sv:237$lt$364: $auto$alumacc.cc:578:replace_alu$2751
+  creating $alu cell for $/work/ks/rtl/pgcard/scan_filter.sv:238$gt$365: $auto$alumacc.cc:578:replace_alu$2756
+  creating $alu cell for $/work/ks/rtl/pgcard/scan_filter.sv:238$gt$366: $auto$alumacc.cc:578:replace_alu$2767
+  creating $alu cell for $/work/ks/rtl/pgcard/scan_filter.sv:260$gt$375: $auto$alumacc.cc:578:replace_alu$2778
+  creating $alu cell for $/work/ks/rtl/pgcard/scan_filter.sv:261$ge$377: $auto$alumacc.cc:578:replace_alu$2789
+  creating $alu cell for $/work/ks/rtl/pgcard/scan_filter.sv:276$ge$382: $auto$alumacc.cc:578:replace_alu$2802
+  creating $alu cell for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$590: $auto$alumacc.cc:578:replace_alu$2815
+  creating $alu cell for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$594: $auto$alumacc.cc:578:replace_alu$2820
+  creating $alu cell for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$598: $auto$alumacc.cc:578:replace_alu$2825
+  creating $alu cell for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$602: $auto$alumacc.cc:578:replace_alu$2830
+  creating $alu cell for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$614: $auto$alumacc.cc:578:replace_alu$2835
+  creating $alu cell for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$606: $auto$alumacc.cc:578:replace_alu$2840
+  creating $alu cell for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$610: $auto$alumacc.cc:578:replace_alu$2845
+  creating $alu cell for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:115$ge$415: $auto$alumacc.cc:578:replace_alu$2850
+  creating $alu cell for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:88$lt$618: $auto$alumacc.cc:578:replace_alu$2863
+  creating $alu cell for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$632: $auto$alumacc.cc:578:replace_alu$2868
+  creating $alu cell for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$627: $auto$alumacc.cc:578:replace_alu$2881
+  creating $alu cell for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:61$ge$558: $auto$alumacc.cc:578:replace_alu$2894
+  creating $alu cell for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$481, $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:71$lt$488: $auto$alumacc.cc:578:replace_alu$2907
+  creating $alu cell for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$556, $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:71$lt$563: $auto$alumacc.cc:578:replace_alu$2912
+  creating $alu cell for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$462, $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:71$lt$469: $auto$alumacc.cc:578:replace_alu$2917
+  creating $alu cell for $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:70$sub$575, $flatten\u_vis.$/work/ks/rtl/pgcard/mvcc_vis.sv:71$lt$582: $auto$alumacc.cc:578:replace_alu$2922
+  creating $alu cell for $/work/ks/rtl/pgcard/scan_filter.sv:277$add$383: $auto$alumacc.cc:578:replace_alu$2927
+  creating $alu cell for $/work/ks/rtl/pgcard/scan_filter.sv:269$add$379: $auto$alumacc.cc:578:replace_alu$2930
+  creating $alu cell for $/work/ks/rtl/pgcard/scan_filter.sv:262$add$378: $auto$alumacc.cc:578:replace_alu$2933
+  creating $alu cell for $/work/ks/rtl/pgcard/scan_filter.sv:245$add$369: $auto$alumacc.cc:578:replace_alu$2936
+  creating $alu cell for $/work/ks/rtl/pgcard/scan_filter.sv:112$add$362: $auto$alumacc.cc:578:replace_alu$2939
+  creating $alu cell for $/work/ks/rtl/pgcard/scan_filter.sv:112$sub$360: $auto$alumacc.cc:578:replace_alu$2942
+  creating $alu cell for $/work/ks/rtl/pgcard/scan_filter.sv:209$add$346: $auto$alumacc.cc:578:replace_alu$2945
+  creating $alu cell for $/work/ks/rtl/pgcard/scan_filter.sv:208$add$345: $auto$alumacc.cc:578:replace_alu$2948
+  creating $alu cell for $/work/ks/rtl/pgcard/scan_filter.sv:112$add$336: $auto$alumacc.cc:578:replace_alu$2951
+  creating $alu cell for $/work/ks/rtl/pgcard/scan_filter.sv:112$sub$334: $auto$alumacc.cc:578:replace_alu$2954
+  creating $alu cell for $/work/ks/rtl/pgcard/scan_filter.sv:193$sub$309, $/work/ks/rtl/pgcard/scan_filter.sv:193$gt$308: $auto$alumacc.cc:578:replace_alu$2957
+  created 35 $alu and 3 $macc cells.
+
+4.15. Executing SHARE pass (SAT-based resource sharing).
+
+4.16. Executing OPT pass (performing simple optimizations).
+
+4.16.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scan_filter.
+<suppressed ~3 debug messages>
+
+4.16.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scan_filter'.
+Computing hashes of 427 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+Removed a total of 0 cells.
+
+4.16.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scan_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~165 debug messages>
+
+4.16.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scan_filter.
+Performed a total of 0 changes.
+
+4.16.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scan_filter'.
+Computing hashes of 427 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+Computing hashes of 425 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+4.16.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.16.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scan_filter..
+Removed 4 unused cells and 36 unused wires.
+<suppressed ~5 debug messages>
+
+4.16.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scan_filter.
+
+4.16.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.16.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scan_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~169 debug messages>
+
+4.16.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scan_filter.
+Performed a total of 0 changes.
+
+4.16.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scan_filter'.
+Computing hashes of 421 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+Removed a total of 0 cells.
+
+4.16.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.16.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scan_filter..
+
+4.16.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scan_filter.
+
+4.16.16. Finished fast OPT passes. (There is nothing left to do.)
+
+4.17. Executing MEMORY pass.
+
+4.17.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+4.17.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+4.17.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+4.17.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+4.17.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+4.17.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scan_filter..
+
+4.17.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+4.17.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+4.17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scan_filter..
+
+4.17.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scan_filter..
+
+4.19. Executing OPT pass (performing simple optimizations).
+
+4.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scan_filter.
+<suppressed ~68 debug messages>
+
+4.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scan_filter'.
+Computing hashes of 397 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+Computing hashes of 393 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+4.19.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.19.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scan_filter..
+Removed 3 unused cells and 45 unused wires.
+<suppressed ~4 debug messages>
+
+4.19.5. Finished fast OPT passes.
+
+4.20. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+4.21. Executing OPT pass (performing simple optimizations).
+
+4.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scan_filter.
+<suppressed ~1 debug messages>
+
+4.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scan_filter'.
+Computing hashes of 390 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+Removed a total of 0 cells.
+
+4.21.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scan_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~103 debug messages>
+
+4.21.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scan_filter.
+    Consolidated identical input bits for $mux cell $procmux$1252:
+      Old ports: A=2'00, B=2'11, Y=$2\kind[1:0]
+      New ports: A=1'0, B=1'1, Y=$2\kind[1:0] [0]
+      New connections: $2\kind[1:0] [1] = $2\kind[1:0] [0]
+    Consolidated identical input bits for $mux cell $flatten\u_vis.$procmux$1724:
+      Old ports: A=3'011, B=3'100, Y=$flatten\u_vis.$24\res[2:0]
+      New ports: A=2'01, B=2'10, Y={ $flatten\u_vis.$24\res[2:0] [2] $flatten\u_vis.$24\res[2:0] [0] }
+      New connections: $flatten\u_vis.$24\res[2:0] [1] = $flatten\u_vis.$24\res[2:0] [0]
+    Consolidated identical input bits for $mux cell $flatten\u_vis.$procmux$1869:
+      Old ports: A={ 2'00 \u_vis.cid_ge }, B=3'100, Y=$flatten\u_vis.$21\res[2:0]
+      New ports: A={ 1'0 \u_vis.cid_ge }, B=2'10, Y={ $flatten\u_vis.$21\res[2:0] [2] $flatten\u_vis.$21\res[2:0] [0] }
+      New connections: $flatten\u_vis.$21\res[2:0] [1] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_vis.$procmux$2235:
+      Old ports: A={ 2'00 $auto$wreduce.cc:514:run$2669 [0] }, B=3'100, Y=$flatten\u_vis.$9\res[2:0]
+      New ports: A={ 1'0 $auto$wreduce.cc:514:run$2669 [0] }, B=2'10, Y={ $flatten\u_vis.$9\res[2:0] [2] $flatten\u_vis.$9\res[2:0] [0] }
+      New connections: $flatten\u_vis.$9\res[2:0] [1] = 1'0
+    New ctrl vector for $pmux cell $procmux$831: $auto$opt_reduce.cc:137:opt_pmux$2989
+    Consolidated identical input bits for $mux cell $flatten\u_vis.$procmux$2105:
+      Old ports: A=3'010, B=3'100, Y=$flatten\u_vis.$13\res[2:0]
+      New ports: A=2'01, B=2'10, Y=$flatten\u_vis.$13\res[2:0] [2:1]
+      New connections: $flatten\u_vis.$13\res[2:0] [0] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_vis.$procmux$1672:
+      Old ports: A=3'000, B=3'100, Y=$flatten\u_vis.$26\res[2:0]
+      New ports: A=1'0, B=1'1, Y=$flatten\u_vis.$26\res[2:0] [2]
+      New connections: $flatten\u_vis.$26\res[2:0] [1:0] = 2'00
+    Consolidated identical input bits for $mux cell $/work/ks/rtl/pgcard/scan_filter.sv:196$ternary$317:
+      Old ports: A=4'0100, B=4'1000, Y=$/work/ks/rtl/pgcard/scan_filter.sv:196$ternary$317_Y
+      New ports: A=2'01, B=2'10, Y=$/work/ks/rtl/pgcard/scan_filter.sv:196$ternary$317_Y [3:2]
+      New connections: $/work/ks/rtl/pgcard/scan_filter.sv:196$ternary$317_Y [1:0] = 2'00
+    Consolidated identical input bits for $mux cell $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281:
+      Old ports: A={ \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31] \mem_rdata [31:0] }, B={ \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63] \mem_rdata [63:32] }, Y=$/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y
+      New ports: A=\mem_rdata [31:0], B=\mem_rdata [63:32], Y=$/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31:0]
+      New connections: $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [63:32] = { $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] $/work/ks/rtl/pgcard/scan_filter.sv:157$ternary$281_Y [31] }
+  Optimizing cells in module \scan_filter.
+    Consolidated identical input bits for $mux cell $flatten\u_vis.$procmux$2262:
+      Old ports: A=$flatten\u_vis.$9\res[2:0], B=3'001, Y=$flatten\u_vis.$8\res[2:0]
+      New ports: A={ $flatten\u_vis.$9\res[2:0] [2] $flatten\u_vis.$9\res[2:0] [0] }, B=2'01, Y={ $flatten\u_vis.$8\res[2:0] [2] $flatten\u_vis.$8\res[2:0] [0] }
+      New connections: $flatten\u_vis.$8\res[2:0] [1] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_vis.$procmux$1699:
+      Old ports: A=$flatten\u_vis.$26\res[2:0], B=3'001, Y=$flatten\u_vis.$25\res[2:0]
+      New ports: A={ $flatten\u_vis.$26\res[2:0] [2] 1'0 }, B=2'01, Y={ $flatten\u_vis.$25\res[2:0] [2] $flatten\u_vis.$25\res[2:0] [0] }
+      New connections: $flatten\u_vis.$25\res[2:0] [1] = 1'0
+    Consolidated identical input bits for $mux cell $flatten\u_vis.$procmux$2141:
+      Old ports: A=$flatten\u_vis.$13\res[2:0], B=3'000, Y=$flatten\u_vis.$12\res[2:0]
+      New ports: A=$flatten\u_vis.$13\res[2:0] [2:1], B=2'00, Y=$flatten\u_vis.$12\res[2:0] [2:1]
+      New connections: $flatten\u_vis.$12\res[2:0] [0] = 1'0
+  Optimizing cells in module \scan_filter.
+    Consolidated identical input bits for $mux cell $flatten\u_vis.$procmux$2286:
+      Old ports: A=$flatten\u_vis.$8\res[2:0], B=3'001, Y=$flatten\u_vis.$7\res[2:0]
+      New ports: A={ $flatten\u_vis.$8\res[2:0] [2] $flatten\u_vis.$8\res[2:0] [0] }, B=2'01, Y={ $flatten\u_vis.$7\res[2:0] [2] $flatten\u_vis.$7\res[2:0] [0] }
+      New connections: $flatten\u_vis.$7\res[2:0] [1] = 1'0
+  Optimizing cells in module \scan_filter.
+    Consolidated identical input bits for $mux cell $flatten\u_vis.$procmux$2307:
+      Old ports: A=$flatten\u_vis.$7\res[2:0], B=3'000, Y=$flatten\u_vis.$6\res[2:0]
+      New ports: A={ $flatten\u_vis.$7\res[2:0] [2] $flatten\u_vis.$7\res[2:0] [0] }, B=2'00, Y={ $flatten\u_vis.$6\res[2:0] [2] $flatten\u_vis.$6\res[2:0] [0] }
+      New connections: $flatten\u_vis.$6\res[2:0] [1] = 1'0
+  Optimizing cells in module \scan_filter.
+    Consolidated identical input bits for $mux cell $flatten\u_vis.$procmux$2325:
+      Old ports: A=$flatten\u_vis.$6\res[2:0], B=3'100, Y=$flatten\u_vis.$5\res[2:0]
+      New ports: A={ $flatten\u_vis.$6\res[2:0] [2] $flatten\u_vis.$6\res[2:0] [0] }, B=2'10, Y={ $flatten\u_vis.$5\res[2:0] [2] $flatten\u_vis.$5\res[2:0] [0] }
+      New connections: $flatten\u_vis.$5\res[2:0] [1] = 1'0
+  Optimizing cells in module \scan_filter.
+Performed a total of 15 changes.
+
+4.21.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scan_filter'.
+Computing hashes of 391 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+Removed a total of 0 cells.
+
+4.21.6. Executing OPT_SHARE pass.
+
+4.21.7. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:337:slice$2654 ($sdffe) from module scan_filter (D = $procmux$831_Y, Q = \idx).
+
+4.21.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scan_filter..
+
+4.21.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scan_filter.
+<suppressed ~3 debug messages>
+
+4.21.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.21.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scan_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~96 debug messages>
+
+4.21.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scan_filter.
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$2994: { $auto$simple.cc:213:make_patterns_logic$2991 $auto$simple.cc:213:make_patterns_logic$2663 $auto$simple.cc:213:make_patterns_logic$2659 $auto$simple.cc:213:make_patterns_logic$2657 $auto$simple.cc:213:make_patterns_logic$2612 $auto$simple.cc:213:make_patterns_logic$2549 }
+  Optimizing cells in module \scan_filter.
+Performed a total of 1 changes.
+
+4.21.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scan_filter'.
+Computing hashes of 390 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+Removed a total of 0 cells.
+
+4.21.14. Executing OPT_SHARE pass.
+
+4.21.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scan_filter..
+Removed 1 unused cells and 4 unused wires.
+<suppressed ~2 debug messages>
+
+4.21.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scan_filter.
+
+4.21.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.21.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \scan_filter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~96 debug messages>
+
+4.21.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \scan_filter.
+Performed a total of 0 changes.
+
+4.21.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scan_filter'.
+Computing hashes of 389 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+Removed a total of 0 cells.
+
+4.21.22. Executing OPT_SHARE pass.
+
+4.21.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scan_filter..
+
+4.21.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scan_filter.
+
+4.21.26. Finished fast OPT passes. (There is nothing left to do.)
+
+4.22. Executing TECHMAP pass (map to technology primitives).
+
+4.22.1. Executing Verilog-2005 frontend: /nix/store/cqzdx90wfgnnnv5s684n6jm566pc66jy-yosys-0.72/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/nix/store/cqzdx90wfgnnnv5s684n6jm566pc66jy-yosys-0.72/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+4.22.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $and.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \lp_off (13 bits, unsigned)
+  add \hoff_now (8 bits, unsigned)
+  add \k_off (13 bits, unsigned)
+Using extmapper simplemap for cells of type $eq.
+  add \t_hoff (8 bits, unsigned)
+  add \cur_off (13 bits, unsigned)
+  add { $/work/ks/rtl/pgcard/scan_filter.sv:196$ternary$317_Y [3:2] 2'00 } (4 bits, unsigned)
+  add \lp_off [2:0] (3 bits, unsigned)
+  add \t_hoff [2:0] (3 bits, unsigned)
+  add \cur_off [2:0] (3 bits, unsigned)
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $bmux.
+Using template $paramod$a586fc170a813ff4ac6151d914901763ae218e46\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$c902248951c526246774c2c266eae0951dd5fd6e\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod$2ed8280b262e219c036a1de1b95189a8901efa7b\_90_alu for cells of type $alu.
+Using template $paramod$cf7613839d500415f5b0bc26b1d563f7648e9cd6\_90_alu for cells of type $alu.
+Using template $paramod$6df0329addda9228fcc2546de2aaf14ad26c98e1\_90_alu for cells of type $alu.
+Using template $paramod$67e8f4b8dba01cd3d8fc718acd02276257d102de\_90_alu for cells of type $alu.
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_90_alu for cells of type $alu.
+Using template $paramod$78e969f2586efcf3a5b0b0440bcca0db83d5cca2\_90_alu for cells of type $alu.
+Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_90_alu for cells of type $alu.
+Using template $paramod$38e8498ccdc425801fe5312e427e3cf0d9089c58\_90_alu for cells of type $alu.
+Using template $paramod$a950948e19702336540a1f557d0a91306bdb9188\_90_alu for cells of type $alu.
+Using template $paramod$821d2886e47353e724eaca46af4992e9c3e6ac1d\_90_alu for cells of type $alu.
+Using template $paramod$fa8d9e4c2749d63ae521a69564d54ead1ad1232d\_90_alu for cells of type $alu.
+Using template $paramod$e82bc780abe45b949d821aa3d0d92433ac3b9e09\_90_alu for cells of type $alu.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using template $paramod$3e96e356bb68fcbd4f9c12f6d97ec8513d1af8c6\_90_alu for cells of type $alu.
+Using template $paramod$2af30114e9bd4ccb04dad757b3f0a8f6bf0615b0\_90_alu for cells of type $alu.
+Using template $paramod$d4fbf181fbf74ad2c33c84c81168c20bdbe88f93\_90_alu for cells of type $alu.
+Using template $paramod$3aebdfec64e5f53407607c4fc3bf29211d900439\_90_alu for cells of type $alu.
+Using template $paramod$53700bbee849b2010ad0b60a61ccd204a10e24ca\_90_alu for cells of type $alu.
+Using template $paramod$754650b284649a026620fc6856e5b6886cbfe794\_90_alu for cells of type $alu.
+Using template $paramod$aed40a4ec460bb96ccc7ff1e6b2a240bf31ffa3e\_90_alu for cells of type $alu.
+Using template $paramod$constmap:5d86222dfe325ba710e2012e15db7c2b176060b2$paramod$92adee9538f2381d8e5006822c900eb986d754e8\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $pmux.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001101 for cells of type $fa.
+Using template $paramod$2780480d52179e2db572a6e5133edf36e733d32e\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000001000000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000001000000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001111 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001111 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000111 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000111 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000110 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001010 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001001 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001101 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~5569 debug messages>
+
+4.23. Executing OPT pass (performing simple optimizations).
+
+4.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scan_filter.
+<suppressed ~4494 debug messages>
+
+4.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scan_filter'.
+Computing hashes of 7826 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+Computing hashes of 7429 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+Computing hashes of 7339 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+Computing hashes of 7310 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+Computing hashes of 7302 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+Computing hashes of 7301 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+<suppressed ~1575 debug messages>
+Removed a total of 525 cells.
+
+4.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scan_filter..
+Removed 1299 unused cells and 2836 unused wires.
+<suppressed ~1300 debug messages>
+
+4.23.5. Finished fast OPT passes.
+
+4.24. Executing ABC pass (technology mapping using ABC).
+
+4.24.1. Summary of detected clock domains:
+  1 cells in clk={ }, en={ }, arst={ }, srst={ }
+  148 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2569, arst={ }, srst=\rst
+  8 cells in clk=\clk, en=\u_vis.in_ready, arst={ }, srst=\rst
+  10 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2620, arst={ }, srst=\rst
+  73 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2551, arst={ }, srst=\rst
+  849 cells in clk=\clk, en={ }, arst={ }, srst={ }
+  58 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2561, arst={ }, srst=\rst
+  877 cells in clk=\clk, en=$auto$simple.cc:213:make_patterns_logic$2565, arst={ }, srst=\rst
+  31 cells in clk=\clk, en={ }, arst={ }, srst=\rst
+  405 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2582, arst={ }, srst=\rst
+  443 cells in clk=\clk, en=\state [8], arst={ }, srst=\rst
+  128 cells in clk=\clk, en=\state [2], arst={ }, srst=\rst
+  2347 cells in clk=\clk, en=\state [9], arst={ }, srst=\rst
+  273 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2604, arst={ }, srst=\rst
+  58 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2624, arst={ }, srst=\rst
+  32 cells in clk=\clk, en=\state [4], arst={ }, srst=\rst
+  116 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2651, arst={ }, srst=\rst
+  145 cells in clk=\clk, en=$auto$simple.cc:230:make_patterns_logic$2993, arst={ }, srst=\rst
+
+4.24.2. Extracting gate netlist of module `\scan_filter' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+4.24.3. Extracting gate netlist of module `\scan_filter' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2569, synchronously reset by \rst
+
+4.24.3.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+4.24.4. Extracting gate netlist of module `\scan_filter' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by \u_vis.in_ready, synchronously reset by \rst
+
+4.24.5. Extracting gate netlist of module `\scan_filter' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2620, synchronously reset by \rst
+
+4.24.6. Extracting gate netlist of module `\scan_filter' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2551, synchronously reset by \rst
+
+4.24.7. Extracting gate netlist of module `\scan_filter' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk
+
+4.24.8. Extracting gate netlist of module `\scan_filter' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2561, synchronously reset by \rst
+
+4.24.9. Extracting gate netlist of module `\scan_filter' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:213:make_patterns_logic$2565, synchronously reset by \rst
+
+4.24.10. Extracting gate netlist of module `\scan_filter' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, synchronously reset by \rst
+
+4.24.11. Extracting gate netlist of module `\scan_filter' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2582, synchronously reset by \rst
+
+4.24.12. Extracting gate netlist of module `\scan_filter' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by \state [8], synchronously reset by \rst
+
+4.24.13. Extracting gate netlist of module `\scan_filter' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by \state [2], synchronously reset by \rst
+
+4.24.14. Extracting gate netlist of module `\scan_filter' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by \state [9], synchronously reset by \rst
+
+4.24.15. Extracting gate netlist of module `\scan_filter' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2604, synchronously reset by \rst
+
+4.24.16. Extracting gate netlist of module `\scan_filter' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2624, synchronously reset by \rst
+
+4.24.17. Extracting gate netlist of module `\scan_filter' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by \state [4], synchronously reset by \rst
+
+4.24.18. Extracting gate netlist of module `\scan_filter' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2651, synchronously reset by \rst
+
+4.24.19. Extracting gate netlist of module `\scan_filter' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, enabled by $auto$simple.cc:230:make_patterns_logic$2993, synchronously reset by \rst
+
+4.24.19.1. Executed ABC.
+Extracted 147 gates and 188 wires to a netlist network with 41 inputs and 2 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.24.19.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       21
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:              NAND cells:       52
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:       20
+ABC RESULTS:              XNOR cells:        4
+ABC RESULTS:               XOR cells:       17
+ABC RESULTS:        internal signals:      145
+ABC RESULTS:           input signals:       41
+ABC RESULTS:          output signals:        2
+Removing temp directory.
+
+4.24.19.1. Executed ABC.
+Extracted 7 gates and 13 wires to a netlist network with 6 inputs and 7 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.24.19.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:        6
+ABC RESULTS:          output signals:        7
+Removing temp directory.
+
+4.24.19.1. Executed ABC.
+Extracted 9 gates and 19 wires to a netlist network with 9 inputs and 6 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.24.19.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        4
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        3
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:        4
+ABC RESULTS:           input signals:        9
+ABC RESULTS:          output signals:        6
+Removing temp directory.
+
+4.24.19.1. Executed ABC.
+Extracted 57 gates and 79 wires to a netlist network with 21 inputs and 18 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.24.19.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       31
+ABC RESULTS:            ANDNOT cells:       14
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:                OR cells:       15
+ABC RESULTS:              XNOR cells:        1
+ABC RESULTS:        internal signals:       40
+ABC RESULTS:           input signals:       21
+ABC RESULTS:          output signals:       18
+Removing temp directory.
+
+4.24.19.1. Executed ABC.
+Extracted 838 gates and 1061 wires to a netlist network with 222 inputs and 100 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.24.19.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      172
+ABC RESULTS:            ANDNOT cells:       33
+ABC RESULTS:               MUX cells:       22
+ABC RESULTS:              NAND cells:      166
+ABC RESULTS:               NOR cells:       28
+ABC RESULTS:               NOT cells:        8
+ABC RESULTS:                OR cells:       58
+ABC RESULTS:             ORNOT cells:       42
+ABC RESULTS:              XNOR cells:       33
+ABC RESULTS:               XOR cells:       27
+ABC RESULTS:        internal signals:      739
+ABC RESULTS:           input signals:      222
+ABC RESULTS:          output signals:      100
+Removing temp directory.
+
+4.24.19.1. Executed ABC.
+Extracted 42 gates and 64 wires to a netlist network with 21 inputs and 17 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.24.19.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       16
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:              XNOR cells:        1
+ABC RESULTS:               XOR cells:       14
+ABC RESULTS:        internal signals:       26
+ABC RESULTS:           input signals:       21
+ABC RESULTS:          output signals:       17
+Removing temp directory.
+
+4.24.19.1. Executed ABC.
+Extracted 873 gates and 1275 wires to a netlist network with 400 inputs and 21 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.24.19.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      296
+ABC RESULTS:            ANDNOT cells:        7
+ABC RESULTS:               MUX cells:      148
+ABC RESULTS:              NAND cells:      292
+ABC RESULTS:               NOR cells:       21
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:      133
+ABC RESULTS:             ORNOT cells:       99
+ABC RESULTS:              XNOR cells:        3
+ABC RESULTS:               XOR cells:        8
+ABC RESULTS:        internal signals:      854
+ABC RESULTS:           input signals:      400
+ABC RESULTS:          output signals:       21
+Removing temp directory.
+
+4.24.19.1. Executed ABC.
+Extracted 22 gates and 43 wires to a netlist network with 21 inputs and 22 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.24.19.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       10
+ABC RESULTS:               MUX cells:        1
+ABC RESULTS:               XOR cells:       11
+ABC RESULTS:        internal signals:        0
+ABC RESULTS:           input signals:       21
+ABC RESULTS:          output signals:       22
+Removing temp directory.
+
+4.24.19.1. Executed ABC.
+Extracted 354 gates and 515 wires to a netlist network with 159 inputs and 41 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.24.19.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       86
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               MUX cells:        1
+ABC RESULTS:              NAND cells:      116
+ABC RESULTS:               NOR cells:       21
+ABC RESULTS:               NOT cells:        2
+ABC RESULTS:                OR cells:       12
+ABC RESULTS:             ORNOT cells:        2
+ABC RESULTS:        internal signals:      315
+ABC RESULTS:           input signals:      159
+ABC RESULTS:          output signals:       41
+Removing temp directory.
+
+4.24.19.1. Executed ABC.
+Extracted 431 gates and 625 wires to a netlist network with 192 inputs and 43 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.24.19.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      174
+ABC RESULTS:            ANDNOT cells:        4
+ABC RESULTS:              NAND cells:       34
+ABC RESULTS:               NOR cells:       32
+ABC RESULTS:                OR cells:       22
+ABC RESULTS:             ORNOT cells:        4
+ABC RESULTS:        internal signals:      390
+ABC RESULTS:           input signals:      192
+ABC RESULTS:          output signals:       43
+Removing temp directory.
+
+4.24.19.1. Executed ABC.
+Extracted 96 gates and 160 wires to a netlist network with 64 inputs and 64 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.24.19.2. Re-integrating ABC results.
+ABC RESULTS:            ANDNOT cells:       32
+ABC RESULTS:              XNOR cells:       32
+ABC RESULTS:        internal signals:       32
+ABC RESULTS:           input signals:       64
+ABC RESULTS:          output signals:       64
+Removing temp directory.
+
+4.24.19.1. Executed ABC.
+Extracted 2283 gates and 2712 wires to a netlist network with 427 inputs and 226 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.24.19.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      952
+ABC RESULTS:            ANDNOT cells:       35
+ABC RESULTS:               MUX cells:        4
+ABC RESULTS:              NAND cells:      179
+ABC RESULTS:               NOR cells:       36
+ABC RESULTS:               NOT cells:       62
+ABC RESULTS:                OR cells:       43
+ABC RESULTS:             ORNOT cells:      539
+ABC RESULTS:              XNOR cells:      372
+ABC RESULTS:               XOR cells:       68
+ABC RESULTS:        internal signals:     2059
+ABC RESULTS:           input signals:      427
+ABC RESULTS:          output signals:      226
+Removing temp directory.
+
+4.24.19.1. Executed ABC.
+Extracted 245 gates and 401 wires to a netlist network with 155 inputs and 89 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.24.19.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       35
+ABC RESULTS:            ANDNOT cells:        2
+ABC RESULTS:               MUX cells:       67
+ABC RESULTS:              NAND cells:       55
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:       19
+ABC RESULTS:                OR cells:       11
+ABC RESULTS:             ORNOT cells:       11
+ABC RESULTS:              XNOR cells:       20
+ABC RESULTS:               XOR cells:       20
+ABC RESULTS:        internal signals:      157
+ABC RESULTS:           input signals:      155
+ABC RESULTS:          output signals:       89
+Removing temp directory.
+
+4.24.19.1. Executed ABC.
+Extracted 5 gates and 11 wires to a netlist network with 5 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.24.19.2. Re-integrating ABC results.
+ABC RESULTS:               MUX cells:        1
+ABC RESULTS:              NAND cells:        2
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:        1
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:        internal signals:        3
+ABC RESULTS:           input signals:        5
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+4.24.19.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+4.24.19.1. Executed ABC.
+Extracted 100 gates and 148 wires to a netlist network with 47 inputs and 28 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.24.19.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       27
+ABC RESULTS:            ANDNOT cells:        4
+ABC RESULTS:              NAND cells:       15
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:               NOT cells:       16
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:             ORNOT cells:       25
+ABC RESULTS:              XNOR cells:        1
+ABC RESULTS:        internal signals:       73
+ABC RESULTS:           input signals:       47
+ABC RESULTS:          output signals:       28
+Removing temp directory.
+
+4.24.19.1. Executed ABC.
+Extracted 129 gates and 193 wires to a netlist network with 62 inputs and 78 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.24.19.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       40
+ABC RESULTS:            ANDNOT cells:        1
+ABC RESULTS:               BUF cells:       15
+ABC RESULTS:               MUX cells:       18
+ABC RESULTS:              NAND cells:        1
+ABC RESULTS:               NOR cells:        7
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        4
+ABC RESULTS:             ORNOT cells:        1
+ABC RESULTS:              XNOR cells:        1
+ABC RESULTS:               XOR cells:       30
+ABC RESULTS:        internal signals:       53
+ABC RESULTS:           input signals:       62
+ABC RESULTS:          output signals:       78
+Removing temp directory.
+Removing global temp directory.
+
+4.25. Executing OPT pass (performing simple optimizations).
+
+4.25.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module scan_filter.
+<suppressed ~1 debug messages>
+
+4.25.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\scan_filter'.
+Computing hashes of 5519 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+Computing hashes of 5518 cells of `\scan_filter'.
+Finding duplicate cells in `\scan_filter'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+4.25.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.25.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scan_filter..
+Removed 0 unused cells and 4095 unused wires.
+<suppressed ~13 debug messages>
+
+4.25.5. Finished fast OPT passes.
+
+4.26. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `scan_filter'. Setting top module to scan_filter.
+
+4.26.1. Analyzing design hierarchy..
+Top module:  \scan_filter
+
+4.26.2. Analyzing design hierarchy..
+Top module:  \scan_filter
+Removed 0 unused modules.
+
+4.27. Printing statistics.
+
+=== scan_filter ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     4921 wires
+     9346 wire bits
+      146 public wires
+     4154 public wire bits
+       30 ports
+      919 port bits
+     5518 cells
+      137   $_ANDNOT_
+     1865   $_AND_
+       11   $_DFF_P_
+      262   $_MUX_
+      914   $_NAND_
+      149   $_NOR_
+      112   $_NOT_
+      725   $_ORNOT_
+      327   $_OR_
+      343   $_SDFFE_PP0P_
+        9   $_SDFF_PP0_
+      468   $_XNOR_
+      195   $_XOR_
+        1   $scopeinfo
+
+4.28. Executing CHECK pass (checking for obvious problems).
+Checking module scan_filter...
+Found and reported 0 problems.
+
+5. Executing SPLITNETS pass (splitting up multi-bit signals).
+
+6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \scan_filter..
+Removed 1 unused cells and 3009 unused wires.
+<suppressed ~2843 debug messages>
+
+7. Printing statistics.
+
+=== scan_filter ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     5448 wires
+     6337 wire bits
+      424 public wires
+     1313 public wire bits
+       30 ports
+      919 port bits
+     5517 cells
+      137   $_ANDNOT_
+     1865   $_AND_
+       11   $_DFF_P_
+      262   $_MUX_
+      914   $_NAND_
+      149   $_NOR_
+      112   $_NOT_
+      725   $_ORNOT_
+      327   $_OR_
+      343   $_SDFFE_PP0P_
+        9   $_SDFF_PP0_
+      468   $_XNOR_
+      195   $_XOR_
+
+8. Executing Verilog backend.
+
+8.1. Executing BMUXMAP pass.
+
+8.2. Executing DEMUXMAP pass.
+Dumping module `\scan_filter'.
+
+End of script. Logfile hash: b20e6c0c99, time: 0.93s, user: 0.73s, system: 0.09s, MEM: 62.40 MB peak
+Yosys 0.72 (git sha1 fef57373cb4dd79fa27f5f4d1e8e0fcbf8502026, Release, Clang /nix/store/jk1gs3v3ykcn4k7kdwrl5i20gpf6g7nj-clang-wrapper-21.1.8/bin/clang++ 21.1.8)
+Time spent: 61% 1x abc (1 sec), 7% 33x opt_clean (0 sec), ...

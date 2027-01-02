@@ -1,0 +1,3 @@
+tuples=4000 results=4000 errors=0 cycles=4003 (throughput 1 tuple/clock, latency 1 clock)
+PASS
+- /work/ks/sim/pgcard/mvcc_vis/tb_mvcc_vis.sv:85: Verilog $finish

@@ -1,0 +1,21 @@
+
+5. Printing statistics.
+
+=== scan_filter ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1591 wires
+     5352 wire bits
+     1591 public wires
+     5352 public wire bits
+       30 ports
+      919 port bits
+     2592 cells
+        1   $scopeinfo
+      594   SB_CARRY
+       11   SB_DFF
+      343   SB_DFFESR
+        9   SB_DFFSR
+     1634   SB_LUT4
+

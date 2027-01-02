@@ -1,0 +1,23 @@
+
+6. Printing statistics.
+
+=== lms_verify ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     6181 wires
+    17623 wire bits
+     6181 public wires
+    17623 public wire bits
+       16 ports
+      710 port bits
+    12977 cells
+        4   $scopeinfo
+      977   SB_CARRY
+       95   SB_DFF
+     1536   SB_DFFE
+     2882   SB_DFFESR
+      274   SB_DFFESS
+       25   SB_DFFSR
+     7184   SB_LUT4
+

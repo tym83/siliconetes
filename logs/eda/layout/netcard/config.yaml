@@ -1,0 +1,8 @@
+DESIGN_NAME: netcard
+VERILOG_FILES:
+  - /work/ks/eda/netlists/netcard.generic.v
+CLOCK_PORT: clk
+CLOCK_PERIOD: 25
+FP_CORE_UTIL: 30
+PL_TARGET_DENSITY_PCT: 45
+RUN_LINTER: false

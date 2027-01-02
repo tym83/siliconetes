@@ -1,0 +1,148 @@
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: * 8-bit equality comparator for resourceversion (optimistic concurrency check), sky130 tt 27 c.
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+ina0                                       1.8
+b0                                         1.8
+xx0.an                             1.21543e-06
+xx0.bn                             1.21543e-06
+xo0                                        1.8
+xx0.p1                                     1.8
+xx0.p2                                     1.8
+xx0.n1                                 1.37283
+xx0.n2                             6.58638e-11
+ina1                                         0
+b1                                           0
+xx1.an                                     1.8
+xx1.bn                                     1.8
+xo1                                        1.8
+xx1.p1                                     1.8
+xx1.p2                                     1.8
+xx1.n1                             6.58616e-11
+xx1.n2                                 1.37283
+ina2                                       1.8
+b2                                         1.8
+xx2.an                             1.21543e-06
+xx2.bn                             1.21543e-06
+xo2                                        1.8
+xx2.p1                                     1.8
+xx2.p2                                     1.8
+xx2.n1                                 1.37283
+xx2.n2                             6.58638e-11
+ina3                                         0
+b3                                           0
+xx3.an                                     1.8
+xx3.bn                                     1.8
+xo3                                        1.8
+xx3.p1                                     1.8
+xx3.p2                                     1.8
+xx3.n1                             6.58616e-11
+xx3.n2                                 1.37283
+ina4                                         0
+b4                                           0
+xx4.an                                     1.8
+xx4.bn                                     1.8
+xo4                                        1.8
+xx4.p1                                     1.8
+xx4.p2                                     1.8
+xx4.n1                             6.58616e-11
+xx4.n2                                 1.37283
+ina5                                       1.8
+b5                                         1.8
+xx5.an                             1.21543e-06
+xx5.bn                             1.21543e-06
+xo5                                        1.8
+xx5.p1                                     1.8
+xx5.p2                                     1.8
+xx5.n1                                 1.37283
+xx5.n2                             6.58638e-11
+ina6                                         0
+b6                                           0
+xx6.an                                     1.8
+xx6.bn                                     1.8
+xo6                                        1.8
+xx6.p1                                     1.8
+xx6.p2                                     1.8
+xx6.n1                             6.58616e-11
+xx6.n2                                 1.37283
+ina7                                       1.8
+b7                                         1.8
+xx7.an                             1.21543e-06
+xx7.bn                             1.21543e-06
+xo7                                        1.8
+xx7.p1                                     1.8
+xx7.p2                                     1.8
+xx7.n1                                 1.37283
+xx7.n2                             6.58638e-11
+hn0                                3.94683e-06
+xn0.m1                             2.96012e-06
+xn0.m2                             1.97341e-06
+xn0.m3                             9.86706e-07
+hn1                                3.94683e-06
+xn1.m1                             2.96012e-06
+xn1.m2                             1.97341e-06
+xn1.m3                             9.86706e-07
+match                                      1.8
+xnr.m1                                     1.8
+vb7#branch                                   0
+va7#branch                                   0
+vb6#branch                                   0
+va6#branch                                   0
+vb5#branch                                   0
+va5#branch                                   0
+vb4#branch                                   0
+va4#branch                                   0
+vb3#branch                                   0
+va3#branch                                   0
+vb2#branch                                   0
+va2#branch                                   0
+vb1#branch                                   0
+va1#branch                                   0
+vb0#branch                                   0
+va0#branch                                   0
+vdd#branch                        -1.04588e-08
+
+ Reference value :  0.00000e+00 Reference value :  2.56280e-10 Reference value :  5.40280e-10 Reference value :  8.18280e-10 Reference value :  1.09728e-09 Reference value :  1.37728e-09 Reference value :  1.66628e-09 Reference value :  1.93528e-09 Reference value :  2.18450e-09 Reference value :  2.43450e-09 Reference value :  2.69750e-09 Reference value :  2.96350e-09 Reference value :  3.22450e-09 Reference value :  3.49450e-09 Reference value :  3.76250e-09 Reference value :  4.02350e-09 Reference value :  4.23650e-09 Reference value :  4.50750e-09 Reference value :  4.78050e-09 Reference value :  5.05650e-09 Reference value :  5.31850e-09 Reference value :  5.57050e-09 Reference value :  5.83350e-09 Reference value :  6.07150e-09 Reference value :  6.31550e-09 Reference value :  6.57850e-09 Reference value :  6.83250e-09 Reference value :  7.10450e-09 Reference value :  7.37150e-09 Reference value :  7.62550e-09 Reference value :  7.89450e-09 Reference value :  8.12750e-09 Reference value :  8.35050e-09 Reference value :  8.59350e-09 Reference value :  8.85650e-09 Reference value :  9.11650e-09 Reference value :  9.37950e-09 Reference value :  9.64450e-09 Reference value :  9.91550e-09 Reference value :  1.01235e-08 Reference value :  1.03715e-08 Reference value :  1.06375e-08 Reference value :  1.09195e-08 Reference value :  1.11875e-08 Reference value :  1.14735e-08 Reference value :  1.17495e-08 Reference value :  1.19985e-08 Reference value :  1.22265e-08 Reference value :  1.24635e-08 Reference value :  1.27145e-08 Reference value :  1.29685e-08 Reference value :  1.32235e-08 Reference value :  1.34865e-08 Reference value :  1.37495e-08 Reference value :  1.40135e-08 Reference value :  1.42675e-08 Reference value :  1.45315e-08 Reference value :  1.47905e-08 Reference value :  1.50475e-08 Reference value :  1.53165e-08 Reference value :  1.55835e-08 Reference value :  1.58565e-08
+No. of Data Rows : 16050
+t_eq_fall_1         =  2.207395e-09
+d_eq_fall_1 = 1.823950e-10
+q_1                 =  -1.28038e-14 from=  2.00000e-09 to=  4.00000e-09
+e_1 = 2.304675e-14
+t_eq_rise_2         =  4.189939e-09
+d_eq_rise_2 = 1.649390e-10
+q_2                 =  -2.07842e-14 from=  4.00000e-09 to=  6.00000e-09
+e_2 = 3.741163e-14
+t_eq_fall_3         =  6.277504e-09
+d_eq_fall_3 = 2.525040e-10
+q_3                 =  -1.67862e-14 from=  6.00000e-09 to=  8.00000e-09
+e_3 = 3.021520e-14
+t_eq_rise_4         =  8.220932e-09
+d_eq_rise_4 = 1.959320e-10
+q_4                 =  -2.97936e-14 from=  8.00000e-09 to=  1.00000e-08
+e_4 = 5.362852e-14
+t_eq_fall_5         =  1.013763e-08
+d_eq_fall_5 = 1.126300e-10
+q_5                 =  -5.20670e-14 from=  1.00000e-08 to=  1.20000e-08
+e_5 = 9.372058e-14
+t_eq_rise_6         =  1.221876e-08
+d_eq_rise_6 = 1.937600e-10
+q_6                 =  -7.52544e-14 from=  1.20000e-08 to=  1.40000e-08
+e_6 = 1.354579e-13
+q_7                 =  -7.97429e-17 from=  1.40000e-08 to=  1.60000e-08
+e_7 = 1.435372e-16
+Note: Simulation executed from .control section 

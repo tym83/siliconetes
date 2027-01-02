@@ -1,0 +1,8 @@
+DESIGN_NAME: sha256_core
+VERILOG_FILES:
+  - /work/ks/rtl/sha256/sha256_core.sv
+CLOCK_PORT: clk
+CLOCK_PERIOD: 15
+FP_CORE_UTIL: 40
+PL_TARGET_DENSITY_PCT: 55
+RUN_LINTER: false

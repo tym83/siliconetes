@@ -1,0 +1,3 @@
+Warning: Replacing memory \c_rule with list of registers. See /work/ks/rtl/netcard/netcard.sv:162
+Warning: Replacing memory \lbd with list of registers. See /work/ks/rtl/netcard/netcard.sv:129
+Warning: Replacing memory \tup with list of registers. See /work/ks/rtl/netcard/netcard.sv:105
