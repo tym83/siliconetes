@@ -4,12 +4,27 @@
 module tb_ose_top;
   localparam NSUB = 8;
   localparam KEYW = 8;
+`ifdef RING_TEST
+  // ring occupancy test: an 8-entry revision ring fills up, compaction makes room (vectors_ring.txt)
+  localparam NV = 17;
+  localparam EXP_REV = 12, EXP_COMPACT = 11;
+  `define VEC_FILE "vectors_ring.txt"
+  `define TRACE_FILE "trace_ring.out"
+`else
   localparam NV = 22;
+  localparam EXP_REV = 7, EXP_COMPACT = 5;
+  `define VEC_FILE "vectors.txt"
+  `define TRACE_FILE "trace.out"
+`endif
   localparam MEMW = 2048;
   // memory map (words)
   localparam B_CMDK = 0, B_SUBS = 8, B_HT = 80, N_HT = 64, B_DIR = 144, N_DIR = 32,
              B_DFREE = 208, B_SFREE = 240, N_SLOT = 64, B_KEYS = 304, B_SLOT = 560, B_RING = 1072,
+`ifdef RING_TEST
+             N_RING = 8;
+`else
              N_RING = 64;
+`endif
 
   reg clk = 0, rst = 1;
   always #5 clk = ~clk;
@@ -104,8 +119,8 @@ module tb_ose_top;
   initial begin
     for (i = 0; i < MEMW; i = i + 1) mem[i] = 0;
     cycle = 0; errors = 0; vi = 0; phase = 0; done = 0; ack_prev = 0;
-    fd = $fopen("vectors.txt", "r");
-    fo = $fopen("trace.out", "w");
+    fd = $fopen(`VEC_FILE, "r");
+    fo = $fopen(`TRACE_FILE, "w");
     for (i = 0; i < NV; i = i + 1) begin
       rc = $fscanf(fd, "%h %h %h %h %h %h %h %h %h %h %h %h %h\n",
                    t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12);
@@ -121,7 +136,7 @@ module tb_ose_top;
     $fwrite(fo, "final rev=%0d compact=%0d slots=%0d keys=%0d done=%0d\n", cur_rev, compact_rev,
             slots_used, keys_used, done);
     $fclose(fo);
-    if (done && errors == 0 && cur_rev == 7 && compact_rev == 5) $display("PASS");
+    if (done && errors == 0 && cur_rev == EXP_REV && compact_rev == EXP_COMPACT) $display("PASS");
     else $display("FAIL errors=%0d rev=%0d compact=%0d done=%0d", errors, cur_rev, compact_rev, done);
     $finish;
   end

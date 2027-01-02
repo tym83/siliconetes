@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"encoding/binary"
 	"errors"
+	"fmt"
 	"io"
 	"os"
 	"sync"
@@ -124,4 +125,41 @@ func (j *Journal) Replay(s *Store) (int, error) {
 	}
 	_, err := j.f.Seek(0, io.SeekEnd)
 	return n, err
+}
+
+// Snapshot flushes the journal and copies it to dst: a consistent image of the NVM at the current
+// revision. Writers are held off while it is taken, so no record is half-written in the copy.
+func (j *Journal) Snapshot(dst string) (int64, error) {
+	if j == nil {
+		return 0, fmt.Errorf("no NVM journal")
+	}
+	j.mu.Lock()
+	defer j.mu.Unlock()
+	if err := j.w.Flush(); err != nil {
+		return 0, err
+	}
+	if err := j.f.Sync(); err != nil {
+		return 0, err
+	}
+	src, err := os.Open(j.f.Name())
+	if err != nil {
+		return 0, err
+	}
+	defer src.Close()
+	tmp := dst + ".tmp"
+	out, err := os.OpenFile(tmp, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o600)
+	if err != nil {
+		return 0, err
+	}
+	n, err := io.Copy(out, src)
+	if err == nil {
+		err = out.Sync()
+	}
+	if cerr := out.Close(); err == nil {
+		err = cerr
+	}
+	if err != nil {
+		return 0, err
+	}
+	return n, os.Rename(tmp, dst)
 }

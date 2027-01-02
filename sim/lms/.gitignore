@@ -1,0 +1,11 @@
+obj_dir/
+obj_dir.build.log
+obj_boot_sig/
+obj_boot_sig.build.log
+vectors.txt
+sig/
+nvm*.hex
+boot_sig.txt
+boot_sig.trace
+trace.out
+__pycache__/

@@ -1,1 +1,4 @@
 obj_dir/
+obj_dir-ring/
+trace.out
+trace_ring.out

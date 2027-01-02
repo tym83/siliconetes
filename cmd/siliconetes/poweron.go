@@ -3,7 +3,6 @@ package main
 import (
 	"context"
 	"crypto/sha256"
-	"encoding/hex"
 	"flag"
 	"fmt"
 	"os"
@@ -18,7 +17,8 @@ import (
 
 var (
 	bundlePath = flag.String("bundle", "", "signed desired-state bundle stored in NVM and measured at boot (default: built-in)")
-	otpPath    = flag.String("otp", "", "OTP fuse file with the reference digest; created on first power-on if missing (default: next to the journal)")
+	otpPath    = flag.String("otp", "", "OTP fuse file with the LMS public key; fused on first power-on if missing (default: next to the journal)")
+	signImage  = flag.Bool("sign", true, "sign a changed firmware or bundle with the signing key (<otp>.key) before power-on; false boots with the last signature")
 	blankOK    = flag.Bool("otp-blank-ok", true, "fuse: allow a blank-machine boot without storage")
 	noNVM      = flag.Bool("no-nvm", false, "power on without the NVM (no image, no journal)")
 	sramFault  = flag.Int("sram-fault", -1, "make one object-memory SRAM word stuck at zero (BIST demo)")
@@ -66,34 +66,19 @@ func powerOn(ctx context.Context, ch *chip.Chip, st *store.Store, journal string
 			logrus.Fatalf("bundle: %v", err)
 		}
 	}
-	img, err := boot.Image(fw, bundle)
-	if err != nil {
-		logrus.Fatalf("image: %v", err)
-	}
 	otpFile := *otpPath
 	if otpFile == "" && journal != "" {
 		otpFile = journal + ".otp"
 	}
-	var otp [32]byte
-	if otpFile != "" {
-		if data, err := os.ReadFile(otpFile); err == nil {
-			d, err := hex.DecodeString(strings.TrimSpace(string(data)))
-			if err != nil || len(d) != 32 {
-				logrus.Fatalf("otp %s: not a SHA-256 digest", otpFile)
-			}
-			copy(otp[:], d)
-		} else {
-			otp = boot.Reference(fw, bundle)
-			if err := os.WriteFile(otpFile, []byte(hex.EncodeToString(otp[:])+"\n"), 0o400); err != nil {
-				logrus.Fatalf("otp: %v", err)
-			}
-			logrus.Infof("boot: first power-on, fused reference digest %x into %s", otp, otpFile)
-		}
-	} else {
-		otp = boot.Reference(fw, bundle)
+	ref := boot.Reference(fw, bundle)
+	keys := loadRootOfTrust(otpFile)
+	sig := keys.signature(ref)
+	img, err := boot.Image(fw, bundle, sig)
+	if err != nil {
+		logrus.Fatalf("image: %v", err)
 	}
 
-	seq := boot.New(img, !*noNVM, 12, otp, *blankOK, int32(*sramFault))
+	seq := boot.New(img, !*noNVM, 12, keys.root, keys.i, *blankOK, int32(*sramFault))
 	defer seq.Free()
 	if *bootVCD != "" {
 		if err := seq.TraceOpen(*bootVCD); err != nil {
@@ -121,7 +106,8 @@ func powerOn(ctx context.Context, ch *chip.Chip, st *store.Store, journal string
 	}
 	d := seq.Digest()
 	logrus.Infof("boot: steps (cycle of entry):%s", sb.String())
-	logrus.Infof("boot: measured digest %x, object log replay %d cycles", d, replayCycles)
+	logrus.Infof("boot: measured digest %x, LMS signature check %d SHA-256 blocks (err %d), object log replay %d cycles",
+		d, seq.SigBlocks(), seq.SigErr(), replayCycles)
 	if res != boot.Serving {
 		logrus.Errorf("boot: machine halted with E%d (%s) at cycle %d; the CPU complex stays in reset",
 			seq.Err(), boot.ErrNames[seq.Err()], seq.Cycles())

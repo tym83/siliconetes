@@ -1,0 +1,18 @@
+# Three API-server replicas (the firmware of three CPU complexes) and two worker nodes, all on one
+# emulated chip as the object store.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: upgrade
+nodes:
+- role: control-plane
+- role: control-plane
+- role: control-plane
+- role: worker
+- role: worker
+kubeadmConfigPatches:
+- |
+  kind: ClusterConfiguration
+  etcd:
+    external:
+      endpoints:
+      - http://CHIP_ADDR:2379

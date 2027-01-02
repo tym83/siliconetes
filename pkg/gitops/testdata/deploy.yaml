@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  labels: {app: web, tier: "front"}
+spec:
+  replicas: 2
+  template:
+    spec:
+      containers:
+      - name: web
+        image: nginx:1.27
+        ports:
+        - containerPort: 80
+        args: ["-g", 'daemon off;']
+      - name: side
+        command:
+          - sleep
+          - "3600"
+---
+kind: ConfigMap
+data:
+  a: "1"

@@ -118,6 +118,7 @@ module ose_top #(
   logic [63:0] arg_rev, arg_rev2, arg_lease, arg_vptr;
   logic [31:0] arg_vlen, arg_arg;
   logic [63:0] rev_q, floor_q;
+  logic [63:0] occ_q;   // ring occupancy rev_q - floor_q, kept incrementally (off the commit path)
   logic [31:0] slot_top, dir_top, sfree_top, dfree_top;
   logic [63:0] h, wtmp;
   logic [15:0] wi;
@@ -272,7 +273,7 @@ module ose_top #(
     if (rst) begin
       st <= S_IDLE; rs_ret <= S_IDLE; after_resp <= S_IDLE;
       mem_req <= 1'b0; mem_we <= 1'b0; mem_addr <= 32'd0; mem_wdata <= 64'd0;
-      rev_q <= 64'd0; floor_q <= 64'd0;
+      rev_q <= 64'd0; floor_q <= 64'd0; occ_q <= 64'd0;
       slot_top <= 32'd0; dir_top <= 32'd0; sfree_top <= 32'd0; dfree_top <= 32'd0;
       resp_valid <= 1'b0; ev_valid <= 1'b0; ev_rev <= 64'd0; ev_slot <= 32'd0; ev_match <= '0;
       match_q <= '0;
@@ -318,7 +319,16 @@ module ose_top #(
           h <= 64'hCBF2_9CE4_8422_2325;
           wi <= 16'd0; have_free <= 1'b0; found <= 1'b0;
           case (op)
-            OP_GET, OP_CREATE, OP_UPDATE, OP_DELETE, OP_REPLAY: st <= S_HASH_RD;
+            OP_GET, OP_REPLAY: st <= S_HASH_RD;
+            // a change is admitted only if the revision ring and the slot pool can take it, so a
+            // refused change leaves no trace (no directory entry for a CREATE that did not commit)
+            OP_CREATE, OP_UPDATE, OP_DELETE: begin
+              if (occ_q >= {32'd0, ring_mask}) begin
+                r_status <= ST_RINGFULL; r_last <= 1'b1; after_resp <= S_IDLE; st <= S_RESP;
+              end else if (sfree_top == 32'd0 && slot_top >= max_slot) begin
+                r_status <= ST_FULL; r_last <= 1'b1; after_resp <= S_IDLE; st <= S_RESP;
+              end else st <= S_HASH_RD;
+            end
             OP_SCAN: begin iter_dir <= 32'd0; st <= S_SCAN_DIR; end
             OP_HIST: begin
               if (floor_q != 64'd0 && arg_rev <= floor_q) begin
@@ -481,10 +491,10 @@ module ose_top #(
 
         // commit a new revision
         S_COMMIT: begin
-          if (op != OP_REPLAY && (rev_q + 64'd1 - floor_q) > {32'd0, ring_mask}) begin
+          if (op != OP_REPLAY && occ_q >= {32'd0, ring_mask}) begin   // rev_q + 1 - floor_q > ring_mask
             r_status <= ST_RINGFULL; r_last <= 1'b1; after_resp <= S_IDLE; st <= S_RESP;
           end else begin
-            if (op == OP_REPLAY) rev_q <= arg_rev - 64'd1;
+            if (op == OP_REPLAY) begin rev_q <= arg_rev - 64'd1; occ_q <= arg_rev - 64'd1 - floor_q; end
             if (sfree_top != 32'd0) begin
               sfree_top <= sfree_top - 32'd1; st <= S_SLOT_POP;
             end else if (slot_top >= max_slot) begin
@@ -497,6 +507,7 @@ module ose_top #(
         S_SLOT_POP: if (step) begin new_slot <= mem_rdata[31:0]; st <= S_SW0; end
         S_SW0: if (step) begin
           rev_q <= rev_q + 64'd1;              // the revision counter: one step per change
+          occ_q <= occ_q + 64'd1;
           if (c_flags[1]) c_crev <= rev_q + 64'd1;
           st <= S_SW1;
         end
@@ -613,7 +624,10 @@ module ose_top #(
         // COMPACT: free versions superseded at or before the compaction revision
         S_CP_RING: begin
           if (iter_rev > arg_rev || iter_rev > rev_q) begin
-            if (arg_rev > floor_q) floor_q <= (arg_rev > rev_q) ? rev_q : arg_rev;
+            if (arg_rev > floor_q) begin
+              floor_q <= (arg_rev > rev_q) ? rev_q : arg_rev;
+              occ_q   <= (arg_rev > rev_q) ? 64'd0 : rev_q - arg_rev;
+            end
             r_status <= ST_OK; r_last <= 1'b1; after_resp <= S_IDLE; st <= S_RESP;
           end else if (step) begin
             cp_slot <= mem_rdata[31:0]; cur_slot <= mem_rdata[31:0];

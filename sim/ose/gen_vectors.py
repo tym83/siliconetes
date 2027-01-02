@@ -2,7 +2,7 @@
 """Generates vectors.txt for tb_ose_top: a Kubernetes-like sequence of object store commands.
 Line: op len rev vptr vlen lease arg rev2 exp_status k0 k1 k2 k3  (hex, key = 4 little-endian words)."""
 OPS = dict(GET=1, CREATE=2, UPDATE=3, DELETE=4, SCAN=5, HIST=6, SUB=7, COMPACT=8)
-ST = dict(OK=0, NOTFOUND=1, EXISTS=2, MISMATCH=3)
+ST = dict(OK=0, NOTFOUND=1, EXISTS=2, MISMATCH=3, FULL=4, RINGFULL=5)
 
 def words(k):
     b = k.encode().ljust(32, b"\0")
@@ -37,3 +37,21 @@ with open("vectors.txt", "w") as f:
         w = words(key)
         f.write(" ".join(f"{x:x}" for x in [OPS[op], len(key), rev, vptr, vlen, lease, arg, rev2, ST[exp]] + w) + "\n")
 print(f"{len(seq)} vectors")
+
+# ring occupancy (tb built with +define+RING_TEST, ring of 8 revisions: a change is refused with
+# RINGFULL when rev + 1 - compact_rev > 7)
+ring = [("CREATE", f"/r/k{i}", 0, 0x1000 + i, 4, 0, 0, 0, "OK") for i in range(7)]      # revs 1..7
+ring += [("CREATE", "/r/k7", 0, 0x1100, 4, 0, 0, 0, "RINGFULL"),
+         ("COMPACT", "", 4, 0, 0, 0, 0, 0, "OK"),
+         ("CREATE", "/r/k7", 0, 0x1100, 4, 0, 0, 0, "OK")]                                   # rev 8
+ring += [("CREATE", f"/r/k{i}", 0, 0x1000 + i, 4, 0, 0, 0, "OK") for i in range(8, 11)]  # revs 9..11
+ring += [("CREATE", "/r/k11", 0, 0x1200, 4, 0, 0, 0, "RINGFULL"),
+         ("UPDATE", "/r/k0", 1, 0x1300, 4, 0, 0, 0, "RINGFULL"),
+         ("COMPACT", "", 20, 0, 0, 0, 0, 0, "OK"),                                          # floor = rev 11
+         ("CREATE", "/r/k11", 0, 0x1200, 4, 0, 0, 0, "OK")]                                  # rev 12
+assert len(ring) == 17
+with open("vectors_ring.txt", "w") as f:
+    for op, key, rev, vptr, vlen, lease, arg, rev2, exp in ring:
+        w = words(key)
+        f.write(" ".join(f"{x:x}" for x in [OPS[op], len(key), rev, vptr, vlen, lease, arg, rev2, ST[exp]] + w) + "\n")
+print(f"{len(ring)} ring vectors")

@@ -1,0 +1,4 @@
+Sat Jan  2 12:33:48 AM UTC 2027
+PASS
+- tb_boot_ctrl.sv:196: Verilog $finish
+SIG=0 trace identical to logs/rtl-b/boot.sim.log
