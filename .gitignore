@@ -5,3 +5,4 @@ obj_dir/
 /siliconetes
 trace.out
 SESSION_LOG.md
+emu/boot/obj_dir/

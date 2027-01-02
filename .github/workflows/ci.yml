@@ -34,6 +34,7 @@ jobs:
       - name: Build the chip model and the emulator
         run: |
           make -C emu/chip
+          make -C emu/boot
           GOFLAGS=-mod=mod go build -o bin/siliconetes ./cmd/siliconetes
           GOFLAGS=-mod=mod go vet ./pkg/... ./cmd/... ./hack/...
       - name: etcd v3 smoke test on the emulated chip

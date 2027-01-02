@@ -4,7 +4,8 @@ set -u
 cd ~/siliconetes
 kind delete cluster --name silicon >/dev/null 2>&1
 pkill -x siliconetes; sleep 1
-rm -f /var/lib/siliconetes/nvm.journal
+# a new machine: empty NVM journal and blank OTP fuses
+rm -f /var/lib/siliconetes/nvm.journal /var/lib/siliconetes/nvm.journal.otp
 setsid nohup bin/siliconetes --listen 0.0.0.0:2379 --debug-listen 0.0.0.0:8080 \
   --journal /var/lib/siliconetes/nvm.journal > logs/siliconetes.log 2>&1 < /dev/null &
 sleep 2
